@@ -1,0 +1,61 @@
+# Tysha: notes for Claude sessions
+
+A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is and how to build it: [README.md](README.md).
+
+Two rules decide every argument about behaviour:
+
+- **Tysha restores only what it turned off itself** (ADR-002). If the state of Discord is unknown, it presses nothing, writes the reason to its log and tries later (ADR-005).
+- **Discord stays in the background.** Never raise, show or focus its window: the owner must see no change on the screen.
+
+## Language
+
+- Talk to the owner in Ukrainian, in plain words and briefly.
+- Code, comments, identifiers, file names, commit messages, this file and the README are in English.
+- Specs in `docs/specs/` are in Ukrainian with English section headings.
+
+## The vault: plan, design and decisions live there
+
+The source of truth is the owner's Obsidian vault, project codename `dictation-mute`: `/Users/gxddvn/GithubPersonal/obsidian-vault/20-projects/personal/dictation-mute/`.
+
+- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind `dev`: check `git log dev` and `docs/specs/`.
+- `design.md` — behaviour table and architecture.
+- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005.
+
+From this repo the vault is read-only, unless the owner allows a specific edit. Do not settle in code anything that contradicts an ADR: stop and ask.
+
+## Commands
+
+| | |
+|---|---|
+| Build | `swift build` |
+| Test | `swift test` |
+| Test one suite | `swift test --filter LaunchCommandTests` |
+| Run | `swift run Tysha --version` |
+
+This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
+
+## Structure
+
+- `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility).
+- `Sources/TyshaCore/` — the logic. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord.
+- `Tests/TyshaCoreTests/` — tests of the logic.
+- `spikes/` — test programs from phase F0, outside the package. Kept until their code moves into `Sources/`: DM-CORE-001 removes `mic-listener`, DM-CORE-002 removes `discord-deafen`, each in its own commit.
+- `build/` — not in git. Holds `Tysha Spike.app`, which has the owner's Accessibility permission. Do not delete or rebuild it without asking: a rebuild loses the permission.
+- `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
+
+No third-party dependencies (ADR-003).
+
+## How a task goes
+
+1. Read the task note in the vault and the ADRs it links.
+2. Write the spec `docs/specs/<task ID>.md`: goal, approach, out of scope, done when.
+3. Implement. New logic comes with tests.
+4. Prove it: fill in the spec's Result section with real output and an honest list of what was not tested. Raw data goes to `docs/proofs/<task ID>.*`.
+5. Make one commit in `dev`. The owner starts the next task in a new session.
+
+Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel.
+
+## Git
+
+- `main` is the main branch, all work goes to `dev`. Never push unless the owner asks.
+- Commit message: `<type>(<task ID>): <past-tense description>`, one line in English, no body, **no `Co-Authored-By`** and no Claude signature. Types: `fix`, `feat`, `ref`, `chore`, `docs`, `test`. Example: `chore(DM-TECH-001): added the Swift package, tests and CLAUDE.md`.
