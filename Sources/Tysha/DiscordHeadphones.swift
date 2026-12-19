@@ -72,7 +72,7 @@ actor DiscordHeadphones {
         func unknown(_ reason: UnknownReason) -> (DiscordReading, Panel?) { (DiscordReading(unknown: reason), nil) }
 
         guard let process = process() else { return unknown(.discordNotRunning) }
-        guard AXIsProcessTrusted() else { return unknown(.notAllowed) }
+        guard AccessibilityPermission.isGiven else { return unknown(.notAllowed) }
         guard !isScreenLocked else { return unknown(.screenLocked) }
         let discord = AccessibilityElement(processID: process, answerSeconds: settings.answerSeconds)
         do {

@@ -1,18 +1,26 @@
 #!/bin/sh
 # Builds build/Tysha.app, so that macOS gives the Accessibility permission to Tysha and not to the terminal.
-# The signature changes with every build, and macOS then wants the permission again (DM-APP-001 will fix this).
+# Every build is signed with the same local certificate, so the permission stays. Without the certificate nothing is built:
+# a one-time signature would silently lose the permission.
 set -eu
 
 cd "$(dirname "$0")/.."
+certificate=$(scripts/certificate.sh find)
+
 swift build -c release
 program=.build/release/Tysha
 version=$("$program" --version | cut -d ' ' -f 2)
 
-app=build/Tysha.app
-rm -rf "$app"
-mkdir -p "$app/Contents/MacOS"
-cp "$program" "$app/Contents/MacOS/Tysha"
-cat > "$app/Contents/Info.plist" <<PLIST
+# Everything happens next to the old app, which stays in its place until the new one is signed.
+mkdir -p build
+work=$(mktemp -d build/new.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+
+new="$work/Tysha.app"
+mkdir -p "$new/Contents/MacOS"
+cp "$program" "$new/Contents/MacOS/Tysha"
+cat > "$new/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -27,7 +35,22 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
-codesign --force --sign - "$app"
+# No timestamp: it would come from a server of Apple.
+codesign --force --timestamp=none --sign "$certificate" "$new"
+
+# What macOS remembers together with the permission.
+requirement() {
+    codesign --display --requirements - "$1" 2> /dev/null | sed -n 's/^.*designated => //p'
+}
+
+app=build/Tysha.app
+old_requirement=$(requirement "$app")
+rm -rf "$app"
+mv "$new" "$app"
 echo "built $app $version"
-echo "The permission belonged to the previous build. Switching it off and on does not help, reset it and grant it again:"
-echo "tccutil reset Accessibility dev.tysha.app && open -n $app --args discord allow"
+if [ "$(requirement "$app")" = "$old_requirement" ]; then
+    echo "The signature is the same as before, so the permission stays."
+else
+    echo "The signature is new. Forget the old permission and give a new one, switching the old one off and on does not help:"
+    echo "tccutil reset Accessibility dev.tysha.app && open -n $app --args discord allow"
+fi

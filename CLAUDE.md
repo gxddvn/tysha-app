@@ -33,9 +33,12 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Run | `swift run Tysha`: runs until Ctrl-C and writes the log to standard output |
 | Check that it starts | `swift run Tysha --version` |
 | Build `build/Tysha.app` for checks with Discord | `scripts/make-app.sh` |
+| Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
 | One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
 
-macOS gives the Accessibility permission to the program that starts Tysha, so start it with `open`, not from the shell. Every run of `make-app.sh` loses the permission until DM-APP-001, so build it last. Then give the owner the `tccutil` command that the script prints: switching the old permission off and on does nothing.
+macOS gives the Accessibility permission to the program that starts Tysha, so start it with `open`, not from the shell. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
+
+The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 
 This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
 
@@ -44,8 +47,9 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility).
 - `Sources/TyshaCore/` — the logic. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude or the class names of Discord, live only in `Settings.swift`.
 - `Tests/TyshaCoreTests/` — tests of the logic.
-- `scripts/make-app.sh` — packs the program into an app.
-- `build/` — not in git. Holds `Tysha.app`, which has the owner's Accessibility permission: do not delete or rebuild it without asking. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
+- `scripts/make-app.sh` — packs the program into an app and signs it.
+- `scripts/certificate.sh` — creates and finds the local certificate for that.
+- `build/` — not in git. Holds `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
 
 No third-party dependencies (ADR-003).

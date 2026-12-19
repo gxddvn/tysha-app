@@ -14,6 +14,7 @@ case .run:
     Log.write("Tysha \(tyshaVersion) started, watching \(settings.claudeBundleIDPrefix)")
     // Nothing else holds the listener, and the compiler may drop it after its last use.
     withExtendedLifetime(listener) {
+        AccessibilityPermission.watch(settings: settings)
         listener.start()
         dispatchMain()
     }
@@ -25,6 +26,8 @@ case .discord(let command):
     dispatchMain()
 case .printVersion:
     print("Tysha \(tyshaVersion)")
+case .tellPermission:
+    exit(AccessibilityPermission.statusOfNewProcess)
 case .unknown(let arguments):
     FileHandle.standardError.write(Data("Tysha: unknown arguments: \(arguments)\n".utf8))
     exit(64)  // EX_USAGE

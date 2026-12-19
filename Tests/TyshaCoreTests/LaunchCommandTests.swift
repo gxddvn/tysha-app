@@ -10,6 +10,10 @@ struct LaunchCommandTests {
         #expect(LaunchCommand(arguments: ["--version"]) == .printVersion)
     }
 
+    @Test func aNewProcessCanBeAskedAboutThePermission() {
+        #expect(LaunchCommand(arguments: [LaunchCommand.tellPermissionArgument]) == .tellPermission)
+    }
+
     @Test(arguments: ["allow", "state", "off", "on", "watch"])
     func discordTakesOneKnownWord(word: String) throws {
         let command = try #require(DiscordCheckCommand(rawValue: word))

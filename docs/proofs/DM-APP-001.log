@@ -1,0 +1,121 @@
+DM-APP-001, live check, 2026-12-19, macOS 15.5, Discord open, the owner in a voice channel.
+###: the script of the check. 'run': the normal run, 'watch': Tysha discord watch, 'probe': a temporary command that is not in the repository.
+probe: 'trusted' is the answer of macOS to the running program, 'fresh' is the answer to a new process (77 = no, 0 = yes).
+Numbers after an app are the answers to two questions to it: 0 = answered, -25211 = not allowed.
+
+========== THE CERTIFICATE ==========
+Created, deleted with "security delete-identity" (certificate and key were gone), created again.
+9002AD45776B83DCBB18CAE9534A9DC23D079D84 "Tysha Local Signing" (CSSMERR_TP_NOT_TRUSTED), CA:FALSE, Digital Signature, Code Signing, until Dec 14 2046
+
+make-app.sh without the certificate, before it was created:
+There is no certificate "Tysha Local Signing" on this Mac. Create it once: scripts/certificate.sh create
+exit 1, build/Tysha.app still cf5294beeeb76998c1b5fc1aacf4cc07a4e2e214, Signature=adhoc
+
+========== BUILD 1, c75a7a82dff92c5be8498a7a0a0a5d71baa3e683. The old permission was given to the one-time signature. ==========
+designated => identifier "dev.tysha.app" and certificate leaf = H"9002ad45776b83dcbb18cae9534a9dc23d079d84"
+old permission: 2026-12-19 18:42:30.755 state: headphones unknown: no Accessibility permission
+tccutil reset Accessibility dev.tysha.app
+
+--- The owner gives the permission at 18:42:38, switches it off at 18:50:31 and on at 18:50:44, removes Tysha from the list at 18:50:45.
+run 2026-12-19 18:42:32.974 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+run 2026-12-19 18:42:32.990 Accessibility permission: no, so Tysha cannot press anything in Discord. What to do: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself
+run 2026-12-19 18:42:39.188 Accessibility permission: yes
+run 2026-12-19 18:50:33.199 Accessibility permission: taken away, Tysha will press nothing. To go on: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself
+run 2026-12-19 18:50:45.196 Accessibility permission: yes
+watch 2026-12-19 18:42:30.919 watch: headphones unknown: no Accessibility permission
+watch 2026-12-19 18:42:38.421 watch: headphones on, microphone on, in voice
+watch 2026-12-19 18:50:31.962 watch: headphones unknown: no Accessibility permission
+watch 2026-12-19 18:50:44.773 watch: headphones on, microphone on, in voice
+probe A, asked Discord before the permission was there:
+2026-12-19 18:42:31.011 probe: trusted=false fresh=false dock=-25211/-25211 finder=-25211/-25211 discord=-25211/-25211 system=-25204
+2026-12-19 18:42:38.700 probe: trusted=true fresh=true dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+2026-12-19 18:50:31.610 probe: trusted=false fresh=false dock=-25211/-25211 finder=-25211/-25211 discord=-25211/-25211 system=-25204
+2026-12-19 18:50:44.614 probe: trusted=true fresh=true dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+2026-12-19 18:50:45.730 probe: trusted=true fresh=false dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+probe B, asked Discord for the first time with the permission:
+2026-12-19 18:49:56.598 probe: trusted=true fresh=true dock=0/0 finder=0/0 discord=0/0 system=-25204
+2026-12-19 18:50:31.448 probe: trusted=false fresh=false dock=-25211/-25211 finder=-25211/-25211 discord=0/0 system=-25204
+2026-12-19 18:50:44.614 probe: trusted=true fresh=true dock=0/0 finder=0/0 discord=0/0 system=-25204
+2026-12-19 18:50:45.730 probe: trusted=true fresh=false dock=0/0 finder=0/0 discord=0/0 system=-25204
+a new launch after the removal: 2026-12-19 18:50:52.956 state: headphones unknown: no Accessibility permission
+
+========== BUILD 2, a6218a0c7c7b06a66092d80e9f8639662d484895. First attempt at a fix: wait for a notification of macOS. ==========
+--- The owner gives the permission at 18:54:51, removes Tysha from the list at 18:55:13 and adds it again at 18:55:35.
+--- No notification came about the removal, so run and watch did not see it. In the probe 'trusted' stayed false after Tysha was added again.
+run 2026-12-19 18:54:44.767 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+run 2026-12-19 18:54:44.780 Accessibility permission: no, so Tysha cannot press anything in Discord. What to do: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself
+run 2026-12-19 18:54:51.025 Accessibility permission: yes
+run 2026-12-19 18:55:39.636 Claude started listening (event)
+run 2026-12-19 18:55:56.939 Claude stopped listening (event)
+watch 2026-12-19 18:54:51.522 Accessibility permission: yes
+watch 2026-12-19 18:54:51.654 watch: headphones on, microphone on, in voice
+2026-12-19 18:54:44.841 probe: trusted=false fresh=77 postEvent=false hid=1 dock=-25211/-25211 finder=-25211/-25211 discord=-25211/-25211 system=-25204
+2026-12-19 18:54:51.019 probe: trusted=false fresh=77 postEvent=false hid=1 dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+2026-12-19 18:54:51.038 probe: NOTIFICATION trusted=true fresh=0
+2026-12-19 18:54:51.159 probe: trusted=true fresh=0 postEvent=false hid=1 dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+2026-12-19 18:55:13.230 probe: trusted=true fresh=77 postEvent=false hid=1 dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+2026-12-19 18:55:35.853 probe: NOTIFICATION trusted=false fresh=0
+2026-12-19 18:55:35.968 probe: trusted=false fresh=0 postEvent=false hid=1 dock=0/0 finder=0/0 discord=-25211/-25211 system=-25204
+
+========== REBUILD A AND LATER: THE CODE OF THE COMMIT, only a new process is asked. Nobody touches the permission any more. ==========
+2026-12-19 18:58:39 ### before the rebuild: cdhash a6218a0c7c7b06a66092d80e9f8639662d484895
+2026-12-19 18:58:39.648 state: headphones on, microphone on, in voice
+built build/Tysha.app 0.1.0
+The signature is the same as before, so the permission stays.
+2026-12-19 18:59:49 ### rebuild A: cdhash 70687efcad89e1085a49f23a697baaa65131507f
+2026-12-19 18:59:50.046 state: headphones on, microphone on, in voice
+
+--- Two more builds, the second one with another version string. The same commands after each.
+2026-12-19 19:03:44 ### build now: version Tysha 0.1.0, cdhash 70687efcad89e1085a49f23a697baaa65131507f
+2026-12-19 19:03:44.335 state: headphones on, microphone on, in voice
+2026-12-19 19:03:44.678 off: done, Discord switched in 34 ms
+2026-12-19 19:03:44.998 off: nothing pressed, already so
+2026-12-19 19:03:45.201 state: headphones off, microphone off, in voice
+2026-12-19 19:03:45.544 on: done, Discord switched in 38 ms
+2026-12-19 19:03:45.843 on: nothing pressed, already so
+2026-12-19 19:03:46.216 off: done, Discord switched in 49 ms
+2026-12-19 19:03:46.524 on: done, Discord switched in 25 ms
+2026-12-19 19:03:46.741 state: headphones on, microphone on, in voice
+built build/Tysha.app 0.1.0-rebuild-check
+The signature is the same as before, so the permission stays.
+2026-12-19 19:04:18 ### rebuild 1: version Tysha 0.1.0-rebuild-check, cdhash b309d30f43ca0d4aa87edad33686775f454b5a3c
+2026-12-19 19:04:19.050 state: headphones on, microphone on, in voice
+2026-12-19 19:04:19.420 off: done, Discord switched in 49 ms
+2026-12-19 19:04:19.714 off: nothing pressed, already so
+2026-12-19 19:04:19.944 state: headphones off, microphone off, in voice
+2026-12-19 19:04:20.336 on: done, Discord switched in 49 ms
+2026-12-19 19:04:20.670 on: nothing pressed, already so
+2026-12-19 19:04:21.065 off: done, Discord switched in 50 ms
+2026-12-19 19:04:21.380 on: done, Discord switched in 25 ms
+2026-12-19 19:04:21.586 state: headphones on, microphone on, in voice
+--- The third build was stopped while it waited for the password: the old app stayed in its place.
+
+--- The Tysha that was started from build 70687efc and ran through the next rebuild:
+run 2026-12-19 19:00:05.489 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+run 2026-12-19 19:00:05.564 Accessibility permission: yes
+run 2026-12-19 19:04:03.062 Claude started listening (event)
+run 2026-12-19 19:04:11.998 Claude stopped listening (event)
+
+========== SIMULATION: the real program, but its new process is replaced by a script with a given answer ==========
+2026-12-19 19:02:05 ### start
+2026-12-19 19:02:05.552 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-19 19:02:05.637 Accessibility permission: no, so Tysha cannot press anything in Discord. What to do: Tysha was started from another program, and the permission would be that program's. Build the app with scripts/make-app.sh and start it with: open -n build/Tysha.app
+2026-12-19 19:02:07 ### new process: yes
+2026-12-19 19:02:10.948 Accessibility permission: yes
+2026-12-19 19:02:14 ### new process: no
+2026-12-19 19:02:16.800 Accessibility permission: taken away, Tysha will press nothing. To go on: Tysha was started from another program, and the permission would be that program's. Build the app with scripts/make-app.sh and start it with: open -n build/Tysha.app
+2026-12-19 19:02:21 ### new process: yes
+2026-12-19 19:02:21.831 Accessibility permission: yes
+2026-12-19 19:02:28 ### new process hangs
+2026-12-19 19:02:36 ### the program file is gone
+2026-12-19 19:02:43 ### the file is back, new process: no
+2026-12-19 19:02:44.204 Accessibility permission: taken away, Tysha will press nothing. To go on: Tysha was started from another program, and the permission would be that program's. Build the app with scripts/make-app.sh and start it with: open -n build/Tysha.app
+2026-12-19 19:02:51 ### still running: 1
+
+========== THE PASSWORD OF THE MAC ==========
+Access groups of the key while every build asked for the password: "apple-tool:"
+19:19:50 the last build with a window, the owner chose Always Allow, 19:22:43 built, cdhash 6200f9b64e83c863436738d118578e1b96975199
+Access groups of the key after that: "apple-tool:, apple:"
+A trial signature of another file, with a guard that stops it after 4 s: exit 0 in 0.04 s
+make-app.sh once more: "The signature is the same as before, so the permission stays.", exit 0 in 1.32 s
+2026-12-19 19:22:57.553 state: headphones on, microphone on, in voice

@@ -6,6 +6,10 @@ public struct Settings: Sendable {
     /// How often to look at the microphone in case Core Audio sent no event.
     public var pollIntervalSeconds = 1.0
 
+    /// How often to look whether the owner has given or taken away the Accessibility permission. One look takes about
+    /// 20 ms. This is only for the log: before it asks Discord anything, Tysha looks anyway.
+    public var permissionIntervalSeconds = 5.0
+
     public var discord = Discord()
 
     public init() {}

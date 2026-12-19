@@ -3,16 +3,21 @@ public enum LaunchCommand: Equatable, Sendable {
     /// No arguments: the normal background run.
     case run
     case printVersion
+    /// For Tysha itself: tells by the exit status whether macOS gives a new process the Accessibility permission.
+    case tellPermission
     /// One action with Discord by hand, without the microphone.
     case discord(DiscordCheckCommand)
     /// An argument the program does not know. It must not start the background run by mistake.
     case unknown(String)
+
+    public static let tellPermissionArgument = "--has-permission"
 
     /// - Parameter arguments: the command line without the program name.
     public init(arguments: [String]) {
         switch arguments {
         case []: self = .run
         case ["--version"]: self = .printVersion
+        case [Self.tellPermissionArgument]: self = .tellPermission
         default:
             if arguments.count == 2, arguments[0] == "discord", let command = DiscordCheckCommand(rawValue: arguments[1]) {
                 self = .discord(command)

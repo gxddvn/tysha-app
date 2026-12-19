@@ -1,4 +1,3 @@
-import ApplicationServices
 import TyshaCore
 
 /// `Tysha discord …`: one action with Discord by hand, to see how that part works on its own.
@@ -8,7 +7,7 @@ enum DiscordCheck {
         let discord = DiscordHeadphones(settings: settings.discord)
         switch command {
         case .allow:
-            let isAllowed = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+            let isAllowed = AccessibilityPermission.ask()
             Log.write("Accessibility permission: \(isAllowed ? "yes" : "not yet, macOS shows where to give it")")
         case .state:
             Log.write("state: \(await readWhenReady(discord))")

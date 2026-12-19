@@ -33,21 +33,47 @@ It writes a line each time Claude starts or stops using the microphone, and how 
 2026-12-19 14:05:31.789 Claude stopped listening (event)
 ```
 
-### Try the Discord part
+## The app and its permission
 
-Pressing a button in another app needs the macOS Accessibility permission, and it belongs to an app, so build one first:
+Pressing a button in another app needs the macOS Accessibility permission, and it belongs to an app. macOS recognises the app by its signature, so every build is signed with the same certificate, and the permission is given only once.
+
+Create the certificate, once per Mac:
+
+```bash
+scripts/certificate.sh create
+```
+
+It puts a self-signed certificate for signing code, `Tysha Local Signing`, and its private key into your login keychain. The system does not trust it, and Tysha does not need that. The first build asks for the password of your Mac to use the key. Choose Always Allow: after Allow every build asks again. From then on any program you run can sign with it too, which is the price of building without a question each time.
+
+Build the app:
 
 ```bash
 scripts/make-app.sh
 ```
 
-Each build is a new app for macOS, and the old permission does not fit it. Switching it off and on in System Settings changes nothing. This command forgets the old one and asks for a new one:
+Start it:
 
 ```bash
-tccutil reset Accessibility dev.tysha.app && open -n build/Tysha.app --args discord allow
+open -n -g --stdout out.log --stderr out.log build/Tysha.app
 ```
 
-Then ask Tysha, and read the answer in `out.log`: are the headphones on, is the microphone on, are you in a voice channel.
+Without the permission macOS shows a dialog that leads to System Settings → Privacy & Security → Accessibility. Turn on Tysha there. Tysha waits, presses nothing and notices by itself when the permission is given, taken away or given back. It writes that to its log within five seconds. If you have removed Tysha from the list, start it again to see the dialog.
+
+If the signature has changed, switching the old permission off and on does nothing. `make-app.sh` then prints the command that forgets it.
+
+To stop Tysha: `pkill -x Tysha`. To remove everything:
+
+```bash
+tccutil reset Accessibility dev.tysha.app
+```
+
+```bash
+security delete-identity -c "Tysha Local Signing"
+```
+
+### Try the Discord part
+
+Ask Tysha, and read the answer in `out.log`: are the headphones on, is the microphone on, are you in a voice channel.
 
 ```bash
 open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state
@@ -77,7 +103,7 @@ It sends nothing to the internet and does not read Discord messages.
 | `Sources/Tysha/` | the program: startup, Core Audio, Discord |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
-| `scripts/` | packing the program into an app |
+| `scripts/` | the certificate, packing the program into an app |
 | `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
 
 No third-party dependencies. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](CLAUDE.md) says where.
