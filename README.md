@@ -4,7 +4,7 @@ A small background program for macOS. When you start dictating to Claude, Tysha 
 
 It restores only what it turned off itself: if you were already deafened, it touches nothing. The Discord window stays where it was.
 
-**Status:** in progress. The program sees when Claude starts and stops listening and writes it to its log. It does not control Discord yet.
+**Status:** in progress. Both halves work on their own: the program sees when Claude starts and stops listening, and it can turn the headphones in Discord off and on. They are not connected yet.
 
 ## Build
 
@@ -33,6 +33,35 @@ It writes a line each time Claude starts or stops using the microphone, and how 
 2026-12-19 14:05:31.789 Claude stopped listening (event)
 ```
 
+### Try the Discord part
+
+Pressing a button in another app needs the macOS Accessibility permission, and it belongs to an app, so build one first:
+
+```bash
+scripts/make-app.sh
+```
+
+Each build is a new app for macOS, and the old permission does not fit it. Switching it off and on in System Settings changes nothing. This command forgets the old one and asks for a new one:
+
+```bash
+tccutil reset Accessibility dev.tysha.app && open -n build/Tysha.app --args discord allow
+```
+
+Then ask Tysha, and read the answer in `out.log`: are the headphones on, is the microphone on, are you in a voice channel.
+
+```bash
+open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state
+```
+
+Instead of `state` you can say:
+
+| | |
+|---|---|
+| `off`, `on` | turn the headphones off, put them back |
+| `watch` | write every change until you stop it, press nothing |
+
+When Tysha cannot tell the state, for example because the screen is locked, it presses nothing and says why. Discord shows its buttons only after its window has been visible at least once, and hides them while its settings are open.
+
 ## How it will work
 
 1. Core Audio tells Tysha that the Claude app has started or stopped using the microphone. Tysha never reads the sound itself.
@@ -48,7 +77,7 @@ It sends nothing to the internet and does not read Discord messages.
 | `Sources/Tysha/` | the program: startup, Core Audio, Discord |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
-| `spikes/` | test programs from the research phase, not part of the build |
+| `scripts/` | packing the program into an app |
 | `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
 
 No third-party dependencies. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](CLAUDE.md) says where.

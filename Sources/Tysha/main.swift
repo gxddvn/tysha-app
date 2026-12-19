@@ -17,6 +17,12 @@ case .run:
         listener.start()
         dispatchMain()
     }
+case .discord(let command):
+    Task {
+        await DiscordCheck.run(command, settings: Settings())
+        exit(EXIT_SUCCESS)
+    }
+    dispatchMain()
 case .printVersion:
     print("Tysha \(tyshaVersion)")
 case .unknown(let arguments):

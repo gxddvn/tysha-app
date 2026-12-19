@@ -10,7 +10,15 @@ struct LaunchCommandTests {
         #expect(LaunchCommand(arguments: ["--version"]) == .printVersion)
     }
 
-    @Test(arguments: [["--verison"], ["--version", "extra"], [""]])
+    @Test(arguments: ["allow", "state", "off", "on", "watch"])
+    func discordTakesOneKnownWord(word: String) throws {
+        let command = try #require(DiscordCheckCommand(rawValue: word))
+        #expect(LaunchCommand(arguments: ["discord", word]) == .discord(command))
+    }
+
+    @Test(arguments: [
+        ["--verison"], ["--version", "extra"], [""], ["discord"], ["discord", "toggle"], ["discord", "off", "now"], ["off"],
+    ])
     func anythingElseIsUnknownAndNeverStartsTheRun(arguments: [String]) {
         #expect(LaunchCommand(arguments: arguments) == .unknown(arguments.joined(separator: " ")))
     }

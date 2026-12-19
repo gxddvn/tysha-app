@@ -1,0 +1,1081 @@
+DM-CORE-002, live check with Discord, 2026-12-19, macOS 15.5.
+Lines without a mark: Tysha.app, one command each, with the moments before and after the whole program.
+'spike': the old test program, it moves the window and reads the buttons from the front. 'eye': a program without permissions that watches the order of windows.
+###: the script of the check. Nothing from the Discord window except the two buttons and the voice sign was read.
+
+========== BUILD 1, Discord 0.0.421, after the restart 0.0.429. After the restart it never saw the buttons: that bug is fixed in build 2. ==========
+
+2026-12-19 15:32:29.291 ### round 1, window: front
+2026-12-19 15:32:31.196 state: headphones on, microphone on, in voice   [from 15:32:31.018 to 15:32:31.226]
+2026-12-19 15:32:31.553 off: done, Discord switched in 39 ms   [from 15:32:31.250 to 15:32:31.598]
+2026-12-19 15:32:31.871 off: nothing pressed, already so   [from 15:32:31.622 to 15:32:31.907]
+2026-12-19 15:32:32.225 on: done, Discord switched in 37 ms   [from 15:32:31.933 to 15:32:32.262]
+2026-12-19 15:32:32.546 off: done, Discord switched in 24 ms   [from 15:32:32.286 to 15:32:32.579]
+2026-12-19 15:32:32.602 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:32:38.499 on: done, Discord switched in 37 ms   [from 15:32:38.193 to 15:32:38.539]
+2026-12-19 15:32:38.815 on: nothing pressed, already so   [from 15:32:38.563 to 15:32:38.855]
+2026-12-19 15:32:39.178 off: done, Discord switched in 37 ms   [from 15:32:38.881 to 15:32:39.221]
+2026-12-19 15:32:39.545 on: done, Discord switched in 34 ms   [from 15:32:39.246 to 15:32:39.582]
+2026-12-19 15:32:39.765 state: headphones on, microphone on, in voice   [from 15:32:39.605 to 15:32:39.790]
+2026-12-19 15:32:39.813 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:32:29.376 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:32:29.418 tree on, status=0, switches found after 36 ms
+spike 15:32:30.971 front 
+spike 15:32:34.975 wait=4 
+spike 15:32:36.597 truth deafened=yes
+spike 15:32:38.121 front 
+spike 15:32:42.126 wait=4 
+spike 15:32:43.715 truth deafened=no
+spike 15:32:43.716 end
+2026-12-19 15:32:43.797 ### round 2, window: front
+2026-12-19 15:32:45.751 state: headphones on, microphone on, in voice   [from 15:32:45.583 to 15:32:45.782]
+2026-12-19 15:32:46.104 off: done, Discord switched in 37 ms   [from 15:32:45.815 to 15:32:46.142]
+2026-12-19 15:32:46.422 off: nothing pressed, already so   [from 15:32:46.167 to 15:32:46.465]
+2026-12-19 15:32:46.786 on: done, Discord switched in 37 ms   [from 15:32:46.490 to 15:32:46.825]
+2026-12-19 15:32:47.133 off: done, Discord switched in 24 ms   [from 15:32:46.850 to 15:32:47.172]
+2026-12-19 15:32:47.196 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:32:53.047 on: done, Discord switched in 37 ms   [from 15:32:52.740 to 15:32:53.085]
+2026-12-19 15:32:53.356 on: nothing pressed, already so   [from 15:32:53.108 to 15:32:53.398]
+2026-12-19 15:32:53.711 off: done, Discord switched in 35 ms   [from 15:32:53.423 to 15:32:53.748]
+2026-12-19 15:32:54.050 on: done, Discord switched in 24 ms   [from 15:32:53.771 to 15:32:54.088]
+2026-12-19 15:32:54.262 state: headphones on, microphone on, in voice   [from 15:32:54.110 to 15:32:54.287]
+2026-12-19 15:32:54.308 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:32:43.909 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:32:43.957 tree on, status=0, switches found after 39 ms
+spike 15:32:45.520 front 
+spike 15:32:49.521 wait=4 
+spike 15:32:51.143 truth deafened=yes
+spike 15:32:52.662 front 
+spike 15:32:56.667 wait=4 
+spike 15:32:58.240 truth deafened=no
+spike 15:32:58.240 end
+2026-12-19 15:32:58.286 ### matrix end
+2026-12-19 15:33:00.721 ### round 1, window: back
+2026-12-19 15:33:03.613 state: headphones on, microphone on, in voice   [from 15:33:03.433 to 15:33:03.645]
+2026-12-19 15:33:03.984 off: done, Discord switched in 37 ms   [from 15:33:03.668 to 15:33:04.030]
+2026-12-19 15:33:04.309 off: nothing pressed, already so   [from 15:33:04.055 to 15:33:04.353]
+2026-12-19 15:33:04.697 on: done, Discord switched in 37 ms   [from 15:33:04.378 to 15:33:04.740]
+2026-12-19 15:33:05.049 off: done, Discord switched in 33 ms   [from 15:33:04.764 to 15:33:05.090]
+2026-12-19 15:33:05.114 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:33:11.752 on: done, Discord switched in 37 ms   [from 15:33:11.454 to 15:33:11.795]
+2026-12-19 15:33:12.080 on: nothing pressed, already so   [from 15:33:11.820 to 15:33:12.126]
+2026-12-19 15:33:12.450 off: done, Discord switched in 37 ms   [from 15:33:12.150 to 15:33:12.492]
+2026-12-19 15:33:12.790 on: done, Discord switched in 25 ms   [from 15:33:12.515 to 15:33:12.832]
+2026-12-19 15:33:13.016 state: headphones on, microphone on, in voice   [from 15:33:12.856 to 15:33:13.043]
+2026-12-19 15:33:13.065 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:33:00.790 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:33:00.830 tree on, status=0, switches found after 32 ms
+spike 15:33:03.347 back 
+spike 15:33:07.353 wait=4 
+spike 15:33:08.987 truth deafened=yes
+spike 15:33:11.427 back 
+spike 15:33:15.430 wait=4 
+spike 15:33:17.018 truth deafened=no
+spike 15:33:17.018 end
+2026-12-19 15:33:17.070 ### round 1, window: hidden
+2026-12-19 15:33:19.930 state: headphones on, microphone on, in voice   [from 15:33:19.764 to 15:33:19.957]
+2026-12-19 15:33:20.292 off: done, Discord switched in 36 ms   [from 15:33:19.979 to 15:33:20.325]
+2026-12-19 15:33:20.593 off: nothing pressed, already so   [from 15:33:20.344 to 15:33:20.635]
+2026-12-19 15:33:20.933 on: done, Discord switched in 35 ms   [from 15:33:20.660 to 15:33:20.976]
+2026-12-19 15:33:21.263 off: done, Discord switched in 35 ms   [from 15:33:21.002 to 15:33:21.305]
+2026-12-19 15:33:21.329 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:33:28.155 on: done, Discord switched in 48 ms   [from 15:33:27.857 to 15:33:28.191]
+2026-12-19 15:33:28.445 on: nothing pressed, already so   [from 15:33:28.214 to 15:33:28.481]
+2026-12-19 15:33:28.776 off: done, Discord switched in 36 ms   [from 15:33:28.503 to 15:33:28.816]
+2026-12-19 15:33:29.118 on: done, Discord switched in 35 ms   [from 15:33:28.841 to 15:33:29.158]
+2026-12-19 15:33:29.334 state: headphones on, microphone on, in voice   [from 15:33:29.183 to 15:33:29.362]
+2026-12-19 15:33:29.384 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:33:17.178 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:33:17.229 tree on, status=0, switches found after 41 ms
+spike 15:33:19.686 hidden 
+spike 15:33:23.692 wait=4 
+spike 15:33:25.328 truth deafened=yes
+spike 15:33:27.758 hidden 
+spike 15:33:31.763 wait=4 
+spike 15:33:33.350 truth deafened=no
+spike 15:33:33.351 end
+2026-12-19 15:33:33.402 ### round 1, window: minimized
+2026-12-19 15:33:36.246 state: headphones on, microphone on, in voice   [from 15:33:36.074 to 15:33:36.277]
+2026-12-19 15:33:36.612 off: done, Discord switched in 37 ms   [from 15:33:36.300 to 15:33:36.656]
+2026-12-19 15:33:36.937 off: nothing pressed, already so   [from 15:33:36.680 to 15:33:36.982]
+2026-12-19 15:33:37.312 on: done, Discord switched in 37 ms   [from 15:33:37.007 to 15:33:37.355]
+2026-12-19 15:33:37.668 off: done, Discord switched in 37 ms   [from 15:33:37.379 to 15:33:37.700]
+2026-12-19 15:33:37.719 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:33:44.503 on: done, Discord switched in 34 ms   [from 15:33:44.198 to 15:33:44.544]
+2026-12-19 15:33:44.835 on: nothing pressed, already so   [from 15:33:44.568 to 15:33:44.878]
+2026-12-19 15:33:45.202 off: done, Discord switched in 38 ms   [from 15:33:44.903 to 15:33:45.248]
+2026-12-19 15:33:45.579 on: done, Discord switched in 36 ms   [from 15:33:45.273 to 15:33:45.611]
+2026-12-19 15:33:45.791 state: headphones on, microphone on, in voice   [from 15:33:45.630 to 15:33:45.815]
+2026-12-19 15:33:45.837 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:33:33.507 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:33:33.556 tree on, status=0, switches found after 38 ms
+spike 15:33:36.027 minimized 
+spike 15:33:40.028 wait=4 
+spike 15:33:41.660 truth deafened=yes
+spike 15:33:44.095 minimized 
+spike 15:33:48.098 wait=4 
+spike 15:33:49.686 truth deafened=no
+spike 15:33:49.686 end
+2026-12-19 15:33:49.753 ### round 1, window: closed
+2026-12-19 15:33:52.684 state: headphones on, microphone on, in voice   [from 15:33:52.528 to 15:33:52.713]
+2026-12-19 15:33:53.050 off: done, Discord switched in 36 ms   [from 15:33:52.736 to 15:33:53.092]
+2026-12-19 15:33:53.354 off: nothing pressed, already so   [from 15:33:53.117 to 15:33:53.390]
+2026-12-19 15:33:53.706 on: done, Discord switched in 47 ms   [from 15:33:53.413 to 15:33:53.738]
+2026-12-19 15:33:54.051 off: done, Discord switched in 38 ms   [from 15:33:53.757 to 15:33:54.093]
+2026-12-19 15:33:54.116 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:34:01.018 on: done, Discord switched in 37 ms   [from 15:34:00.731 to 15:34:01.060]
+2026-12-19 15:34:01.317 on: nothing pressed, already so   [from 15:34:01.084 to 15:34:01.357]
+2026-12-19 15:34:01.673 off: done, Discord switched in 45 ms   [from 15:34:01.381 to 15:34:01.702]
+2026-12-19 15:34:02.006 on: done, Discord switched in 36 ms   [from 15:34:01.723 to 15:34:02.051]
+2026-12-19 15:34:02.228 state: headphones on, microphone on, in voice   [from 15:34:02.075 to 15:34:02.253]
+2026-12-19 15:34:02.274 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:33:49.861 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:33:49.911 tree on, status=0, switches found after 40 ms
+spike 15:33:52.491 closed 
+spike 15:33:56.496 wait=4 
+spike 15:33:58.123 truth deafened=yes
+spike 15:34:00.663 closed 
+spike 15:34:04.668 wait=4 
+spike 15:34:06.245 truth deafened=no
+spike 15:34:06.245 end
+2026-12-19 15:34:06.302 ### round 1, window: space
+2026-12-19 15:34:10.758 state: headphones on, microphone on, in voice   [from 15:34:10.581 to 15:34:10.792]
+2026-12-19 15:34:11.147 off: done, Discord switched in 50 ms   [from 15:34:10.815 to 15:34:11.175]
+2026-12-19 15:34:11.446 off: nothing pressed, already so   [from 15:34:11.194 to 15:34:11.490]
+2026-12-19 15:34:11.806 on: done, Discord switched in 36 ms   [from 15:34:11.515 to 15:34:11.845]
+2026-12-19 15:34:12.145 off: done, Discord switched in 35 ms   [from 15:34:11.867 to 15:34:12.188]
+2026-12-19 15:34:12.212 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:34:22.056 on: done, Discord switched in 37 ms   [from 15:34:21.752 to 15:34:22.097]
+2026-12-19 15:34:22.373 on: nothing pressed, already so   [from 15:34:22.121 to 15:34:22.415]
+2026-12-19 15:34:22.731 off: done, Discord switched in 36 ms   [from 15:34:22.440 to 15:34:22.772]
+2026-12-19 15:34:23.077 on: done, Discord switched in 34 ms   [from 15:34:22.797 to 15:34:23.122]
+2026-12-19 15:34:23.308 state: headphones on, microphone on, in voice   [from 15:34:23.145 to 15:34:23.336]
+2026-12-19 15:34:23.358 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:34:06.412 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:34:06.463 tree on, status=0, switches found after 41 ms
+spike 15:34:10.526 space 
+spike 15:34:14.531 wait=4 
+spike 15:34:17.691 truth deafened=yes
+spike 15:34:21.683 space 
+spike 15:34:25.687 wait=4 
+spike 15:34:28.797 truth deafened=no
+spike 15:34:28.797 end
+2026-12-19 15:34:28.848 ### round 2, window: back
+2026-12-19 15:34:31.762 state: headphones on, microphone on, in voice   [from 15:34:31.579 to 15:34:31.793]
+2026-12-19 15:34:32.116 off: done, Discord switched in 46 ms   [from 15:34:31.816 to 15:34:32.147]
+2026-12-19 15:34:32.419 off: nothing pressed, already so   [from 15:34:32.166 to 15:34:32.443]
+2026-12-19 15:34:32.756 on: done, Discord switched in 38 ms   [from 15:34:32.463 to 15:34:32.799]
+2026-12-19 15:34:33.118 off: done, Discord switched in 35 ms   [from 15:34:32.824 to 15:34:33.161]
+2026-12-19 15:34:33.186 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:34:39.974 on: done, Discord switched in 48 ms   [from 15:34:39.656 to 15:34:40.007]
+2026-12-19 15:34:40.274 on: nothing pressed, already so   [from 15:34:40.026 to 15:34:40.318]
+2026-12-19 15:34:40.650 off: done, Discord switched in 46 ms   [from 15:34:40.342 to 15:34:40.693]
+2026-12-19 15:34:41.008 on: done, Discord switched in 34 ms   [from 15:34:40.717 to 15:34:41.055]
+2026-12-19 15:34:41.246 state: headphones on, microphone on, in voice   [from 15:34:41.080 to 15:34:41.274]
+2026-12-19 15:34:41.297 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:34:28.955 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:34:29.005 tree on, status=0, switches found after 40 ms
+spike 15:34:31.520 back 
+spike 15:34:35.525 wait=4 
+spike 15:34:37.157 truth deafened=yes
+spike 15:34:39.602 back 
+spike 15:34:43.607 wait=4 
+spike 15:34:45.202 truth deafened=no
+spike 15:34:45.202 end
+2026-12-19 15:34:45.291 ### round 2, window: hidden
+2026-12-19 15:34:48.127 state: headphones on, microphone on, in voice   [from 15:34:47.964 to 15:34:48.155]
+2026-12-19 15:34:48.479 off: done, Discord switched in 50 ms   [from 15:34:48.176 to 15:34:48.517]
+2026-12-19 15:34:48.780 off: nothing pressed, already so   [from 15:34:48.543 to 15:34:48.822]
+2026-12-19 15:34:49.133 on: done, Discord switched in 36 ms   [from 15:34:48.847 to 15:34:49.176]
+2026-12-19 15:34:49.466 off: done, Discord switched in 38 ms   [from 15:34:49.201 to 15:34:49.500]
+2026-12-19 15:34:49.521 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:34:56.330 on: done, Discord switched in 38 ms   [from 15:34:56.034 to 15:34:56.375]
+2026-12-19 15:34:56.634 on: nothing pressed, already so   [from 15:34:56.400 to 15:34:56.673]
+2026-12-19 15:34:56.975 off: done, Discord switched in 37 ms   [from 15:34:56.697 to 15:34:57.021]
+2026-12-19 15:34:57.326 on: done, Discord switched in 46 ms   [from 15:34:57.046 to 15:34:57.359]
+2026-12-19 15:34:57.537 state: headphones on, microphone on, in voice   [from 15:34:57.378 to 15:34:57.567]
+2026-12-19 15:34:57.588 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:34:45.391 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:34:45.441 tree on, status=0, switches found after 39 ms
+spike 15:34:47.902 hidden 
+spike 15:34:51.908 wait=4 
+spike 15:34:53.536 truth deafened=yes
+spike 15:34:55.965 hidden 
+spike 15:34:59.968 wait=4 
+spike 15:35:01.553 truth deafened=no
+spike 15:35:01.554 end
+2026-12-19 15:35:01.628 ### round 2, window: minimized
+2026-12-19 15:35:04.496 state: headphones on, microphone on, in voice   [from 15:35:04.323 to 15:35:04.529]
+2026-12-19 15:35:04.880 off: done, Discord switched in 49 ms   [from 15:35:04.553 to 15:35:04.927]
+2026-12-19 15:35:05.235 off: nothing pressed, already so   [from 15:35:04.952 to 15:35:05.280]
+2026-12-19 15:35:05.626 on: done, Discord switched in 47 ms   [from 15:35:05.305 to 15:35:05.671]
+2026-12-19 15:35:06.004 off: done, Discord switched in 50 ms   [from 15:35:05.696 to 15:35:06.038]
+2026-12-19 15:35:06.057 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:35:12.702 on: done, Discord switched in 37 ms   [from 15:35:12.396 to 15:35:12.744]
+2026-12-19 15:35:13.028 on: nothing pressed, already so   [from 15:35:12.768 to 15:35:13.071]
+2026-12-19 15:35:13.392 off: done, Discord switched in 36 ms   [from 15:35:13.096 to 15:35:13.436]
+2026-12-19 15:35:13.778 on: done, Discord switched in 37 ms   [from 15:35:13.461 to 15:35:13.813]
+2026-12-19 15:35:13.992 state: headphones on, microphone on, in voice   [from 15:35:13.832 to 15:35:14.016]
+2026-12-19 15:35:14.036 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:35:01.739 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:35:01.790 tree on, status=0, switches found after 40 ms
+spike 15:35:04.260 minimized 
+spike 15:35:08.266 wait=4 
+spike 15:35:09.900 truth deafened=yes
+spike 15:35:12.337 minimized 
+spike 15:35:16.341 wait=4 
+spike 15:35:17.932 truth deafened=no
+spike 15:35:17.933 end
+2026-12-19 15:35:18.025 ### round 2, window: closed
+2026-12-19 15:35:20.967 state: headphones on, microphone on, in voice   [from 15:35:20.802 to 15:35:20.994]
+2026-12-19 15:35:21.331 off: done, Discord switched in 34 ms   [from 15:35:21.016 to 15:35:21.376]
+2026-12-19 15:35:21.636 off: nothing pressed, already so   [from 15:35:21.401 to 15:35:21.674]
+2026-12-19 15:35:21.986 on: done, Discord switched in 38 ms   [from 15:35:21.698 to 15:35:22.031]
+2026-12-19 15:35:22.322 off: done, Discord switched in 35 ms   [from 15:35:22.056 to 15:35:22.356]
+2026-12-19 15:35:22.375 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:35:29.297 on: done, Discord switched in 36 ms   [from 15:35:28.994 to 15:35:29.334]
+2026-12-19 15:35:29.640 on: nothing pressed, already so   [from 15:35:29.359 to 15:35:29.683]
+2026-12-19 15:35:29.986 off: done, Discord switched in 37 ms   [from 15:35:29.708 to 15:35:30.031]
+2026-12-19 15:35:30.343 on: done, Discord switched in 47 ms   [from 15:35:30.056 to 15:35:30.378]
+2026-12-19 15:35:30.555 state: headphones on, microphone on, in voice   [from 15:35:30.397 to 15:35:30.579]
+2026-12-19 15:35:30.600 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:35:18.134 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:35:18.185 tree on, status=0, switches found after 42 ms
+spike 15:35:20.755 closed 
+spike 15:35:24.760 wait=4 
+spike 15:35:26.398 truth deafened=yes
+spike 15:35:28.935 closed 
+spike 15:35:32.936 wait=4 
+spike 15:35:34.527 truth deafened=no
+spike 15:35:34.527 end
+2026-12-19 15:35:34.599 ### round 2, window: space
+2026-12-19 15:35:39.037 state: headphones on, microphone on, in voice   [from 15:35:38.862 to 15:35:39.066]
+2026-12-19 15:35:39.407 off: done, Discord switched in 36 ms   [from 15:35:39.088 to 15:35:39.447]
+2026-12-19 15:35:39.729 off: nothing pressed, already so   [from 15:35:39.472 to 15:35:39.773]
+2026-12-19 15:35:40.107 on: done, Discord switched in 48 ms   [from 15:35:39.798 to 15:35:40.142]
+2026-12-19 15:35:40.451 off: done, Discord switched in 35 ms   [from 15:35:40.161 to 15:35:40.494]
+2026-12-19 15:35:40.517 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:35:50.332 on: done, Discord switched in 34 ms   [from 15:35:50.036 to 15:35:50.371]
+2026-12-19 15:35:50.646 on: nothing pressed, already so   [from 15:35:50.396 to 15:35:50.686]
+2026-12-19 15:35:51.007 off: done, Discord switched in 35 ms   [from 15:35:50.710 to 15:35:51.038]
+2026-12-19 15:35:51.346 on: done, Discord switched in 34 ms   [from 15:35:51.057 to 15:35:51.387]
+2026-12-19 15:35:51.574 state: headphones on, microphone on, in voice   [from 15:35:51.410 to 15:35:51.602]
+2026-12-19 15:35:51.625 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:35:34.706 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:35:34.758 tree on, status=0, switches found after 41 ms
+spike 15:35:38.802 space 
+spike 15:35:42.807 wait=4 
+spike 15:35:45.964 truth deafened=yes
+spike 15:35:49.964 space 
+spike 15:35:53.967 wait=4 
+spike 15:35:57.079 truth deafened=no
+spike 15:35:57.079 end
+2026-12-19 15:35:57.136 ### matrix end
+2026-12-19 15:36:05.221 ### headphones already off, pressed by the old program instead of the owner; window: back
+2026-12-19 15:36:10.188 state: headphones off, microphone off, in voice   [from 15:36:10.001 to 15:36:10.218]
+2026-12-19 15:36:10.518 off: nothing pressed, already so   [from 15:36:10.239 to 15:36:10.564]
+2026-12-19 15:36:10.778 state: headphones off, microphone off, in voice   [from 15:36:10.589 to 15:36:10.810]
+spike 15:36:05.301 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:36:05.345 tree on, status=0, switches found after 36 ms
+spike 15:36:06.900 front 
+spike 15:36:06.944 press-headphones status=0
+spike 15:36:07.448 wait=0.5 
+spike 15:36:09.932 back 
+spike 15:36:12.936 wait=3 
+spike 15:36:14.575 truth deafened=yes
+spike 15:36:14.593 press-headphones status=0
+spike 15:36:15.098 wait=0.5 
+spike 15:36:15.141 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:36:15.141 end
+2026-12-19 15:36:15.192 ### only the microphone is off, pressed by the old program; window: front
+2026-12-19 15:36:19.196 state: headphones on, microphone off, in voice   [from 15:36:19.021 to 15:36:19.226]
+2026-12-19 15:36:19.558 off: done, Discord switched in 36 ms   [from 15:36:19.248 to 15:36:19.599]
+2026-12-19 15:36:19.788 state: headphones off, microphone off, in voice   [from 15:36:19.625 to 15:36:19.813]
+2026-12-19 15:36:20.140 on: done, Discord switched in 37 ms   [from 15:36:19.836 to 15:36:20.201]
+2026-12-19 15:36:20.387 state: headphones on, microphone off, in voice   [from 15:36:20.227 to 15:36:20.415]
+spike 15:36:15.302 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:36:15.342 tree on, status=0, switches found after 31 ms
+spike 15:36:16.898 front 
+spike 15:36:16.945 press-mic status=0
+spike 15:36:17.448 wait=0.5 
+spike 15:36:18.981 front 
+spike 15:36:22.986 wait=4 
+spike 15:36:24.608 truth deafened=no
+spike 15:36:24.630 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:36:24.646 press-mic status=0
+spike 15:36:25.150 wait=0.5 
+spike 15:36:25.198 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:36:25.199 end
+2026-12-19 15:36:25.249 ### only the microphone is off, pressed by the old program; window: hidden
+2026-12-19 15:36:30.200 state: headphones on, microphone off, in voice   [from 15:36:30.029 to 15:36:30.229]
+2026-12-19 15:36:30.563 off: done, Discord switched in 32 ms   [from 15:36:30.251 to 15:36:30.606]
+2026-12-19 15:36:30.820 state: headphones off, microphone off, in voice   [from 15:36:30.631 to 15:36:30.849]
+2026-12-19 15:36:31.152 on: done, Discord switched in 36 ms   [from 15:36:30.873 to 15:36:31.198]
+2026-12-19 15:36:31.378 state: headphones on, microphone off, in voice   [from 15:36:31.223 to 15:36:31.406]
+spike 15:36:25.363 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:36:25.407 tree on, status=0, switches found after 34 ms
+spike 15:36:26.965 front 
+spike 15:36:27.003 press-mic status=0
+spike 15:36:27.507 wait=0.5 
+spike 15:36:29.939 hidden 
+spike 15:36:33.941 wait=4 
+spike 15:36:35.574 truth deafened=no
+spike 15:36:35.596 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:36:35.612 press-mic status=0
+spike 15:36:36.117 wait=0.5 
+spike 15:36:36.166 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:36:36.166 end
+2026-12-19 15:36:36.219 ### Discord settings are open over the window (Cmd-, sent by the old program), then closed with Esc
+spike 15:36:36.325 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:36:36.367 tree on, status=0, switches found after 32 ms
+spike 15:36:37.927 front 
+spike 15:36:37.995 key-pid sent
+spike 15:36:37.996 end
+2026-12-19 15:36:45.182 state: headphones unknown: the buttons are not visible   [from 15:36:39.054 to 15:36:45.236]
+2026-12-19 15:36:51.420 off: nothing pressed, state unknown: the buttons are not visible   [from 15:36:45.258 to 15:36:51.474]
+2026-12-19 15:36:57.671 on: nothing pressed, state unknown: the buttons are not visible   [from 15:36:51.509 to 15:36:57.714]
+2026-12-19 15:37:03.804 state: headphones unknown: the buttons are not visible   [from 15:36:57.739 to 15:37:03.849]
+spike 15:37:03.963 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:37:08.989 tree on, status=0, switches found after 5015 ms
+spike 15:37:10.536 front 
+spike 15:37:10.587 key-pid sent
+spike 15:37:11.593 wait=1 
+spike 15:37:11.689 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 15:37:11.689 end
+2026-12-19 15:37:11.903 state: headphones on, microphone on, in voice   [from 15:37:11.729 to 15:37:11.941]
+2026-12-19 15:37:11.966 ### by hand end
+2026-12-19 15:37:22.392 ### round 1, window: front
+2026-12-19 15:37:24.333 state: headphones on, microphone on, in voice   [from 15:37:24.153 to 15:37:24.363]
+2026-12-19 15:37:24.681 off: done, Discord switched in 36 ms   [from 15:37:24.385 to 15:37:24.716]
+2026-12-19 15:37:24.980 off: nothing pressed, already so   [from 15:37:24.740 to 15:37:25.029]
+2026-12-19 15:37:25.326 on: done, Discord switched in 24 ms   [from 15:37:25.051 to 15:37:25.364]
+2026-12-19 15:37:25.659 off: done, Discord switched in 25 ms   [from 15:37:25.390 to 15:37:25.698]
+2026-12-19 15:37:25.721 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:37:31.608 on: done, Discord switched in 37 ms   [from 15:37:31.301 to 15:37:31.650]
+2026-12-19 15:37:31.927 on: nothing pressed, already so   [from 15:37:31.674 to 15:37:31.971]
+2026-12-19 15:37:32.308 off: done, Discord switched in 36 ms   [from 15:37:31.997 to 15:37:32.370]
+2026-12-19 15:37:32.677 on: done, Discord switched in 23 ms   [from 15:37:32.400 to 15:37:32.717]
+2026-12-19 15:37:32.894 state: headphones on, microphone on, in voice   [from 15:37:32.740 to 15:37:32.921]
+2026-12-19 15:37:32.944 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:37:22.464 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:37:22.504 tree on, status=0, switches found after 33 ms
+spike 15:37:24.065 front 
+spike 15:37:28.070 wait=4 
+spike 15:37:29.690 truth deafened=yes
+spike 15:37:31.218 front 
+spike 15:37:35.223 wait=4 
+spike 15:37:36.801 truth deafened=no
+spike 15:37:36.801 end
+2026-12-19 15:37:36.863 ### round 2, window: front
+2026-12-19 15:37:38.810 state: headphones on, microphone on, in voice   [from 15:37:38.642 to 15:37:38.842]
+2026-12-19 15:37:39.156 off: done, Discord switched in 35 ms   [from 15:37:38.865 to 15:37:39.197]
+2026-12-19 15:37:39.467 off: nothing pressed, already so   [from 15:37:39.220 to 15:37:39.506]
+2026-12-19 15:37:39.814 on: done, Discord switched in 24 ms   [from 15:37:39.531 to 15:37:39.850]
+2026-12-19 15:37:40.145 off: done, Discord switched in 24 ms   [from 15:37:39.873 to 15:37:40.181]
+2026-12-19 15:37:40.202 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 15:37:46.113 on: done, Discord switched in 37 ms   [from 15:37:45.813 to 15:37:46.150]
+2026-12-19 15:37:46.424 on: nothing pressed, already so   [from 15:37:46.174 to 15:37:46.466]
+2026-12-19 15:37:46.779 off: done, Discord switched in 24 ms   [from 15:37:46.491 to 15:37:46.814]
+2026-12-19 15:37:47.110 on: done, Discord switched in 25 ms   [from 15:37:46.839 to 15:37:47.145]
+2026-12-19 15:37:47.330 state: headphones on, microphone on, in voice   [from 15:37:47.168 to 15:37:47.357]
+2026-12-19 15:37:47.380 ### Tysha is done here, the old program looks from the front: must be no
+spike 15:37:36.969 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 15:37:37.022 tree on, status=0, switches found after 41 ms
+spike 15:37:38.578 front 
+spike 15:37:42.583 wait=4 
+spike 15:37:44.209 truth deafened=yes
+spike 15:37:45.733 front 
+spike 15:37:49.736 wait=4 
+spike 15:37:51.319 truth deafened=no
+spike 15:37:51.319 end
+2026-12-19 15:37:51.377 ### matrix end
+2026-12-19 15:37:58.482 ### one Tysha keeps watching, pid 28349; Discord pid 77840
+2026-12-19 15:37:59.024 ### Discord quits: quit asked: true gone: true 
+2026-12-19 15:37:59.081 state: headphones unknown: Discord is not running   [from 15:37:59.047 to 15:37:59.124]
+2026-12-19 15:37:59.174 off: nothing pressed, state unknown: Discord is not running   [from 15:37:59.143 to 15:37:59.211]
+2026-12-19 15:37:59.260 on: nothing pressed, state unknown: Discord is not running   [from 15:37:59.229 to 15:37:59.303]
+2026-12-19 15:38:01.353 ### Discord starts normally
+2026-12-19 15:38:21.439 ### Discord pid 28480
+2026-12-19 15:38:27.007 state: headphones unknown: the buttons are not visible   [from 15:38:21.455 to 15:38:27.097]
+2026-12-19 15:38:32.537 off: nothing pressed, state unknown: the buttons are not visible   [from 15:38:27.138 to 15:38:32.586]
+2026-12-19 15:38:38.028 on: nothing pressed, state unknown: the buttons are not visible   [from 15:38:32.615 to 15:38:38.074]
+2026-12-19 15:38:38.348 ### Discord quits: quit asked: true gone: true 
+2026-12-19 15:38:40.382 ### Discord starts hidden (open -j)
+2026-12-19 15:39:00.568 ### Discord pid 28598
+2026-12-19 15:39:05.923 state: headphones unknown: the buttons are not visible   [from 15:39:00.585 to 15:39:05.965]
+2026-12-19 15:39:11.382 off: nothing pressed, state unknown: the buttons are not visible   [from 15:39:05.989 to 15:39:11.427]
+2026-12-19 15:39:16.876 on: nothing pressed, state unknown: the buttons are not visible   [from 15:39:11.449 to 15:39:16.928]
+2026-12-19 15:39:21.974 ### the old program opens the window, as the owner would
+2026-12-19 15:39:33.543 state: headphones unknown: the buttons are not visible   [from 15:39:28.135 to 15:39:33.590]
+2026-12-19 15:39:38.976 off: nothing pressed, state unknown: the buttons are not visible   [from 15:39:33.612 to 15:39:39.025]
+2026-12-19 15:39:39.062 ### still the same Tysha: 28349
+same process: 2026-12-19 15:37:55.586 watch: headphones on, microphone on, in voice
+same process: 2026-12-19 15:37:58.970 watch: headphones unknown: the buttons are not visible
+same process: 2026-12-19 15:38:00.001 watch: headphones unknown: Discord is not running
+same process: 2026-12-19 15:38:02.136 watch: headphones unknown: the buttons are not visible
+same process: 2026-12-19 15:38:13.852 watch: headphones unknown: Discord is not running
+same process: 2026-12-19 15:38:21.078 watch: headphones unknown: the buttons are not visible
+same process: 2026-12-19 15:38:38.966 watch: headphones unknown: Discord is not running
+same process: 2026-12-19 15:38:41.069 watch: headphones unknown: the buttons are not visible
+2026-12-19 15:39:39.083 ### restart end
+2026-12-19 15:39:58.558 ### diagnosis after the update
+2026-12-19 15:39:58.740 state: headphones on, microphone on, not in voice   [from 15:39:58.575 to 15:39:58.762]
+2026-12-19 15:40:05.360 state: headphones unknown: the buttons are not visible   [from 15:39:59.940 to 15:40:05.405]
+2026-12-19 15:40:10.839 state: headphones unknown: the buttons are not visible   [from 15:40:05.427 to 15:40:10.887]
+2026-12-19 15:40:17.114 state: headphones on, microphone on, not in voice   [from 15:40:16.939 to 15:40:17.149]
+2026-12-19 15:40:20.818 state: headphones on, microphone on, not in voice   [from 15:40:20.659 to 15:40:20.857]
+
+---------- windows during build 1
+eye1: 2026-12-19 15:32:29.320 eye: active=Claude, top window=Claude, Discord window=3 of 7
+eye1: 2026-12-19 15:32:29.458 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye1: 2026-12-19 15:32:29.485 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:00.761 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:02.152 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:02.174 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:07.369 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:07.403 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:10.228 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:10.236 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:15.459 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:15.487 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:18.508 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:23.717 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:23.723 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:23.733 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:26.570 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:31.803 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:31.810 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:34.826 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:34.840 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:35.408 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:40.050 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:40.068 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:42.893 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:42.908 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:43.488 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:48.122 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:48.133 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:51.292 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:33:56.520 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:33:56.538 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:59.460 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:33:59.467 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:34:04.684 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:34:04.726 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:07.783 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:07.806 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:34:07.858 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:34:08.352 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye2: 2026-12-19 15:34:14.557 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:34:14.577 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:34:16.077 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:18.940 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:18.970 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:34:19.014 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:34:19.521 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye2: 2026-12-19 15:34:25.714 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:34:25.753 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:34:27.229 eye: active=Discord, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:34:27.235 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:30.325 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:30.338 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:34:35.557 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:34:35.584 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:38.407 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:38.423 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:34:43.641 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:34:43.655 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:46.716 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:46.723 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:34:51.943 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:34:51.949 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:54.782 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:34:54.789 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:34:59.989 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:35:00.007 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:03.070 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:03.078 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:35:03.656 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:08.288 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:08.301 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:11.139 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:11.156 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:35:11.733 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:16.366 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:16.382 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:19.548 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:19.560 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:24.787 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:35:24.805 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:27.736 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:27.743 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye2: 2026-12-19 15:35:32.956 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye2: 2026-12-19 15:35:32.968 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:36.070 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:36.087 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:35:36.143 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:35:36.646 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye2: 2026-12-19 15:35:42.840 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:35:42.855 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:35:44.354 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:47.203 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 7
+eye2: 2026-12-19 15:35:47.235 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:35:47.316 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:35:47.795 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye2: 2026-12-19 15:35:53.994 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 9
+eye2: 2026-12-19 15:35:54.010 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:35:55.511 eye: active=Discord, top window=Tysha Spike, Discord window=2 of 8
+eye2: 2026-12-19 15:35:55.521 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye3: 2026-12-19 15:36:05.269 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye3: 2026-12-19 15:36:08.733 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye3: 2026-12-19 15:36:08.753 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye3: 2026-12-19 15:36:12.963 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye3: 2026-12-19 15:36:12.993 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye3: 2026-12-19 15:36:28.754 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye3: 2026-12-19 15:36:28.768 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye3: 2026-12-19 15:36:33.969 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye3: 2026-12-19 15:36:33.975 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye3: 2026-12-19 15:36:33.984 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye4: 2026-12-19 15:37:22.435 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye4: 2026-12-19 15:37:55.383 eye: end, 5095 looks
+eye5: 2026-12-19 15:37:55.474 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:37:58.876 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:37:58.992 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:04.497 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:38:13.616 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:22.934 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:23.385 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:38:26.342 eye: active=Discord, top window=Discord, Discord window=1 of 8
+eye5: 2026-12-19 15:38:26.462 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:38:38.185 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:38.250 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:43.381 eye: active=UserNotificationCenter, top window=Claude, Discord window=not on screen
+eye5: 2026-12-19 15:38:44.235 eye: active=UserNotificationCenter, top window=Claude, Discord window=2 of 8
+eye5: 2026-12-19 15:38:44.295 eye: active=UserNotificationCenter, top window=Claude, Discord window=2 of 7
+eye5: 2026-12-19 15:38:47.240 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye5: 2026-12-19 15:38:49.875 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye5: 2026-12-19 15:38:49.881 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:38:57.592 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye5: 2026-12-19 15:38:57.605 eye: active=Claude, top window=Claude, Discord window=2 of 7
+eye5: 2026-12-19 15:39:22.056 eye: active=Discord, top window=Claude, Discord window=2 of 7
+eye5: 2026-12-19 15:39:22.089 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye6: 2026-12-19 15:43:11.000 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye6: 2026-12-19 15:43:11.032 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye6: 2026-12-19 15:43:11.066 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye6: 2026-12-19 15:43:14.727 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye6: 2026-12-19 15:43:14.756 eye: active=Discord, top window=Discord, Discord window=1 of 8
+eye6: 2026-12-19 15:43:14.765 eye: active=Claude, top window=Discord, Discord window=1 of 8
+eye6: 2026-12-19 15:43:14.780 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye6: 2026-12-19 15:43:36.947 eye: end, 4248 looks
+
+========== BUILD 2, the code of the commit, Discord 0.0.429 ==========
+
+2026-12-19 18:06:00.841 ### build 2, CDHash cf5294beeeb76998c1b5fc1aacf4cc07a4e2e214
+start hidden, then opened by the owner: 2026-12-19 15:44:02.468 watch: headphones unknown: no Accessibility permission
+start hidden, then opened by the owner: 2026-12-19 18:04:08.245 watch: headphones unknown: the buttons are not visible
+start hidden, then opened by the owner: 2026-12-19 18:04:10.430 watch: headphones on, microphone on, in voice
+start hidden, then opened by the owner: 2026-12-19 18:05:46.536 watch: headphones unknown: the buttons are not visible
+start hidden, then opened by the owner: 2026-12-19 18:05:48.776 watch: headphones on, microphone on, in voice
+2026-12-19 18:06:01.038 state: headphones on, microphone on, in voice   [from 18:06:00.858 to 18:06:01.067]
+2026-12-19 18:06:01.095 ### round 1, window: front
+2026-12-19 18:06:03.096 state: headphones on, microphone on, in voice   [from 18:06:02.908 to 18:06:03.133]
+2026-12-19 18:06:03.467 off: done, Discord switched in 35 ms   [from 18:06:03.156 to 18:06:03.516]
+2026-12-19 18:06:03.793 off: nothing pressed, already so   [from 18:06:03.537 to 18:06:03.849]
+2026-12-19 18:06:04.185 on: done, Discord switched in 23 ms   [from 18:06:03.897 to 18:06:04.227]
+2026-12-19 18:06:04.527 off: done, Discord switched in 23 ms   [from 18:06:04.252 to 18:06:04.568]
+2026-12-19 18:06:04.591 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:06:10.345 on: done, Discord switched in 24 ms   [from 18:06:10.052 to 18:06:10.390]
+2026-12-19 18:06:10.668 on: nothing pressed, already so   [from 18:06:10.416 to 18:06:10.711]
+2026-12-19 18:06:11.026 off: done, Discord switched in 24 ms   [from 18:06:10.757 to 18:06:11.068]
+2026-12-19 18:06:11.376 on: done, Discord switched in 24 ms   [from 18:06:11.092 to 18:06:11.419]
+2026-12-19 18:06:11.610 state: headphones on, microphone on, in voice   [from 18:06:11.444 to 18:06:11.636]
+2026-12-19 18:06:11.659 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:06:01.182 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:06:01.221 tree on, status=0, switches found after 30 ms
+spike 18:06:02.843 front 
+spike 18:06:06.848 wait=4 
+spike 18:06:08.472 truth deafened=yes
+spike 18:06:09.996 front 
+spike 18:06:14.001 wait=4 
+spike 18:06:15.588 truth deafened=no
+spike 18:06:15.589 end
+2026-12-19 18:06:15.651 ### round 1, window: back
+2026-12-19 18:06:18.560 state: headphones on, microphone on, in voice   [from 18:06:18.382 to 18:06:18.595]
+2026-12-19 18:06:18.911 off: done, Discord switched in 25 ms   [from 18:06:18.618 to 18:06:18.959]
+2026-12-19 18:06:19.251 off: nothing pressed, already so   [from 18:06:18.984 to 18:06:19.295]
+2026-12-19 18:06:19.605 on: done, Discord switched in 24 ms   [from 18:06:19.320 to 18:06:19.649]
+2026-12-19 18:06:19.954 off: done, Discord switched in 23 ms   [from 18:06:19.673 to 18:06:19.997]
+2026-12-19 18:06:20.023 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:06:26.761 on: done, Discord switched in 23 ms   [from 18:06:26.463 to 18:06:26.788]
+2026-12-19 18:06:27.064 on: nothing pressed, already so   [from 18:06:26.807 to 18:06:27.107]
+2026-12-19 18:06:27.416 off: done, Discord switched in 23 ms   [from 18:06:27.131 to 18:06:27.457]
+2026-12-19 18:06:27.758 on: done, Discord switched in 25 ms   [from 18:06:27.481 to 18:06:27.796]
+2026-12-19 18:06:27.985 state: headphones on, microphone on, in voice   [from 18:06:27.820 to 18:06:28.013]
+2026-12-19 18:06:28.035 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:06:15.757 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:06:15.807 tree on, status=0, switches found after 40 ms
+spike 18:06:18.312 back 
+spike 18:06:22.313 wait=4 
+spike 18:06:23.949 truth deafened=yes
+spike 18:06:26.390 back 
+spike 18:06:30.395 wait=4 
+spike 18:06:31.983 truth deafened=no
+spike 18:06:31.983 end
+2026-12-19 18:06:32.092 ### round 1, window: hidden
+2026-12-19 18:06:34.940 state: headphones on, microphone on, in voice   [from 18:06:34.782 to 18:06:34.968]
+2026-12-19 18:06:35.311 off: done, Discord switched in 38 ms   [from 18:06:34.991 to 18:06:35.356]
+2026-12-19 18:06:35.606 off: nothing pressed, already so   [from 18:06:35.382 to 18:06:35.630]
+2026-12-19 18:06:35.886 on: done, Discord switched in 24 ms   [from 18:06:35.648 to 18:06:35.929]
+2026-12-19 18:06:36.259 off: done, Discord switched in 35 ms   [from 18:06:35.954 to 18:06:36.291]
+2026-12-19 18:06:36.309 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:06:43.106 on: done, Discord switched in 37 ms   [from 18:06:42.812 to 18:06:43.151]
+2026-12-19 18:06:43.440 on: nothing pressed, already so   [from 18:06:43.175 to 18:06:43.479]
+2026-12-19 18:06:43.781 off: done, Discord switched in 35 ms   [from 18:06:43.502 to 18:06:43.828]
+2026-12-19 18:06:44.176 on: done, Discord switched in 35 ms   [from 18:06:43.853 to 18:06:44.213]
+2026-12-19 18:06:44.357 state: headphones on, microphone on, in voice   [from 18:06:44.231 to 18:06:44.382]
+2026-12-19 18:06:44.403 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:06:32.205 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:06:32.256 tree on, status=0, switches found after 41 ms
+spike 18:06:34.718 hidden 
+spike 18:06:38.722 wait=4 
+spike 18:06:40.344 truth deafened=yes
+spike 18:06:42.769 hidden 
+spike 18:06:46.771 wait=4 
+spike 18:06:48.355 truth deafened=no
+spike 18:06:48.356 end
+2026-12-19 18:06:48.408 ### round 1, window: minimized
+2026-12-19 18:06:51.266 state: headphones on, microphone on, in voice   [from 18:06:51.091 to 18:06:51.295]
+2026-12-19 18:06:51.640 off: done, Discord switched in 38 ms   [from 18:06:51.319 to 18:06:51.684]
+2026-12-19 18:06:51.961 off: nothing pressed, already so   [from 18:06:51.709 to 18:06:52.003]
+2026-12-19 18:06:52.313 on: done, Discord switched in 24 ms   [from 18:06:52.027 to 18:06:52.358]
+2026-12-19 18:06:52.678 off: done, Discord switched in 48 ms   [from 18:06:52.382 to 18:06:52.709]
+2026-12-19 18:06:52.728 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:06:59.492 on: done, Discord switched in 35 ms   [from 18:06:59.191 to 18:06:59.527]
+2026-12-19 18:06:59.803 on: nothing pressed, already so   [from 18:06:59.552 to 18:06:59.838]
+2026-12-19 18:07:00.168 off: done, Discord switched in 44 ms   [from 18:06:59.863 to 18:07:00.191]
+2026-12-19 18:07:00.489 on: done, Discord switched in 24 ms   [from 18:07:00.213 to 18:07:00.530]
+2026-12-19 18:07:00.716 state: headphones on, microphone on, in voice   [from 18:07:00.554 to 18:07:00.736]
+2026-12-19 18:07:00.754 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:06:48.517 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:06:48.561 tree on, status=0, switches found after 34 ms
+spike 18:06:51.027 minimized 
+spike 18:06:55.030 wait=4 
+spike 18:06:56.662 truth deafened=yes
+spike 18:06:59.099 minimized 
+spike 18:07:03.103 wait=4 
+spike 18:07:04.693 truth deafened=no
+spike 18:07:04.693 end
+2026-12-19 18:07:04.774 ### round 1, window: closed
+2026-12-19 18:07:07.725 state: headphones on, microphone on, in voice   [from 18:07:07.567 to 18:07:07.752]
+2026-12-19 18:07:08.093 off: done, Discord switched in 37 ms   [from 18:07:07.774 to 18:07:08.124]
+2026-12-19 18:07:08.402 off: nothing pressed, already so   [from 18:07:08.146 to 18:07:08.446]
+2026-12-19 18:07:08.720 on: done, Discord switched in 24 ms   [from 18:07:08.470 to 18:07:08.762]
+2026-12-19 18:07:09.047 off: done, Discord switched in 25 ms   [from 18:07:08.787 to 18:07:09.084]
+2026-12-19 18:07:09.107 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:07:16.020 on: done, Discord switched in 38 ms   [from 18:07:15.740 to 18:07:16.062]
+2026-12-19 18:07:16.327 on: nothing pressed, already so   [from 18:07:16.087 to 18:07:16.370]
+2026-12-19 18:07:16.683 off: done, Discord switched in 49 ms   [from 18:07:16.396 to 18:07:16.719]
+2026-12-19 18:07:16.984 on: done, Discord switched in 24 ms   [from 18:07:16.738 to 18:07:17.028]
+2026-12-19 18:07:17.199 state: headphones on, microphone on, in voice   [from 18:07:17.053 to 18:07:17.219]
+2026-12-19 18:07:17.238 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:07:04.885 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:07:04.937 tree on, status=0, switches found after 42 ms
+spike 18:07:07.509 closed 
+spike 18:07:11.513 wait=4 
+spike 18:07:13.152 truth deafened=yes
+spike 18:07:15.690 closed 
+spike 18:07:19.695 wait=4 
+spike 18:07:21.286 truth deafened=no
+spike 18:07:21.286 end
+2026-12-19 18:07:21.378 ### round 1, window: space
+2026-12-19 18:07:25.849 state: headphones on, microphone on, in voice   [from 18:07:25.679 to 18:07:25.869]
+2026-12-19 18:07:26.162 off: done, Discord switched in 24 ms   [from 18:07:25.894 to 18:07:26.206]
+2026-12-19 18:07:26.469 off: nothing pressed, already so   [from 18:07:26.230 to 18:07:26.508]
+2026-12-19 18:07:26.815 on: done, Discord switched in 37 ms   [from 18:07:26.532 to 18:07:26.858]
+2026-12-19 18:07:27.173 off: done, Discord switched in 36 ms   [from 18:07:26.882 to 18:07:27.204]
+2026-12-19 18:07:27.222 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:07:37.133 on: done, Discord switched in 26 ms   [from 18:07:36.835 to 18:07:37.175]
+2026-12-19 18:07:37.454 on: nothing pressed, already so   [from 18:07:37.199 to 18:07:37.493]
+2026-12-19 18:07:37.809 off: done, Discord switched in 35 ms   [from 18:07:37.513 to 18:07:37.854]
+2026-12-19 18:07:38.151 on: done, Discord switched in 21 ms   [from 18:07:37.878 to 18:07:38.193]
+2026-12-19 18:07:38.378 state: headphones on, microphone on, in voice   [from 18:07:38.217 to 18:07:38.403]
+2026-12-19 18:07:38.425 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:07:21.493 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:07:21.545 tree on, status=0, switches found after 42 ms
+spike 18:07:25.616 space 
+spike 18:07:29.621 wait=4 
+spike 18:07:32.786 truth deafened=yes
+spike 18:07:36.766 space 
+spike 18:07:40.771 wait=4 
+spike 18:07:43.885 truth deafened=no
+spike 18:07:43.885 end
+2026-12-19 18:07:43.943 ### round 2, window: front
+2026-12-19 18:07:45.872 state: headphones on, microphone on, in voice   [from 18:07:45.697 to 18:07:45.904]
+2026-12-19 18:07:46.208 off: done, Discord switched in 25 ms   [from 18:07:45.927 to 18:07:46.267]
+2026-12-19 18:07:46.569 off: nothing pressed, already so   [from 18:07:46.290 to 18:07:46.608]
+2026-12-19 18:07:46.932 on: done, Discord switched in 23 ms   [from 18:07:46.635 to 18:07:46.973]
+2026-12-19 18:07:47.282 off: done, Discord switched in 24 ms   [from 18:07:46.999 to 18:07:47.322]
+2026-12-19 18:07:47.347 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:07:53.146 on: done, Discord switched in 23 ms   [from 18:07:52.850 to 18:07:53.191]
+2026-12-19 18:07:53.471 on: nothing pressed, already so   [from 18:07:53.217 to 18:07:53.512]
+2026-12-19 18:07:53.821 off: done, Discord switched in 24 ms   [from 18:07:53.538 to 18:07:53.857]
+2026-12-19 18:07:54.163 on: done, Discord switched in 23 ms   [from 18:07:53.881 to 18:07:54.204]
+2026-12-19 18:07:54.392 state: headphones on, microphone on, in voice   [from 18:07:54.229 to 18:07:54.419]
+2026-12-19 18:07:54.443 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:07:44.049 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:07:44.101 tree on, status=0, switches found after 42 ms
+spike 18:07:45.656 front 
+spike 18:07:49.657 wait=4 
+spike 18:07:51.286 truth deafened=yes
+spike 18:07:52.811 front 
+spike 18:07:56.814 wait=4 
+spike 18:07:58.395 truth deafened=no
+spike 18:07:58.395 end
+2026-12-19 18:07:58.457 ### round 2, window: back
+2026-12-19 18:08:01.356 state: headphones on, microphone on, in voice   [from 18:08:01.173 to 18:08:01.387]
+2026-12-19 18:08:01.715 off: done, Discord switched in 44 ms   [from 18:08:01.410 to 18:08:01.757]
+2026-12-19 18:08:02.039 off: nothing pressed, already so   [from 18:08:01.782 to 18:08:02.068]
+2026-12-19 18:08:02.377 on: done, Discord switched in 25 ms   [from 18:08:02.090 to 18:08:02.405]
+2026-12-19 18:08:02.709 off: done, Discord switched in 23 ms   [from 18:08:02.428 to 18:08:02.730]
+2026-12-19 18:08:02.748 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:08:09.548 on: done, Discord switched in 34 ms   [from 18:08:09.255 to 18:08:09.574]
+2026-12-19 18:08:09.851 on: nothing pressed, already so   [from 18:08:09.593 to 18:08:09.892]
+2026-12-19 18:08:10.225 off: done, Discord switched in 37 ms   [from 18:08:09.917 to 18:08:10.258]
+2026-12-19 18:08:10.554 on: done, Discord switched in 24 ms   [from 18:08:10.278 to 18:08:10.586]
+2026-12-19 18:08:10.771 state: headphones on, microphone on, in voice   [from 18:08:10.604 to 18:08:10.800]
+2026-12-19 18:08:10.823 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:07:58.557 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:07:58.603 tree on, status=0, switches found after 35 ms
+spike 18:08:01.116 back 
+spike 18:08:05.117 wait=4 
+spike 18:08:06.746 truth deafened=yes
+spike 18:08:09.188 back 
+spike 18:08:13.188 wait=4 
+spike 18:08:14.780 truth deafened=no
+spike 18:08:14.780 end
+2026-12-19 18:08:14.847 ### round 2, window: hidden
+2026-12-19 18:08:17.733 state: headphones on, microphone on, in voice   [from 18:08:17.566 to 18:08:17.760]
+2026-12-19 18:08:18.084 off: done, Discord switched in 50 ms   [from 18:08:17.783 to 18:08:18.123]
+2026-12-19 18:08:18.390 off: nothing pressed, already so   [from 18:08:18.149 to 18:08:18.418]
+2026-12-19 18:08:18.761 on: done, Discord switched in 36 ms   [from 18:08:18.441 to 18:08:18.792]
+2026-12-19 18:08:19.076 off: done, Discord switched in 23 ms   [from 18:08:18.812 to 18:08:19.120]
+2026-12-19 18:08:19.145 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:08:25.870 on: done, Discord switched in 46 ms   [from 18:08:25.578 to 18:08:25.902]
+2026-12-19 18:08:26.178 on: nothing pressed, already so   [from 18:08:25.921 to 18:08:26.221]
+2026-12-19 18:08:26.522 off: done, Discord switched in 35 ms   [from 18:08:26.246 to 18:08:26.552]
+2026-12-19 18:08:26.826 on: done, Discord switched in 23 ms   [from 18:08:26.575 to 18:08:26.863]
+2026-12-19 18:08:27.032 state: headphones on, microphone on, in voice   [from 18:08:26.886 to 18:08:27.059]
+2026-12-19 18:08:27.081 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:08:14.963 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:08:15.014 tree on, status=0, switches found after 41 ms
+spike 18:08:17.472 hidden 
+spike 18:08:21.476 wait=4 
+spike 18:08:23.115 truth deafened=yes
+spike 18:08:25.539 hidden 
+spike 18:08:29.540 wait=4 
+spike 18:08:31.138 truth deafened=no
+spike 18:08:31.138 end
+2026-12-19 18:08:31.203 ### round 2, window: minimized
+2026-12-19 18:08:34.057 state: headphones on, microphone on, in voice   [from 18:08:33.885 to 18:08:34.086]
+2026-12-19 18:08:34.420 off: done, Discord switched in 37 ms   [from 18:08:34.109 to 18:08:34.465]
+2026-12-19 18:08:34.747 off: nothing pressed, already so   [from 18:08:34.491 to 18:08:34.774]
+2026-12-19 18:08:35.083 on: done, Discord switched in 24 ms   [from 18:08:34.796 to 18:08:35.127]
+2026-12-19 18:08:35.437 off: done, Discord switched in 36 ms   [from 18:08:35.152 to 18:08:35.468]
+2026-12-19 18:08:35.487 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:08:42.250 on: done, Discord switched in 34 ms   [from 18:08:41.946 to 18:08:42.295]
+2026-12-19 18:08:42.581 on: nothing pressed, already so   [from 18:08:42.320 to 18:08:42.619]
+2026-12-19 18:08:42.920 off: done, Discord switched in 25 ms   [from 18:08:42.643 to 18:08:42.951]
+2026-12-19 18:08:43.252 on: done, Discord switched in 24 ms   [from 18:08:42.974 to 18:08:43.283]
+2026-12-19 18:08:43.451 state: headphones on, microphone on, in voice   [from 18:08:43.301 to 18:08:43.478]
+2026-12-19 18:08:43.500 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:08:31.316 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:08:31.365 tree on, status=0, switches found after 40 ms
+spike 18:08:33.833 minimized 
+spike 18:08:37.838 wait=4 
+spike 18:08:39.470 truth deafened=yes
+spike 18:08:41.904 minimized 
+spike 18:08:45.907 wait=4 
+spike 18:08:47.496 truth deafened=no
+spike 18:08:47.496 end
+2026-12-19 18:08:47.555 ### round 2, window: closed
+2026-12-19 18:08:50.516 state: headphones on, microphone on, in voice   [from 18:08:50.328 to 18:08:50.548]
+2026-12-19 18:08:50.889 off: done, Discord switched in 36 ms   [from 18:08:50.572 to 18:08:50.920]
+2026-12-19 18:08:51.191 off: nothing pressed, already so   [from 18:08:50.941 to 18:08:51.228]
+2026-12-19 18:08:51.514 on: done, Discord switched in 23 ms   [from 18:08:51.252 to 18:08:51.556]
+2026-12-19 18:08:51.840 off: done, Discord switched in 24 ms   [from 18:08:51.581 to 18:08:51.883]
+2026-12-19 18:08:51.906 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:08:58.783 on: done, Discord switched in 37 ms   [from 18:08:58.502 to 18:08:58.824]
+2026-12-19 18:08:59.089 on: nothing pressed, already so   [from 18:08:58.849 to 18:08:59.129]
+2026-12-19 18:08:59.479 off: done, Discord switched in 47 ms   [from 18:08:59.153 to 18:08:59.515]
+2026-12-19 18:08:59.781 on: done, Discord switched in 25 ms   [from 18:08:59.534 to 18:08:59.827]
+2026-12-19 18:09:00.000 state: headphones on, microphone on, in voice   [from 18:08:59.852 to 18:09:00.021]
+2026-12-19 18:09:00.042 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:08:47.660 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:08:47.710 tree on, status=0, switches found after 39 ms
+spike 18:08:50.284 closed 
+spike 18:08:54.285 wait=4 
+spike 18:08:55.921 truth deafened=yes
+spike 18:08:58.454 closed 
+spike 18:09:02.457 wait=4 
+spike 18:09:04.050 truth deafened=no
+spike 18:09:04.050 end
+2026-12-19 18:09:04.127 ### round 2, window: space
+2026-12-19 18:09:08.557 state: headphones on, microphone on, in voice   [from 18:09:08.381 to 18:09:08.583]
+2026-12-19 18:09:08.924 off: done, Discord switched in 36 ms   [from 18:09:08.604 to 18:09:08.967]
+2026-12-19 18:09:09.245 off: nothing pressed, already so   [from 18:09:08.992 to 18:09:09.279]
+2026-12-19 18:09:09.583 on: done, Discord switched in 24 ms   [from 18:09:09.302 to 18:09:09.617]
+2026-12-19 18:09:09.925 off: done, Discord switched in 35 ms   [from 18:09:09.640 to 18:09:09.955]
+2026-12-19 18:09:09.973 ### Tysha is done here, the old program looks from the front: must be yes
+2026-12-19 18:09:19.817 on: done, Discord switched in 23 ms   [from 18:09:19.524 to 18:09:19.848]
+2026-12-19 18:09:20.115 on: nothing pressed, already so   [from 18:09:19.866 to 18:09:20.162]
+2026-12-19 18:09:20.455 off: done, Discord switched in 23 ms   [from 18:09:20.187 to 18:09:20.493]
+2026-12-19 18:09:20.789 on: done, Discord switched in 25 ms   [from 18:09:20.517 to 18:09:20.827]
+2026-12-19 18:09:21.012 state: headphones on, microphone on, in voice   [from 18:09:20.851 to 18:09:21.040]
+2026-12-19 18:09:21.063 ### Tysha is done here, the old program looks from the front: must be no
+spike 18:09:04.234 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:09:04.269 tree on, status=0, switches found after 25 ms
+spike 18:09:08.326 space 
+spike 18:09:12.331 wait=4 
+spike 18:09:15.482 truth deafened=yes
+spike 18:09:19.467 space 
+spike 18:09:23.469 wait=4 
+spike 18:09:26.589 truth deafened=no
+spike 18:09:26.589 end
+2026-12-19 18:09:26.659 ### matrix end
+2026-12-19 18:09:26.853 state: headphones on, microphone on, in voice   [from 18:09:26.681 to 18:09:26.887]
+2026-12-19 18:09:26.916 ### headphones already off, pressed by the old program instead of the owner; window: back
+2026-12-19 18:09:31.874 state: headphones off, microphone off, in voice   [from 18:09:31.694 to 18:09:31.905]
+2026-12-19 18:09:32.189 off: nothing pressed, already so   [from 18:09:31.928 to 18:09:32.224]
+2026-12-19 18:09:32.419 state: headphones off, microphone off, in voice   [from 18:09:32.247 to 18:09:32.448]
+spike 18:09:26.994 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:09:27.037 tree on, status=0, switches found after 35 ms
+spike 18:09:28.593 front 
+spike 18:09:28.637 press-headphones status=0
+spike 18:09:29.139 wait=0.5 
+spike 18:09:31.624 back 
+spike 18:09:34.628 wait=3 
+spike 18:09:36.268 truth deafened=yes
+spike 18:09:36.286 press-headphones status=0
+spike 18:09:36.788 wait=0.5 
+spike 18:09:36.835 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:09:36.835 end
+2026-12-19 18:09:36.891 ### only the microphone is off, pressed by the old program; window: front
+2026-12-19 18:09:40.908 state: headphones on, microphone off, in voice   [from 18:09:40.723 to 18:09:40.938]
+2026-12-19 18:09:41.266 off: done, Discord switched in 24 ms   [from 18:09:40.961 to 18:09:41.307]
+2026-12-19 18:09:41.504 state: headphones off, microphone off, in voice   [from 18:09:41.332 to 18:09:41.550]
+2026-12-19 18:09:41.833 on: done, Discord switched in 12 ms   [from 18:09:41.571 to 18:09:41.871]
+2026-12-19 18:09:42.059 state: headphones on, microphone off, in voice   [from 18:09:41.895 to 18:09:42.084]
+spike 18:09:36.999 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:09:37.041 tree on, status=0, switches found after 32 ms
+spike 18:09:38.598 front 
+spike 18:09:38.641 press-mic status=0
+spike 18:09:39.146 wait=0.5 
+spike 18:09:40.680 front 
+spike 18:09:44.682 wait=4 
+spike 18:09:46.310 truth deafened=no
+spike 18:09:46.331 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:09:46.347 press-mic status=0
+spike 18:09:46.852 wait=0.5 
+spike 18:09:46.900 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:09:46.900 end
+2026-12-19 18:09:46.951 ### only the microphone is off, pressed by the old program; window: hidden
+2026-12-19 18:09:51.852 state: headphones on, microphone off, in voice   [from 18:09:51.693 to 18:09:51.881]
+2026-12-19 18:09:52.189 off: done, Discord switched in 35 ms   [from 18:09:51.903 to 18:09:52.237]
+2026-12-19 18:09:52.421 state: headphones off, microphone off, in voice   [from 18:09:52.263 to 18:09:52.448]
+2026-12-19 18:09:52.787 on: done, Discord switched in 36 ms   [from 18:09:52.470 to 18:09:52.823]
+2026-12-19 18:09:52.977 state: headphones on, microphone off, in voice   [from 18:09:52.842 to 18:09:53.003]
+spike 18:09:47.057 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:09:47.102 tree on, status=0, switches found after 35 ms
+spike 18:09:48.663 front 
+spike 18:09:48.707 press-mic status=0
+spike 18:09:49.208 wait=0.5 
+spike 18:09:51.637 hidden 
+spike 18:09:55.643 wait=4 
+spike 18:09:57.274 truth deafened=no
+spike 18:09:57.294 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:09:57.311 press-mic status=0
+spike 18:09:57.816 wait=0.5 
+spike 18:09:57.862 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:09:57.862 end
+2026-12-19 18:09:57.899 ### Discord settings are open over the window (Cmd-, sent by the old program), then closed with Esc
+spike 18:09:58.014 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:09:58.061 tree on, status=0, switches found after 36 ms
+spike 18:09:59.624 front 
+spike 18:09:59.691 key-pid sent
+spike 18:09:59.692 end
+2026-12-19 18:10:10.375 state: headphones unknown: the buttons are not visible   [from 18:10:00.752 to 18:10:10.423]
+2026-12-19 18:10:20.122 off: nothing pressed, state unknown: the buttons are not visible   [from 18:10:10.448 to 18:10:20.162]
+2026-12-19 18:10:29.830 on: nothing pressed, state unknown: the buttons are not visible   [from 18:10:20.191 to 18:10:29.864]
+spike 18:10:29.970 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+spike 18:10:34.984 tree on, status=0, switches found after 5004 ms
+spike 18:10:36.533 front 
+spike 18:10:36.581 key-pid sent
+spike 18:10:37.583 wait=1 
+spike 18:10:37.682 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+spike 18:10:37.683 end
+2026-12-19 18:10:37.898 state: headphones on, microphone on, in voice   [from 18:10:37.721 to 18:10:37.937]
+2026-12-19 18:10:37.961 ### by hand end
+2026-12-19 18:10:38.164 state: headphones on, microphone on, in voice   [from 18:10:37.980 to 18:10:38.195]
+2026-12-19 18:10:41.281 ### one Tysha keeps watching, pid 45069; Discord pid 29289
+2026-12-19 18:10:41.554 ### Discord quits: quit asked: true gone: true 
+2026-12-19 18:10:41.607 state: headphones unknown: Discord is not running   [from 18:10:41.570 to 18:10:41.655]
+2026-12-19 18:10:41.708 off: nothing pressed, state unknown: Discord is not running   [from 18:10:41.673 to 18:10:41.757]
+2026-12-19 18:10:41.810 on: nothing pressed, state unknown: Discord is not running   [from 18:10:41.774 to 18:10:41.859]
+2026-12-19 18:10:43.912 ### Discord starts normally
+2026-12-19 18:11:04.113 ### Discord pid 45141
+2026-12-19 18:11:04.291 state: headphones on, microphone on, not in voice   [from 18:11:04.131 to 18:11:04.319]
+2026-12-19 18:11:04.598 off: nothing pressed, not in voice   [from 18:11:04.341 to 18:11:04.651]
+2026-12-19 18:11:04.922 on: nothing pressed, already so   [from 18:11:04.676 to 18:11:04.968]
+2026-12-19 18:11:05.257 ### Discord quits: quit asked: true gone: true 
+2026-12-19 18:11:25.318 ### Discord starts hidden: 18:11:07.488 started, error: none 18:11:25.287 hidden 0 times, hidden now: [true] 
+2026-12-19 18:11:25.351 ### Discord pid 45404
+2026-12-19 18:11:33.912 state: headphones unknown: the buttons are not visible   [from 18:11:25.367 to 18:11:33.960]
+2026-12-19 18:11:42.557 off: nothing pressed, state unknown: the buttons are not visible   [from 18:11:33.987 to 18:11:42.598]
+2026-12-19 18:11:51.183 on: nothing pressed, state unknown: the buttons are not visible   [from 18:11:42.621 to 18:11:51.225]
+2026-12-19 18:11:51.247 ### the window is opened the way the owner does it
+2026-12-19 18:12:05.852 state: headphones unknown: the buttons are not visible   [from 18:11:57.342 to 18:12:05.898]
+2026-12-19 18:12:14.424 off: nothing pressed, state unknown: the buttons are not visible   [from 18:12:05.921 to 18:12:14.469]
+2026-12-19 18:12:14.509 ### still the same Tysha: 45069
+same process: 2026-12-19 18:10:38.388 watch: headphones on, microphone on, in voice
+same process: 2026-12-19 18:10:41.737 watch: headphones unknown: Discord is not running
+same process: 2026-12-19 18:10:44.855 watch: headphones unknown: the buttons are not visible
+same process: 2026-12-19 18:10:47.084 watch: headphones on, microphone on, not in voice
+same process: 2026-12-19 18:11:05.298 watch: headphones unknown: Discord is not running
+same process: 2026-12-19 18:11:07.404 watch: headphones unknown: the buttons are not visible
+2026-12-19 18:12:14.529 ### restart end
+2026-12-19 18:12:28.250 ### all done
+2026-12-19 18:12:52.246 state: headphones unknown: the buttons are not visible   [from 18:12:43.629 to 18:12:52.289]
+2026-12-19 18:13:05.919 ### the last step again: Discord pid 45404 is still hidden since its start, 'open' did not show it
+app pid 45404 hidden true active true launched true
+2026-12-19 18:13:15.271 ### shown: pid 45404 was hidden true, unhide false, activate true hidden now false 
+2026-12-19 18:13:24.338 ### still the same Tysha: 45989, was 45989
+same process: 2026-12-19 18:13:06.028 watch: headphones unknown: the buttons are not visible
+same process: 2026-12-19 18:13:14.484 watch: headphones on, microphone on, not in voice
+2026-12-19 18:13:29.558 state: headphones on, microphone on, not in voice   [from 18:13:29.387 to 18:13:29.589]
+2026-12-19 18:13:29.853 off: nothing pressed, not in voice   [from 18:13:29.611 to 18:13:29.895]
+
+---------- windows during build 2
+eye8: 2026-12-19 18:06:01.142 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:01.323 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:01.350 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:17.125 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:22.336 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:22.366 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:25.199 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:25.214 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:30.416 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:30.447 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:33.533 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:06:38.750 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:38.756 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:41.595 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:06:46.795 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:06:46.809 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:46.815 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:49.826 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:49.838 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:50.418 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:06:55.047 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:06:55.063 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:57.900 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:06:57.915 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:06:58.486 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:07:03.129 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:07:03.148 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:06.306 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:06.312 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:07:11.538 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:07:11.558 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:14.490 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:14.496 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:07:19.711 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:07:19.749 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:22.871 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:22.903 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:22.945 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:07:23.442 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye8: 2026-12-19 18:07:29.654 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:07:29.661 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:31.164 eye: active=Discord, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:31.182 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:34.027 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:34.055 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:34.112 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:07:34.596 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye8: 2026-12-19 18:07:40.795 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:07:40.829 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:42.307 eye: active=Discord, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:07:42.315 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:59.914 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:07:59.936 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:05.146 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:05.157 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:07.988 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:08.009 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:13.208 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:13.238 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:16.290 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:16.303 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:21.506 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:21.517 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:24.347 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:24.355 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:29.558 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:29.576 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:32.634 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:32.647 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:33.233 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:37.856 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:37.876 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:40.704 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:40.726 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:41.303 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:45.927 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:45.936 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:49.086 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:49.094 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:54.304 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:08:54.327 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:08:54.334 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:57.255 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:08:57.277 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye8: 2026-12-19 18:09:02.476 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye8: 2026-12-19 18:09:02.506 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:09:05.586 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:09:05.605 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:09:05.673 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:09:06.162 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye8: 2026-12-19 18:09:12.359 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:09:12.376 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:09:13.874 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:09:16.729 eye: active=Tysha Spike, top window=Discord, Discord window=1 of 6
+eye8: 2026-12-19 18:09:16.756 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=2 of 7
+eye8: 2026-12-19 18:09:16.803 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=3 of 8
+eye8: 2026-12-19 18:09:17.302 eye: active=Tysha Spike, top window=Tysha Spike, Discord window=not on screen
+eye8: 2026-12-19 18:09:21.083 eye: end, 31100 looks
+eye9: 2026-12-19 18:09:26.959 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye9: 2026-12-19 18:09:30.429 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye9: 2026-12-19 18:09:30.444 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye9: 2026-12-19 18:09:34.659 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye9: 2026-12-19 18:09:34.685 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye9: 2026-12-19 18:09:50.456 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye9: 2026-12-19 18:09:55.664 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye9: 2026-12-19 18:09:55.671 eye: active=Discord, top window=Claude, Discord window=2 of 6
+eye9: 2026-12-19 18:09:55.687 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye9: 2026-12-19 18:10:36.905 eye: end, 10403 looks
+eye10: 2026-12-19 18:10:38.273 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye10: 2026-12-19 18:10:41.387 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye10: 2026-12-19 18:10:41.450 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye10: 2026-12-19 18:10:44.438 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye10: 2026-12-19 18:10:45.310 eye: active=Claude, top window=Discord, Discord window=1 of 7
+eye10: 2026-12-19 18:10:45.407 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye10: 2026-12-19 18:11:05.067 eye: active=Claude, top window=Claude, Discord window=not on screen
+eye10: 2026-12-19 18:11:08.570 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye10: 2026-12-19 18:11:08.594 eye: active=Discord, top window=Discord, Discord window=1 of 7
+eye10: 2026-12-19 18:11:08.620 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye10: 2026-12-19 18:12:28.207 eye: end, 17794 looks
+eye11: 2026-12-19 18:13:06.020 eye: active=Discord, top window=Claude, Discord window=not on screen
+eye11: 2026-12-19 18:13:14.220 eye: active=Discord, top window=Discord, Discord window=1 of 6
+eye11: 2026-12-19 18:13:27.885 eye: active=Claude, top window=Discord, Discord window=1 of 6
+eye11: 2026-12-19 18:13:27.891 eye: active=Claude, top window=Claude, Discord window=2 of 6
+eye11: 2026-12-19 18:13:27.985 eye: end, 3392 looks
