@@ -1,0 +1,17 @@
+import Foundation
+
+/// Writes one line with the local time to standard output.
+@MainActor
+enum Log {
+    private static let clock: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
+        return formatter
+    }()
+
+    static func write(_ text: String) {
+        // Not `print`: it holds lines back when the output is a file.
+        FileHandle.standardOutput.write(Data("\(clock.string(from: Date())) \(text)\n".utf8))
+    }
+}

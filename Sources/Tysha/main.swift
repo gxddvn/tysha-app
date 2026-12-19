@@ -3,7 +3,20 @@ import TyshaCore
 
 switch LaunchCommand(arguments: Array(CommandLine.arguments.dropFirst())) {
 case .run:
-    print("Tysha \(tyshaVersion): nothing to do yet, the microphone listener comes with DM-CORE-001")
+    let settings = Settings()
+    let listener = MicrophoneListener(
+        settings: settings,
+        onChange: { change, source in
+            Log.write("Claude \(change == .started ? "started" : "stopped") listening (\(source.rawValue))")
+        },
+        onProblem: { Log.write("problem: \($0)") }
+    )
+    Log.write("Tysha \(tyshaVersion) started, watching \(settings.claudeBundleIDPrefix)")
+    // Nothing else holds the listener, and the compiler may drop it after its last use.
+    withExtendedLifetime(listener) {
+        listener.start()
+        dispatchMain()
+    }
 case .printVersion:
     print("Tysha \(tyshaVersion)")
 case .unknown(let arguments):

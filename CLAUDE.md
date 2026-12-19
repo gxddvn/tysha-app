@@ -30,16 +30,17 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Build | `swift build` |
 | Test | `swift test` |
 | Test one suite | `swift test --filter LaunchCommandTests` |
-| Run | `swift run Tysha --version` |
+| Run | `swift run Tysha`: runs until Ctrl-C and writes the log to standard output |
+| Check that it starts | `swift run Tysha --version` |
 
 This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
 
 ## Structure
 
 - `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility).
-- `Sources/TyshaCore/` — the logic. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord.
+- `Sources/TyshaCore/` — the logic. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude, live only in `Settings.swift`.
 - `Tests/TyshaCoreTests/` — tests of the logic.
-- `spikes/` — test programs from phase F0, outside the package. Kept until their code moves into `Sources/`: DM-CORE-001 removes `mic-listener`, DM-CORE-002 removes `discord-deafen`, each in its own commit.
+- `spikes/` — test programs from phase F0, outside the package. Only `discord-deafen` is left, DM-CORE-002 removes it in the commit that moves its code into `Sources/`.
 - `build/` — not in git. Holds `Tysha Spike.app`, which has the owner's Accessibility permission. Do not delete or rebuild it without asking: a rebuild loses the permission.
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
 

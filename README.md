@@ -4,7 +4,7 @@ A small background program for macOS. When you start dictating to Claude, Tysha 
 
 It restores only what it turned off itself: if you were already deafened, it touches nothing. The Discord window stays where it was.
 
-**Status:** scaffolding. The program builds and starts but does not listen or control Discord yet.
+**Status:** in progress. The program sees when Claude starts and stops listening and writes it to its log. It does not control Discord yet.
 
 ## Build
 
@@ -20,10 +20,17 @@ Run the tests:
 swift test
 ```
 
-Check that it starts:
+Run it, and stop it with Ctrl-C:
 
 ```bash
-swift run Tysha --version
+swift run Tysha
+```
+
+It writes a line each time Claude starts or stops using the microphone, and how it found out: from a macOS event, from the check it makes once a second in case an event is lost, or at launch.
+
+```
+2026-12-19 14:05:10.456 Claude started listening (event)
+2026-12-19 14:05:31.789 Claude stopped listening (event)
 ```
 
 ## How it will work
