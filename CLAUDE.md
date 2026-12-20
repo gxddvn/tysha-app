@@ -1,6 +1,6 @@
 # Tysha: notes for Claude sessions
 
-A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is and how to build it: [README.md](README.md).
+A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
 
 Two rules decide every argument about behaviour:
 
@@ -10,7 +10,8 @@ Two rules decide every argument about behaviour:
 ## Language
 
 - Talk to the owner in Ukrainian, in plain words and briefly.
-- Code, comments, identifiers, file names, commit messages, this file and the README are in English.
+- Code, comments, identifiers, file names, commit messages, this file and `docs/development.md` are in English.
+- The README says everything twice: in English, then in Ukrainian. Change both halves together.
 - Specs in `docs/specs/` are in Ukrainian with English section headings.
 
 ## The vault: plan, design and decisions live there
@@ -36,7 +37,8 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Sum up the log: dictations, delays, problems, restarts | `scripts/log-summary.py --since "2026-12-20 12:30" --all`, only reads |
 | Remove | `scripts/tysha.sh uninstall`, the certificate and the permission stay |
 | Build `build/Tysha.app` without installing it | `scripts/make-app.sh` |
-| Make `build/Tysha.dmg`, the file for GitHub Releases | `scripts/make-release.sh`, only from a commit. The steps are in the README |
+| Make `build/Tysha.dmg`, the file for GitHub Releases | `scripts/make-release.sh`, only from a commit. The steps are in `docs/development.md` |
+| Draw the pictures of the README again, after a change in the menu or its words | `scripts/readme-images.sh`, shows nothing on the screen |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
 | One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
 
@@ -60,6 +62,7 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `~/Library/Application Support/Tysha/paused` — the mark "the owner has paused Tysha", it lasts through restarts. It is the owner's choice: do not remove it.
 - `Sources/Tysha/Installation.swift` — puts Tysha in its place and takes it away, for the windows and for `scripts/tysha.sh` alike (`--install`, `--uninstall`). Change it only there, so that the two do not drift apart. It looks for the installed Tysha by `name` and `bundleID` in `Settings.swift`.
 - `Sources/Tysha/OpenedByHand.swift` — the windows of an opened copy. They are alerts of macOS, and that is fine only because this process never turns off the headphones. The running Tysha opens such a copy when somebody opens it once more.
+- `docs/images/` — the pictures of the README. Drawn by `scripts/readme-images.swift` with the real `MenuView.swift`, so do not edit them by hand.
 - `docs/release/` — the texts of the releases, in Ukrainian and English. `Resources/disk-image/` — what lies next to Tysha in the disk image.
 - `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
 - `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language, the theme and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.

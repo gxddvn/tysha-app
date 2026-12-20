@@ -1,0 +1,177 @@
+# Build Tysha and work on it
+
+What Tysha is and how to just use it: [README](../README.md).
+
+- [Build and install](#build-and-install)
+- [The log and the mark on the disk](#the-log-and-the-mark-on-the-disk)
+- [The permission and the certificate](#the-permission-and-the-certificate)
+- [Work on it](#work-on-it)
+- [How it works](#how-it-works)
+- [Layout](#layout)
+
+## Build and install
+
+You need macOS 15 or later and Swift 6.1 or later. Apple's Command Line Tools are enough, Xcode is not needed: `xcode-select --install`.
+
+Create the certificate that signs Tysha, once per Mac. Why it is needed is [below](#the-permission-and-the-certificate).
+
+```bash
+scripts/certificate.sh create
+```
+
+Build Tysha, install it and start it:
+
+```bash
+scripts/tysha.sh install
+```
+
+The first time macOS asks for the Accessibility permission. It may also say that Tysha can run in the background: that is the start at login.
+
+From then on Tysha runs all the time and turns off your headphones in Discord **at every dictation to Claude**. It starts when you log in, and if it crashes, macOS starts it again in seconds. Its icon is in the menu bar, the [README](../README.md) tells what it means.
+
+### Update
+
+To install a new version, run the same command again. It puts the new version in place of the old one and starts it. If that happens in the middle of a dictation, the headphones are on for a moment and then off again until you finish.
+
+### Look at it
+
+See whether it is installed and running, which version it is, whether it has the permission, and the end of its log:
+
+```bash
+scripts/tysha.sh status
+```
+
+### Remove it
+
+```bash
+scripts/tysha.sh uninstall
+```
+
+It stops Tysha, which puts the headphones back first, and removes everything that the install has brought:
+
+| | |
+|---|---|
+| `~/Applications/Tysha.app` | the program |
+| `~/Library/LaunchAgents/dev.tysha.app.plist` | tells macOS to start it at login and after a crash |
+| `~/Library/Logs/Tysha.log`, `Tysha.old.log` | its log |
+| `~/Library/Application Support/Tysha` | where it remembers that it has turned the headphones off and that you have paused it |
+| `~/Library/Preferences/dev.tysha.app.plist` | the language and the theme of its menu, and the place of its icon in the menu bar, saved by macOS |
+
+The permission and the certificate stay, because only you can give them again. To remove them too:
+
+```bash
+tccutil reset Accessibility dev.tysha.app
+```
+
+```bash
+security delete-identity -c "Tysha Local Signing"
+```
+
+### Stop and start it
+
+To stop Tysha only until the next login, choose Quit in its menu, or:
+
+```bash
+pkill -x Tysha
+```
+
+To start it again, open Tysha like any other app: it is in the Applications folder of your home folder, and Spotlight finds it. When it is running already, it says so and offers to remove itself. Or:
+
+```bash
+open ~/Applications/Tysha.app
+```
+
+Either way it runs as it does after a login, with its log and with a new start after a crash: the Tysha you open only tells macOS to start the installed one, and ends.
+
+What a copy of Tysha does when you open it depends on what is installed. Without an installed one it offers to install itself, over an older version it offers to update, and otherwise it starts the installed one. `scripts/tysha.sh` does the same without asking, through the same code.
+
+## The log and the mark on the disk
+
+While the headphones are off because of Tysha, there is a file that says so: `~/Library/Application Support/Tysha/headphones-off`. That is how the next run knows. If Tysha was not running for more than ten minutes, it does not trust the file: you may have turned the headphones off yourself since then.
+
+Tysha writes what it does and why to `~/Library/Logs/Tysha.log`:
+
+```
+2026-12-19 19:46:08.221 Claude started listening (event)
+2026-12-19 19:46:08.345 turn off: done, Discord switched in 44 ms
+2026-12-19 19:46:31.017 Claude stopped listening (event)
+2026-12-19 19:46:32.642 turn on: done, Discord switched in 45 ms
+```
+
+In brackets is how it found out about the microphone: from a macOS event, from the check it makes once a second in case an event is lost, or at launch. There is never any text of your dictations: Tysha does not have it. When the log gets larger than 1 MB, it becomes `Tysha.old.log` and a new one begins, so it never takes more than 2 MB.
+
+## The permission and the certificate
+
+Pressing a button in another app needs the macOS Accessibility permission, and it belongs to an app. macOS recognises the app by its signature, so every build is signed with the same certificate, and the permission is given only once.
+
+`scripts/certificate.sh create` puts a self-signed certificate for signing code, `Tysha Local Signing`, and its private key into your login keychain. The system does not trust it, and Tysha does not need that. The first build asks for the password of your Mac to use the key. Choose Always Allow: after Allow every build asks again. From then on any program you run can sign with it too, which is the price of building without a question each time.
+
+Without the permission macOS shows a dialog that leads to System Settings → Privacy & Security → Accessibility. Turn on Tysha there. Tysha waits, presses nothing and notices by itself when the permission is given, taken away or given back. It writes that to its log within five seconds. If you have removed Tysha from the list, install it again to see the dialog.
+
+If the signature has changed, switching the old permission off and on does nothing. `scripts/tysha.sh status` then prints the command that forgets it.
+
+## Work on it
+
+```bash
+swift build
+```
+
+```bash
+swift test
+```
+
+`scripts/make-app.sh` builds and signs `build/Tysha.app` without installing it. Only one Tysha runs at a time, and a second one stops at once, so the simplest way to try a change is to install it.
+
+### Draw the pictures of the README
+
+```bash
+scripts/readme-images.sh
+```
+
+It draws them into `docs/images` in both languages, for a light and for a dark page. The menu and the windows in them are the real ones, so run it again when they change. It shows nothing on the screen and leaves the installed Tysha alone.
+
+### Make a release
+
+1. Raise the version in `Sources/TyshaCore/Version.swift`: a copy with the same version does not offer to update. Write `docs/release/<version>.md`, the text for the release page. Commit.
+2. `scripts/make-release.sh` makes `build/Tysha.dmg` for Apple silicon and Intel, looks into it and prints the commit it was built from. Do it on the Mac with the certificate of the earlier releases: with another one everybody has to give the permission again.
+3. Push that commit. On GitHub make a release with the tag `v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.dmg`.
+
+### Try the Discord part
+
+Ask Tysha, and read the answer in `out.log`: are the headphones on, is the microphone on, are you in a voice channel.
+
+```bash
+open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state
+```
+
+Instead of `state` you can say:
+
+| | |
+|---|---|
+| `off`, `on` | turn the headphones off, put them back |
+| `watch` | write every change until you stop it, press nothing |
+
+When Tysha cannot tell the state, for example because the screen is locked, it presses nothing and says why. Discord shows its buttons only after its window has been visible at least once, and hides them while its settings are open.
+
+## How it works
+
+1. Core Audio tells Tysha that the Claude app has started or stopped using the microphone. Tysha never reads the sound itself.
+2. The logic decides what to turn off and what to restore. It restores only what Tysha turned off itself.
+3. Tysha presses the headphones button in Discord through the macOS Accessibility permission, which you grant yourself.
+
+It sends nothing to the internet and does not read Discord messages.
+
+## Layout
+
+| | |
+|---|---|
+| `Sources/Tysha/` | the program: startup, Core Audio, Discord, the icon |
+| `Sources/TyshaCore/` | the logic, free of system APIs |
+| `Tests/TyshaCoreTests/` | tests of the logic |
+| `Resources/` | the icon and the cats of the menu, as SVG; the help inside the disk image |
+| `scripts/` | install and uninstall, the certificate, packing the program into an app and a release |
+| `docs/release/` | the texts of the releases |
+| `docs/images/` | the pictures of the README, drawn by `scripts/readme-images.sh` |
+| `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
+
+No third-party dependencies. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](../CLAUDE.md) says where.
