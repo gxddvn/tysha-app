@@ -8,6 +8,7 @@ B. The file made from a clean copy of the repository.
 C. The program in that file with the real permission and the real Discord, only reading.
 D. An image that nobody has allowed yet: what the log of macOS says.
 E. The new logic broken on purpose: what the tests say.
+F. The owner opens the file of the release with the mark "downloaded, not allowed yet".
 
 =============== A. The test copy
 
@@ -337,3 +338,33 @@ an older copy would also update                        theSameOrAnOlderOneChange
 versions compared as text, 1.10 before 1.9             aNewerOneOffersToUpdate and the other  4 issues
 an app without its job counts as installed             theAppAloneIsNotAnInstallation         1 issue
 launchd would restart it after an ordinary stop too    launchdStartsItAtLoginAndAfterACrashOnly  1 issue
+
+=============== F. The owner, 2026-12-20: build/Tysha.dmg from ccb6695 in Downloads with the mark 0081
+
+SHA-256 ad933fce4e5f4179454a1deec15b8d284f6ac5592be69e5c6e79b3f5b739ed5d
+The window, from the owner's picture: "Tysha" Not Opened. Apple could not verify "Tysha" is free of malware that may
+harm your Mac or compromise your privacy. The only button: Done.
+
+17:08:00.246 syspolicyd  GK evaluateScanResult: 0, … (id: dev.tysha.app), …
+17:08:00.248 syspolicyd  Prompt shown (6, 0), waiting for response
+17:08:10.766 syspolicyd  Adding Gatekeeper denial breadcrumb (open)
+17:23:29.978 tccd        Update Access Record: kTCCServiceAccessibility for dev.tysha.app to Denied (System Set)
+                         asked by SecurityPrivacyExtension, that is System Settings, after "Sheet ended with success"
+17:23:30.724 Tysha 0.1.0 Accessibility permission: taken away, Tysha will press nothing. …
+17:23:31.519 System Settings  TCCAccessResetInternal, client=dev.tysha.app
+17:23:38.046 syspolicyd  Prompt shown (6, 0), waiting for response
+17:23:39.245 syspolicyd  Adding Gatekeeper denial breadcrumb (open)
+17:23:49.293 tccd        Update Access Record: kTCCServiceAccessibility for dev.tysha.app to Allowed (System Set)
+17:23:53.134 Tysha 0.1.0 Accessibility permission: yes
+17:23:59.347 syspolicyd  Prompt shown (6, 0x1), waiting for response
+17:24:00.927 syspolicyd  Waiting for user override authentication.
+17:24:03.148 syspolicyd  Allowing code due to user override
+17:24:04.957 Tysha 0.1.0 Tysha stopped
+17:24:05.478 Tysha 1.0.0 started, watching com.anthropic.claudefordesktop
+17:24:05.706 Tysha 1.0.0 Accessibility permission: yes
+
+scripts/tysha.sh status, 17:25:
+installed:   1.0.0 (ccb6695), ~/Applications/Tysha.app
+at login:    starts
+running:     process 80253 since 20 Dec 2026 17:24:05, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes
