@@ -21,7 +21,11 @@ public struct Settings: Sendable {
     /// If Tysha has not been running for longer than this, it no longer knows who has turned the headphones off.
     public var oldestMarkSeconds = 600.0
 
-    /// The folder in Application Support where Tysha keeps its mark.
+    /// Where the icon stands until the owner moves it: the distance from the right edge of the screen. On a MacBook with a
+    /// full menu bar the usual place of a new icon is behind the notch, where nobody sees it.
+    public var menuBarPlace = 450.0
+
+    /// The folder in Application Support where Tysha keeps its marks.
     public var folderName = "Tysha"
     /// When the log gets larger, it becomes the old one and a new one begins, so there are at most two of this size.
     /// One dictation takes about 300 bytes.

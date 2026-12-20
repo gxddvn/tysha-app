@@ -30,6 +30,8 @@ public struct DictationLogic: Sendable {
     public private(set) var phase: Phase
     /// Whether the headphones are off, or may be off, because of Tysha. The mark on the disk says the same.
     public private(set) var isTurnedOffByTysha: Bool
+    /// The owner has paused Tysha: it turns nothing off until they resume it, but still puts back what it has turned off.
+    public private(set) var isPaused: Bool
 
     private enum Quitting {
         case no, afterOneTry, now
@@ -37,6 +39,7 @@ public struct DictationLogic: Sendable {
 
     private let settings: Settings
     private var quitting = Quitting.no
+    private var isListening = false
     /// When Claude stopped listening, while it may still be only a pause.
     private var silentSince: Double?
     private var nextTry: Double
@@ -46,8 +49,10 @@ public struct DictationLogic: Sendable {
 
     /// - Parameter markAgeSeconds: how long ago the previous run saw the headphones that it had turned off,
     ///   `nil` when it has left no mark. Negative when the clock of the Mac was moved back.
-    public init(settings: Settings, markAgeSeconds: Double?, at now: Double) {
+    /// - Parameter isPaused: whether the owner has paused an earlier run and has not resumed it.
+    public init(settings: Settings, markAgeSeconds: Double?, isPaused: Bool = false, at now: Double) {
         self.settings = settings
+        self.isPaused = isPaused
         // Nobody watched since then. After a long time they may be off because the owner wants it.
         isTurnedOffByTysha = markAgeSeconds.map { abs($0) <= settings.oldestMarkSeconds } ?? false
         phase = isTurnedOffByTysha ? .turningOn : .idle
@@ -80,14 +85,32 @@ public struct DictationLogic: Sendable {
         endDictationIfSilent(at: now)
         switch change {
         case .started:
+            isListening = true
             silentSince = nil
-            if phase == .idle || phase == .turningOn {
+            if !isPaused, phase == .idle || phase == .turningOn {
                 phase = .turningOff
                 nextTry = now
             }
         case .stopped:
+            isListening = false
             silentSince = now
         }
+    }
+
+    /// Puts the headphones back even in the middle of a dictation: after it nobody would.
+    public mutating func pause(at now: Double) {
+        guard !isPaused else { return }
+        isPaused = true
+        leaveTheDictation(at: now)
+    }
+
+    /// A dictation that is going on counts as one that starts now.
+    public mutating func resume(at now: Double) {
+        guard isPaused else { return }
+        isPaused = false
+        guard isListening else { return }
+        phase = .turningOff
+        nextTry = now
     }
 
     /// Tysha is being stopped. It puts the headphones back even in the middle of a dictation, because there will be
@@ -114,6 +137,8 @@ public struct DictationLogic: Sendable {
             isTurnedOffByTysha = true
             nextPress = now + settings.pressAgainSeconds
         }
+        // The owner has paused Tysha while the button was being pressed.
+        if isPaused { leaveTheDictation(at: now) }
     }
 
     public mutating func looked(_ headphones: HeadphonesState, at now: Double) {
@@ -142,6 +167,10 @@ public struct DictationLogic: Sendable {
     private mutating func endDictationIfSilent(at now: Double) {
         guard let silentSince, now >= silentSince + settings.pauseSeconds else { return }
         self.silentSince = nil
+        leaveTheDictation(at: now)
+    }
+
+    private mutating func leaveTheDictation(at now: Double) {
         phase = isTurnedOffByTysha ? .turningOn : .idle
         nextTry = now
     }

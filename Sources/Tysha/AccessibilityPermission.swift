@@ -28,15 +28,16 @@ enum AccessibilityPermission {
         AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
     }
 
-    /// Writes to the log whenever the permission comes or goes, until the program ends.
+    /// Tells whenever the permission comes or goes and writes that to the log, until the program ends.
     @MainActor
-    static func watch(settings: Settings) {
+    static func watch(settings: Settings, onChange: @escaping (_ isAllowed: Bool) -> Void) {
         Task {
             var tracker = PermissionTracker()
             while true {
                 let isAllowed = await Task.detached { answerOfNewProcess() }.value
                 if let change = tracker.update(isAllowed: isAllowed) {
                     Log.write(change.message(belongsToTysha: belongsToTysha))
+                    onChange(change == .given)
                     // Not when it was taken away: the owner has just done it.
                     if change == .missing, belongsToTysha { ask() }
                 }

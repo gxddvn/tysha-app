@@ -15,11 +15,7 @@ public struct TurnedOffMark: Sendable {
     }
 
     public func remove() throws {
-        do {
-            try FileManager.default.removeItem(at: file)
-        } catch CocoaError.fileNoSuchFile {
-            // That is what was wanted.
-        }
+        try FileManager.default.removeItemIfThere(at: file)
     }
 
     /// `nil` when there is no mark.

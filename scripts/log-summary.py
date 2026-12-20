@@ -39,6 +39,8 @@ class Dictation:
         self.is_continued = False  # The next dictation began before the headphones were back.
         self.is_cut = False  # By a stop or a restart of Tysha.
         self.is_press_back_late = False  # Tysha pressed, and Discord did not show it at once.
+        self.is_paused = False  # By the owner, and not resumed before its end.
+        self.had_pause = False
 
     @property
     def outcome(self):
@@ -52,6 +54,8 @@ class Dictation:
             return "still going on"
         if self.off:
             return "off, NOT back"
+        if self.is_paused:
+            return "Tysha was paused"
         last = self.answers[-1] if self.answers else "no answer"
         for sign, outcome in (
             ("The owner's choice", "already off, left alone"),
@@ -64,12 +68,12 @@ class Dictation:
 
     @property
     def off_delay(self):
-        """None when Tysha had to wait for something, for example until the owner entered a channel."""
-        return self.off - self.start if self.off and len(self.answers) == 1 else None
+        """None when Tysha had to wait for something, for example until the owner entered a channel or resumed it."""
+        return self.off - self.start if self.off and len(self.answers) == 1 and not self.had_pause else None
 
     @property
     def back_delay(self):
-        return self.back - self.end if self.back and self.end and not self.is_cut else None
+        return self.back - self.end if self.back and self.end and not self.is_cut and not self.had_pause else None
 
     @property
     def length(self):
@@ -82,12 +86,19 @@ class Summary:
         self.starts = []  # (time, what was before)
         self.problems = []  # (time, what)
         self.by_hand = []  # The owner has switched the headphones during a dictation or right after it.
+        self.pauses = []  # [from, to], without the end while it lasts.
+        self.unsaved_pause_end = None  # A start after a pause, until the next line tells whether the pause goes on.
         self.times = []
         self.polls = []  # macOS sent no event about the microphone.
         self.current = None
         self.turned_off = None  # The dictation that owes the headphones to the owner.
         self.stopped = None
+        self.is_stopped_by_owner = False  # From the menu.
         self.is_running = False
+
+    @property
+    def is_paused(self):
+        return bool(self.pauses) and not self.pauses[-1][1]
 
     def read(self, text):
         for line in text.splitlines():
@@ -100,11 +111,26 @@ class Summary:
                 self.problems.append((before, "not a line of Tysha: " + line.strip()))
 
     def add(self, time, text):
+        if self.unsaved_pause_end and not text.startswith("still paused by the owner"):
+            self.pauses[-1][1] = self.unsaved_pause_end
+        self.unsaved_pause_end = None
         if re.fullmatch(r"Tysha \S+ started, .*", text):
             self.tysha_started(time)
         elif text == "Tysha stopped":
             self.cut()
             self.stopped, self.is_running = time, False
+        elif text == "the owner quits Tysha from the menu":
+            self.is_stopped_by_owner = True
+        elif text.startswith(("paused by the owner", "still paused by the owner")):
+            if not self.is_paused:
+                self.pauses.append([time, None])
+            if self.current and (not self.current.end or time - self.current.end < PAUSE):
+                self.current.is_paused = self.current.had_pause = True
+        elif text == "resumed by the owner":
+            if self.is_paused:
+                self.pauses[-1][1] = time
+            if self.current and not self.current.end:
+                self.current.is_paused = False
         elif text.startswith("another Tysha is already running"):
             pass
         elif text.startswith("the last run turned the headphones off"):
@@ -136,12 +162,14 @@ class Summary:
             before = "NO stop before it: a crash, kill or power off"
             self.problems.append((time, "started again without a stop"))
         elif self.stopped:
-            before = f"stopped {duration(time - self.stopped)} earlier"
+            who = " by the owner" if self.is_stopped_by_owner else ""
+            before = f"stopped{who} {duration(time - self.stopped)} earlier"
         else:
             before = "nothing before it in the log"
         self.cut()
         self.starts.append((time, before))
-        self.is_running = True
+        self.is_running, self.is_stopped_by_owner = True, False
+        self.unsaved_pause_end = time if self.is_paused else None
 
     def cut(self):
         if self.current and (not self.current.end or self.turned_off is self.current):
@@ -157,6 +185,7 @@ class Summary:
             self.current.pauses += 1
         else:
             self.current = Dictation(time)
+            self.current.is_paused = self.current.had_pause = self.is_paused
             self.dictations.append(self.current)
 
     def owner_turned_on(self, time, how):
@@ -245,6 +274,8 @@ class Summary:
         wrong = [(d.start, d.outcome) for d in dictations if "NOT" in d.outcome]
         print_list("problems", sorted(chosen(self.problems) + slow + wrong))
         print_list("switched by hand, ask the owner why", chosen(self.by_hand))
+        pauses = [(start, f"for {duration(end - start)}" if end else "not resumed yet") for start, end in self.pauses]
+        print_list("paused by the owner", chosen(pauses))
         long = [d for d in dictations if d.length and d.length > LONG]
         print_list("long, perhaps a conversation", [(d.start, duration(d.length)) for d in long])
         print_list("starts of Tysha", chosen(self.starts))

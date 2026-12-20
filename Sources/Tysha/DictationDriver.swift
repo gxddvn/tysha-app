@@ -6,19 +6,30 @@ import TyshaCore
 final class DictationDriver {
     private let discord: DiscordHeadphones
     private let mark: TurnedOffMark
+    private let pauseMark: PauseMark
     private var logic: DictationLogic
     private var isBusy = false
     private var waiting: Task<Void, Never>?
     /// What the log already says about Discord. A state that stays unknown gives one line, not one every second.
     private var lastLine = ""
     private var lastSeen = HeadphonesState.off
+    /// Until macOS has said otherwise.
+    private var isAllowed = true
+    private var lastStatus: Status?
+    /// Gets the status at once and then whenever it changes.
+    var onStatus: (Status) -> Void = { _ in } {
+        didSet { onStatus(logic.status(isAllowed: isAllowed)) }
+    }
 
     /// Throws when the mark of the last run is there but cannot be read: then it must stay.
-    init(settings: Settings, mark: TurnedOffMark) throws {
-        self.mark = mark
+    /// - Parameter folder: where the marks are.
+    init(settings: Settings, folder: URL) throws {
+        mark = TurnedOffMark(folder: folder)
+        pauseMark = PauseMark(folder: folder)
         discord = DiscordHeadphones(settings: settings.discord)
         let age = try mark.ageSeconds()
-        logic = DictationLogic(settings: settings, markAgeSeconds: age, at: Self.now)
+        logic = DictationLogic(settings: settings, markAgeSeconds: age, isPaused: pauseMark.isThere, at: Self.now)
+        if logic.isPaused { Log.write("still paused by the owner since an earlier run") }
         if let age {
             let decision = logic.isTurnedOffByTysha ? "will put them back" : "too long ago, leaving them as they are"
             Log.write("the last run turned the headphones off, seen so \(Int(age)) s ago: \(decision)")
@@ -38,6 +49,32 @@ final class DictationDriver {
         proceed()
     }
 
+    func pause() {
+        Log.write("paused by the owner, will turn nothing off")
+        lastLine = ""
+        logic.pause(at: Self.now)
+        do { try pauseMark.save() } catch {
+            Log.write("problem: cannot save the pause, it will end with this run, \(error.localizedDescription)")
+        }
+        proceed()
+    }
+
+    func resume() {
+        Log.write("resumed by the owner")
+        lastLine = ""
+        logic.resume(at: Self.now)
+        do { try pauseMark.remove() } catch {
+            Log.write("problem: cannot remove the pause, the next run will be paused, \(error.localizedDescription)")
+        }
+        proceed()
+    }
+
+    /// Only for the status: before it asks Discord anything, Tysha looks at the permission itself.
+    func permission(isAllowed: Bool) {
+        self.isAllowed = isAllowed
+        tellStatus()
+    }
+
     /// Puts the headphones back, if that is needed and possible, and ends the program.
     func quit() {
         logic.quit()
@@ -45,6 +82,8 @@ final class DictationDriver {
     }
 
     private func proceed() {
+        // At the end: the next step itself may end the dictation.
+        defer { tellStatus() }
         guard !isBusy else { return }
         waiting?.cancel()
         switch logic.nextStep(at: Self.now) {
@@ -88,6 +127,12 @@ final class DictationDriver {
             isBusy = false
             proceed()
         }
+    }
+
+    private func tellStatus() {
+        let status = logic.status(isAllowed: isAllowed)
+        if status != lastStatus { onStatus(status) }
+        lastStatus = status
     }
 
     // MARK: - The mark

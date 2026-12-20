@@ -47,6 +47,8 @@ struct Simulation {
     var discord = PretendDiscord()
     /// When the mark on the disk was saved, `nil` when there is none.
     private(set) var markSavedAt: Double?
+    /// The other file: the owner has paused Tysha.
+    private(set) var isPausedOnDisk = false
     var diskIsFull = false
     /// Where Tysha crashes the next time it is about to press.
     var crashPoint: CrashPoint?
@@ -70,7 +72,7 @@ struct Simulation {
 
     mutating func launchTysha() {
         let age = markSavedAt.map { now - $0 }
-        var logic = DictationLogic(settings: Settings(), markAgeSeconds: age, at: now)
+        var logic = DictationLogic(settings: Settings(), markAgeSeconds: age, isPaused: isPausedOnDisk, at: now)
         if !logic.isTurnedOffByTysha { markSavedAt = nil }
         if claudeIsListening { logic.claude(.started, at: now) }
         self.logic = logic
@@ -85,6 +87,18 @@ struct Simulation {
     mutating func quitTysha() {
         logic?.quit()
         wait(5)
+    }
+
+    mutating func pauseTysha() {
+        isPausedOnDisk = true
+        logic?.pause(at: now)
+        wait(0)
+    }
+
+    mutating func resumeTysha() {
+        isPausedOnDisk = false
+        logic?.resume(at: now)
+        wait(0)
     }
 
     mutating func claudeStarts() {
@@ -175,4 +189,9 @@ struct Simulation {
         killTysha()
         return true
     }
+}
+
+/// Arguments for a test that tries every moment.
+func moments(_ first: Double, _ last: Double, every step: Double) -> [Double] {
+    Array(stride(from: first, through: last, by: step))
 }

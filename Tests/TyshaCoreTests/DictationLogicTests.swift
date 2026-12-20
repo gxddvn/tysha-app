@@ -6,10 +6,6 @@ private let unknownReasons: [UnknownReason] = [
     .signsDisagree,
 ]
 
-private func moments(_ first: Double, _ last: Double, every step: Double) -> [Double] {
-    Array(stride(from: first, through: last, by: step))
-}
-
 /// The rows of the table Behaviour in design.md, in their order.
 struct BehaviourTableTests {
     var mac = Simulation()
@@ -610,6 +606,48 @@ struct OtherCasesTests {
                     }
                 }
                 mac.wait([0, 0.03, 0.3, 1.45, 1.55, 4].randomElement(using: &random)!)
+            }
+            if isListening { mac.claudeStops() }
+            mac.discord.unknown = nil
+            if !mac.isRunning { mac.launchTysha() }
+            mac.wait(15)
+            #expect(mac.isAsTheOwnerLeftIt, "seed \(seed)")
+            #expect(mac.phase == .idle, "seed \(seed)")
+        }
+    }
+
+    /// The same with pauses. A second test, so that the stories above stay as they were.
+    @Test func whateverHappensWithPausesTheOwnerGetsWhatTheyLeft() {
+        for seed in 0..<10_000 {
+            var random = SeededRandom(state: UInt64(seed))
+            var mac = Simulation()
+            mac.stepSeconds = [0.1, 0.1, 0.4, 1.2].randomElement(using: &random)!
+            mac.launchTysha()
+            var isListening = false
+            for _ in 0..<25 {
+                switch Int.random(in: 0..<12, using: &random) {
+                case 0...3:
+                    isListening ? mac.claudeStops() : mac.claudeStarts()
+                    isListening.toggle()
+                case 4: mac.discord.unknown = mac.discord.unknown == nil ? unknownReasons.randomElement(using: &random) : nil
+                case 5: mac.discord.isInVoice.toggle()
+                case 6: mac.killTysha()
+                case 7: if !mac.isRunning { mac.launchTysha() }
+                case 8...10: mac.isPausedOnDisk ? mac.resumeTysha() : mac.pauseTysha()
+                default:
+                    if mac.isRunning, mac.discord.unknown == nil {
+                        mac.wait(2.5)
+                        mac.discord.ownerPressesHeadphones()
+                        mac.wait(2.5)
+                        continue
+                    }
+                }
+                mac.wait([0, 0.03, 0.3, 1.45, 1.55, 4].randomElement(using: &random)!)
+                if mac.isPausedOnDisk, mac.isRunning, mac.discord.unknown == nil {
+                    // At most a step that is going on, a second until the next try, and that try.
+                    mac.wait(1.01 + 2 * mac.stepSeconds)
+                    #expect(mac.isAsTheOwnerLeftIt, "seed \(seed), paused")
+                }
             }
             if isListening { mac.claudeStops() }
             mac.discord.unknown = nil

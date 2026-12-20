@@ -1,0 +1,424 @@
+DM-APP-003, 2026-12-20, macOS 15.5, MacBook Air M4 with a notch. ~ is the home folder, in parts 2 and 3 a pretend one.
+
+########## PART 1. BEFORE THE CODE: DOES THE MAIN QUEUE GO ON WHILE A MENU IS OPEN ##########
+A test icon whose menu opens for 2 s in three ways. How late is what Tysha uses on the main queue.
+
+opened by a mouse event           block of the main queue   n=42 median 0.06 ms max 3.48 ms
+opened by a mouse event           task of the main actor    n=42 median 0.10 ms max 3.49 ms
+opened by a mouse event           timer of the main queue   n=22 median 0.37 ms max 0.74 ms
+opened by a mouse event           Task.sleep for 100 ms     n=22 median 5.40 ms max 25.90 ms
+opened by the run loop            block of the main queue   n=42 median 0.06 ms max 0.14 ms
+opened by a block of the main queue: nothing ran until it closed, 2237 ms
+
+Where a new icon lands in the full menu bar. The notch ends at x 825, "hidden" is what macOS says about the window of the icon.
+the usual place:   new icon x 753 hidden, Discord 791 hidden, Claude 829 hidden, Telegram 917 visible
+450 from the right: new icon x 1002 visible, Telegram 831 hidden
+
+########## PART 2. A TEST COPY: THE REAL SCRIPTS, STARTUP, LOGIC AND MENU, OTHER NAMES, A PRETEND MICROPHONE, DISCORD AND PERMISSION ##########
+"###": the script of the check. It chooses in the menu and reads what the menu shows, through a hook that only the copy has.
+(grey): a line that cannot be chosen. "visible false", from 12:52:07 to 12:54: macOS says that nobody sees the icon. The place is the same, and at 13:00 it is visible again. Why, was not checked. Perhaps the owner had something on the full screen.
+
+
+=== 1. install
+
+installed:   0.1.0 (new), ~/Applications/TyshaTest.app
+at login:    starts
+running:     process 30222 since 20 Dec 2026 12:51:58, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+2026-12-20 12:51:58.892 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 12:51:59.010 Accessibility permission: yes
+exit 0
+12:52:00.942 ### icon headphones, template true, visible true at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:00.973 ### headphones on, presses 0, files [], process 30222
+
+=== 2. an ordinary dictation
+12:52:02.004 ### icon headphones.slash, template true, visible true at x 1002, tooltip Вимкнула звук у Discord до кінця диктовки, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Вимкнула звук у Discord до кінця диктовки | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:02.024 ### headphones OFF, presses 1, files ['headphones-off'], process 30222
+12:52:02.553 ### icon headphones.slash, template true, visible true at x 1002, tooltip Вимкнула звук у Discord до кінця диктовки, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Вимкнула звук у Discord до кінця диктовки | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:04.580 ### icon headphones, template true, visible true at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:04.613 ### headphones on, presses 2, files [], process 30222
+--- the log
+2026-12-20 12:52:00.974 Claude started listening (event)
+2026-12-20 12:52:01.079 turn off: done, Discord switched in 37 ms
+2026-12-20 12:52:02.024 Claude stopped listening (event)
+2026-12-20 12:52:03.644 turn on: done, Discord switched in 33 ms
+
+=== 3. a pause, then a dictation
+12:52:04.963 ### icon pause.circle.fill, template true, visible true at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:07.995 ### icon pause.circle.fill, template true, visible false at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:08.026 ### headphones on, presses 2, files ['paused'], process 30222
+12:52:10.556 ### headphones on, presses 2, files ['paused'], process 30222
+12:52:10.556 ### presses during the pause: 0
+--- the log
+2026-12-20 12:52:04.634 paused by the owner, will turn nothing off
+2026-12-20 12:52:04.964 Claude started listening (event)
+2026-12-20 12:52:08.027 Claude stopped listening (event)
+
+=== 4. kill -9 in a pause: the pause stays
+12:52:12.837 ### icon pause.circle.fill, template true, visible false at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:12.870 ### headphones on, presses 2, files ['paused'], process 30290
+12:52:14.409 ### headphones on, presses 2, files ['paused'], process 30290
+
+=== 5. resumed in the middle of that dictation
+12:52:14.842 ### icon headphones.slash, template true, visible false at x 1002, tooltip Вимкнула звук у Discord до кінця диктовки, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Вимкнула звук у Discord до кінця диктовки | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:14.874 ### headphones OFF, presses 3, files ['headphones-off'], process 30290
+
+=== 6. paused in the middle: they come back at once
+12:52:16.308 ### icon pause.circle.fill, template true, visible false at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:16.342 ### headphones on, presses 4, files ['paused'], process 30290
+12:52:19.877 ### headphones on, presses 4, files ['paused'], process 30290
+12:52:20.203 ### icon headphones, template true, visible false at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+--- the log
+2026-12-20 12:52:10.676 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 12:52:10.678 still paused by the owner since an earlier run
+2026-12-20 12:52:10.780 Accessibility permission: yes
+2026-12-20 12:52:12.871 Claude started listening (event)
+2026-12-20 12:52:14.427 resumed by the owner
+2026-12-20 12:52:14.534 turn off: done, Discord switched in 32 ms
+2026-12-20 12:52:15.928 paused by the owner, will turn nothing off
+2026-12-20 12:52:16.039 turn on: done, Discord switched in 38 ms
+2026-12-20 12:52:17.845 Claude stopped listening (event)
+2026-12-20 12:52:19.929 resumed by the owner
+
+=== 7. paused in the middle, and Discord does not show its state
+12:52:23.239 ### icon headphones.slash, template true, visible false at x 1002, tooltip Повертаю звук у Discord, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Повертаю звук у Discord | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:23.268 ### headphones OFF, presses 5, files ['headphones-off', 'paused'], process 30290
+12:52:24.721 ### icon pause.circle.fill, template true, visible false at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:52:24.752 ### headphones on, presses 6, files ['paused'], process 30290
+--- the log
+2026-12-20 12:52:20.204 Claude started listening (event)
+2026-12-20 12:52:20.314 turn off: done, Discord switched in 38 ms
+2026-12-20 12:52:21.247 paused by the owner, will turn nothing off
+2026-12-20 12:52:21.251 turn on: nothing pressed, state unknown: Discord is not running
+2026-12-20 12:52:23.458 turn on: done, Discord switched in 36 ms
+2026-12-20 12:52:24.753 Claude stopped listening (event)
+2026-12-20 12:52:26.804 resumed by the owner
+
+=== 8. the owner's own mute and a pause
+12:52:28.097 ### icon headphones, template true, visible false at x 1002, tooltip Диктовка йде, звук у Discord не чіпаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Диктовка йде, звук у Discord не чіпаю | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:32.140 ### headphones OFF, presses 6, files [], process 30290
+12:52:32.140 ### presses: 0
+--- the log
+2026-12-20 12:52:27.066 Claude started listening (event)
+2026-12-20 12:52:27.139 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+2026-12-20 12:52:28.136 paused by the owner, will turn nothing off
+2026-12-20 12:52:29.145 resumed by the owner
+2026-12-20 12:52:29.220 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+2026-12-20 12:52:30.103 Claude stopped listening (event)
+
+=== 9. the permission goes away in the middle of a dictation
+12:52:39.675 ### icon headphones.slash, template true, visible false at x 1002, tooltip Немає дозволу, тому не можу повернути звук у Discord, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Немає дозволу, тому не можу повернути звук у Discord | Дати дозвіл… / System Settings → Privacy & Security → Accessibility | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:42.710 ### headphones OFF, presses 7, files ['headphones-off'], process 30290
+12:52:49.236 ### icon headphones, template true, visible false at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:49.265 ### headphones on, presses 8, files [], process 30290
+12:52:55.799 ### icon exclamationmark.triangle.fill, template true, visible false at x 1002, tooltip Немає дозволу, тому звук у Discord не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Немає дозволу, тому звук у Discord не вимикаю | Дати дозвіл… / System Settings → Privacy & Security → Accessibility | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+12:52:59.807 ### presses without the permission: 0
+12:53:00.137 ### icon pause.circle.fill, template true, visible false at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | Дати дозвіл… / System Settings → Privacy & Security → Accessibility | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+12:53:06.667 ### icon headphones, template true, visible false at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+--- the log
+2026-12-20 12:52:32.141 Claude started listening (event)
+2026-12-20 12:52:32.249 turn off: done, Discord switched in 35 ms
+2026-12-20 12:52:33.276 look: headphones unknown: no Accessibility permission
+2026-12-20 12:52:37.273 Accessibility permission: taken away, Tysha will press nothing. To go on: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself. If it is not in the list, start it again
+2026-12-20 12:52:39.676 Claude stopped listening (event)
+2026-12-20 12:52:41.217 turn on: nothing pressed, state unknown: no Accessibility permission
+2026-12-20 12:52:43.463 turn on: done, Discord switched in 36 ms
+2026-12-20 12:52:47.694 Accessibility permission: yes
+2026-12-20 12:52:52.974 Accessibility permission: taken away, Tysha will press nothing. To go on: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself. If it is not in the list, start it again
+2026-12-20 12:52:55.800 Claude started listening (event)
+2026-12-20 12:52:55.815 turn off: nothing pressed, state unknown: no Accessibility permission
+2026-12-20 12:52:57.802 Claude stopped listening (event)
+2026-12-20 12:52:59.842 paused by the owner, will turn nothing off
+2026-12-20 12:53:00.173 resumed by the owner
+2026-12-20 12:53:03.977 Accessibility permission: yes
+
+=== 10. «Вийти» in the middle of a dictation
+12:53:24.530 ### headphones OFF, presses 1, files ['headphones-off'], process 30290
+12:53:24.701 ### ended in 0.16 s: headphones on, presses 2, files [], process none
+12:53:26.221 ### launchd: state = not running, runs = 2, last exit code = 0
+--- the log
+2026-12-20 12:53:23.495 Claude started listening (event)
+2026-12-20 12:53:23.599 turn off: done, Discord switched in 35 ms
+2026-12-20 12:53:24.561 the owner quits Tysha from the menu
+2026-12-20 12:53:24.670 turn on: done, Discord switched in 37 ms
+2026-12-20 12:53:24.671 Tysha stopped
+
+=== 11. macOS asks it to quit, as at a logout
+12:53:27.885 ### headphones OFF, presses 3, files ['headphones-off'], process 30392
+sent: true policy: 1 (1 is accessory)
+12:53:28.307 ### ended in 0.11 s: headphones on, presses 4, files [], process none
+12:53:29.827 ### launchd: state = not running, runs = 3, last exit code = 0
+--- the log
+2026-12-20 12:53:26.853 Claude started listening (event)
+2026-12-20 12:53:26.964 turn off: done, Discord switched in 38 ms
+2026-12-20 12:53:28.281 turn on: done, Discord switched in 35 ms
+2026-12-20 12:53:28.282 Tysha stopped
+
+=== 12. SIGTERM
+12:53:38.510 ### headphones OFF, presses 5, files ['headphones-off'], process 30417
+12:53:38.670 ### ended in 0.13 s: headphones on, presses 6, files [], process none
+12:53:40.186 ### launchd: state = not running, runs = 4, last exit code = 0
+--- the log
+2026-12-20 12:53:37.477 Claude started listening (event)
+2026-12-20 12:53:37.583 turn off: done, Discord switched in 38 ms
+2026-12-20 12:53:38.636 turn on: done, Discord switched in 38 ms
+2026-12-20 12:53:38.636 Tysha stopped
+
+=== 12. SIGINT
+12:53:48.858 ### headphones OFF, presses 7, files ['headphones-off'], process 30492
+12:53:48.996 ### ended in 0.11 s: headphones on, presses 8, files [], process none
+12:53:50.513 ### launchd: state = not running, runs = 5, last exit code = 0
+--- the log
+2026-12-20 12:53:47.829 Claude started listening (event)
+2026-12-20 12:53:47.939 turn off: done, Discord switched in 39 ms
+2026-12-20 12:53:48.980 turn on: done, Discord switched in 32 ms
+2026-12-20 12:53:48.981 Tysha stopped
+
+=== 12. SIGHUP
+12:53:59.199 ### headphones OFF, presses 9, files ['headphones-off'], process 30511
+12:53:59.359 ### ended in 0.13 s: headphones on, presses 10, files [], process none
+12:54:00.876 ### launchd: state = not running, runs = 6, last exit code = 0
+--- the log
+2026-12-20 12:53:58.166 Claude started listening (event)
+2026-12-20 12:53:58.280 turn off: done, Discord switched in 39 ms
+2026-12-20 12:53:59.326 turn on: done, Discord switched in 38 ms
+2026-12-20 12:53:59.327 Tysha stopped
+
+=== 13. «Вийти» while Discord does not show its state
+12:54:09.604 ### headphones OFF, presses 11, files ['headphones-off'], process none
+12:54:19.777 ### headphones on, presses 12, files [], process 30546
+--- the log
+2026-12-20 12:54:08.525 Claude started listening (event)
+2026-12-20 12:54:08.631 turn off: done, Discord switched in 34 ms
+2026-12-20 12:54:09.554 the owner quits Tysha from the menu
+2026-12-20 12:54:09.555 turn on: nothing pressed, state unknown: Discord is not running
+2026-12-20 12:54:09.555 Tysha stopped
+2026-12-20 12:54:18.636 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 12:54:18.640 the last run turned the headphones off, seen so 10 s ago: will put them back
+2026-12-20 12:54:18.720 Accessibility permission: yes
+2026-12-20 12:54:18.868 turn on: done, Discord switched in 37 ms
+
+=== 14. a second copy by hand, and open while it is running
+2026-12-20 12:54:19.791 another Tysha is already running, this one stops exit 0
+12:54:20.898 ### the same process: True
+12:54:20.924 ### icon headphones, template true, visible false at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+
+=== 15. stops at any moment, 60 times, half of them from the menu, half by SIGTERM
+12:55:01.769 ### not put back: 0, exit codes {0}, the longest stop 0.24 s
+
+=== 16. a pause at any moment of a dictation, 100 times
+12:58:58.489 ### still off 0.45 s after the pause: 0, dictations with a press: 100
+12:58:58.525 ### headphones on, presses 332, files [], process 30875
+exit 0
+install exit 0
+
+=== 17. a dictation with the menu open
+13:00:42.986 ### menu open true, front app com.apple.Safari, icon headphones, template true, visible true at x 1002, tooltip Чекаю на диктовку, run loop NSEventTrackingRunLoopMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+13:00:43.618 ### headphones OFF, presses 1, files ['headphones-off'], process 31444
+13:00:43.641 ### menu open true, front app com.apple.Safari, icon headphones.slash, template true, visible true at x 1002, tooltip Вимкнула звук у Discord до кінця диктовки, run loop NSEventTrackingRunLoopMode, Tysha active false, dock false | (grey) Вимкнула звук у Discord до кінця диктовки | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+13:00:45.579 ### headphones on, presses 2, files [], process 31444
+13:00:45.605 ### menu open true, front app com.apple.Safari, icon headphones, template true, visible true at x 1002, tooltip Чекаю на диктовку, run loop NSEventTrackingRunLoopMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+13:00:45.936 ### menu open false, front app com.apple.Safari, icon headphones, template true, visible true at x 1002, tooltip Чекаю на диктовку, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Чекаю на диктовку | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+--- the log
+2026-12-20 13:00:42.987 Claude started listening (event)
+2026-12-20 13:00:43.099 turn off: done, Discord switched in 38 ms
+2026-12-20 13:00:43.642 Claude stopped listening (event)
+2026-12-20 13:00:45.311 turn on: done, Discord switched in 37 ms
+
+=== 18. «Пауза» chosen with the keyboard in the open menu, in the middle of a dictation
+13:00:47.665 ### menu open false, front app com.apple.Safari, icon pause.circle.fill, template true, visible true at x 1002, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+13:00:47.695 ### headphones on, presses 4, files ['paused'], process 31444
+--- the log
+2026-12-20 13:00:45.938 Claude started listening (event)
+2026-12-20 13:00:46.034 turn off: done, Discord switched in 37 ms
+2026-12-20 13:00:47.399 paused by the owner, will turn nothing off
+2026-12-20 13:00:47.510 turn on: done, Discord switched in 38 ms
+2026-12-20 13:00:47.696 Claude stopped listening (event)
+2026-12-20 13:00:49.519 resumed by the owner
+
+=== 19. SIGTERM with the menu open, in the middle of a dictation
+13:00:50.672 ### menu open true, front app com.apple.Safari
+13:00:50.835 ### ended in 0.15 s: headphones on, presses 6, files [], process none
+--- the log
+2026-12-20 13:00:49.704 Claude started listening (event)
+2026-12-20 13:00:49.813 turn off: done, Discord switched in 38 ms
+2026-12-20 13:00:50.809 turn on: done, Discord switched in 34 ms
+2026-12-20 13:00:50.810 Tysha stopped
+
+=== 20. macOS asks it to quit with the menu open
+13:01:34.961 ### menu open true, front app com.apple.Safari
+13:01:40.985 ### ended in 6.01 s: headphones OFF, presses 7, files ['headphones-off'], process 31679
+--- the log
+2026-12-20 13:01:02.856 Claude started listening (event)
+2026-12-20 13:01:02.967 turn off: done, Discord switched in 35 ms
+    (after the menu closed at 13:01:41: "turn on: done", "Tysha stopped", exit 0. macOS gives the request only when the menu is closed.)
+
+=== the other modes
+--version → Tysha 0.1.0, exit 0. --has-permission → yes, exit 0; without the permission → no, exit 77. nonsense → exit 64
+2026-12-20 13:01:47.954 state: headphones on, microphone on, in voice
+2026-12-20 13:01:48.115 off: done, Discord switched in 37 ms
+2026-12-20 13:01:48.188 state: headphones off, microphone off, in voice
+2026-12-20 13:01:48.363 on: done, Discord switched in 37 ms
+2026-12-20 13:01:48.443 state: headphones on, microphone on, in voice
+2026-12-20 13:01:48.518 watch: headphones on, microphone on, in voice
+2026-12-20 13:01:50.720 watch: headphones off, microphone off, in voice
+2026-12-20 13:01:51.852 watch: headphones on, microphone on, in voice
+
+=== 21. uninstall in the middle of a dictation, then traces
+0
+13:29:58.178 ### headphones OFF, presses 1, files ['headphones-off'], process 37759
+before: ['dev.tysha.test.plist', 'Library/Application Support/TyshaTest', 'Library/Logs/TyshaTest.log', 'Library/LaunchAgents/dev.tysha.test.plist', 'Applications/TyshaTest.app']
+removed ~/Library/LaunchAgents/dev.tysha.test.plist
+removed ~/Applications/TyshaTest.app
+removed ~/Library/Application Support/TyshaTest
+removed ~/Library/Logs/TyshaTest.log
+removed ~/Library/Preferences/dev.tysha.test.plist
+13:29:58.395 ### headphones on, presses 2, files None, process none
+12 s after: []
+launchd: no job
+=== 22. the new version over the old one (3bde533) in the middle of a dictation
+install of the old one 0
+0
+13:31:23.151 ### headphones OFF, presses 1, files ['headphones-off'], process 38088
+install of the new one 0
+13:31:26.430 ### headphones OFF, presses 3, files ['headphones-off'], process 38250
+13:31:26.491 ### menu open false, front app com.anthropic.claudefordesktop, icon headphones.slash, template true, visible true at x 926, tooltip Вимкнула звук у Discord до кінця диктовки, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Вимкнула звук у Discord до кінця диктовки | — | Пауза / Триватиме, доки не натиснути «Продовжити» | — | Вийти / Запуститься знову після входу в систему
+13:31:28.728 ### headphones on, presses 4, files [], process 38250
+--- the log
+2026-12-20 13:31:22.109 Claude started listening (event)
+2026-12-20 13:31:22.219 turn off: done, Discord switched in 36 ms
+2026-12-20 13:31:24.055 turn on: done, Discord switched in 33 ms
+2026-12-20 13:31:24.056 Tysha stopped
+2026-12-20 13:31:24.308 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:31:24.382 Claude started listening (launch)
+2026-12-20 13:31:24.400 Accessibility permission: yes
+2026-12-20 13:31:24.503 turn off: done, Discord switched in 45 ms
+2026-12-20 13:31:26.492 Claude stopped listening (event)
+2026-12-20 13:31:28.119 turn on: done, Discord switched in 37 ms
+=== 23. an install while it is paused
+13:31:32.031 ### menu open false, front app com.anthropic.claudefordesktop, icon pause.circle.fill, template true, visible true at x 926, tooltip Пауза: під час диктовки звук не вимикаю, run loop kCFRunLoopDefaultMode, Tysha active false, dock false | (grey) Пауза: під час диктовки звук не вимикаю | — | Продовжити | — | Вийти / Запуститься знову після входу в систему
+13:31:35.080 ### headphones on, presses 4, files ['paused'], process 38350
+--- the log
+2026-12-20 13:31:28.754 paused by the owner, will turn nothing off
+2026-12-20 13:31:29.689 Tysha stopped
+2026-12-20 13:31:29.879 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:31:29.881 still paused by the owner since an earlier run
+2026-12-20 13:31:29.977 Accessibility permission: yes
+2026-12-20 13:31:32.032 Claude started listening (event)
+2026-12-20 13:31:33.040 Claude stopped listening (event)
+uninstall 0 [] no job
+
+=== 24. the same request to quit WITHOUT QuitRequests: the headphones stay off
+13:22:02.998 ### headphones OFF, presses 1, files ['headphones-off'], process 35802
+13:22:04.930 ### headphones OFF, presses 1, files ['headphones-off'], process none
+13:22:04.936 ### launchd: state = not running, runs = 1, last exit code = 0
+Tysha turned your headphones in Discord off and could not put them back. Please turn them on yourself.
+
+########## PART 3. OLD (3bde533) AND NEW, THE SAME PRETEND PARTS ##########
+=== the delay, 50 dictations each, in turns
+seen from outside, microphone on → headphones off    old: n=50 min 86 median 94 max 98 ms
+seen from outside, microphone on → headphones off    new: n=50 min 91 median 96 max 112 ms
+by the log, started → turn off: done                 old: n=50 min 97 median 105 max 110 ms
+by the log, started → turn off: done                 new: n=50 min 102 median 108 max 123 ms
+
+=== idle for 6 minutes side by side: the real microphone listener and the real search for Discord, a pretend window
+old: 0.33 s of processor time in 360 s = 0.092% of one core, memory 10.2 MB, dictations meanwhile 0
+new: 0.36 s of processor time in 360 s = 0.100% of one core, memory 26.8 MB, dictations meanwhile 0
+The first run gave the new one 0.583%: that was the hook of the check, which reads a file 50 times a second. Here it is switched off.
+
+=== 10 minutes of nothing, then 4 dictations: does macOS slow it down (App Nap), with and without beginActivity
+2026-12-20 13:34:38.441 with the activity  dictation 1: off after 92 ms, back after 1.61 s
+2026-12-20 13:34:40.694 without it         dictation 1: off after 98 ms, back after 1.65 s
+2026-12-20 13:35:42.952 with the activity  dictation 2: off after 101 ms, back after 1.65 s
+2026-12-20 13:35:45.204 without it         dictation 2: off after 93 ms, back after 1.65 s
+2026-12-20 13:36:47.439 with the activity  dictation 3: off after 103 ms, back after 1.62 s
+2026-12-20 13:36:49.697 without it         dictation 3: off after 98 ms, back after 1.65 s
+2026-12-20 13:37:51.945 with the activity  dictation 4: off after 99 ms, back after 1.64 s
+2026-12-20 13:37:54.199 without it         dictation 4: off after 97 ms, back after 1.66 s
+assertions that keep the Mac awake: none
+
+########## PART 4. TESTS ##########
+A clean copy with an empty environment: swift build, swift build -c release, swift test.
+Build complete! (28.53s)
+Build complete! (27.88s)
+✔ Test run with 119 tests passed after 0.358 seconds.
+
+The pause broken on purpose. CAUGHT: swift test failed. Then the number of failed tests and some of their names.
+CAUGHT  a pause does not put them back | 5 aPauseAtAnyMomentPutsThemBackAtOnce, aPauseNeverGivesUpPuttingThemBack, choosingTheSameTwiceChangesNothing, headphonesThatAreStillOffComeBeforeEverythingElse, whateverHap
+CAUGHT  a pause while the button is being pressed is forgotten | 3 aPauseAtAnyMomentPutsThemBackAtOnce, aPressThatWorksLateIsStillUndoneInAPause, whateverHappensWithPausesTheOwnerGetsWhatTheyLeft
+CAUGHT  a paused Tysha still turns them off | 4 aPausedTyshaTurnsNothingOff, aRestartDoesNotEndThePause, afterThePauseTheNextDictationTurnsThemOff, resumingInTheSilenceAfterADictationWaitsForTheNextOne
+CAUGHT  resuming waits for the next dictation | 3 aDictationThatHasBegunInAPauseIsTurnedOffWhenResumed, aPauseIsSeenAllTheTime, resumingInTheMiddleOfADictationTurnsThemOff
+CAUGHT  resuming turns them off without a dictation | 1 whateverHappensWithPausesTheOwnerGetsWhatTheyLeft
+CAUGHT  the next run forgets the pause | 3 aRestartDoesNotEndThePause, afterACrashAPausedRunStillPutsThemBack, whateverHappensWithPausesTheOwnerGetsWhatTheyLeft
+CAUGHT  resume does nothing | 4 aPauseIsSeenAllTheTime, afterThePauseTheNextDictationTurnsThemOff, resumingInTheMiddleOfADictationTurnsThemOff, resumingInTheSilenceAfterADictationWaitsForTheNextOne
+CAUGHT  the end of a dictation is not noticed for resume | 1 whateverHappensWithPausesTheOwnerGetsWhatTheyLeft
+CAUGHT  putting back waits a second after a pause | 2 aDictationTurnsTheHeadphonesOffAndPutsThemBack, aPauseAtAnyMomentPutsThemBackAtOnce
+CAUGHT  a pause gives up what is off | 7 aPauseAtAnyMomentPutsThemBackAtOnce, aPauseNeverGivesUpPuttingThemBack, choosingTheSameTwiceChangesNothing, headphonesThatAreStillOffComeBeforeEverythingElse, quittingRig
+CAUGHT  pausing hides that they are still off | 2 aPauseIsSeenAllTheTime, headphonesThatAreStillOffComeBeforeEverythingElse
+CAUGHT  no permission hides the pause | 1 withoutThePermissionItSaysSo
+CAUGHT  the pause and the headphones share a file | 1 isThereOnlyBetweenSavingAndRemoving
+
+########## PART 5. LIVE, WITH THE OWNER: THE INSTALLED TYSHA, THE REAL CLAUDE, DISCORD AND PERMISSION ##########
+scripts/tysha.sh install over 3bde533 at 13:40:06, built as 8d888ca-dirty: this is the code of the commit of DM-APP-003.
+The owner: an ordinary dictation; a pause and a dictation; a pause in the middle; a quit in the middle. All clicks are the owner's.
+tysha: the installed Tysha. watch: Tysha discord watch, a separate process that only reads, once a second.
+observer: every 30 ms, the icon, its menu, is Discord or Tysha the front app. Other apps are not named.
+
+tysha    2026-12-20 13:40:06.076 Tysha stopped
+tysha    2026-12-20 13:40:06.445 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+tysha    2026-12-20 13:40:06.597 Accessibility permission: yes
+tysha    2026-12-20 13:41:50.853 Claude started listening (event)
+tysha    2026-12-20 13:41:51.009 turn off: done, Discord switched in 23 ms
+tysha    2026-12-20 13:41:58.295 Claude stopped listening (event)
+tysha    2026-12-20 13:41:59.988 turn on: done, Discord switched in 24 ms
+tysha    2026-12-20 13:42:07.481 paused by the owner, will turn nothing off
+tysha    2026-12-20 13:42:09.222 Claude started listening (event)
+tysha    2026-12-20 13:42:23.925 Claude stopped listening (event)
+tysha    2026-12-20 13:42:27.523 resumed by the owner
+tysha    2026-12-20 13:42:32.909 Claude started listening (event)
+tysha    2026-12-20 13:42:33.078 turn off: done, Discord switched in 35 ms
+tysha    2026-12-20 13:42:40.878 paused by the owner, will turn nothing off
+tysha    2026-12-20 13:42:41.037 turn on: done, Discord switched in 25 ms
+tysha    2026-12-20 13:42:48.654 Claude stopped listening (event)
+tysha    2026-12-20 13:42:51.808 resumed by the owner
+tysha    2026-12-20 13:42:55.468 Claude started listening (event)
+tysha    2026-12-20 13:42:55.626 turn off: done, Discord switched in 24 ms
+tysha    2026-12-20 13:43:02.845 the owner quits Tysha from the menu
+tysha    2026-12-20 13:43:02.996 turn on: done, Discord switched in 23 ms
+tysha    2026-12-20 13:43:02.996 Tysha stopped
+tysha    2026-12-20 13:43:25.919 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+tysha    2026-12-20 13:43:26.048 Accessibility permission: yes
+
+watch    2026-12-20 13:40:44.724 headphones on, microphone on, in voice
+watch    2026-12-20 13:41:48.434 headphones unknown: the buttons are not visible
+watch    2026-12-20 13:41:49.598 headphones on, microphone on, in voice
+watch    2026-12-20 13:41:51.923 headphones off, microphone off, in voice
+watch    2026-12-20 13:42:00.215 headphones on, microphone on, in voice
+watch    2026-12-20 13:42:33.257 headphones off, microphone off, in voice
+watch    2026-12-20 13:42:41.419 headphones on, microphone on, in voice
+watch    2026-12-20 13:42:55.607 headphones unknown: the signs of the button disagree, microphone on, in voice
+watch    2026-12-20 13:42:56.812 headphones off, microphone off, in voice
+watch    2026-12-20 13:43:03.983 headphones on, microphone on, in voice
+
+observer 2026-12-20 13:40:44.523 icon at x 1002, visible, menu closed, another app in front; last click 61.68 s ago
+observer 2026-12-20 13:41:46.286 icon at x 1002, visible, menu closed, Discord IN FRONT; last click 0.09 s ago
+observer 2026-12-20 13:41:49.284 icon at x 1002, visible, menu closed, another app in front; last click 0.04 s ago
+observer 2026-12-20 13:42:06.298 icon at x 1002, visible, menu OPEN, another app in front; last click 0.09 s ago
+observer 2026-12-20 13:42:07.543 icon at x 1002, visible, menu closed, another app in front; last click 0.53 s ago
+observer 2026-12-20 13:42:18.301 icon at x 1002, visible, menu closed, Discord IN FRONT; last click 0.11 s ago
+observer 2026-12-20 13:42:19.591 icon at x 1002, visible, menu closed, another app in front; last click 0.01 s ago
+observer 2026-12-20 13:42:26.354 icon at x 1002, visible, menu OPEN, another app in front; last click 0.06 s ago
+observer 2026-12-20 13:42:27.554 icon at x 1002, visible, menu closed, another app in front; last click 0.48 s ago
+observer 2026-12-20 13:42:39.512 icon at x 1002, visible, menu OPEN, another app in front; last click 0.07 s ago
+observer 2026-12-20 13:42:40.936 icon at x 1002, visible, menu closed, another app in front; last click 0.54 s ago
+observer 2026-12-20 13:42:50.581 icon at x 1002, visible, menu OPEN, another app in front; last click 0.07 s ago
+observer 2026-12-20 13:42:51.861 icon at x 1002, visible, menu closed, another app in front; last click 0.52 s ago
+observer 2026-12-20 13:43:00.584 icon at x 1002, visible, menu OPEN, another app in front; last click 0.06 s ago
+observer 2026-12-20 13:43:02.874 icon at x 1002, visible, menu closed, another app in front; last click 0.46 s ago
+observer 2026-12-20 13:43:03.021 no icon, menu closed, another app in front; last click 0.61 s ago
+observer 2026-12-20 13:43:26.053 icon at x 1002, NOT visible, menu closed, another app in front; last click 3.26 s ago
+
+13:43:18, before it was started again: state = not running, runs = 1, last exit code = 0, no file headphones-off
+13:43:25 launchctl kickstart: running, permission yes
+13:43:42 NOT visible: every window of the menu bar is off the screen, the clock too, so the bar itself is hidden.

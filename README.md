@@ -24,7 +24,7 @@ scripts/tysha.sh install
 
 The first time macOS asks for the Accessibility permission. It may also say that Tysha can run in the background: that is the start at login.
 
-From then on Tysha runs all the time and turns off your headphones in Discord **at every dictation to Claude**. It starts when you log in, and if it crashes, macOS starts it again in seconds.
+From then on Tysha runs all the time and turns off your headphones in Discord **at every dictation to Claude**. It starts when you log in, and if it crashes, macOS starts it again in seconds. [Its icon](#the-icon-in-the-menu-bar) is in the menu bar.
 
 To install a new version, run the same command again. It puts the new version in place of the old one and starts it. If that happens in the middle of a dictation, the headphones are on for a moment and then off again until you finish.
 
@@ -47,7 +47,8 @@ It stops Tysha, which puts the headphones back first, and removes everything tha
 | `~/Applications/Tysha.app` | the program |
 | `~/Library/LaunchAgents/dev.tysha.app.plist` | tells macOS to start it at login and after a crash |
 | `~/Library/Logs/Tysha.log`, `Tysha.old.log` | its log |
-| `~/Library/Application Support/Tysha` | where it remembers that it has turned the headphones off |
+| `~/Library/Application Support/Tysha` | where it remembers that it has turned the headphones off and that you have paused it |
+| `~/Library/Preferences/dev.tysha.app.plist` | the place of its icon in the menu bar, saved by macOS |
 
 The permission and the certificate stay, because only you can give them again. To remove them too:
 
@@ -59,7 +60,7 @@ tccutil reset Accessibility dev.tysha.app
 security delete-identity -c "Tysha Local Signing"
 ```
 
-To stop Tysha only until the next login:
+To stop Tysha only until the next login, choose «Вийти» in its menu, or:
 
 ```bash
 pkill -x Tysha
@@ -70,6 +71,24 @@ To start it again:
 ```bash
 launchctl kickstart gui/$(id -u)/dev.tysha.app
 ```
+
+## The icon in the menu bar
+
+The menu is in Ukrainian.
+
+| Icon | What it means |
+|---|---|
+| headphones | waits for a dictation |
+| crossed out headphones | the headphones in Discord are off because of Tysha |
+| a filled circle with a pause sign | you have paused it |
+| a filled triangle with an exclamation mark | no Accessibility permission, so it can press nothing |
+
+With the two filled ones your friends will hear a dictation. The first line of the menu says the same in words. Without the permission there is also «Дати дозвіл…», which opens the right place in System Settings.
+
+- **«Пауза»**: Tysha turns nothing off until you choose «Продовжити», even after a restart of Tysha or of the Mac. If it has turned the headphones off just now, it puts them back at once. «Продовжити» in the middle of a dictation turns them off.
+- **«Вийти»**: puts the headphones back and stops Tysha until you log in again.
+
+If there is no room in the menu bar, macOS hides icons from the left, on a MacBook behind the notch. So Tysha asks for a place nearer to the clock. To move its icon, hold ⌘ and drag it.
 
 ## What it does
 
@@ -82,7 +101,7 @@ launchctl kickstart gui/$(id -u)/dev.tysha.app
 | You enter a channel in the middle of a dictation | turns them off then |
 | It cannot tell the state of Discord, for example the screen is locked | presses nothing and tries again every second |
 | Tysha crashes or is killed | macOS starts it again, and it puts them back |
-| You stop Tysha | puts them back first |
+| You stop Tysha, log out or pause it | puts them back first |
 
 While the headphones are off because of Tysha, there is a file that says so: `~/Library/Application Support/Tysha/headphones-off`. That is how the next run knows. If Tysha was not running for more than ten minutes, it does not trust the file: you may have turned the headphones off yourself since then.
 
@@ -148,7 +167,7 @@ It sends nothing to the internet and does not read Discord messages.
 
 | | |
 |---|---|
-| `Sources/Tysha/` | the program: startup, Core Audio, Discord |
+| `Sources/Tysha/` | the program: startup, Core Audio, Discord, the icon |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
 | `scripts/` | install and uninstall, the certificate, packing the program into an app |
