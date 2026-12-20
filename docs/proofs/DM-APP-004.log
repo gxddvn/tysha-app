@@ -171,3 +171,50 @@ DM-APP-004-icons.png: the icon in the menu bar, as macOS shows it. The bar was d
 The first try asked the button for a tint, and macOS drew the triangle and the octagon black. Now the colour is in the picture itself.
 The icon: NSWorkspace.icon(forFile:), which Finder uses too, gives the cat for TyshaTest.app and build/Tysha.app at 16, 32, 64, 128 and 256.
 Spotlight: mdfind finds ~/Applications/TyshaTest.app as an app. Launchpad: its database has TyshaTest|dev.tysha.test.
+
+########## PART 5. LIVE, WITH THE OWNER: 5ed59f5 INSTALLED, THE REAL CLAUDE, DISCORD AND PERMISSION ##########
+The log of the installed Tysha. The owner opened the menu with the mouse in the middle of this dictation, changed the language twice, paused and resumed twice.
+15:32:28.861 Tysha stopped
+15:32:29.181 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:32:29.341 Accessibility permission: yes
+15:34:04.569 Claude started listening (event)
+15:34:04.738 turn off: done, Discord switched in 37 ms
+15:35:00.423 paused by the owner, will turn nothing off
+15:35:00.597 turn on: done, Discord switched in 38 ms
+15:35:06.357 resumed by the owner
+15:35:06.523 turn off: done, Discord switched in 36 ms
+15:35:11.290 paused by the owner, will turn nothing off
+15:35:11.439 turn on: done, Discord switched in 25 ms
+15:35:15.423 resumed by the owner
+15:35:15.598 turn off: done, Discord switched in 37 ms
+15:35:56.594 Claude stopped listening (event)
+15:35:58.281 turn on: done, Discord switched in 32 ms
+
+########## PART 6. THE GREEN FLASH THAT THE OWNER HAS SEEN AFTER RESUME ##########
+A test copy as in part 2. "### shows": what the menu is told to show, each time it changes.
+=== before, 5ed59f5: "active" between "resumed" and "turn off: done"
+15:37:58.868 ### mic on
+15:37:58.870 ### shows active: Диктуєш, а звук у Discord не чіпаю
+15:37:59.013 turn off: done, Discord switched in 30 ms
+15:37:59.015 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
+15:37:59.991 paused by the owner, will turn nothing off
+15:37:59.993 ### shows soundOff: Повертаю звук у Discord
+15:38:00.098 turn on: done, Discord switched in 30 ms
+15:38:00.100 ### shows paused: Сплю і звук не чіпаю, доки не розбудиш
+15:38:01.064 resumed by the owner
+15:38:01.065 ### shows active: Диктуєш, а звук у Discord не чіпаю
+15:38:01.176 turn off: done, Discord switched in 30 ms
+15:38:01.177 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
+=== after: the cat sleeps until the sound is off. The line right after "resumed" changes only the button
+15:38:51.415 ### mic on
+15:38:51.508 turn off: done, Discord switched in 30 ms
+15:38:51.512 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
+15:38:52.490 paused by the owner, will turn nothing off
+15:38:52.491 ### shows soundOff: Повертаю звук у Discord
+15:38:52.592 turn on: done, Discord switched in 30 ms
+15:38:52.595 ### shows paused: Сплю і звук не чіпаю, доки не розбудиш
+15:38:53.559 resumed by the owner
+15:38:53.560 ### shows paused: Сплю і звук не чіпаю, доки не розбудиш
+15:38:53.654 turn off: done, Discord switched in 30 ms
+15:38:53.655 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
+15:38:54.629 ### mic off

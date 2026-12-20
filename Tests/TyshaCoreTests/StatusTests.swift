@@ -27,6 +27,54 @@ struct StatusTests {
         #expect(status().message == .waiting)
     }
 
+    /// Between the choice of the owner and the answer of Discord goes a moment. Nothing may flash in the menu then.
+    @Test mutating func nothingFlashesWhileDiscordIsBeingAsked() {
+        mac.claudeStarts()
+        mac.wait(5)
+        mac.pauseTysha()
+        mac.wait(5)
+        mac.resumeTysha()
+        mac.wait(5)
+        mac.claudeStops()
+        mac.wait(5)
+        #expect(mac.shown == [
+            .waiting, .keepsSoundOff, .bringsSoundBack, .sleeps, .keepsSoundOff, .bringsSoundBack, .waiting,
+        ])
+    }
+
+    @Test mutating func aDictationToLeaveAloneIsNamedOnceThatIsKnown() {
+        mac.discord.isInVoice = false
+        mac.claudeStarts()
+        mac.wait(0.05)
+        #expect(mac.shown == [.waiting])
+        mac.wait(60)
+        #expect(mac.shown == [.waiting, .leavesDictationAlone])
+        mac.pauseTysha()
+        mac.resumeTysha()
+        mac.wait(60)
+        #expect(mac.shown == [.waiting, .leavesDictationAlone, .sleeps, .leavesDictationAlone])
+    }
+
+    /// The button changes at once, only the cat wakes up a moment later.
+    @Test mutating func resumeIsSeenAtOnceOnTheButton() {
+        mac.pauseTysha()
+        mac.claudeStarts()
+        mac.resumeTysha()
+        #expect(!mac.logic!.status(isAllowed: true, before: .sleeps).isPaused)
+        #expect(mac.logic!.status(isAllowed: false, before: .sleeps).message == .needsPermission)
+    }
+
+    /// The next dictation starts right when the sound comes back: it goes off again, and green is never seen.
+    @Test mutating func aDictationThatStartsAtTheEndOfAnotherDoesNotFlash() {
+        mac.claudeStarts()
+        mac.wait(5)
+        mac.claudeStops()
+        mac.wait(1.55)
+        mac.claudeStarts()
+        mac.wait(5)
+        #expect(mac.shown == [.waiting, .keepsSoundOff, .bringsSoundBack, .keepsSoundOff])
+    }
+
     @Test mutating func saysThatItLeavesADictationAlone() {
         mac.discord.ownerPressesHeadphones()
         mac.claudeStarts()

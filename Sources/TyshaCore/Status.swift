@@ -45,7 +45,9 @@ extension DictationLogic {
     /// Then the pause, because while it lasts nothing else is needed.
     /// - Parameter isAllowed: whether Tysha has the Accessibility permission.
     /// - Parameter isMicrophoneVisible: whether macOS tells who is using the microphone.
-    public func status(isAllowed: Bool, isMicrophoneVisible: Bool = true) -> Status {
+    /// - Parameter before: what the cat says now. It stays while Discord is being asked for the first time in a
+    ///   dictation: that takes a moment, and any other answer would only flash.
+    public func status(isAllowed: Bool, isMicrophoneVisible: Bool = true, before: Status.Message? = nil) -> Status {
         let message: Status.Message =
             if isTurnedOffByTysha {
                 if !isAllowed {
@@ -64,7 +66,11 @@ extension DictationLogic {
             } else if let trouble {
                 .failed(trouble)
             } else {
-                phase == .idle ? .waiting : .leavesDictationAlone
+                switch phase {
+                case .idle: .waiting
+                case .turningOff where isFirstTry: before ?? .waiting
+                default: .leavesDictationAlone
+                }
             }
         return Status(message: message, isPaused: isPaused, isAllowed: isAllowed)
     }

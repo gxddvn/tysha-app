@@ -52,6 +52,8 @@ struct Simulation {
     var diskIsFull = false
     /// How often Tysha has looked whether its trouble is over.
     private(set) var checks = 0
+    /// Every message the owner has seen, one after another, as `DictationDriver` shows them.
+    private(set) var shown: [Status.Message] = []
     /// Where Tysha crashes the next time it is about to press.
     var crashPoint: CrashPoint?
     private(set) var logic: DictationLogic?
@@ -137,6 +139,7 @@ struct Simulation {
                 continue
             }
             let step = logic!.nextStep(at: now)
+            show()
             if case .wait(let time) = step {
                 guard time <= end else { break }
                 #expect(time > now, "Tysha would never wake up")
@@ -150,6 +153,11 @@ struct Simulation {
             }
         }
         now = max(now, end)
+    }
+
+    private mutating func show() {
+        guard let message = logic?.status(isAllowed: true, before: shown.last).message else { return }
+        if message != shown.last { shown.append(message) }
     }
 
     // MARK: - What Tysha does

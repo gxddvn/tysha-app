@@ -19,7 +19,9 @@ final class DictationDriver {
     private var lastStatus: Status?
     /// Gets the status whenever it changes.
     var onStatus: (Status) -> Void = { _ in }
-    var status: Status { logic.status(isAllowed: isAllowed, isMicrophoneVisible: isMicrophoneVisible) }
+    var status: Status {
+        logic.status(isAllowed: isAllowed, isMicrophoneVisible: isMicrophoneVisible, before: lastStatus?.message)
+    }
 
     /// Throws when the mark of the last run is there but cannot be read: then it must stay.
     /// - Parameter folder: where the marks are.

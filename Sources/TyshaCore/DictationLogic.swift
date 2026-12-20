@@ -36,6 +36,8 @@ public struct DictationLogic: Sendable {
     public private(set) var isPaused: Bool
     /// Why the last try has failed, `nil` when it went well or nothing was wrong.
     public private(set) var trouble: Trouble?
+    /// In `turningOff`: the first try has no answer yet, so nobody knows whether the headphones will go off.
+    public private(set) var isFirstTry = false
 
     private enum Quitting {
         case no, afterOneTry, now
@@ -94,8 +96,7 @@ public struct DictationLogic: Sendable {
             isListening = true
             silentSince = nil
             if !isPaused, phase == .idle || phase == .turningOn {
-                phase = .turningOff
-                nextTry = now
+                startTurningOff(at: now)
             }
         case .stopped:
             isListening = false
@@ -115,8 +116,7 @@ public struct DictationLogic: Sendable {
         guard isPaused else { return }
         isPaused = false
         guard isListening else { return }
-        phase = .turningOff
-        nextTry = now
+        startTurningOff(at: now)
     }
 
     /// Tysha is being stopped. It puts the headphones back even in the middle of a dictation, because there will be
@@ -127,6 +127,7 @@ public struct DictationLogic: Sendable {
 
     public mutating func turnedOff(_ result: HeadphonesResult, at now: Double) {
         nextTry = now + settings.lookIntervalSeconds
+        isFirstTry = false
         learn(from: result)
         switch result {
         case .switched:
@@ -191,6 +192,12 @@ public struct DictationLogic: Sendable {
     private mutating func learn(from reason: UnknownReason) {
         // Behind a locked screen nothing can be seen, so what was known before still counts.
         if reason != .screenLocked { trouble = Trouble(reason) }
+    }
+
+    private mutating func startTurningOff(at now: Double) {
+        phase = .turningOff
+        nextTry = now
+        isFirstTry = true
     }
 
     private mutating func endDictationIfSilent(at now: Double) {
