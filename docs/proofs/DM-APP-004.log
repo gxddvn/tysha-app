@@ -218,3 +218,12 @@ A test copy as in part 2. "### shows": what the menu is told to show, each time 
 15:38:53.654 turn off: done, Discord switched in 30 ms
 15:38:53.655 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
 15:38:54.629 ### mic off
+=== live, 6787d6c installed: the owner paused and resumed in this dictation and saw no flash
+15:45:18.438 Claude started listening (event)
+15:45:18.582 turn off: done, Discord switched in 23 ms
+15:45:21.156 paused by the owner, will turn nothing off
+15:45:21.332 turn on: done, Discord switched in 36 ms
+15:45:22.123 resumed by the owner
+15:45:22.280 turn off: done, Discord switched in 24 ms
+15:45:27.134 Claude stopped listening (event)
+15:45:28.841 turn on: done, Discord switched in 37 ms
