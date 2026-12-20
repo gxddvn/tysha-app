@@ -18,7 +18,7 @@ Two rules decide every argument about behaviour:
 
 The source of truth is the owner's Obsidian vault, project codename `dictation-mute`: `/Users/gxddvn/GithubPersonal/obsidian-vault/20-projects/personal/dictation-mute/`.
 
-- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind `dev`: check `git log dev` and `docs/specs/`.
+- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind the work: check `git log dev`, `git log dev-windows` and `docs/specs/`.
 - `design.md` — behaviour table and architecture.
 - `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005.
 
@@ -80,11 +80,14 @@ No third-party dependencies (ADR-003).
 2. Write the spec `docs/specs/<task ID>.md`: goal, approach, out of scope, done when.
 3. Implement. New logic comes with tests.
 4. Prove it: fill in the spec's Result section with real output and an honest list of what was not tested. Raw data goes to `docs/proofs/<task ID>.*`.
-5. Make one commit in `dev`. The owner starts the next task in a new session.
+5. Make one commit in the branch of the task, see Git. The owner starts the next task in a new session.
 
 Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel. The normal run presses at every dictation, also at one that is not meant for the check.
 
 ## Git
 
-- `main` is the main branch, all work goes to `dev`. Never push unless the owner asks.
+- `main` is the main branch: what is released. It changes only through a pull request that the owner merges.
+- `dev` is for the Mac, `dev-windows` for Windows, phase F3 of the plan. Both start from `main`. Check which one is checked out before you change anything: there is one working folder for both.
+- A fix of the Mac version goes to `dev` even if you find it while working on Windows. `dev-windows` gets it through `main`.
+- Never push unless the owner asks.
 - Commit message: `<type>(<task ID>): <past-tense description>`, one line in English, no body, **no `Co-Authored-By`** and no Claude signature. Types: `fix`, `feat`, `ref`, `chore`, `docs`, `test`. Example: `chore(DM-TECH-001): added the Swift package, tests and CLAUDE.md`.
