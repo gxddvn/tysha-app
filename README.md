@@ -4,7 +4,7 @@ A small background program for macOS. When you start dictating to Claude, Tysha 
 
 It restores only what it turned off itself: if you were already deafened, it touches nothing. The Discord window stays where it was.
 
-**Status:** works. A week of everyday use is next. The start after a real restart of the Mac has not been checked yet.
+**Status:** works. A week of everyday use is under way until 2026-12-27. The start after a real restart of the Mac has not been checked yet.
 
 ## Install
 

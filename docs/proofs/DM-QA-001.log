@@ -1,0 +1,223 @@
+DM-QA-001. Raw data of the checks. No text of any dictation, no names of people or channels.
+
+########## PART 1. THE SUMMARY OF THE LOG, CHECKED ON LOGS WITH KNOWN ANSWERS, 2026-12-20 ##########
+scripts/log-summary.py on the log of the owner's live run from DM-CORE-003.log, part 1 ("run" and "run 2").
+DM-CORE-003.md counted by hand: 13 dictations, two of them 0.75 s apart, 9 delays of 138-153 ms, back after 1.64-1.69 s.
+
+from 2026-12-19 20:40:32 to 2026-12-20 11:10:48, 54 lines
+
+dictations: 12
+     9  off and back
+     2  already off, left alone
+     1  the owner turned them on
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-20  12
+
+delays, s:                        min  median     max
+  from the start to off        0.138   0.143   0.153   (9 measured)
+  from the end to back on      1.644   1.669   1.687   (8 measured)
+
+problems: 1
+  2026-12-20 11:09:48  started again without a stop
+
+switched by hand, ask the owner why: 1
+  2026-12-20 11:09:14  the owner turned them on while Tysha kept them off
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 2
+  2026-12-19 20:40:32  nothing before it in the log
+  2026-12-20 11:09:48  NO stop before it: a crash, kill or power off
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-20 11:05:26   12.09 s  0.14 s  1.67 s  off and back
+  2026-12-20 11:05:45   14.36 s  0.14 s  1.69 s  off and back
+  2026-12-20 11:06:06   36.93 s  0.15 s  1.64 s  off and back
+  2026-12-20 11:06:52   13.11 s  0.14 s  1.65 s  off and back
+  2026-12-20 11:07:21    9.39 s       -       -  already off, left alone
+  2026-12-20 11:07:37    4.98 s       -       -  already off, left alone
+  2026-12-20 11:07:49   11.95 s  0.14 s  1.67 s  off and back
+  2026-12-20 11:08:05    7.54 s  0.15 s  1.65 s  off and back
+  2026-12-20 11:08:29   22.98 s       -  1.67 s  off and back
+  2026-12-20 11:09:02   20.92 s  0.14 s       -  the owner turned them on
+  2026-12-20 11:09:27         -  0.14 s       -  off and back
+  2026-12-20 11:09:51    8.54 s  0.14 s  1.68 s  off and back
+
+The same on the live log from DM-APP-002.log, part 2: an ordinary dictation, one with kill -9, one with an install in the middle.
+
+from 2026-12-20 11:30:47 to 2026-12-20 11:33:36, 25 lines
+
+dictations: 3
+     3  off and back
+pauses shorter than 1.50 s, which do not end a dictation: 0
+
+by day:
+  2026-12-20  3
+
+delays, s:                        min  median     max
+  from the start to off        0.151   0.151   0.151   (1 measured)
+  from the end to back on      1.685   1.685   1.685   (1 measured)
+
+problems: 1
+  2026-12-20 11:32:45  started again without a stop
+
+switched by hand, ask the owner why: 0
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 3
+  2026-12-20 11:30:47  nothing before it in the log
+  2026-12-20 11:32:45  NO stop before it: a crash, kill or power off
+  2026-12-20 11:33:13  stopped 0.29 s earlier
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-20 11:32:25   13.76 s  0.15 s  1.69 s  off and back
+  2026-12-20 11:32:42   17.49 s       -       -  off and back
+  2026-12-20 11:33:09   24.59 s       -       -  off and back
+
+The 13 cases of DM-CORE-003.log, part 2, each as a log of its own: only the number of dictations, problems and switches by hand.
+
+Discord quits first then SIGTERM              1 (off and back), problems 2, by hand 0
+a second copy                                 1 (off and back), problems 0, by hand 0
+an old mark                                   1 (off, NOT back), problems 3, by hand 0
+kill 9 the dictation goes on                  1 (off and back), problems 1, by hand 0
+kill 9 then the next run                      1 (off and back), problems 1, by hand 0
+no permission for a while                     1 (off and back), problems 3, by hand 0
+ordinary                                      1 (off and back), problems 0, by hand 0
+stopped by SIGHUP                             1 (off and back), problems 0, by hand 0
+stopped by SIGINT                             1 (off and back), problems 0, by hand 0
+stopped by SIGTERM                            1 (off and back), problems 0, by hand 0
+the mark cannot be saved                      1 (off and back), problems 1, by hand 0
+the owner turns them on then off              1 (the owner turned them on), problems 0, by hand 1
+two 0 68 s apart                              1 (off and back), problems 0, by hand 0
+
+Made up: the headphones come on after a dictation with the owner's own mute
+problems: 1
+  2026-12-21 10:01:11  TURNED ON WHAT TYSHA HAD NOT TURNED OFF
+Made up: Discord is not running for a second
+problems: 1
+  2026-12-21 10:01:01  "Discord is not running", and 1.20 s after the start: done, Discord switched in 25 ms
+
+########## PART 2. BEFORE THE WEEK, 2026-12-20 12:13 ##########
+macOS 15.5. Tysha 0.1.0 (3bde533), process 21061 since 20 Dec 2026 12:09:17, permission: yes
+Discord 0.0.429, process 45404 since Sat Dec 19 18:11:07 2026
+Claude, process 10068 since Sat Dec 19 14:28:26 2026
+last reboot: Mon Oct 26 06:13
+
+########## PART 3. TEN DICTATIONS IN A ROW, THE OWNER IN A VOICE CHANNEL, 2026-12-20 ##########
+tysha: the installed Tysha. watch: Tysha discord watch, a separate process that only reads, once a second.
+observer: every 30 ms, is Discord the front app, where is its window, how long ago were the last click and key. Other apps are not named.
+
+from 2026-12-20 12:34:58 to 2026-12-20 12:37:17, 38 lines
+
+dictations: 9
+     9  off and back
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-20  9
+
+delays, s:                        min  median     max
+  from the start to off        0.153   0.160   0.301   (9 measured)
+  from the end to back on      1.663   1.685   1.719   (9 measured)
+
+problems: 0
+
+switched by hand, ask the owner why: 0
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 0
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-20 12:34:58    6.26 s  0.16 s  1.69 s  off and back
+  2026-12-20 12:35:12    7.71 s  0.17 s  1.72 s  off and back
+  2026-12-20 12:35:26    9.84 s  0.16 s  1.68 s  off and back
+  2026-12-20 12:35:39   11.71 s  0.17 s  1.68 s  off and back
+  2026-12-20 12:35:54    9.34 s  0.16 s  1.72 s  off and back
+  2026-12-20 12:36:07    9.77 s  0.15 s  1.67 s  off and back
+  2026-12-20 12:36:18   15.53 s  0.30 s  1.66 s  off and back
+  2026-12-20 12:36:37    8.81 s  0.17 s  1.69 s  off and back
+  2026-12-20 12:36:49   26.54 s  0.15 s  1.69 s  off and back
+
+tysha    2026-12-20 12:34:58.237 Claude started listening (event)
+tysha    2026-12-20 12:34:58.394 turn off: done, Discord switched in 23 ms
+tysha    2026-12-20 12:35:04.502 Claude stopped listening (event)
+tysha    2026-12-20 12:35:06.195 turn on: done, Discord switched in 25 ms
+tysha    2026-12-20 12:35:12.310 Claude started listening (event)
+tysha    2026-12-20 12:35:12.478 turn off: done, Discord switched in 37 ms
+tysha    2026-12-20 12:35:20.023 Claude stopped listening (event)
+tysha    2026-12-20 12:35:21.738 turn on: done, Discord switched in 22 ms
+tysha    2026-12-20 12:35:26.154 Claude started listening (event)
+tysha    2026-12-20 12:35:26.311 turn off: done, Discord switched in 25 ms
+tysha    2026-12-20 12:35:35.992 Claude stopped listening (event)
+tysha    2026-12-20 12:35:37.676 turn on: done, Discord switched in 35 ms
+tysha    2026-12-20 12:35:39.384 Claude started listening (event)
+tysha    2026-12-20 12:35:39.555 turn off: done, Discord switched in 35 ms
+tysha    2026-12-20 12:35:51.090 Claude stopped listening (event)
+tysha    2026-12-20 12:35:52.774 turn on: done, Discord switched in 25 ms
+tysha    2026-12-20 12:35:54.507 Claude started listening (event)
+tysha    2026-12-20 12:35:54.667 turn off: done, Discord switched in 28 ms
+tysha    2026-12-20 12:36:03.851 Claude stopped listening (event)
+tysha    2026-12-20 12:36:05.570 turn on: done, Discord switched in 26 ms
+tysha    2026-12-20 12:36:07.135 Claude started listening (event)
+tysha    2026-12-20 12:36:07.288 turn off: done, Discord switched in 25 ms
+tysha    2026-12-20 12:36:16.908 Claude stopped listening (event)
+tysha    2026-12-20 12:36:18.436 Claude started listening (event)
+tysha    2026-12-20 12:36:18.582 turn on: done, Discord switched in 24 ms
+tysha    2026-12-20 12:36:18.737 turn off: done, Discord switched in 25 ms
+tysha    2026-12-20 12:36:33.970 Claude stopped listening (event)
+tysha    2026-12-20 12:36:35.633 turn on: done, Discord switched in 25 ms
+tysha    2026-12-20 12:36:37.656 Claude started listening (event)
+tysha    2026-12-20 12:36:37.826 turn off: done, Discord switched in 24 ms
+tysha    2026-12-20 12:36:46.465 Claude stopped listening (event)
+tysha    2026-12-20 12:36:48.158 turn on: done, Discord switched in 25 ms
+tysha    2026-12-20 12:36:49.144 Claude started listening (event)
+tysha    2026-12-20 12:36:49.297 turn off: done, Discord switched in 23 ms
+tysha    2026-12-20 12:37:01.127 Claude stopped listening (event)
+tysha    2026-12-20 12:37:02.537 Claude started listening (event)
+tysha    2026-12-20 12:37:15.686 Claude stopped listening (event)
+tysha    2026-12-20 12:37:17.371 turn on: done, Discord switched in 25 ms
+
+watch    2026-12-20 12:34:42.470 watch: headphones unknown: the buttons are not visible
+watch    2026-12-20 12:34:44.713 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:34:58.864 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:35:07.118 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:35:13.015 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:35:22.393 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:35:27.146 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:35:37.752 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:35:40.068 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:35:52.997 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:35:55.372 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:36:05.992 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:36:08.350 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:36:36.645 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:36:37.807 watch: headphones unknown: the signs of the button disagree, microphone on, in voice
+watch    2026-12-20 12:36:38.993 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:36:48.374 watch: headphones on, microphone on, in voice
+watch    2026-12-20 12:36:49.550 watch: headphones off, microphone off, in voice
+watch    2026-12-20 12:37:17.866 watch: headphones on, microphone on, in voice
+
+observer 2026-12-20 12:34:33.145 Discord IN FRONT, window number 2; last click 0.01 s ago, key 39.27 s ago, shortcut key 493.14 s ago
+observer 2026-12-20 12:34:33.177 Discord IN FRONT, window number 1; last click 0.04 s ago, key 39.30 s ago, shortcut key 493.17 s ago
+observer 2026-12-20 12:34:35.844 Discord not in front, window number 1; last click 0.07 s ago, key 41.96 s ago, shortcut key 495.83 s ago
+observer 2026-12-20 12:34:35.880 Discord not in front, window number 3; last click 0.11 s ago, key 42.00 s ago, shortcut key 495.87 s ago
+observer 2026-12-20 12:34:36.134 Discord not in front, window not on the screen; last click 0.36 s ago, key 42.25 s ago, shortcut key 496.12 s ago
+observer 2026-12-20 12:34:39.036 Discord not in front, window number 7; last click 3.27 s ago, key 45.16 s ago, shortcut key 499.03 s ago
+observer 2026-12-20 12:34:39.583 Discord not in front, window number 1; last click 3.81 s ago, key 45.70 s ago, shortcut key 499.57 s ago
+observer 2026-12-20 12:34:39.620 Discord IN FRONT, window number 1; last click 3.85 s ago, key 45.74 s ago, shortcut key 499.61 s ago
+observer 2026-12-20 12:34:44.871 Discord not in front, window number 2; last click 0.03 s ago, key 50.99 s ago, shortcut key 504.86 s ago
+observer 2026-12-20 12:34:45.862 Discord IN FRONT, window number 1; last click 0.02 s ago, key 51.98 s ago, shortcut key 505.85 s ago
+observer 2026-12-20 12:34:56.527 Discord not in front, window number 2; last click 0.02 s ago, key 62.65 s ago, shortcut key 516.52 s ago
+observer 2026-12-20 12:36:55.223 Discord IN FRONT, window number 1; last click 0.02 s ago, key 181.34 s ago, shortcut key 635.21 s ago
+observer 2026-12-20 12:36:57.498 Discord not in front, window number 1; last click 0.13 s ago, key 183.62 s ago, shortcut key 637.49 s ago
+observer 2026-12-20 12:36:57.536 Discord not in front, window number 2; last click 0.17 s ago, key 183.66 s ago, shortcut key 637.52 s ago

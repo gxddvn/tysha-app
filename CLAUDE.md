@@ -33,6 +33,7 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Check that it starts | `swift run Tysha --version` |
 | Install or update, and start | `scripts/tysha.sh install`. From then on Tysha **presses the button in Discord at every dictation** |
 | See whether it runs, its version, permission and log | `scripts/tysha.sh status` |
+| Sum up the log: dictations, delays, problems, restarts | `scripts/log-summary.py --since "2026-12-20 12:30" --all`, only reads |
 | Remove | `scripts/tysha.sh uninstall`, the certificate and the permission stay |
 | Build `build/Tysha.app` without installing it | `scripts/make-app.sh` |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
@@ -54,6 +55,7 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
 - `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
 - `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log` — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
+- `scripts/log-summary.py` — sums up that log. It knows the lines by their words: if you change a line, change it there too.
 - `scripts/make-app.sh` — packs the program into an app and signs it.
 - `scripts/certificate.sh` — creates and finds the local certificate for that.
 - `build/` — not in git. Holds `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
