@@ -1,4 +1,4 @@
-import ApplicationServices
+import AppKit
 import TyshaCore
 
 /// Whether macOS lets Tysha use Accessibility.
@@ -26,6 +26,13 @@ enum AccessibilityPermission {
     @discardableResult
     static func ask() -> Bool {
         AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+    }
+
+    /// The list where the owner turns Tysha on.
+    @MainActor
+    static func openSettings() {
+        let place = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+        if let url = URL(string: place) { NSWorkspace.shared.open(url) }
     }
 
     /// Tells whenever the permission comes or goes and writes that to the log, until the program ends.

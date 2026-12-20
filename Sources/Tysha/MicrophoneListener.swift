@@ -14,6 +14,7 @@ final class MicrophoneListener {
 
     private let settings: Settings
     private let onChange: (ListeningChange, Source) -> Void
+    private let onVisible: (Bool) -> Void
     private let onProblem: (String) -> Void
 
     private var tracker = ListeningTracker()
@@ -22,13 +23,16 @@ final class MicrophoneListener {
     private var lastListError: CoreAudioError?
     private let pollTimer = DispatchSource.makeTimerSource(queue: .main)
 
+    /// - Parameter onVisible: whether macOS tells who is using the microphone. May tell the same again.
     init(
         settings: Settings,
         onChange: @escaping (ListeningChange, Source) -> Void,
+        onVisible: @escaping (Bool) -> Void,
         onProblem: @escaping (String) -> Void
     ) {
         self.settings = settings
         self.onChange = onChange
+        self.onVisible = onVisible
         self.onProblem = onProblem
     }
 
@@ -52,8 +56,11 @@ final class MicrophoneListener {
         let objects: [AudioObject]
         do {
             objects = try AudioObject.system.processes()
+            if lastListError != nil { onVisible(true) }
             lastListError = nil
         } catch {
+            // One failure may be only a moment, for example when the Mac wakes up.
+            if lastListError != nil { onVisible(false) }
             if error != lastListError { onProblem("cannot list audio processes, Core Audio status \(error.status)") }
             lastListError = error
             return

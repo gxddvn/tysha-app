@@ -50,13 +50,15 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 ## Structure
 
 - `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility, AppKit). `DictationDriver.swift` connects the microphone, the logic, Discord, the marks on the disk and the icon.
-- `Sources/Tysha/MenuBarIcon.swift` — the icon and its menu. Which icon and which words, says `Status.swift` in `TyshaCore`. Never open the menu from a block of the main queue: a dictation that starts while it is open would turn nothing off.
+- `Sources/Tysha/MenuBarIcon.swift` — the icon. Its menu is a window of our own: `MenuPanel.swift` opens and closes it, `MenuView.swift` draws it, `MenuLook.swift` has the colours. The window never becomes key and Tysha never becomes active: if Claude lost the keyboard, a dictation could break off. Do not put a menu or an alert of macOS into it: while one is open, the main queue may wait, and a dictation would turn nothing off.
+- Which state, which icon and which words the owner sees is decided in `TyshaCore`: `Status.swift`, `Trouble.swift` says what counts as an error, `Texts.swift` has every text in both languages and is the only place for them. The log stays in English.
+- `Resources/` — the icon and the five cats, drawn by us as SVG. `make-app.sh` makes the sizes of the icon with `make-icon.swift`. Colours and sizes are written down in `docs/specs/DM-APP-004.md`, because Windows copies them: change them there too.
 - `Sources/TyshaCore/` — the logic, the main part is `DictationLogic.swift`. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude or the class names of Discord, live only in `Settings.swift`.
 - `Tests/TyshaCoreTests/` — tests of the logic. `Simulation.swift` plays Claude, Discord, the disk and the owner with a clock of its own: add a case there before you try it live.
 - `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
 - `~/Library/Application Support/Tysha/paused` — the mark "the owner has paused Tysha", it lasts through restarts. It is the owner's choice: do not remove it.
 - `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
-- `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log` — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
+- `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
 - `scripts/log-summary.py` — sums up that log. It knows the lines by their words: if you change a line, change it there too.
 - `scripts/make-app.sh` — packs the program into an app and signs it.
 - `scripts/certificate.sh` — creates and finds the local certificate for that.

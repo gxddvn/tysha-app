@@ -1,35 +1,71 @@
-/// What the owner sees in the menu bar: an icon and, in the menu, the same in words.
+/// What the owner sees in the menu bar and in the menu. The words for it are in `Texts`.
 public struct Status: Equatable, Sendable {
-    public enum Icon: CaseIterable, Sendable {
-        case waiting
+    /// The icon in the menu bar, the colour of the menu and the face of the cat.
+    public enum Mood: CaseIterable, Sendable {
+        case active
         /// The headphones are off because of Tysha.
-        case turnedOff
+        case soundOff
         case paused
         case noPermission
+        case error
     }
 
-    public let icon: Icon
-    public let text: String
+    /// What exactly the cat says.
+    public enum Message: Equatable, Sendable {
+        case waiting
+        case leavesDictationAlone
+        case keepsSoundOff
+        case bringsSoundBack
+        case sleeps
+        case sleepsWithoutPermission
+        case needsPermission
+        case needsPermissionToBringSoundBack
+        case failed(Trouble)
+        case cannotBringSoundBack(Trouble)
+    }
+
+    public let message: Message
     public let isPaused: Bool
     /// Without it Tysha cannot press anything.
     public let isAllowed: Bool
+
+    public var mood: Mood {
+        switch message {
+        case .waiting, .leavesDictationAlone: .active
+        case .keepsSoundOff, .bringsSoundBack: .soundOff
+        case .sleeps, .sleepsWithoutPermission: .paused
+        case .needsPermission, .needsPermissionToBringSoundBack: .noPermission
+        case .failed, .cannotBringSoundBack: .error
+        }
+    }
 }
 
 extension DictationLogic {
     /// Headphones that are still off come first: the owner must not think that everything is as they left it.
-    /// Then the pause, because while it lasts the permission is not needed.
+    /// Then the pause, because while it lasts nothing else is needed.
     /// - Parameter isAllowed: whether Tysha has the Accessibility permission.
-    public func status(isAllowed: Bool) -> Status {
-        let (icon, text): (Status.Icon, String) =
-            switch (isTurnedOffByTysha, isAllowed) {
-            case (true, false): (.turnedOff, "Немає дозволу, тому не можу повернути звук у Discord")
-            case (true, true) where phase == .turningOn: (.turnedOff, "Повертаю звук у Discord")
-            case (true, true): (.turnedOff, "Вимкнула звук у Discord до кінця диктовки")
-            case (false, _) where isPaused: (.paused, "Пауза: під час диктовки звук не вимикаю")
-            case (false, false): (.noPermission, "Немає дозволу, тому звук у Discord не вимикаю")
-            case (false, true) where phase == .idle: (.waiting, "Чекаю на диктовку")
-            case (false, true): (.waiting, "Диктовка йде, звук у Discord не чіпаю")
+    /// - Parameter isMicrophoneVisible: whether macOS tells who is using the microphone.
+    public func status(isAllowed: Bool, isMicrophoneVisible: Bool = true) -> Status {
+        let message: Status.Message =
+            if isTurnedOffByTysha {
+                if !isAllowed {
+                    .needsPermissionToBringSoundBack
+                } else if let trouble {
+                    phase == .turningOn ? .cannotBringSoundBack(trouble) : .failed(trouble)
+                } else {
+                    phase == .turningOn ? .bringsSoundBack : .keepsSoundOff
+                }
+            } else if isPaused {
+                isAllowed ? .sleeps : .sleepsWithoutPermission
+            } else if !isAllowed {
+                .needsPermission
+            } else if !isMicrophoneVisible {
+                .failed(.microphoneNotVisible)
+            } else if let trouble {
+                .failed(trouble)
+            } else {
+                phase == .idle ? .waiting : .leavesDictationAlone
             }
-        return Status(icon: icon, text: text, isPaused: isPaused, isAllowed: isAllowed)
+        return Status(message: message, isPaused: isPaused, isAllowed: isAllowed)
     }
 }

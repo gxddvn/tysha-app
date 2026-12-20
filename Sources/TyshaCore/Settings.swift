@@ -16,6 +16,8 @@ public struct Settings: Sendable {
     /// How often to look at Discord while the headphones are off because of Tysha, and to try again while its state is
     /// unknown.
     public var lookIntervalSeconds = 1.0
+    /// How often to look whether the trouble is over, between dictations and only while there is trouble.
+    public var checkIntervalSeconds = 5.0
     /// How long to wait after a press that Discord did not confirm: a slow Discord may still carry it out.
     public var pressAgainSeconds = 10.0
     /// If Tysha has not been running for longer than this, it no longer knows who has turned the headphones off.

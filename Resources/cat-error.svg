@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 190 760 700" width="760" height="700">
+  <!-- Something went wrong. -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#39456B"/>
+      <stop offset="1" stop-color="#1E2744"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC25C"/>
+      <stop offset="1" stop-color="#FF8B3D"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#FF9A45"/>
+    </linearGradient>
+  </defs>
+  <path d="M228 610 C228 372 352 226 512 226 C672 226 796 372 796 610" fill="none" stroke="url(#band)" stroke-width="54" stroke-linecap="round"/>
+  <path d="M250 606 C250 560 226 470 184 392 C172 366 190 340 220 342 C300 348 384 372 442 400 C488 386 536 386 582 400 C640 372 724 348 804 342 C834 340 852 366 840 392 C798 470 774 560 774 606 C774 746 660 822 512 822 C364 822 250 746 250 606 Z" fill="url(#fur)"/>
+  <path d="M262 480 C252 448 240 420 228 392 C276 396 324 406 364 420 C326 434 292 454 262 480 Z" fill="#FF9DAE"/>
+  <path d="M762 480 C772 448 784 420 796 392 C748 396 700 406 660 420 C698 434 732 454 762 480 Z" fill="#FF9DAE"/>
+  <rect x="176" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+  <rect x="736" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+  <rect x="198" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+  <rect x="758" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+  <path d="M356 540 L448 584 L356 628 M668 540 L576 584 L668 628" fill="none" stroke="#FFF4DC" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M486 644 C494 636 530 636 538 644 C544 652 524 676 512 676 C500 676 480 652 486 644 Z" fill="#FF9DAE"/>
+  <path d="M436 724 C450 700 470 700 484 720 C498 740 516 740 530 720 C544 700 564 700 588 724" fill="none" stroke="#FFF4DC" stroke-width="18" stroke-linecap="round"/>
+</svg>

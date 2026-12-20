@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- The icon of Tysha. The tile is 824 of 1024 as macOS wants it. The shadow is added by scripts/make-icon.swift. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FF0D6"/>
+      <stop offset="1" stop-color="#19A79E"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#39456B"/>
+      <stop offset="1" stop-color="#1E2744"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC25C"/>
+      <stop offset="1" stop-color="#FF8B3D"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#FF9A45"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.62">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile">
+      <path d="M383.4 100.0L640.6 100.0C722.2 100.0 763.0 100.0 806.9 113.9C854.9 131.3 892.7 169.1 910.1 217.1C924.0 261.0 924.0 301.8 924.0 383.4L924.0 640.6C924.0 722.2 924.0 763.0 910.1 806.9C892.7 854.9 854.9 892.7 806.9 910.1C763.0 924.0 722.2 924.0 640.6 924.0L383.4 924.0C301.8 924.0 261.0 924.0 217.1 910.1C169.1 892.7 131.3 854.9 113.9 806.9C100.0 763.0 100.0 722.2 100.0 640.6L100.0 383.4C100.0 301.8 100.0 261.0 113.9 217.1C131.3 169.1 169.1 131.3 217.1 113.9C261.0 100.0 301.8 100.0 383.4 100.0Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <ellipse cx="512" cy="846" rx="250" ry="26" fill="#0B5F60" fill-opacity=".28"/>
+    <path d="M228 610 C228 372 352 226 512 226 C672 226 796 372 796 610" fill="none" stroke="url(#band)" stroke-width="54" stroke-linecap="round"/>
+    <path d="M250 606 C250 500 256 372 284 296 C292 274 316 268 334 282 C378 314 420 354 446 388 C488 378 536 378 578 388 C604 354 646 314 690 282 C708 268 732 274 740 296 C768 372 774 500 774 606 C774 746 660 822 512 822 C364 822 250 746 250 606 Z" fill="url(#fur)"/>
+    <path d="M306 420 C308 384 314 352 322 334 C350 354 374 378 392 402 C358 406 328 412 306 420 Z" fill="#FF9DAE"/>
+    <path d="M718 420 C716 384 710 352 702 334 C674 354 650 378 632 402 C666 406 696 412 718 420 Z" fill="#FF9DAE"/>
+    <rect x="176" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+    <rect x="736" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+    <rect x="198" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+    <rect x="758" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+    <path d="M352 574 C372 616 436 616 456 574" fill="none" stroke="#FFF4DC" stroke-width="26" stroke-linecap="round"/>
+    <path d="M568 574 C588 616 652 616 672 574" fill="none" stroke="#FFF4DC" stroke-width="26" stroke-linecap="round"/>
+    <ellipse cx="366" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+    <ellipse cx="658" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+    <path d="M486 644 C494 636 530 636 538 644 C544 652 524 676 512 676 C500 676 480 652 486 644 Z" fill="#FF9DAE"/>
+    <path d="M448 698 C452 738 506 738 512 700 C518 738 572 738 576 698" fill="none" stroke="#FFF4DC" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

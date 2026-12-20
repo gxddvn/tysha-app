@@ -15,11 +15,11 @@ final class DictationDriver {
     private var lastSeen = HeadphonesState.off
     /// Until macOS has said otherwise.
     private var isAllowed = true
+    private var isMicrophoneVisible = true
     private var lastStatus: Status?
-    /// Gets the status at once and then whenever it changes.
-    var onStatus: (Status) -> Void = { _ in } {
-        didSet { onStatus(logic.status(isAllowed: isAllowed)) }
-    }
+    /// Gets the status whenever it changes.
+    var onStatus: (Status) -> Void = { _ in }
+    var status: Status { logic.status(isAllowed: isAllowed, isMicrophoneVisible: isMicrophoneVisible) }
 
     /// Throws when the mark of the last run is there but cannot be read: then it must stay.
     /// - Parameter folder: where the marks are.
@@ -75,6 +75,12 @@ final class DictationDriver {
         tellStatus()
     }
 
+    /// Only for the status.
+    func microphone(isVisible: Bool) {
+        isMicrophoneVisible = isVisible
+        tellStatus()
+    }
+
     /// Puts the headphones back, if that is needed and possible, and ends the program.
     func quit() {
         logic.quit()
@@ -107,6 +113,11 @@ final class DictationDriver {
                 driver.writeIfNew(headphones)
                 if headphones == .off { driver.renewMark() }
             }
+        case .check:
+            carryOut { driver in
+                let headphones = await driver.discord.read().headphones
+                driver.logic.checked(headphones, at: Self.now)
+            }
         case .turnOn:
             carryOut { driver in
                 let result = await driver.discord.turnOn()
@@ -130,7 +141,7 @@ final class DictationDriver {
     }
 
     private func tellStatus() {
-        let status = logic.status(isAllowed: isAllowed)
+        let status = status
         if status != lastStatus { onStatus(status) }
         lastStatus = status
     }

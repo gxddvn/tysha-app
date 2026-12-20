@@ -48,7 +48,7 @@ It stops Tysha, which puts the headphones back first, and removes everything tha
 | `~/Library/LaunchAgents/dev.tysha.app.plist` | tells macOS to start it at login and after a crash |
 | `~/Library/Logs/Tysha.log`, `Tysha.old.log` | its log |
 | `~/Library/Application Support/Tysha` | where it remembers that it has turned the headphones off and that you have paused it |
-| `~/Library/Preferences/dev.tysha.app.plist` | the place of its icon in the menu bar, saved by macOS |
+| `~/Library/Preferences/dev.tysha.app.plist` | the language of its menu, and the place of its icon in the menu bar, saved by macOS |
 
 The permission and the certificate stay, because only you can give them again. To remove them too:
 
@@ -60,7 +60,7 @@ tccutil reset Accessibility dev.tysha.app
 security delete-identity -c "Tysha Local Signing"
 ```
 
-To stop Tysha only until the next login, choose «Вийти» in its menu, or:
+To stop Tysha only until the next login, choose Quit in its menu, or:
 
 ```bash
 pkill -x Tysha
@@ -76,19 +76,23 @@ Either way it runs as it does after a login, with its log and with a new start a
 
 ## The icon in the menu bar
 
-The menu is in Ukrainian.
+![The menu in four states](docs/proofs/DM-APP-004-menu.png)
 
-| Icon | What it means |
-|---|---|
-| headphones | waits for a dictation |
-| crossed out headphones | the headphones in Discord are off because of Tysha |
-| a filled circle with a pause sign | you have paused it |
-| a filled triangle with an exclamation mark | no Accessibility permission, so it can press nothing |
+| Icon | In the menu | What it means |
+|---|---|---|
+| headphones | Active | waits for a dictation |
+| crossed out headphones | Sound is off | the headphones in Discord are off because of Tysha |
+| a filled circle with a pause sign | Paused | you have paused it |
+| a yellow triangle with an exclamation mark | No permission | no Accessibility permission, so it can press nothing. The button in the menu opens the right place in System Settings |
+| a red octagon with a cross | Error | it had to switch the headphones and could not, for example because it does not see the buttons of Discord. Details in the menu says what to do |
 
-With the two filled ones your friends will hear a dictation. The first line of the menu says the same in words. Without the permission there is also «Дати дозвіл…», which opens the right place in System Settings.
+With the last three your friends will hear a dictation. If the headphones were already off because of Tysha, the yellow and the red one mean that it cannot put them back, and the menu says so.
 
-- **«Пауза»**: Tysha turns nothing off until you choose «Продовжити», even after a restart of Tysha or of the Mac. If it has turned the headphones off just now, it puts them back at once. «Продовжити» in the middle of a dictation turns them off.
-- **«Вийти»**: puts the headphones back and stops Tysha until you log in again or open it yourself.
+- **Pause**: Tysha turns nothing off until you choose Resume, even after a restart of Tysha or of the Mac. If it has turned the headphones off just now, it puts them back at once. Resume in the middle of a dictation turns them off.
+- **Quit**: puts the headphones back and stops Tysha until you log in again or open it yourself.
+- **The flag**: the menu is in Ukrainian or in English. At first it is in Ukrainian if that is among the languages of your Mac. The log is always in English.
+
+A click anywhere else closes the menu. It does not listen to the keyboard, so that Claude never loses it in the middle of a dictation.
 
 If there is no room in the menu bar, macOS hides icons from the left, on a MacBook behind the notch. So Tysha asks for a place nearer to the clock. To move its icon, hold ⌘ and drag it.
 
@@ -172,6 +176,7 @@ It sends nothing to the internet and does not read Discord messages.
 | `Sources/Tysha/` | the program: startup, Core Audio, Discord, the icon |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
+| `Resources/` | the icon and the cats of the menu, as SVG |
 | `scripts/` | install and uninstall, the certificate, packing the program into an app |
 | `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
 

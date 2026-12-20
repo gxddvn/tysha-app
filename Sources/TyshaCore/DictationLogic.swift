@@ -11,6 +11,8 @@ public struct DictationLogic: Sendable {
         case turnOff
         /// Has the owner turned the headphones on?
         case look
+        /// Is the trouble over? Only a look, between dictations and only while there is trouble.
+        case check
         case turnOn
         case quit
     }
@@ -32,6 +34,8 @@ public struct DictationLogic: Sendable {
     public private(set) var isTurnedOffByTysha: Bool
     /// The owner has paused Tysha: it turns nothing off until they resume it, but still puts back what it has turned off.
     public private(set) var isPaused: Bool
+    /// Why the last try has failed, `nil` when it went well or nothing was wrong.
+    public private(set) var trouble: Trouble?
 
     private enum Quitting {
         case no, afterOneTry, now
@@ -68,7 +72,9 @@ public struct DictationLogic: Sendable {
         let end = silentSince.map { $0 + settings.pauseSeconds }
         let press = max(nextTry, nextPress)
         switch phase {
-        case .idle: return .rest
+        case .idle:
+            guard !isPaused, let trouble, trouble.isSeenInDiscord else { return .rest }
+            return now >= nextTry ? .check : .wait(until: nextTry)
         case .handsOff: return end.map(Step.wait) ?? .rest
         case .turningOff:
             // Not in a pause: perhaps the dictation is already over.
@@ -121,6 +127,7 @@ public struct DictationLogic: Sendable {
 
     public mutating func turnedOff(_ result: HeadphonesResult, at now: Double) {
         nextTry = now + settings.lookIntervalSeconds
+        learn(from: result)
         switch result {
         case .switched:
             isTurnedOffByTysha = true
@@ -152,6 +159,7 @@ public struct DictationLogic: Sendable {
 
     public mutating func turnedOn(_ result: HeadphonesResult, at now: Double) {
         if quitting != .no { quitting = .now }
+        learn(from: result)
         switch result {
         case .switched, .leftAlone(.alreadySo):
             isTurnedOffByTysha = false
@@ -162,6 +170,27 @@ public struct DictationLogic: Sendable {
         case .notConfirmed:
             nextPress = now + settings.pressAgainSeconds
         }
+    }
+
+    public mutating func checked(_ headphones: HeadphonesState, at now: Double) {
+        // A new dictation may have started meanwhile, and that one finds out for itself.
+        guard phase == .idle else { return }
+        nextTry = now + settings.checkIntervalSeconds
+        if case .unknown(let reason) = headphones { learn(from: reason) } else { trouble = nil }
+    }
+
+    private mutating func learn(from result: HeadphonesResult) {
+        switch result {
+        case .switched, .leftAlone(.alreadySo), .leftAlone(.notInVoice): trouble = nil
+        case .leftAlone(.unknown(let reason)): learn(from: reason)
+        case .leftAlone(.markNotSaved): trouble = .markNotSaved
+        case .notConfirmed: trouble = .pressIgnored
+        }
+    }
+
+    private mutating func learn(from reason: UnknownReason) {
+        // Behind a locked screen nothing can be seen, so what was known before still counts.
+        if reason != .screenLocked { trouble = Trouble(reason) }
     }
 
     private mutating func endDictationIfSilent(at now: Double) {

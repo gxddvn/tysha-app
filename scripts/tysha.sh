@@ -19,8 +19,8 @@ agent="$HOME/Library/LaunchAgents/$bundle_id.plist"
 log="$HOME/Library/Logs/$name.log"
 old_log="$HOME/Library/Logs/$name.old.log"
 folder="$HOME/Library/Application Support/$name"
-# Where the icon stands in the menu bar. macOS saves it by itself.
-icon_place="$HOME/Library/Preferences/$bundle_id.plist"
+# The language of the menu, and where the icon stands in the menu bar: that macOS saves by itself.
+preferences="$HOME/Library/Preferences/$bundle_id.plist"
 
 is_loaded() { launchctl print "$job" > /dev/null 2>&1; }
 is_unloaded() { ! is_loaded; }
@@ -102,7 +102,7 @@ uninstall() {
     # macOS also has it in memory, and without this it would write the file again.
     defaults delete "$bundle_id" 2> /dev/null || true
     removed=
-    for path in "$agent" "$app" "$folder" "$log" "$old_log" "$icon_place"; do
+    for path in "$agent" "$app" "$folder" "$log" "$old_log" "$preferences"; do
         if [ -e "$path" ]; then
             rm -rf "$path"
             echo "removed $path"

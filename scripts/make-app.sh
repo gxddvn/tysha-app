@@ -20,8 +20,12 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 
 new="$work/Tysha.app"
-mkdir -p "$new/Contents/MacOS"
+mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
 cp "$program" "$new/Contents/MacOS/Tysha"
+# The pictures of the menu, and the icon in all its sizes.
+cp Resources/cat-*.svg "$new/Contents/Resources/"
+swift scripts/make-icon.swift Resources/icon.svg "$work/Tysha.iconset"
+iconutil --convert icns --output "$new/Contents/Resources/Tysha.icns" "$work/Tysha.iconset"
 cat > "$new/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -30,6 +34,7 @@ cat > "$new/Contents/Info.plist" <<PLIST
     <key>CFBundleIdentifier</key><string>dev.tysha.app</string>
     <key>CFBundleName</key><string>Tysha</string>
     <key>CFBundleExecutable</key><string>Tysha</string>
+    <key>CFBundleIconFile</key><string>Tysha</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$version</string>
     <key>CFBundleVersion</key><string>$commit</string>

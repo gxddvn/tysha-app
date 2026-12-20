@@ -27,6 +27,7 @@ case .run:
             Log.write("Claude \(change == .started ? "started" : "stopped") listening (\(source.rawValue))")
             driver.claude(change)
         },
+        onVisible: { driver.microphone(isVisible: $0) },
         onProblem: { Log.write("problem: \($0)") }
     )
 
@@ -41,7 +42,7 @@ case .run:
     let activity = ProcessInfo.processInfo.beginActivity(
         options: .userInitiatedAllowingIdleSystemSleep, reason: "waits for a dictation")
     let icon = MenuBarIcon(
-        settings: settings,
+        settings: settings, status: driver.status,
         onPause: { driver.pause() },
         onResume: { driver.resume() },
         onQuit: {

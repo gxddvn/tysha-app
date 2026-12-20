@@ -1,7 +1,7 @@
 import Testing
 import TyshaCore
 
-/// Which icon and which words the owner sees in the menu bar.
+/// Which icon and which message the owner sees.
 struct StatusTests {
     var mac = Simulation()
 
@@ -12,71 +12,76 @@ struct StatusTests {
     private func status(isAllowed: Bool = true) -> Status { mac.logic!.status(isAllowed: isAllowed) }
 
     @Test mutating func followsAnOrdinaryDictation() {
-        #expect(status().icon == .waiting)
-        #expect(status().text == "Чекаю на диктовку")
+        #expect(status().mood == .active)
+        #expect(status().message == .waiting)
         mac.claudeStarts()
-        #expect(status().icon == .waiting, "they are not off yet")
+        #expect(status().mood == .active, "they are not off yet")
         mac.wait(5)
-        #expect(status().icon == .turnedOff)
-        #expect(status().text == "Вимкнула звук у Discord до кінця диктовки")
-        mac.discord.unknown = .discordNotAnswering
+        #expect(status().mood == .soundOff)
+        #expect(status().message == .keepsSoundOff)
         mac.claudeStops()
+        mac.wait(1.55)
+        #expect(status().message == .bringsSoundBack)
         mac.wait(5)
-        #expect(status().icon == .turnedOff)
-        #expect(status().text == "Повертаю звук у Discord")
-        mac.discord.unknown = nil
-        mac.wait(5)
-        #expect(status().icon == .waiting)
-        #expect(status().text == "Чекаю на диктовку")
+        #expect(status().mood == .active)
+        #expect(status().message == .waiting)
     }
 
     @Test mutating func saysThatItLeavesADictationAlone() {
         mac.discord.ownerPressesHeadphones()
         mac.claudeStarts()
         mac.wait(5)
-        #expect(status().icon == .waiting)
-        #expect(status().text == "Диктовка йде, звук у Discord не чіпаю")
+        #expect(status().mood == .active)
+        #expect(status().message == .leavesDictationAlone)
         mac.claudeStops()
         mac.wait(5)
-        #expect(status().text == "Чекаю на диктовку")
+        #expect(status().message == .waiting)
     }
 
     @Test mutating func aPauseIsSeenAllTheTime() {
         mac.pauseTysha()
-        #expect(status().icon == .paused)
+        #expect(status().mood == .paused)
         #expect(status().isPaused)
         mac.claudeStarts()
         mac.wait(5)
-        #expect(status().icon == .paused)
-        #expect(status().text == "Пауза: під час диктовки звук не вимикаю")
+        #expect(status().message == .sleeps)
         mac.resumeTysha()
         mac.wait(1)
-        #expect(status().icon == .turnedOff)
+        #expect(status().mood == .soundOff)
         #expect(!status().isPaused)
     }
 
-    @Test mutating func headphonesThatAreStillOffComeBeforeEverythingElse() {
+    @Test mutating func headphonesThatAreStillOffComeBeforeThePause() {
         mac.claudeStarts()
         mac.wait(5)
-        mac.discord.unknown = .notAllowed
+        mac.discord.unknown = .screenLocked
         mac.pauseTysha()
         mac.wait(5)
-        #expect(status(isAllowed: true).icon == .turnedOff)
-        #expect(status(isAllowed: true).text == "Повертаю звук у Discord")
-        #expect(status(isAllowed: false).icon == .turnedOff)
-        #expect(status(isAllowed: false).text == "Немає дозволу, тому не можу повернути звук у Discord")
-        #expect(status(isAllowed: false).isPaused, "the menu offers to resume")
+        #expect(status().message == .bringsSoundBack)
+        #expect(status().isPaused, "the menu offers to resume")
+        mac.discord.unknown = .buttonsNotVisible
+        mac.wait(5)
+        #expect(status().message == .cannotBringSoundBack(.buttonsNotVisible))
+        #expect(status(isAllowed: false).message == .needsPermissionToBringSoundBack)
+        #expect(status(isAllowed: false).mood == .noPermission)
         mac.discord.unknown = nil
         mac.wait(5)
-        #expect(status().icon == .paused)
+        #expect(status().mood == .paused)
     }
 
     @Test mutating func withoutThePermissionItSaysSo() {
-        #expect(status(isAllowed: false).icon == .noPermission)
-        #expect(status(isAllowed: false).text == "Немає дозволу, тому звук у Discord не вимикаю")
+        #expect(status(isAllowed: false).message == .needsPermission)
+        #expect(status(isAllowed: false).mood == .noPermission)
         #expect(!status(isAllowed: false).isAllowed)
         mac.pauseTysha()
-        #expect(status(isAllowed: false).icon == .paused, "in a pause the permission is not needed")
-        #expect(!status(isAllowed: false).isAllowed, "but the menu still says where to give it")
+        #expect(status(isAllowed: false).mood == .paused, "in a pause the permission is not needed")
+        #expect(status(isAllowed: false).message == .sleepsWithoutPermission, "but the menu still says where to give it")
+    }
+
+    @Test mutating func withoutTheMicrophoneItSaysSo() {
+        #expect(mac.logic!.status(isAllowed: true, isMicrophoneVisible: false).message == .failed(.microphoneNotVisible))
+        #expect(mac.logic!.status(isAllowed: false, isMicrophoneVisible: false).mood == .noPermission)
+        mac.pauseTysha()
+        #expect(mac.logic!.status(isAllowed: true, isMicrophoneVisible: false).mood == .paused)
     }
 }

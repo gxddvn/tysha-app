@@ -1,0 +1,173 @@
+DM-APP-004, 2026-12-20, macOS 15.5, MacBook Air M4 with a notch. ~ is the home folder.
+
+########## PART 1. THE CODE ##########
+=== a clean copy: swift build, swift build -c release, swift test. No warnings
+✔ Test run with 145 tests passed after 0.380 seconds.
+
+=== ten deliberate breaks of the new logic, each with the whole swift test
+caught | checks in a pause | ['✘ Test run with 145 tests failed after 0.368 seconds with 39 issues.']
+caught | checks without trouble | ['✘ Test run with 145 tests failed after 0.425 seconds with 10 issues.']
+caught | checks too often | ['✘ Test run with 145 tests failed after 0.376 seconds with 2 issues.']
+caught | trouble never ends by a check | ['✘ Test run with 145 tests failed after 0.393 seconds with 3 issues.']
+caught | a locked screen hides it | ['✘ Test run with 145 tests failed after 0.367 seconds with 2 issues.']
+caught | a full disk is silent | ['✘ Test run with 145 tests failed after 0.370 seconds with 1 issue.']
+caught | an ignored press is silent | ['✘ Test run with 145 tests failed after 0.370 seconds with 1 issue.']
+caught | a check delays a new dictation | ['✘ Test run with 145 tests failed after 0.392 seconds with 25 issues.']
+caught | no pause between checks | ['✘ Test run with 145 tests failed after 0.369 seconds with 3 issues.']
+caught | the saved language is not read | ['✘ Test run with 145 tests failed after 0.370 seconds with 1 issue.']
+
+=== scripts/make-app.sh builds build/Tysha.app, not installed
+built build/Tysha.app 0.1.0 (7bf27ba-dirty)
+The signature is the same as before, so the permission stays.
+build/Tysha.app        designated => identifier "dev.tysha.app" and certificate leaf = H"9002ad45776b83dcbb18cae9534a9dc23d079d84"
+~/Applications/Tysha.app designated => identifier "dev.tysha.app" and certificate leaf = H"9002ad45776b83dcbb18cae9534a9dc23d079d84"
+build/Tysha.app: valid on disk, satisfies its Designated Requirement
+
+########## PART 2. A TEST COPY: THE REAL SCRIPTS, STARTUP, LOGIC AND MENU, OTHER NAMES, A PRETEND MICROPHONE, DISCORD AND PERMISSION ##########
+"###" is the script of the check, through a hook that only the copy has. It clicks with mouse events sent to the window of the copy only.
+"event 2": the menu was closed by a click, here on the icon or a button. "front Claude": Claude stayed the program in front.
+Lines about the owner's own dictations in these minutes are left out, the copy only listened to them.
+In this log "### icon … coloured true" says only that a colour was asked for. The picture showed it black, see part 4.
+
+=== 1. the menu open during ten dictations, in the middle and at the end it is still open
+15:08:35.076 Tysha stopped
+15:08:35.476 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:08:35.608 Accessibility permission: yes
+15:08:36.983 ### icon headphones coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:08:36.983 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:08:37.043 ### mic on
+15:08:37.151 turn off: done, Discord switched in 30 ms
+15:08:37.712 ### mic off
+15:08:39.388 turn on: done, Discord switched in 30 ms
+15:08:40.057 ### mic on
+15:08:40.161 turn off: done, Discord switched in 30 ms
+15:08:40.733 ### mic off
+15:08:42.396 turn on: done, Discord switched in 30 ms
+…
+15:09:06.539 ### delays n=10 median 105 ms (97–108)
+15:09:06.602 ### headphones on, presses 20, status waiting
+15:09:06.661 ### icon headphones coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:06.662 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+
+=== 2. the list of languages open in a dictation; Pause and Resume in the menu in the middle of one; the icon closes and opens the menu
+15:09:14.095 ### why closed: front Claude, event 2
+15:09:15.204 ### icon headphones coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:15.204 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:09:15.268 ### mic on
+15:09:15.369 turn off: done, Discord switched in 30 ms
+15:09:15.937 ### headphones OFF, presses 21, status keepsSoundOff
+15:09:16.001 ### mic off
+15:09:17.657 turn on: done, Discord switched in 30 ms
+15:09:18.273 ### headphones on, presses 22, status waiting
+15:09:18.607 ### mic on
+15:09:18.712 turn off: done, Discord switched in 30 ms
+15:09:19.282 paused by the owner, will turn nothing off
+15:09:19.394 turn on: done, Discord switched in 30 ms
+15:09:20.149 ### headphones on, presses 24, status sleeps, paused
+15:09:20.217 resumed by the owner
+15:09:20.320 turn off: done, Discord switched in 30 ms
+15:09:21.081 ### headphones OFF, presses 25, status keepsSoundOff
+15:09:21.143 ### mic off
+15:09:22.755 turn on: done, Discord switched in 30 ms
+15:09:23.415 ### headphones on, presses 26, status waiting
+15:09:23.479 ### icon headphones coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:23.479 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:09:23.543 ### why closed: front Claude, event 2
+15:09:23.905 ### icon headphones coloured false, place 964, highlighted false, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:23.906 ### menu open false, frame -, key false, Tysha active false, in front false, dock false
+15:09:24.339 ### icon headphones coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:24.340 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:09:24.413 ### why closed: front Claude, event 2
+
+=== 3. no permission, «Відкрити налаштування»: the copy only writes what it would open. Quit in the menu in the middle of a dictation
+15:09:28.797 Accessibility permission: taken away, Tysha will press nothing. To go on: …
+15:09:31.162 ### why closed: front Claude, event 2
+15:09:31.162 ### would open x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility
+15:09:31.628 ### icon exclamationmark.triangle.fill coloured true, place 964, highlighted false, tooltip: Немає дозволу. macOS не пускає мене до Discord. Увімкни мене в налаштуваннях
+15:09:31.628 ### menu open false, frame -, key false, Tysha active false, in front false, dock false
+15:09:34.704 Accessibility permission: yes
+15:09:37.728 ### icon headphones coloured false, place 964, highlighted false, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:09:37.729 ### menu open false, frame -, key false, Tysha active false, in front false, dock false
+15:09:38.167 ### mic on
+15:09:38.275 turn off: done, Discord switched in 30 ms
+15:09:38.836 ### headphones OFF, presses 27, status keepsSoundOff
+15:09:39.020 ### why closed: front Claude, event 2
+15:09:39.020 the owner quits Tysha from the menu
+15:09:39.125 turn on: done, Discord switched in 30 ms
+15:09:39.125 Tysha stopped
+no process, launchd: state = not running, last exit code = 0
+
+=== 4. opened with `open`, English chosen in the menu, then restarted: still English
+15:09:52.931 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:09:53.078 Accessibility permission: yes
+15:09:56.505 ### icon headphones coloured false, place 964, highlighted true, tooltip: Active. Waiting for you to start dictating
+15:09:56.505 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:09:56.575 ### why closed: front Claude, event 2
+15:09:57.109 Tysha stopped
+15:10:03.148 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:10:03.303 Accessibility permission: yes
+15:10:05.648 ### icon headphones coloured false, place 964, highlighted false, tooltip: Active. Waiting for you to start dictating
+15:10:05.649 ### menu open false, frame -, key false, Tysha active false, in front false, dock false
+defaults read: language = en
+Before, nothing was saved and the menu was in Ukrainian. The languages of this Mac: en-US, uk-ME, ru-ME.
+
+=== 5. stopped in a dictation with the menu open
+--- SIGTERM: exit code 0
+15:23:05.537 ### mic on
+15:23:05.646 turn off: done, Discord switched in 30 ms
+15:23:06.216 ### headphones OFF, presses 121, status keepsSoundOff
+15:23:06.511 turn on: done, Discord switched in 30 ms
+15:23:06.512 Tysha stopped
+--- macOS asks it to quit (NSRunningApplication.terminate): exit code 0
+15:23:19.197 ### mic on
+15:23:19.309 turn off: done, Discord switched in 30 ms
+15:23:19.870 ### headphones OFF, presses 1, status keepsSoundOff
+15:23:21.983 turn on: done, Discord switched in 30 ms
+15:23:21.984 Tysha stopped
+--- kill -9: launchd starts it again, the pretend Discord begins anew with the headphones on
+15:23:34.664 ### mic on
+15:23:34.772 turn off: done, Discord switched in 30 ms
+15:23:35.378 ### headphones OFF, presses 1, status keepsSoundOff
+15:23:35.614 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:23:35.616 the last run turned the headphones off, seen so 0 s ago: will put them back
+15:23:35.781 Accessibility permission: yes
+15:23:35.837 turn on: nothing pressed, already so
+
+=== 6. scripts/tysha.sh uninstall
+removed ~/Library/LaunchAgents/dev.tysha.test.plist
+removed ~/Applications/TyshaTest.app
+removed ~/Library/Application Support/TyshaTest
+removed ~/Library/Logs/TyshaTest.log
+removed ~/Library/Preferences/dev.tysha.test.plist
+Nothing else called tysha.test or TyshaTest in ~/Library, three levels deep. No process and no job of launchd.
+
+########## PART 3. OLD (d07d2e3) AND NEW, THE SAME PRETEND PARTS ##########
+=== the delay: from the microphone on to the press, 30 dictations each, in turns
+menu closed old: 15:20:59.309 ### delays n=30 median 97 ms (91–103)
+menu closed new: 15:20:59.371 ### delays n=30 median 100 ms (91–104)
+menu open   old: 15:22:53.915 ### delays n=30 median 100 ms (94–109)
+menu open   new: 15:22:53.983 ### delays n=30 median 106 ms (100–119)
+15:22:54.381 ### menu open true, frame 795 655 300x259, key false, Tysha active false, in front false, dock false
+15:22:54.671 ### headphones on, presses 120, status waiting
+15:22:54.738 ### headphones on, presses 120, status waiting
+
+
+=== idle for 6 minutes side by side, the real microphone listener. The first process is the old one
+old then new, menus never opened
+process 52462: 0.352 s of processor time in 360 s = 0.098% of one core, memory 13.9 MB
+process 52288: 0.379 s of processor time in 360 s = 0.105% of one core, memory 18.9 MB
+real dictations meanwhile: 0
+--- then the new one alone
+menu open:
+process 52288: 0.037 s of processor time in 20 s = 0.184% of one core, memory 19.2 MB
+menu closed again:
+process 52288: 0.006 s of processor time in 10 s = 0.064% of one core, memory 19.6 MB
+after ten more
+process 52288: 0.006 s of processor time in 10 s = 0.064% of one core, memory 20.6 MB
+
+########## PART 4. PICTURES ##########
+DM-APP-004-menu-uk.png, DM-APP-004-menu-en.png: the window of the copy as macOS shows it, every state, dark and light. The plain colour behind it was added.
+DM-APP-004-icons.png: the icon in the menu bar, as macOS shows it. The bar was dark, so the first three are white.
+The first try asked the button for a tint, and macOS drew the triangle and the octagon black. Now the colour is in the picture itself.
+The icon: NSWorkspace.icon(forFile:), which Finder uses too, gives the cat for TyshaTest.app and build/Tysha.app at 16, 32, 64, 128 and 256.
+Spotlight: mdfind finds ~/Applications/TyshaTest.app as an app. Launchpad: its database has TyshaTest|dev.tysha.test.

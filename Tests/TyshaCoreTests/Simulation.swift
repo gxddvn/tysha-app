@@ -50,6 +50,8 @@ struct Simulation {
     /// The other file: the owner has paused Tysha.
     private(set) var isPausedOnDisk = false
     var diskIsFull = false
+    /// How often Tysha has looked whether its trouble is over.
+    private(set) var checks = 0
     /// Where Tysha crashes the next time it is about to press.
     var crashPoint: CrashPoint?
     private(set) var logic: DictationLogic?
@@ -160,6 +162,9 @@ struct Simulation {
         case .turnOn:
             guard let result = carryOut(.turnOn) else { return }
             logic?.turnedOn(result, at: now)
+        case .check:
+            checks += 1
+            logic?.checked(discord.reading.headphones, at: now)
         default:
             let headphones = discord.reading.headphones
             logic?.looked(headphones, at: now)
