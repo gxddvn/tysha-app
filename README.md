@@ -6,7 +6,16 @@ It restores only what it turned off itself: if you were already deafened, it tou
 
 **Status:** works. A week of everyday use is under way until 2026-12-27. The start after a real restart of the Mac has not been checked yet.
 
-## Install
+## Just use it
+
+Open [the latest release](https://github.com/gxddvn/tysha-app/releases/latest), download **Tysha.dmg** and open Tysha in it. It installs itself, and no terminal is needed. You need macOS 15 or later, on Apple silicon or Intel, and the Claude and Discord apps.
+
+The first time macOS does not let Tysha open, because it does not know the developer. Allow it once in System Settings → Privacy & Security → Open Anyway. Then Tysha asks for the Accessibility permission, which it needs to press the button in Discord. The release page has every click, also in Ukrainian.
+
+- **Update**: download the new file and open it the same way.
+- **Remove**: open Tysha once more and choose Remove Tysha. Do not just drag it to the Trash: the job that starts it at login would stay.
+
+## Build it yourself
 
 You need macOS 15 or later and Swift 6.1 or later. Apple's Command Line Tools are enough, Xcode is not needed: `xcode-select --install`.
 
@@ -66,13 +75,15 @@ To stop Tysha only until the next login, choose Quit in its menu, or:
 pkill -x Tysha
 ```
 
-To start it again, open Tysha like any other app: it is in the Applications folder of your home folder, and Spotlight finds it. Or:
+To start it again, open Tysha like any other app: it is in the Applications folder of your home folder, and Spotlight finds it. When it is running already, it says so and offers to remove itself. Or:
 
 ```bash
 open ~/Applications/Tysha.app
 ```
 
 Either way it runs as it does after a login, with its log and with a new start after a crash: the Tysha you open only tells macOS to start the installed one, and ends.
+
+What a copy of Tysha does when you open it depends on what is installed. Without an installed one it offers to install itself, over an older version it offers to update, and otherwise it starts the installed one. `scripts/tysha.sh` does the same without asking, through the same code.
 
 ## The icon in the menu bar
 
@@ -145,6 +156,12 @@ swift test
 
 `scripts/make-app.sh` builds and signs `build/Tysha.app` without installing it. Only one Tysha runs at a time, and a second one stops at once, so the simplest way to try a change is to install it.
 
+### Make a release
+
+1. Raise the version in `Sources/TyshaCore/Version.swift`: a copy with the same version does not offer to update. Write `docs/release/<version>.md`, the text for the release page. Commit.
+2. `scripts/make-release.sh` makes `build/Tysha.dmg` for Apple silicon and Intel, looks into it and prints the commit it was built from. Do it on the Mac with the certificate of the earlier releases: with another one everybody has to give the permission again.
+3. Push that commit. On GitHub make a release with the tag `v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.dmg`.
+
 ### Try the Discord part
 
 Ask Tysha, and read the answer in `out.log`: are the headphones on, is the microphone on, are you in a voice channel.
@@ -177,8 +194,9 @@ It sends nothing to the internet and does not read Discord messages.
 | `Sources/Tysha/` | the program: startup, Core Audio, Discord, the icon |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
-| `Resources/` | the icon and the cats of the menu, as SVG |
-| `scripts/` | install and uninstall, the certificate, packing the program into an app |
+| `Resources/` | the icon and the cats of the menu, as SVG; the help inside the disk image |
+| `scripts/` | install and uninstall, the certificate, packing the program into an app and a release |
+| `docs/release/` | the texts of the releases |
 | `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
 
 No third-party dependencies. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](CLAUDE.md) says where.

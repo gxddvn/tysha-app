@@ -5,7 +5,7 @@ import TyshaCore
 @MainActor
 final class MenuBarIcon: NSObject {
     /// In the preferences of Tysha, next to the place of the icon that macOS keeps there.
-    private static let languageKey = "language"
+    static let languageKey = "language"
     private static let themeKey = "theme"
 
     private let item: NSStatusItem

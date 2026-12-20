@@ -17,99 +17,21 @@ job="gui/$user/$bundle_id"
 app="$HOME/Applications/$name.app"
 agent="$HOME/Library/LaunchAgents/$bundle_id.plist"
 log="$HOME/Library/Logs/$name.log"
-old_log="$HOME/Library/Logs/$name.old.log"
-folder="$HOME/Library/Application Support/$name"
-# The language and the theme of the menu, and where the icon stands in the menu bar: that macOS saves by itself.
-preferences="$HOME/Library/Preferences/$bundle_id.plist"
 
 is_loaded() { launchctl print "$job" > /dev/null 2>&1; }
-is_unloaded() { ! is_loaded; }
-is_running() { pgrep -U "$user" -x "$name" > /dev/null; }
-is_stopped() { ! is_running; }
 
-# Usually 0.3 s is enough, but Discord may be slow to answer.
-wait_until() {
-    for _ in $(seq 150); do
-        if "$@"; then return 0; fi
-        sleep 0.1
-    done
-    return 1
-}
-
-# Never by force: Tysha puts the headphones back before it ends.
-stop() {
-    if is_loaded; then launchctl bootout "$job" || true; fi
-    wait_until is_unloaded || true
-    # Another one may have been started by hand.
-    pkill -U "$user" -x "$name" || true
-    if ! wait_until is_stopped; then
-        echo "Tysha does not stop: process $(pgrep -U "$user" -x "$name" | xargs)." >&2
-        exit 1
-    fi
-}
-
-# SuccessfulExit: start it again only after a failure. Interactive: otherwise launchd holds back its processor time.
-# ExitTimeOut: by default launchd kills it after 5 s, and a slow Discord may need more to put the headphones back.
-print_agent() {
-    cat << PLIST
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>Label</key><string>$bundle_id</string>
-    <key>AssociatedBundleIdentifiers</key><string>$bundle_id</string>
-    <key>ProgramArguments</key><array><string>$app/Contents/MacOS/$name</string></array>
-    <key>RunAtLoad</key><true/>
-    <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
-    <key>ProcessType</key><string>Interactive</string>
-    <key>ExitTimeOut</key><integer>10</integer>
-    <key>StandardOutPath</key><string>$log</string>
-    <key>StandardErrorPath</key><string>$log</string>
-</dict>
-</plist>
-PLIST
-}
-
+# Tysha puts itself in its place, see Sources/Tysha/Installation.swift. So a copy opened by hand does the same.
 install() {
     scripts/make-app.sh
-
-    # Everything that may fail comes before the stop: then the installed version just goes on.
-    mkdir -p "$(dirname "$app")" "$(dirname "$agent")" "$(dirname "$log")"
-    trap 'rm -rf "$app.new" "$agent.new"' EXIT
-    trap 'exit 1' HUP INT TERM
-    rm -rf "$app.new"
-    ditto "build/$name.app" "$app.new"
-    print_agent > "$agent.new"
-    plutil -lint -s "$agent.new"
-
-    stop
-    rm -rf "$app"
-    mv "$app.new" "$app"
-    mv "$agent.new" "$agent"
-    launchctl bootstrap "gui/$user" "$agent" || true
-
-    sleep 1 # Enough to see one that ends at once or was not started at all.
+    "build/$name.app/Contents/MacOS/$name" --install
     echo
     status
-    is_running
 }
 
+# Built anew, because the installed version may be too old to know how.
 uninstall() {
-    stop
-    if [ -e "$folder/headphones-off" ]; then
-        echo "Tysha turned your headphones in Discord off and could not put them back. Please turn them on yourself."
-    fi
-    # macOS also has it in memory, and without this it would write the file again.
-    defaults delete "$bundle_id" 2> /dev/null || true
-    removed=
-    for path in "$agent" "$app" "$folder" "$log" "$old_log" "$preferences"; do
-        if [ -e "$path" ]; then
-            rm -rf "$path"
-            echo "removed $path"
-            removed=yes
-        fi
-    done
-    if [ -z "$removed" ]; then echo "Tysha is not installed, there is nothing to remove."; fi
+    swift build -c release
+    ".build/release/$name" --uninstall
     cat << END
 
 Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
@@ -166,7 +88,12 @@ status() {
 # Only a process that macOS has started itself answers for Tysha. One started from here would answer for the terminal.
 ask_permission() {
     answer=$(mktemp)
-    if open -n -g --stdout "$answer" "$app" --args --has-permission; then wait_until [ -s "$answer" ] || true; fi
+    if open -n -g --stdout "$answer" "$app" --args --has-permission; then
+        for _ in $(seq 50); do
+            if [ -s "$answer" ]; then break; fi
+            sleep 0.1
+        done
+    fi
     if [ -s "$answer" ]; then cat "$answer"; else echo "could not find out"; fi
     rm -f "$answer"
 }

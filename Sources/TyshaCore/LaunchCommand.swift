@@ -6,6 +6,9 @@ public enum LaunchCommand: Equatable, Sendable {
     /// For Tysha itself and `scripts/tysha.sh status`: tells, in a word and by the exit status, whether macOS gives a new
     /// process the Accessibility permission.
     case tellPermission
+    /// For `scripts/tysha.sh`: what the windows of Tysha do, without the windows.
+    case install
+    case uninstall
     /// One action with Discord by hand, without the microphone.
     case discord(DiscordCheckCommand)
     /// An argument the program does not know. It must not start the background run by mistake.
@@ -19,6 +22,8 @@ public enum LaunchCommand: Equatable, Sendable {
         case []: self = .run
         case ["--version"]: self = .printVersion
         case [Self.tellPermissionArgument]: self = .tellPermission
+        case ["--install"]: self = .install
+        case ["--uninstall"]: self = .uninstall
         default:
             if arguments.count == 2, arguments[0] == "discord", let command = DiscordCheckCommand(rawValue: arguments[1]) {
                 self = .discord(command)

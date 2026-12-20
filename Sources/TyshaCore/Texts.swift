@@ -145,4 +145,94 @@ public struct Texts: Sendable {
     public var openSettings: String { say("Відкрити налаштування", "Open Settings") }
     public var showDetails: String { say("Докладніше", "Details") }
     public var hideDetails: String { say("Згорнути", "Hide details") }
+
+    // MARK: - The windows of an opened copy
+
+    public var installTitle: String { say("Встановити Tysha?", "Install Tysha?") }
+    public var installText: String {
+        say("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
+            + "не чуєш друзів.\n\nЯ житиму у верхньому рядку біля годинника й запускатимуся разом із Mac. Далі macOS "
+            + "запитає про дозвіл «Доступність» (Accessibility): без нього я не натисну кнопку в Discord.",
+            "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
+            + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live in the menu bar near the clock and start "
+            + "with your Mac. Next macOS will ask about the Accessibility permission: without it I can’t press the "
+            + "button in Discord.")
+    }
+    public var install: String { say("Встановити", "Install") }
+    public var updateTitle: String { say("Оновити Tysha?", "Update Tysha?") }
+    public func updateText(from old: String, to new: String) -> String {
+        say("Зараз стоїть версія \(old), а це \(new). Дозвіл і налаштування залишаться.",
+            "You have version \(old), and this is \(new). The permission and the settings will stay.")
+    }
+    public var update: String { say("Оновити", "Update") }
+    public var cancel: String { say("Скасувати", "Cancel") }
+
+    public var permissionTitle: String { say("Лишився один крок", "One step left") }
+    public var permissionText: String {
+        say("Я вже встановлена, але ще не маю дозволу. Відкрий налаштування й увімкни Tysha у списку «Доступність» "
+            + "(Accessibility). Щойно дозвіл з’явиться, я скажу.",
+            "I’m installed, but I don’t have the permission yet. Open Settings and turn on Tysha in the Accessibility "
+            + "list. I’ll tell you as soon as it works.")
+    }
+    public var later: String { say("Пізніше", "Later") }
+
+    public var installedTitle: String { say("Готово", "All set") }
+    public var installedText: String {
+        say("Я у верхньому рядку біля годинника, шукай навушники. Зайди в голосовий канал Discord і почни диктувати "
+            + "Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, відкрий Tysha ще "
+            + "раз.",
+            "I’m in the menu bar near the clock, look for the headphones. Join a voice channel in Discord and start "
+            + "dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded file any more. To "
+            + "remove me, open Tysha again.")
+    }
+    public var updatedTitle: String { say("Оновлено", "Updated") }
+    public func updatedText(_ version: String) -> String {
+        say("Тепер працює версія \(version). Завантажений файл уже не потрібен.",
+            "Version \(version) is running now. You don’t need the downloaded file any more.")
+    }
+    public var fine: String { say("Гаразд", "OK") }
+
+    public func runningTitle(_ version: String) -> String {
+        say("Tysha \(version) працює", "Tysha \(version) is running")
+    }
+    public var runningText: String {
+        say("Я у верхньому рядку біля годинника. Натисни там на мій значок, щоб відкрити меню.",
+            "I’m in the menu bar near the clock. Click my icon there to open the menu.")
+    }
+    public var remove: String { say("Прибрати Tysha…", "Remove Tysha…") }
+    public var removeTitle: String { say("Прибрати Tysha з цього Mac?", "Remove Tysha from this Mac?") }
+    public var removeText: String {
+        say("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
+            + "Mac, дозвіл, налаштування й журнал.",
+            "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
+            + "your Mac, the permission, the settings and the log will be gone.")
+    }
+    public var removeNow: String { say("Прибрати", "Remove") }
+    public var removedTitle: String { say("Tysha прибрано", "Tysha has been removed") }
+    /// - Parameter leavesHeadphonesOff: Tysha has turned them off and could not put them back.
+    public func removedText(leavesHeadphonesOff: Bool) -> String {
+        leavesHeadphonesOff
+            ? say("Повернути навушники в Discord мені не вдалося. Увімкни їх, будь ласка, вручну.",
+                  "I couldn’t put the headphones in Discord back. Please turn them on by hand.")
+            : say("Бувай! Щоб повернути мене, завантаж Tysha знову.", "Bye! To get me back, download Tysha again.")
+    }
+
+    public var problemTitle: String { say("Не вийшло", "That didn’t work") }
+    public func text(_ problem: InstallationProblem) -> String {
+        switch problem {
+        case .doesNotStop:
+            say("Tysha, яка зараз працює, не зупиняється. Вийди з неї в її меню й спробуй ще раз.",
+                "The Tysha that is running now doesn’t stop. Quit it in its menu and try again.")
+        case .doesNotStart:
+            say("Я на місці, але не запускаюся. Глянь у System Settings → General → Login Items & Extensions, чи мені "
+                + "дозволено працювати у фоні. Причина може бути й у журналі: ~/Library/Logs/Tysha.log.",
+                "I’m in my place, but I don’t start. Check in System Settings → General → Login Items & Extensions that "
+                + "I may run in the background. The reason may also be in the log: ~/Library/Logs/Tysha.log.")
+        case .notAnApp:
+            say("Це не програма Tysha.app, тому встановлювати нічого.",
+                "This is not Tysha.app, so there is nothing to install.")
+        case .other(let reason):
+            say("macOS каже: ", "macOS says: ") + reason
+        }
+    }
 }

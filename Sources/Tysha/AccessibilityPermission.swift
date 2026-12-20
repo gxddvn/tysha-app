@@ -15,6 +15,9 @@ enum AccessibilityPermission {
     /// refusing it after the permission is back, and once it has let a process in, it never checks again.
     static var isGiven: Bool { answerOfNewProcess() == true }
 
+    /// The same for another copy of Tysha.
+    static func isGiven(to program: URL) -> Bool { answerOfNewProcess(of: program) == true }
+
     /// What the new process says.
     static var statusOfNewProcess: Int32 { AXIsProcessTrusted() ? EXIT_SUCCESS : notAllowedStatus }
 
@@ -54,9 +57,9 @@ enum AccessibilityPermission {
     }
 
     /// - Returns: `nil` when there is no answer, for example because the app has been deleted.
-    private static func answerOfNewProcess() -> Bool? {
+    private static func answerOfNewProcess(of program: URL? = Bundle.main.executableURL) -> Bool? {
         let process = Process()
-        process.executableURL = Bundle.main.executableURL
+        process.executableURL = program
         process.arguments = [LaunchCommand.tellPermissionArgument]
         process.standardOutput = FileHandle.nullDevice  // Its exit status is enough.
         let ended = DispatchSemaphore(value: 0)

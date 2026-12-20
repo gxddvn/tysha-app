@@ -1,5 +1,10 @@
 /// Everything that may need changing without touching the logic. The only place for such values.
 public struct Settings: Sendable {
+    /// The app, its program and its log are called so. `scripts/make-app.sh` and `scripts/tysha.sh` have both too.
+    public var name = "Tysha"
+    /// The permission belongs to it, and the job of `launchd` has the same name.
+    public var bundleID = "dev.tysha.app"
+
     /// Claude uses the microphone from a helper process, so every process whose bundle ID starts with this counts.
     public var claudeBundleIDPrefix = "com.anthropic.claudefordesktop"
 

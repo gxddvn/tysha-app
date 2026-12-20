@@ -1,0 +1,14 @@
+IF TYSHA DOES NOT OPEN
+
+macOS does not know the developer of Tysha, so the first time it says that Tysha was “Not Opened”. Allow it once:
+
+1. Click Done in that window. Do not move Tysha to the Trash.
+2. Open the Apple menu → System Settings → Privacy & Security.
+3. Scroll down to Security. It says something about Tysha there. Click Open Anyway.
+4. Click Open Anyway once more, then enter the password of your Mac or use Touch ID.
+
+The window “Install Tysha?” opens.
+
+That button is only there for an hour after you have tried to open Tysha. If it is not there, double-click Tysha again.
+
+Do this only if you know who has given you this file.

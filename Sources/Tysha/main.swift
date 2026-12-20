@@ -3,10 +3,7 @@ import TyshaCore
 
 switch LaunchCommand(arguments: Array(CommandLine.arguments.dropFirst())) {
 case .run:
-    if Handover.toLaunchd() {
-        Log.write("opened as an app, launchd runs Tysha instead of this one")
-        exit(EXIT_SUCCESS)
-    }
+    if OpenedByHand.isSo, OpenedByHand.handle() { exit(EXIT_SUCCESS) }
     let settings = Settings()
     let driver: DictationDriver
     do {
@@ -36,8 +33,8 @@ case .run:
     app.setActivationPolicy(.accessory)
     // At login launchd starts it. macOS would open a second one, because it was running at the logout.
     app.disableRelaunchOnLogin()
-    let quitRequests = QuitRequests { driver.quit() }
-    app.delegate = quitRequests
+    let requests = AppRequests(onQuit: { driver.quit() }, onOpenedAgain: { OpenedByHand.openAnother() })
+    app.delegate = requests
     // Otherwise macOS may slow down an app without windows, and the headphones would go off late.
     let activity = ProcessInfo.processInfo.beginActivity(
         options: .userInitiatedAllowingIdleSystemSleep, reason: "waits for a dictation")
@@ -54,7 +51,7 @@ case .run:
     StopSignals.onFirst { driver.quit() }
 
     // Nothing else holds these, and the compiler may drop them after their last use.
-    withExtendedLifetime((listener, quitRequests, activity)) {
+    withExtendedLifetime((listener, requests, activity)) {
         AccessibilityPermission.watch(settings: settings, onChange: { driver.permission(isAllowed: $0) })
         listener.start()
         Task { await driver.start() }
@@ -72,7 +69,29 @@ case .tellPermission:
     let status = AccessibilityPermission.statusOfNewProcess
     print(status == EXIT_SUCCESS ? "yes" : "no")
     exit(status)
+case .install:
+    do {
+        try Installation().install()
+        print("installed \(Installation().places.app.path)")
+    } catch {
+        fail(InstallationProblem(error))
+    }
+case .uninstall:
+    do {
+        let removed = try Installation().remove(withPermission: false)
+        if removed.leavesHeadphonesOff { print(Texts(.english).removedText(leavesHeadphonesOff: true)) }
+        for file in removed.files { print("removed \(file.path)") }
+        if removed.files.isEmpty { print("Tysha is not installed, there is nothing to remove.") }
+    } catch {
+        fail(InstallationProblem(error))
+    }
 case .unknown(let arguments):
     FileHandle.standardError.write(Data("Tysha: unknown arguments: \(arguments)\n".utf8))
     exit(64)  // EX_USAGE
+}
+
+@MainActor
+func fail(_ problem: InstallationProblem) -> Never {
+    FileHandle.standardError.write(Data("Tysha: \(Texts(.english).text(problem))\n".utf8))
+    exit(EXIT_FAILURE)
 }

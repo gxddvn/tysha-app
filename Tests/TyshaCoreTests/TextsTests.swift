@@ -14,6 +14,19 @@ struct TextsTests {
             texts.pause, texts.pauseHint, texts.resume, texts.resumeHint, texts.quit, texts.quitHint,
             texts.themeHint(.light, isSystem: true), texts.themeHint(.dark, isSystem: false),
             texts.chooseLanguage, texts.openSettings, texts.showDetails, texts.hideDetails,
+        ] + windows(texts)
+    }
+
+    private static func windows(_ texts: Texts) -> [String] {
+        let problems: [InstallationProblem] = [.doesNotStop, .doesNotStart, .notAnApp, .other("1")]
+        return problems.map(texts.text) + [
+            texts.installTitle, texts.installText, texts.install, texts.updateTitle,
+            texts.updateText(from: "1", to: "2"), texts.update, texts.cancel, texts.permissionTitle,
+            texts.permissionText, texts.later, texts.installedTitle, texts.installedText, texts.updatedTitle,
+            texts.updatedText("2"), texts.fine, texts.runningTitle("1"), texts.runningText, texts.remove,
+            texts.removeTitle, texts.removeText, texts.removeNow, texts.removedTitle,
+            texts.removedText(leavesHeadphonesOff: true), texts.removedText(leavesHeadphonesOff: false),
+            texts.problemTitle,
         ]
     }
 

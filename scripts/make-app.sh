@@ -2,14 +2,28 @@
 # Builds build/Tysha.app, so that macOS gives the Accessibility permission to Tysha and not to the terminal.
 # Every build is signed with the same local certificate, so the permission stays. Without the certificate nothing is built:
 # a one-time signature would silently lose the permission.
+#
+#   make-app.sh              for this Mac
+#   make-app.sh universal    for Apple silicon and Intel, for a release
 set -eu
 
 cd "$(dirname "$0")/.."
 certificate=$(scripts/certificate.sh find)
 
-swift build -c release
-program=.build/release/Tysha
-version=$("$program" --version | cut -d ' ' -f 2)
+case "${1:-}" in
+"") processors=$(uname -m) ;;
+universal) processors="arm64 x86_64" ;;
+*)
+    echo "usage: make-app.sh [universal]" >&2
+    exit 64
+    ;;
+esac
+# One after another: Command Line Tools cannot build for both at once.
+programs=
+for processor in $processors; do
+    swift build -c release --triple "$processor-apple-macosx15.0"
+    programs="$programs .build/$processor-apple-macosx/release/Tysha"
+done
 # Tells one build from another: the version stays the same for many of them.
 commit=$(git describe --always --dirty 2> /dev/null || echo unknown)
 
@@ -21,7 +35,8 @@ trap 'exit 1' HUP INT TERM
 
 new="$work/Tysha.app"
 mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
-cp "$program" "$new/Contents/MacOS/Tysha"
+lipo -create $programs -output "$new/Contents/MacOS/Tysha"
+version=$("$new/Contents/MacOS/Tysha" --version | cut -d ' ' -f 2)
 # The pictures of the menu, and the icon in all its sizes.
 cp Resources/cat-*.svg "$new/Contents/Resources/"
 swift scripts/make-icon.swift Resources/icon.svg "$work/Tysha.iconset"

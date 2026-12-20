@@ -9,13 +9,29 @@ enum OwnFolder {
 
     /// Creates the folder and holds it until the program ends, even by force.
     static func take(settings: Settings) throws -> URL {
-        let folder = URL.applicationSupportDirectory.appending(path: settings.folderName)
+        let folder = place(settings)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         // Never closed on purpose. The processes that Tysha starts do not get it.
         let descriptor = open(folder.path, O_RDONLY | O_CLOEXEC)
-        guard descriptor >= 0, flock(descriptor, LOCK_EX | LOCK_NB) == 0 else {
-            throw errno == EWOULDBLOCK ? Problem.anotherTyshaIsRunning : POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        guard descriptor >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        // More than once: `isTaken` in another process may be holding it for a moment.
+        for _ in 0..<5 {
+            if flock(descriptor, LOCK_EX | LOCK_NB) == 0 { return folder }
+            guard errno == EWOULDBLOCK else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+            Thread.sleep(forTimeInterval: 0.02)
         }
-        return folder
+        throw Problem.anotherTyshaIsRunning
+    }
+
+    /// Whether a Tysha has it now, that is, whether one is running.
+    static func isTaken(settings: Settings) -> Bool {
+        let descriptor = open(place(settings).path, O_RDONLY | O_CLOEXEC)
+        guard descriptor >= 0 else { return false }
+        defer { close(descriptor) }
+        return flock(descriptor, LOCK_EX | LOCK_NB) != 0 && errno == EWOULDBLOCK
+    }
+
+    private static func place(_ settings: Settings) -> URL {
+        Places(home: .homeDirectory, settings: settings).folder
     }
 }

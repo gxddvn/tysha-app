@@ -36,12 +36,13 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Sum up the log: dictations, delays, problems, restarts | `scripts/log-summary.py --since "2026-12-20 12:30" --all`, only reads |
 | Remove | `scripts/tysha.sh uninstall`, the certificate and the permission stay |
 | Build `build/Tysha.app` without installing it | `scripts/make-app.sh` |
+| Make `build/Tysha.dmg`, the file for GitHub Releases | `scripts/make-release.sh`, only from a commit. The steps are in the README |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
 | One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
 
 The owner uses the installed Tysha every day, and `launchd` keeps it running. Ask the owner before you stop or remove it, and leave it installed and running. A change in the code does nothing for the owner until `scripts/tysha.sh install`, which needs no new permission. Only one Tysha runs at a time: while the installed one does, one started by hand stops at once.
 
-macOS gives the Accessibility permission to the program that starts Tysha, so start it with `launchd` or `open`, not from the shell. Opened without arguments, any copy of Tysha, also `build/Tysha.app`, only has `launchd` start the installed one and ends, see `Handover.swift`. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
+macOS gives the Accessibility permission to the program that starts Tysha, so start it with `launchd` or `open`, not from the shell. A copy of Tysha opened like an app, also `build/Tysha.app`, does the work itself only if `launchd` cannot: it starts the installed one, or asks whether to install, update or remove it, see `OpenedByHand.swift`. With a version higher than the installed one it offers to update: do not say yes for the owner. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
 
 The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 
@@ -57,12 +58,15 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `Tests/TyshaCoreTests/` — tests of the logic. `Simulation.swift` plays Claude, Discord, the disk and the owner with a clock of its own: add a case there before you try it live.
 - `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
 - `~/Library/Application Support/Tysha/paused` — the mark "the owner has paused Tysha", it lasts through restarts. It is the owner's choice: do not remove it.
+- `Sources/Tysha/Installation.swift` — puts Tysha in its place and takes it away, for the windows and for `scripts/tysha.sh` alike (`--install`, `--uninstall`). Change it only there, so that the two do not drift apart. It looks for the installed Tysha by `name` and `bundleID` in `Settings.swift`.
+- `Sources/Tysha/OpenedByHand.swift` — the windows of an opened copy. They are alerts of macOS, and that is fine only because this process never turns off the headphones. The running Tysha opens such a copy when somebody opens it once more.
+- `docs/release/` — the texts of the releases, in Ukrainian and English. `Resources/disk-image/` — what lies next to Tysha in the disk image.
 - `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
 - `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language, the theme and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
 - `scripts/log-summary.py` — sums up that log. It knows the lines by their words: if you change a line, change it there too.
-- `scripts/make-app.sh` — packs the program into an app and signs it.
+- `scripts/make-app.sh` — packs the program into an app and signs it. `universal` adds Intel, for a release.
 - `scripts/certificate.sh` — creates and finds the local certificate for that.
-- `build/` — not in git. Holds `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
+- `build/` — not in git. Holds `Tysha.dmg` after a release and `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
 
 No third-party dependencies (ADR-003).
