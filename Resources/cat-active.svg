@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 190 760 700" width="760" height="700">
+  <!-- Waiting for a dictation, or nothing to do in this one. -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#39456B"/>
+      <stop offset="1" stop-color="#1E2744"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC25C"/>
+      <stop offset="1" stop-color="#FF8B3D"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#FF9A45"/>
+    </linearGradient>
+  </defs>
+  <path d="M228 610 C228 372 352 226 512 226 C672 226 796 372 796 610" fill="none" stroke="url(#band)" stroke-width="54" stroke-linecap="round"/>
+  <path d="M250 606 C250 500 256 372 284 296 C292 274 316 268 334 282 C378 314 420 354 446 388 C488 378 536 378 578 388 C604 354 646 314 690 282 C708 268 732 274 740 296 C768 372 774 500 774 606 C774 746 660 822 512 822 C364 822 250 746 250 606 Z" fill="url(#fur)"/>
+  <path d="M306 420 C308 384 314 352 322 334 C350 354 374 378 392 402 C358 406 328 412 306 420 Z" fill="#FF9DAE"/>
+  <path d="M718 420 C716 384 710 352 702 334 C674 354 650 378 632 402 C666 406 696 412 718 420 Z" fill="#FF9DAE"/>
+  <rect x="176" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+  <rect x="736" y="500" width="112" height="216" rx="54" fill="url(#cup)"/>
+  <rect x="198" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+  <rect x="758" y="530" width="22" height="156" rx="11" fill="#FFFFFF" fill-opacity=".45"/>
+  <ellipse cx="404" cy="580" rx="50" ry="58" fill="#FFF4DC"/>
+  <ellipse cx="404" cy="584" rx="26" ry="40" fill="#1B2340"/>
+  <circle cx="413" cy="564" r="11" fill="#FFFFFF"/>
+  <ellipse cx="620" cy="580" rx="50" ry="58" fill="#FFF4DC"/>
+  <ellipse cx="620" cy="584" rx="26" ry="40" fill="#1B2340"/>
+  <circle cx="629" cy="564" r="11" fill="#FFFFFF"/>
+  <ellipse cx="366" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+  <ellipse cx="658" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+  <path d="M486 644 C494 636 530 636 538 644 C544 652 524 676 512 676 C500 676 480 652 486 644 Z" fill="#FF9DAE"/>
+  <path d="M448 698 C452 738 506 738 512 700 C518 738 572 738 576 698" fill="none" stroke="#FFF4DC" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

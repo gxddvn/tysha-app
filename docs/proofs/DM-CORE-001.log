@@ -1,0 +1,169 @@
+# DM-CORE-001, 2026-12-19, macOS 15.5. Raw logs: Tysha and the DM-RES-001 listener (spikes/mic-listener at 43a5fb1)
+# ran side by side as two temporary launchd jobs, release build.
+
+== Tysha
+2026-12-19 14:13:01.262 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-19 14:26:32.680 Claude started listening (event)
+2026-12-19 14:26:36.601 Claude stopped listening (event)
+2026-12-19 14:26:47.892 Claude started listening (event)
+2026-12-19 14:26:58.058 Claude stopped listening (event)
+2026-12-19 14:27:08.491 Claude started listening (event)
+2026-12-19 14:27:22.355 Claude stopped listening (event)
+2026-12-19 14:27:31.658 Claude started listening (event)
+2026-12-19 14:27:34.441 Claude stopped listening (event)
+2026-12-19 14:27:44.293 Claude started listening (event)
+2026-12-19 14:27:45.996 Claude stopped listening (event)
+2026-12-19 14:27:46.677 Claude started listening (event)
+2026-12-19 14:27:52.411 Claude stopped listening (event)
+2026-12-19 14:28:04.162 Claude started listening (event)
+2026-12-19 14:28:07.536 Claude stopped listening (event)
+2026-12-19 14:28:34.988 Claude started listening (event)
+2026-12-19 14:28:35.008 Claude stopped listening (event)
+2026-12-19 14:28:35.082 Claude started listening (event)
+2026-12-19 14:28:47.466 Claude stopped listening (event)
+
+== Tysha process at the end of the run: the same pid since 14:13:01, parent 1 (launchd)
+  PID  PPID ELAPSED      TIME    RSS
+ 9369     1   16:07   0:00.45   9184
+
+== Idle, 120 s from 14:13:05, proc_pid_rusage, before any dictation
+120 s: cpu 51.56 ms = 0.0430% of one core, wakeups idle 12 interrupt 122, footprint 5.1 MB
+
+== Idle, the first version, which asked every audio process about the microphone
+120 s: cpu 285.01 ms = 0.2375% of one core, wakeups idle 11 interrupt 118, footprint 5.3 MB
+
+== Cost of one round of reads for coreaudiod (base load subtracted), 34 audio processes, 3 of them Claude
+list 0.002 ms | names of all 0.693 ms | microphone of all 6.478 ms | microphone of Claude 0.590 ms
+
+== Reference listener, polling every 20 ms
+14:13:26.729 start, parent pid=1, poll every 20 ms for 28800 s: com.anthropic.claudefordesktop
+14:13:26.786 found mic=0 out=0 com.anthropic.claudefordesktop pid=84574
+14:13:26.786 found mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:13:26.787 found mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85788
+14:26:32.678 event devices-input: mic=1 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:26:32.695 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | click 0.142 s ago
+14:26:32.704 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 0.025 s after event | click 0.150 s ago
+14:26:33.086 event running: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:33.087 event devices-output: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:33.112 poll sound on com.anthropic.claudefordesktop.helper pid=85787
+14:26:36.600 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:36.600 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 1 lasted 3.922 s | click 0.163 s ago
+14:26:36.604 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 1 lasted 3.901 s | 0.004 s after event | click 0.167 s ago
+14:26:37.617 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:26:37.618 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:26:37.622 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:37.623 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.875 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.877 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.880 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.881 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.890 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:47.890 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 11.290 s after previous off | click 0.153 s ago
+14:26:47.940 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 11.336 s after previous off | 0.050 s after event | click 0.203 s ago
+14:26:58.056 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:58.056 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 2 lasted 10.166 s | click 0.135 s ago
+14:26:58.068 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 2 lasted 10.129 s | 0.012 s after event | click 0.147 s ago
+14:26:59.066 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:26:59.067 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:26:59.072 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:26:59.073 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.466 poll sound off com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.470 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.474 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.476 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.476 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.488 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.488 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 10.432 s after previous off | click 0.152 s ago, key up 2.429 s ago, key down 2.513 s ago, modifier 2.703 s ago
+14:27:08.492 poll sound on com.anthropic.claudefordesktop.helper pid=85787
+14:27:08.492 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 10.423 s after previous off | 0.003 s after event | click 0.155 s ago, key up 2.432 s ago, key down 2.516 s ago, modifier 2.706 s ago
+14:27:22.354 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:22.354 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 3 lasted 13.866 s | click 0.132 s ago
+14:27:22.402 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 3 lasted 13.910 s | 0.048 s after event | click 0.180 s ago
+14:27:23.366 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:23.367 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:23.373 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:23.374 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.633 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.634 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.646 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.647 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.657 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:31.657 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 9.303 s after previous off | click 0.154 s ago
+14:27:31.676 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 9.274 s after previous off | 0.019 s after event | click 0.173 s ago
+14:27:34.440 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:34.440 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 4 lasted 2.783 s | click 0.119 s ago
+14:27:34.448 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 4 lasted 2.771 s | 0.008 s after event | click 0.127 s ago
+14:27:35.461 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:35.462 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:35.463 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:35.464 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.273 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.274 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.278 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.279 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.292 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:44.292 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 9.852 s after previous off | click 0.155 s ago
+14:27:44.306 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 9.858 s after previous off | 0.014 s after event | click 0.169 s ago
+14:27:45.994 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:45.994 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 5 lasted 1.702 s | click 0.140 s ago
+14:27:45.997 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 5 lasted 1.691 s | 0.003 s after event | click 0.143 s ago
+14:27:46.676 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:46.676 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 0.682 s after previous off | click 0.123 s ago
+14:27:46.694 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 0.697 s after previous off | 0.017 s after event | click 0.140 s ago
+14:27:52.410 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:52.410 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 6 lasted 5.734 s | click 0.157 s ago
+14:27:52.462 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 6 lasted 5.768 s | 0.052 s after event | click 0.209 s ago
+14:27:53.426 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:53.427 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:27:53.433 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:27:53.434 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.143 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.144 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.150 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.151 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.161 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:04.161 event MIC ON com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | 11.751 s after previous off | click 0.141 s ago
+14:28:04.202 poll MIC ON com.anthropic.claudefordesktop.helper pid=85787 | 11.740 s after previous off | 0.041 s after event | click 0.182 s ago
+14:28:07.535 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:07.535 event MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | via devices-input | cycle 7 lasted 3.374 s | key down 0.046 s ago, click 3.515 s ago
+14:28:07.544 poll MIC OFF com.anthropic.claudefordesktop.helper pid=85787 | cycle 7 lasted 3.342 s | 0.009 s after event | key down 0.055 s ago, click 3.524 s ago
+14:28:08.549 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:08.550 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:08.551 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:08.552 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=85787
+14:28:24.273 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:28:24.274 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=85787
+14:28:24.292 poll sound off com.anthropic.claudefordesktop.helper pid=85787
+14:28:24.714 gone  com.anthropic.claudefordesktop.helper pid=85787
+14:28:24.715 gone  com.anthropic.claudefordesktop.helper pid=85788
+14:28:24.745 gone  com.anthropic.claudefordesktop pid=84574
+14:28:27.724 found mic=0 out=0 com.anthropic.claudefordesktop pid=10068
+14:28:29.162 found mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10942
+14:28:29.228 found mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10943
+14:28:34.830 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.831 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.832 poll sound on com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.907 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.909 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.915 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.916 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.969 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.971 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.984 poll MIC ON com.anthropic.claudefordesktop.helper pid=10942 | click 0.248 s ago, modifier 3.780 s ago, key up 4.064 s ago, key down 4.181 s ago
+14:28:34.989 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:34.989 event MIC ON com.anthropic.claudefordesktop.helper pid=10942 | via devices-input | 0.004 s after poll | click 0.252 s ago, modifier 3.784 s ago, key up 4.069 s ago, key down 4.185 s ago
+14:28:35.006 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:35.006 event MIC OFF com.anthropic.claudefordesktop.helper pid=10942 | via devices-input | cycle 1 lasted 0.017 s | click 0.270 s ago, modifier 3.802 s ago, key up 4.086 s ago, key down 4.202 s ago
+14:28:35.009 poll MIC OFF com.anthropic.claudefordesktop.helper pid=10942 | cycle 1 lasted 0.024 s | 0.002 s after event | click 0.272 s ago, modifier 3.804 s ago, key up 4.089 s ago, key down 4.205 s ago
+14:28:35.081 event devices-input: mic=1 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:35.081 event MIC ON com.anthropic.claudefordesktop.helper pid=10942 | via devices-input | 0.075 s after previous off | click 0.345 s ago, modifier 3.877 s ago, key up 4.161 s ago, key down 4.277 s ago
+14:28:35.089 poll MIC ON com.anthropic.claudefordesktop.helper pid=10942 | 0.081 s after previous off | 0.008 s after event | click 0.353 s ago, modifier 3.885 s ago, key up 4.169 s ago, key down 4.285 s ago
+14:28:47.464 poll MIC OFF com.anthropic.claudefordesktop.helper pid=10942 | cycle 2 lasted 12.374 s | key down 0.038 s ago
+14:28:47.473 event devices-input: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:47.473 event MIC OFF com.anthropic.claudefordesktop.helper pid=10942 | via devices-input | cycle 2 lasted 12.392 s | 0.009 s after poll | key down 0.047 s ago
+14:28:48.476 event devices-output: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10942
+14:28:48.477 event running: mic=0 out=0 com.anthropic.claudefordesktop.helper pid=10942
+14:28:48.484 event running: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:28:48.485 event devices-output: mic=0 out=1 com.anthropic.claudefordesktop.helper pid=10942
+14:29:08.870 total mic cycles: poll 2, event 2 com.anthropic.claudefordesktop.helper pid=10942
+14:29:08.870 end

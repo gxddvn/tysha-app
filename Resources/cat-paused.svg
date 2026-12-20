@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 190 760 700" width="760" height="700">
+  <!-- The owner has paused Tysha. -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#39456B"/>
+      <stop offset="1" stop-color="#1E2744"/>
+    </linearGradient>
+  </defs>
+  <path d="M250 606 C250 500 256 372 284 296 C292 274 316 268 334 282 C378 314 420 354 446 388 C488 378 536 378 578 388 C604 354 646 314 690 282 C708 268 732 274 740 296 C768 372 774 500 774 606 C774 746 660 822 512 822 C364 822 250 746 250 606 Z" fill="url(#fur)"/>
+  <path d="M306 420 C308 384 314 352 322 334 C350 354 374 378 392 402 C358 406 328 412 306 420 Z" fill="#FF9DAE"/>
+  <path d="M718 420 C716 384 710 352 702 334 C674 354 650 378 632 402 C666 406 696 412 718 420 Z" fill="#FF9DAE"/>
+  <path d="M352 574 C372 616 436 616 456 574 M568 574 C588 616 652 616 672 574" fill="none" stroke="#FFF4DC" stroke-width="26" stroke-linecap="round"/>
+  <ellipse cx="366" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+  <ellipse cx="658" cy="668" rx="38" ry="22" fill="#FF9DAE" fill-opacity=".45"/>
+  <path d="M486 644 C494 636 530 636 538 644 C544 652 524 676 512 676 C500 676 480 652 486 644 Z" fill="#FF9DAE"/>
+  <ellipse cx="512" cy="714" rx="22" ry="18" fill="#FF9DAE"/>
+</svg>

@@ -1,0 +1,370 @@
+DM-APP-007, 2026-12-20, MacBook Air M4, macOS 15.5.
+
+A. The whole run on the test copy: TyshaTest, dev.tysha.test, its own folders, a pretend microphone, Discord and
+   permission. The windows are real and are answered by a hook inside the test copy: "answer 1000" is the first
+   button, 1001 the second, "answer 1" means that the window closed by itself. "from a random place" means that macOS
+   has translocated the opened copy. Nobody has clicked with a mouse and the permission is a file, not that of macOS.
+B. The file made from a clean copy of the repository.
+C. The program in that file with the real permission and the real Discord, only reading.
+D. An image that nobody has allowed yet: what the log of macOS says.
+E. The new logic broken on purpose: what the tests say.
+F. The owner opens the file of the release with the mark "downloaded, not allowed yet".
+
+=============== A. The test copy
+
+=== 0. before: nothing of the test copy is there
+
+=== 1. the image as it was downloaded and already allowed by the owner; the first answer is Cancel
+00c1;6b27fb41;Safari;412A0B1C-1887-4B01-A83F-A28C2E2EEB5C
+/dev/disk5s1 (hfs, local, nodev, nosuid, read-only, noowners, quarantine, nobrowse, mounted by the owner)
+/dev/disk6s1 (hfs, local, nodev, nosuid, read-only, noowners, quarantine, nobrowse, mounted by the owner)
+If Tysha does not open.txt
+TyshaTest.app
+Якщо Tysha не відкривається.txt
+window pid 75346 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти не чуєш друзів.  Я житиму у верхньому рядку біля годинника й запускатимуся разом із Mac. Далі macOS запитає про дозвіл «Доступність» (Accessibility): без нього я не натисну кнопку в Discord. | ["Встановити", "Скасувати"]
+window closed, answer 1001
+
+=== 2. install without the permission; it comes 4 s after the window has begun to wait
+window pid 75363 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш Claude, я вимикаю на…
+window closed, answer 1000
+macOS would show its dialog
+window pid 75363 active false visible true from a random place: Лишився один крок | Я вже встановлена, але ще не маю доз…
+16:59:09.695 ### job: state = running runs = 1 pid = 75372 last exit code = (never exited)
+75363 /private/var/folders/…/AppTranslocation/…
+75372 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+16:59:09.734 ### the permission is there
+window closed, answer 1
+window pid 75363 active false visible true from a random place: Готово | Я у верхньому рядку біля годинника, шукай навушники. Зайди в голосовий канал Discord і почни диктувати Claude: звук вимкнеться сам.  Завантажений файл уже не потрібен. Щоб прибрати мене, відкрий Tysha ще раз. | ["Гаразд"]
+window closed, answer 1000
+75372 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+there: ~/Applications/TyshaTest.app
+there: ~/Library/LaunchAgents/dev.tysha.test.plist
+there: ~/Library/Logs/TyshaTest.log
+there: ~/Library/Application Support/TyshaTest
+there: ~/Library/Preferences/dev.tysha.test.plist
+files with the mark downloaded: 0
+2026-12-20 16:59:04.349 Tysha 1.0.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 16:59:04.472 Accessibility permission: no, so Tysha cannot press anything in Discord. What to do: turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself
+
+=== 3. opened once more while it runs, then the same version from the image
+window pid 75860 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.0.0 працює | Я у верхньому рядку біля годинника. Натисни там на мій значок, щоб відкрити меню. | ["Гаразд", "Прибрати Tysha…"]
+window closed, answer 1000
+window pid 75874 active false visible true from a random place: Tysha 1.0.0 працює | Я у верхньому рядку біля годинника.…
+window closed, answer 1000
+75372 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+
+=== 4. kill -9: launchd starts it again
+75892 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+16:59:20.348 ### job: state = running runs = 2 pid = 75892
+
+=== 5. start at login: the job taken out of launchd and read again from its file, as at a login
+75933 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+16:59:22.933 ### job: state = running runs = 1 pid = 75933 last exit code = (never exited)
+
+=== 6. an ordinary stop, then the installed one opened: no window
+75976 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+
+=== 7. an update in the middle of a dictation
+16:59:37.105 ### headphones OFF
+turnOff by 75976
+window pid 75991 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і налаштування залишаться. | ["Оновити", "Скасувати"]
+window closed, answer 1000
+turnOn by 75976
+turnOff by 76011
+window pid 75991 active false visible true from a random place: Оновлено | Тепер працює версія 1.1.0. Завантажений файл уже не потрібен. | ["Гаразд"]
+window closed, answer 1000
+16:59:43.005 ### headphones OFF
+76011 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+16:59:46.062 ### headphones on
+turnOn by 76011
+2026-12-20 16:59:34.262 Accessibility permission: yes
+2026-12-20 16:59:36.086 Claude started listening (poll)
+2026-12-20 16:59:36.185 turn off: done, Discord switched in 34 ms
+2026-12-20 16:59:38.808 turn on: done, Discord switched in 31 ms
+2026-12-20 16:59:38.808 Tysha stopped
+2026-12-20 16:59:39.268 Tysha 1.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 16:59:39.372 Claude started listening (launch)
+2026-12-20 16:59:39.390 Accessibility permission: yes
+2026-12-20 16:59:39.480 turn off: done, Discord switched in 35 ms
+2026-12-20 16:59:43.037 Claude stopped listening (poll)
+2026-12-20 16:59:44.642 turn on: done, Discord switched in 35 ms
+1.1.0
+
+=== 8. an older copy, opened while the newer one runs
+window pid 76061 active false visible true from a random place: Tysha 1.1.0 працює | Я у верхньому рядку біля годинника.…
+window closed, answer 1000
+1.1.0
+
+=== 9. remove: first Cancel, then in the middle of a dictation
+window pid 76098 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.1.0 працює | Я у верхн…
+window closed, answer 1001
+window pid 76098 active false visible true from ~/Applications/TyshaTest.app: Прибрати Tysha з цього Mac? | …
+window closed, answer 1001
+76011 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+16:59:54.170 ### headphones OFF
+turnOff by 76011
+window pid 76127 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.1.0 працює | Я у верхньому рядку біля годинника. Натисни там на мій значок, щоб відкрити меню. | ["Гаразд", "Прибрати Tysha…"]
+window closed, answer 1001
+window pid 76127 active false visible true from ~/Applications/TyshaTest.app: Прибрати Tysha з цього Mac? | Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із Mac, дозвіл, налаштування й журнал. | ["Прибрати", "Скасувати"]
+window closed, answer 1000
+turnOn by 76011
+window pid 76127 active false visible true from ~/Applications/TyshaTest.app: Tysha прибрано | Бувай! Щоб повернути мене, завантаж Tysha знову. | ["Гаразд"]
+window closed, answer 1000
+16:59:59.792 ### headphones on
+16:59:59.839 ### job: 
+left:
+
+=== 10. remove while Discord is closed and the headphones are off because of Tysha
+window pid 76177 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш …
+window closed, answer 1000
+window pid 76177 active false visible true from a random place: Готово | Я у верхньому рядку біля го…
+window closed, answer 1000
+turnOff by 76193
+window pid 76227 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.0.0 працює | Я у верхньому рядку біля годинника. Натисни там на мій значок, щоб відкрити меню. | ["Гар…
+window closed, answer 1001
+window pid 76227 active false visible true from ~/Applications/TyshaTest.app: Прибрати Tysha з цього Mac? | Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть …
+window closed, answer 1000
+window pid 76227 active false visible true from ~/Applications/TyshaTest.app: Tysha прибрано | Повернути навушники в Discord мені не вдалося. Увімкни їх, будь ласка, вручну. | ["Гаразд"]
+window closed, answer 1000
+left:
+
+=== 11. its folder cannot be used, so it ends at once; then the folder is free
+window pid 76284 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти не чуєш друзів.  Я житиму у верхньому рядку біля годинника й запускатимуся разом із Mac. Далі macOS запитає про дозвіл «Доступність» (Accessibility): без нього я не натисну кнопку в Discord. | ["Встановити", "С…
+window closed, answer 1000
+window pid 76284 active false visible true from a random place: Не вийшло | Я на місці, але не запускаюся. Глянь у System Settings → General → Login Items & Extensions, чи мені дозволено працювати у фоні. Причина може бути й у журналі: ~/Library/Logs/Tysha.log. | ["Гаразд"]
+window closed, answer 1000
+2026-12-20 17:00:43.669 problem: cannot use the folder of Tysha, The file “TyshaTest” couldn’t be saved in the folder “Application Support” because a file with the same name already exists.
+76907 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+
+=== 12. macOS does not let the old app be replaced
+window pid 76930 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і налаштування залишаться. | ["Оновити", "Скасувати"]
+window closed, answer 1000
+window pid 76930 active false visible true from a random place: Не вийшло | macOS каже: The operation couldn’t be completed. Operation not permitted | ["Гаразд"]
+window closed, answer 1000
+76952 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+1.0.0
+
+=== 13. the job cannot be written: the old one is not even stopped
+window pid 77268 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і налаштування залишаться. | ["Оновити", "Скасувати"]
+window closed, answer 1000
+window pid 77268 active false visible true from a random place: Не вийшло | macOS каже: The file “dev.tysha.test.plist.new” couldn’t be saved in the folder “LaunchAgents”. | ["Гаразд"]
+window closed, answer 1000
+process before 76952, after 76952
+1.0.0
+
+=== 14. something else holds the folder for 25 s
+window pid 77316 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і налаштування залишаться. | ["Оновити", "Скасувати"]
+window closed, answer 1000
+window pid 77316 active false visible true from a random place: Не вийшло | Tysha, яка зараз працює, не зупиняється. Вийди з неї в її меню й спробуй ще раз. | ["Гаразд"]
+window closed, answer 1000
+1.0.0
+window pid 77405 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. …
+window closed, answer 1000
+window pid 77405 active false visible true from a random place: Оновлено | Тепер працює версія 1.1.0. Завантажений файл …
+window closed, answer 1000
+1.1.0
+
+=== 15. the app thrown away by hand, its job stays: what launchd does, and a new install
+17:02:02.527 ### job: state = spawn scheduled runs = 1 last exit code = 78: EX_CONFIG
+window pid 77462 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш Claude, я вимикаю на…
+window closed, answer 1000
+window pid 77462 active false visible true from a random place: Готово | Я у верхньому рядку біля годинника, шукай навуш…
+window closed, answer 1000
+77483 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+
+=== 16. removed by the script, then once more
+removed ~/Library/LaunchAgents/dev.tysha.test.plist
+removed ~/Applications/TyshaTest.app
+removed ~/Library/Application Support/TyshaTest
+removed ~/Library/Logs/TyshaTest.log
+removed ~/Library/Preferences/dev.tysha.test.plist
+
+Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
+tccutil reset Accessibility dev.tysha.test
+security delete-identity -c "Tysha Local Signing"
+left:
+Tysha is not installed, there is nothing to remove.
+
+=== 17. the app copied into its place by hand, then opened
+window pid 77556 active false visible true from a random place: Встановити Tysha? | Поки ти диктуєш Claude, я вимикаю на…
+window closed, answer 1000
+window pid 77556 active false visible true from a random place: Готово | Я у верхньому рядку біля годинника, шукай навуш…
+window closed, answer 1000
+77573 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+window pid 77603 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.0.0 працює | Я у верхн…
+window closed, answer 1001
+window pid 77603 active false visible true from ~/Applications/TyshaTest.app: Прибрати Tysha з цього Mac? | …
+window closed, answer 1000
+window pid 77603 active false visible true from ~/Applications/TyshaTest.app: Tysha прибрано | Бувай! Щоб по…
+window closed, answer 1000
+
+=== 18. the version of today, 9d81492, installed by its own script, then updated from the image in the middle of a dictation
+installed:   0.1.0 (35ebb9e), ~/Applications/TyshaTest.app
+running:     process 77699 since 20 Dec 2026 17:02:23, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+17:02:25.627 ### headphones OFF
+turnOff by 77699
+window pid 77731 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 0.1.0, а це 1.0.0. Дозвіл і налаштування залишаться. | ["Оновити", "Скасувати"]
+window closed, answer 1000
+turnOn by 77699
+turnOff by 77751
+window pid 77731 active false visible true from a random place: Оновлено | Тепер працює версія 1.0.0. Завантажений файл уже не потрібен. | ["Гаразд"]
+window closed, answer 1000
+17:02:31.287 ### headphones OFF
+17:02:34.344 ### headphones on
+2026-12-20 17:02:27.187 turn on: done, Discord switched in 32 ms
+2026-12-20 17:02:27.187 Tysha stopped
+2026-12-20 17:02:27.657 Tysha 1.0.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 17:02:27.777 Claude started listening (launch)
+2026-12-20 17:02:27.795 Accessibility permission: yes
+2026-12-20 17:02:27.885 turn off: done, Discord switched in 35 ms
+2026-12-20 17:02:31.302 Claude stopped listening (poll)
+2026-12-20 17:02:32.925 turn on: done, Discord switched in 35 ms
+
+=== 19. the new script over it
+build/new.lQJQqC/TyshaTest.app: replacing existing signature
+built build/TyshaTest.app 1.0.0 (bd3198e)
+The signature is the same as before, so the permission stays.
+installed ~/Applications/TyshaTest.app
+
+installed:   1.0.0 (bd3198e), ~/Applications/TyshaTest.app
+at login:    starts
+running:     process 77847 since 20 Dec 2026 17:02:36, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+2026-12-20 17:02:31.302 Claude stopped listening (poll)
+2026-12-20 17:02:32.925 turn on: done, Discord switched in 35 ms
+2026-12-20 17:02:36.042 Tysha stopped
+2026-12-20 17:02:36.479 Tysha 1.0.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 17:02:36.611 Accessibility permission: yes
+
+=== 20. Escape: the window that tells that it runs, the question about removing, the update
+turnOn by 77751
+window pid 77875 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.0.0 працює | Я у верхньому рядку…
+key Escape taken false
+still open, closing it
+window closed, answer 1001
+key Escape taken false
+still open, closing it
+window closed, answer 1001
+window pid 77889 active false visible true from ~/Applications/TyshaTest.app: Прибрати Tysha з цього Mac? | Якщо навуш…
+key Escape taken true
+window closed, answer 1001
+window pid 77905 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і н…
+
+=== 21. the Intel half under Rosetta: the windows and the installation
+Code Type:       X86-64 (translated)
+window pid 77920 active false visible true from a random place: Оновити Tysha? | Зараз стоїть версія 1.0.0, а це 1.1.0. Дозвіл і н…
+window closed, answer 1000
+window pid 77920 active false visible true from a random place: Оновлено | Тепер працює версія 1.1.0. Завантажений файл уже не пот…
+window closed, answer 1000
+77945 ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+window pid 77971 active false visible true from ~/Applications/TyshaTest.app: Tysha приб…
+window closed, answer 1000
+
+=== 22. the Intel half itself: a dictation, then SIGTERM in the middle of one
+17:03:05.029 ### headphones OFF
+17:03:08.088 ### headphones on
+17:03:09.164 ### headphones OFF
+17:03:10.224 ### headphones on
+2026-12-20 17:03:01.125 Tysha 1.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 17:03:01.326 Accessibility permission: yes
+2026-12-20 17:03:03.977 Claude started listening (poll)
+2026-12-20 17:03:04.124 turn off: done, Discord switched in 33 ms
+2026-12-20 17:03:05.057 Claude stopped listening (poll)
+2026-12-20 17:03:06.705 turn on: done, Discord switched in 36 ms
+2026-12-20 17:03:08.098 Claude started listening (poll)
+2026-12-20 17:03:08.226 turn off: done, Discord switched in 32 ms
+2026-12-20 17:03:09.301 turn on: done, Discord switched in 35 ms
+2026-12-20 17:03:09.301 Tysha stopped
+turnOff by 78003
+turnOn by 78003
+turnOff by 78003
+turnOn by 78003
+
+=== 23. English
+window pid 78039 active false visible true from a random place: Install Tysha? | While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends don’t hear the dictation, and you don’t hear them.  I’ll live in the menu bar near the clock and start with your Mac. Next macOS will ask about the Accessibility permission: without it I can’t press the button in Discord. | ["Install", "Cancel"]
+window closed, answer 1000
+window pid 78039 active false visible true from a random place: All set | I’m in the menu bar near the clock, look for the headphones. Join a voice channel in Discord and start dictating to Claude: the sound will go off by itself.  You don’t need the downloaded file any more. To remove me, open Tysha again. | ["OK"]
+window closed, answer 1000
+window pid 78073 active false visible true from ~/Applications/TyshaTest.app: Tysha 1.0.0 is running | I’m in the menu bar near the clock. Click my icon there to open the menu. | ["OK", "Remove Tysha…"]
+window closed, answer 1001
+window pid 78073 active false visible true from ~/Applications/TyshaTest.app: Remove Tysha from this Mac? | If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with your Mac, the permission, the settings and the log will be gone. | ["Remove", "Cancel"]
+window closed, answer 1000
+window pid 78073 active false visible true from ~/Applications/TyshaTest.app: Tysha has been removed | Bye! To get me back, download Tysha again. | ["OK"]
+window closed, answer 1000
+left:
+
+=== 24. the lock: 30 starts while another process looks at the lock a thousand times a second, as the installer does ten times a second
+started: 30, gave up: 0
+left:
+
+=== the Tysha of the owner: the same process before and after
+61404 61404
+0
+
+=============== B. A clean copy of the repository: git clone, the files of this task, a commit there
+
+with a change that has no commit:
+There are changes without a commit. Commit them first: the release is made from a commit.      (exit 1)
+
+with a commit, PATH=/usr/bin:/bin:/usr/sbin:/sbin and no other variables but HOME:
+[6/7] Linking Tysha
+Build complete! (36.69s)
+built build/Tysha.app 1.0.0 (d6285f9)
+made build/Tysha.dmg, 2.3M, for Apple silicon and Intel
+version:     1.0.0
+signature:   identifier "dev.tysha.app" and certificate leaf = H"9002ad45776b83dcbb18cae9534a9dc23d079d84"
+(d6285f9 exists only in that copy. It is not the file of the release.)
+
+=============== C. Tysha.app from that image, with the mark "downloaded" 00c1, not installed, nothing pressed
+
+arm64:  permission yes; discord: 2026-12-20 17:00:46.864 state: headphones on, microphone on, in voice
+x86_64: permission yes; discord: 2026-12-20 17:00:47.441 state: headphones on, microphone on, in voice
+The installed Tysha of the owner, 0.1.0: process 61404 before and after.
+
+=============== D. The image of the test copy with the mark 0081, downloaded and not allowed, opened at 16:49:39
+
+The app did not start: its process was held, and CoreServicesUIAgent had a window of 260x232. The words in the window
+were not read: this session may not record the screen.
+16:49:39.632 CoreServicesUIAgent  malwareCheckEnded … XProtect defer executable analysis: true
+16:49:39.639 syspolicyd           GatekeeperPolicyScanError Code=-67018 "Code did not match any currently allowed policy"
+16:49:39.704 syspolicyd           GK evaluateScanResult: 0, … (id: dev.tysha.test), (bundle_id: dev.tysha.test), …
+16:49:39.706 CoreServicesUIAgent  present code-evaluation prompt
+
+=============== E. swift test: 162 tests passed. With the logic broken on purpose:
+
+an older copy would also update                        theSameOrAnOlderOneChangesNothing      4 issues
+versions compared as text, 1.10 before 1.9             aNewerOneOffersToUpdate and the other  4 issues
+an app without its job counts as installed             theAppAloneIsNotAnInstallation         1 issue
+launchd would restart it after an ordinary stop too    launchdStartsItAtLoginAndAfterACrashOnly  1 issue
+
+=============== F. The owner, 2026-12-20: build/Tysha.dmg from ccb6695 in Downloads with the mark 0081
+
+SHA-256 ad933fce4e5f4179454a1deec15b8d284f6ac5592be69e5c6e79b3f5b739ed5d
+The window, from the owner's picture: "Tysha" Not Opened. Apple could not verify "Tysha" is free of malware that may
+harm your Mac or compromise your privacy. The only button: Done.
+
+17:08:00.246 syspolicyd  GK evaluateScanResult: 0, … (id: dev.tysha.app), …
+17:08:00.248 syspolicyd  Prompt shown (6, 0), waiting for response
+17:08:10.766 syspolicyd  Adding Gatekeeper denial breadcrumb (open)
+17:23:29.978 tccd        Update Access Record: kTCCServiceAccessibility for dev.tysha.app to Denied (System Set)
+                         asked by SecurityPrivacyExtension, that is System Settings, after "Sheet ended with success"
+17:23:30.724 Tysha 0.1.0 Accessibility permission: taken away, Tysha will press nothing. …
+17:23:31.519 System Settings  TCCAccessResetInternal, client=dev.tysha.app
+17:23:38.046 syspolicyd  Prompt shown (6, 0), waiting for response
+17:23:39.245 syspolicyd  Adding Gatekeeper denial breadcrumb (open)
+17:23:49.293 tccd        Update Access Record: kTCCServiceAccessibility for dev.tysha.app to Allowed (System Set)
+17:23:53.134 Tysha 0.1.0 Accessibility permission: yes
+17:23:59.347 syspolicyd  Prompt shown (6, 0x1), waiting for response
+17:24:00.927 syspolicyd  Waiting for user override authentication.
+17:24:03.148 syspolicyd  Allowing code due to user override
+17:24:04.957 Tysha 0.1.0 Tysha stopped
+17:24:05.478 Tysha 1.0.0 started, watching com.anthropic.claudefordesktop
+17:24:05.706 Tysha 1.0.0 Accessibility permission: yes
+
+scripts/tysha.sh status, 17:25:
+installed:   1.0.0 (ccb6695), ~/Applications/Tysha.app
+at login:    starts
+running:     process 80253 since 20 Dec 2026 17:24:05, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes

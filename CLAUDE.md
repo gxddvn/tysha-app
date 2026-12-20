@@ -1,0 +1,90 @@
+# Tysha: notes for Claude sessions
+
+A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
+
+Two rules decide every argument about behaviour:
+
+- **Tysha restores only what it turned off itself** (ADR-002). If the state of Discord is unknown, it presses nothing, writes the reason to its log and tries later (ADR-005).
+- **Discord stays in the background.** Never raise, show or focus its window: the owner must see no change on the screen.
+
+## Language
+
+- Talk to the owner in Ukrainian, in plain words and briefly.
+- Code, comments, identifiers, file names, commit messages, this file and `docs/development.md` are in English.
+- The README says everything twice: in English, then in Ukrainian. Change both halves together.
+- Specs in `docs/specs/` are in Ukrainian with English section headings.
+
+## The vault: plan, design and decisions live there
+
+The source of truth is the owner's Obsidian vault, project codename `dictation-mute`: `/Users/gxddvn/GithubPersonal/obsidian-vault/20-projects/personal/dictation-mute/`.
+
+- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind `dev`: check `git log dev` and `docs/specs/`.
+- `design.md` — behaviour table and architecture.
+- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005.
+
+From this repo the vault is read-only, unless the owner allows a specific edit. Do not settle in code anything that contradicts an ADR: stop and ask.
+
+## Commands
+
+| | |
+|---|---|
+| Build | `swift build` |
+| Test | `swift test` |
+| Test one suite | `swift test --filter LaunchCommandTests` |
+| Check that it starts | `swift run Tysha --version` |
+| Install or update, and start | `scripts/tysha.sh install`. From then on Tysha **presses the button in Discord at every dictation** |
+| See whether it runs, its version, permission and log | `scripts/tysha.sh status` |
+| Sum up the log: dictations, delays, problems, restarts | `scripts/log-summary.py --since "2026-12-20 12:30" --all`, only reads |
+| Remove | `scripts/tysha.sh uninstall`, the certificate and the permission stay |
+| Build `build/Tysha.app` without installing it | `scripts/make-app.sh` |
+| Make `build/Tysha.dmg`, the file for GitHub Releases | `scripts/make-release.sh`, only from a commit. The steps are in `docs/development.md` |
+| Draw the pictures of the README again, after a change in the menu or its words | `scripts/readme-images.sh`, shows nothing on the screen |
+| Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
+| One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
+
+The owner uses the installed Tysha every day, and `launchd` keeps it running. Ask the owner before you stop or remove it, and leave it installed and running. A change in the code does nothing for the owner until `scripts/tysha.sh install`, which needs no new permission. Only one Tysha runs at a time: while the installed one does, one started by hand stops at once.
+
+macOS gives the Accessibility permission to the program that starts Tysha, so start it with `launchd` or `open`, not from the shell. A copy of Tysha opened like an app, also `build/Tysha.app`, does the work itself only if `launchd` cannot: it starts the installed one, or asks whether to install, update or remove it, see `OpenedByHand.swift`. With a version higher than the installed one it offers to update: do not say yes for the owner. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
+
+The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
+
+This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
+
+## Structure
+
+- `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility, AppKit). `DictationDriver.swift` connects the microphone, the logic, Discord, the marks on the disk and the icon.
+- `Sources/Tysha/MenuBarIcon.swift` — the icon. Its menu is a window of our own: `MenuPanel.swift` opens and closes it, `MenuView.swift` draws it, `MenuLook.swift` has the colours. The window never becomes key and Tysha never becomes active: if Claude lost the keyboard, a dictation could break off. Do not put a menu or an alert of macOS into it: while one is open, the main queue may wait, and a dictation would turn nothing off.
+- Which state, which icon and which words the owner sees is decided in `TyshaCore`: `Status.swift`, `Trouble.swift` says what counts as an error, `Texts.swift` has every text in both languages and is the only place for them. The log stays in English.
+- `Resources/` — the icon and the five cats, drawn by us as SVG. `make-app.sh` makes the sizes of the icon with `make-icon.swift`. Colours and sizes are written down in `docs/specs/DM-APP-004.md`, because Windows copies them: change them there too.
+- `Sources/TyshaCore/` — the logic, the main part is `DictationLogic.swift`. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude or the class names of Discord, live only in `Settings.swift`.
+- `Tests/TyshaCoreTests/` — tests of the logic. `Simulation.swift` plays Claude, Discord, the disk and the owner with a clock of its own: add a case there before you try it live.
+- `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
+- `~/Library/Application Support/Tysha/paused` — the mark "the owner has paused Tysha", it lasts through restarts. It is the owner's choice: do not remove it.
+- `Sources/Tysha/Installation.swift` — puts Tysha in its place and takes it away, for the windows and for `scripts/tysha.sh` alike (`--install`, `--uninstall`). Change it only there, so that the two do not drift apart. It looks for the installed Tysha by `name` and `bundleID` in `Settings.swift`.
+- `Sources/Tysha/OpenedByHand.swift` — the windows of an opened copy. They are alerts of macOS, and that is fine only because this process never turns off the headphones. The running Tysha opens such a copy when somebody opens it once more.
+- `docs/images/` — the pictures of the README. Drawn by `scripts/readme-images.swift` with the real `MenuView.swift`, so do not edit them by hand.
+- `docs/release/` — the texts of the releases, in Ukrainian and English. `Resources/disk-image/` — what lies next to Tysha in the disk image.
+- `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
+- `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language, the theme and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
+- `scripts/log-summary.py` — sums up that log. It knows the lines by their words: if you change a line, change it there too.
+- `scripts/make-app.sh` — packs the program into an app and signs it. `universal` adds Intel, for a release.
+- `scripts/certificate.sh` — creates and finds the local certificate for that.
+- `build/` — not in git. Holds `Tysha.dmg` after a release and `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
+- `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
+
+No third-party dependencies (ADR-003).
+
+## How a task goes
+
+1. Read the task note in the vault and the ADRs it links.
+2. Write the spec `docs/specs/<task ID>.md`: goal, approach, out of scope, done when.
+3. Implement. New logic comes with tests.
+4. Prove it: fill in the spec's Result section with real output and an honest list of what was not tested. Raw data goes to `docs/proofs/<task ID>.*`.
+5. Make one commit in `dev`. The owner starts the next task in a new session.
+
+Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel. The normal run presses at every dictation, also at one that is not meant for the check.
+
+## Git
+
+- `main` is the main branch, all work goes to `dev`. Never push unless the owner asks.
+- Commit message: `<type>(<task ID>): <past-tense description>`, one line in English, no body, **no `Co-Authored-By`** and no Claude signature. Types: `fix`, `feat`, `ref`, `chore`, `docs`, `test`. Example: `chore(DM-TECH-001): added the Swift package, tests and CLAUDE.md`.

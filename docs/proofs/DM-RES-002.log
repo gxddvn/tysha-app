@@ -1,0 +1,796 @@
+# DM-RES-002 raw log. Mac of the owner, macOS 15.5, Discord 0.0.421, empty voice channel.
+# Labels of everything except the two switches are hidden by the program.
+# Part 1 (2026-12-18) is the first build: it trusted the value of the pressed button, so its "OK"/"FAILED"
+# in windows that are not visible are unreliable; lines "proof" were checked from the front window.
+# Part 2 (2026-12-19) is the fixed build. The last section was made by the build in the repository, which differs
+# only by the "outline" command.
+# Whenever all values are "?", the screen was locked (times from the macOS log are at the end).
+# The one exception is 23:40:39-23:40:43 in part 1: not locked, cause unknown.
+
+######## PART 1, first build
+
+### controls: structure of the panel, in voice
+23:34:31.684 controls, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:34:31.701 AXManualAccessibility on, status=0
+23:34:36.852 tree ready after 5151 ms
+23:34:36.877 AXGroup AXLandmarkRegion label hidden panels_pog62O
+23:34:36.878   AXGroup  wrapper_9U6LUN
+23:34:36.878     AXButton  #1 clickablePing_4LJE6I.largeClickablePing_4LJE6I
+23:34:36.878     AXGroup  hiddenVisually_FX8kaC
+23:34:36.878     AXButton  #2 label hidden 
+23:34:36.878       AXGroup  rtcConnectionStatusConnected_4LJE6I.rtcConnectionStatusLabel_4LJE6I.hoverableStatus_Ybsmt1.hoverRoll_Dq3ch1
+23:34:36.878         AXGroup  hovered_Dq3ch1
+23:34:36.878           AXGroup  body-md/medium_RAOoio.text_Ybsmt1
+23:34:36.879         AXGroup  default_Dq3ch1
+23:34:36.879           AXGroup  body-md/medium_RAOoio.text_Ybsmt1
+23:34:36.879     AXLink  label hidden 
+23:34:36.879       AXGroup  lineClamp1_MMUIw6.body-xs/medium_RAOoio
+23:34:36.879     AXButton  #3 label hidden button_Y-8oZW.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW
+23:34:36.879       AXImage  
+23:34:36.879     AXButton  #4 label hidden button_Y-8oZW.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW
+23:34:36.880       AXImage  
+23:34:36.880     AXCheckBox AXToggleButton value=0 button_9U6LUN.buttonColor_9U6LUN.button_9OQtot.lookFilled_9OQtot.colorBrand_9OQtot.sizeMedium_9OQtot.fullWidth_9OQtot.grow_9OQtot.button_9U6LUN
+23:34:36.880       AXImage  
+23:34:36.880     AXGroup  hiddenVisually_FX8kaC
+23:34:36.880     AXCheckBox AXToggleButton value=0 button_9U6LUN.buttonColor_9U6LUN.button_9OQtot.lookFilled_9OQtot.colorBrand_9OQtot.sizeMedium_9OQtot.grow_9OQtot.button_9U6LUN
+23:34:36.880       AXImage  
+23:34:36.880     AXGroup  hiddenVisually_FX8kaC
+23:34:36.880     AXButton  #5 button_9U6LUN.buttonColor_9U6LUN.button_9OQtot.lookFilled_9OQtot.colorBrand_9OQtot.sizeMedium_9OQtot.fullWidth_9OQtot.grow_9OQtot.button_9U6LUN
+23:34:36.881       AXImage  
+23:34:36.881     AXGroup  hiddenVisually_FX8kaC
+23:34:36.881     AXButton  #6 label hidden button_9U6LUN.buttonColor_9U6LUN.button_9OQtot.lookFilled_9OQtot.colorBrand_9OQtot.sizeMedium_9OQtot.fullWidth_9OQtot.grow_9OQtot.button_9U6LUN
+23:34:36.881       AXImage  
+23:34:36.881   AXGroup  container_g6VwXp.containerRtcOpened_g6VwXp
+23:34:36.881     AXGroup  accountPopoutButtonWrapper_g6VwXp
+23:34:36.881       AXButton  #7 label hidden accountPopoutButton_g6VwXp
+23:34:36.881       AXGroup  body-md/medium_RAOoio.title_1hp6hz
+23:34:36.882       AXGroup  body-xs/medium_RAOoio.subtext_yc3axZ
+23:34:36.882         AXGroup  hoverRoll_Dq3ch1
+23:34:36.882           AXGroup  hovered_Dq3ch1
+23:34:36.882           AXGroup  default_Dq3ch1
+23:34:36.882     AXCheckBox AXSwitch "Заглушить" value=0 button_Y-8oZW.audioButtonWithMenu_gKpIZP.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW.audioButtonWithMenu_gKpIZP
+23:34:36.882       AXImage  
+23:34:36.882     AXButton  #8 label hidden button_Y-8oZW.buttonChevron_gKpIZP.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW.buttonChevron_gKpIZP
+23:34:36.883       AXGroup AXEmptyGroup contents_9OQtot
+23:34:36.883     AXCheckBox AXSwitch "Откл. звук" value=0 button_Y-8oZW.audioButtonWithMenu_gKpIZP.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW.audioButtonWithMenu_gKpIZP
+23:34:36.883       AXImage  
+23:34:36.883     AXButton  #9 label hidden button_Y-8oZW.buttonChevron_gKpIZP.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW.buttonChevron_gKpIZP
+23:34:36.883       AXGroup AXEmptyGroup contents_9OQtot
+23:34:36.883     AXButton  #10 label hidden button_Y-8oZW.enabled_Y-8oZW.button_9OQtot.lookBlank_9OQtot.colorBrand_9OQtot.grow_9OQtot.button_Y-8oZW
+23:34:36.883       AXImage  
+23:34:36.886 panels found: 1
+23:34:36.886 end
+
+### matrix press
+23:34:54.647 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:34:54.663 AXManualAccessibility on, status=0
+23:34:54.714 tree ready after 51 ms
+23:34:58.366 before: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:01.967 --- press, front: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:01.967     remembered element reads deafened=no
+23:35:03.104 press deafen on: OK | found in 33 ms, 441 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 305 reads
+23:35:03.104   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:04.204 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 306 reads
+23:35:04.204   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:05.332 press deafen on: OK | found in 33 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 307 reads
+23:35:05.332   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:06.430 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 304 reads
+23:35:06.430   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:07.564 press deafen on: OK | found in 33 ms, 441 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 304 reads
+23:35:07.564   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:08.661 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 303 reads
+23:35:08.661   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:35:20.509 proof press, front: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:35:25.210 --- press, back: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:25.210     remembered element reads deafened=no
+23:35:26.349 press deafen on: OK | found in 32 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 306 reads
+23:35:26.349   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:27.458 press deafen off: FAILED | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 309 reads
+23:35:27.458   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:28.598 press deafen off: OK | found in 32 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 305 reads
+23:35:28.599   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:29.708 press deafen on: OK | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 307 reads
+23:35:29.708   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:30.847 press deafen off: OK | found in 33 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 315 reads
+23:35:30.847   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:31.955 press deafen on: OK | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 310 reads
+23:35:31.955   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:35:43.846 proof press, back: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:35:48.487 --- press, hidden: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:48.487     remembered element reads deafened=no
+23:35:49.628 press deafen on: OK | found in 31 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 308 reads
+23:35:49.628   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:50.736 press deafen off: FAILED | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 310 reads
+23:35:50.736   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:51.880 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 312 reads
+23:35:51.880   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:52.989 press deafen on: OK | found in 35 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 304 reads
+23:35:52.989   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:54.132 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 308 reads
+23:35:54.132   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:35:55.241 press deafen on: OK | found in 35 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 312 reads
+23:35:55.241   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:07.101 proof press, hidden: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:36:11.750 --- press, minimized: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:11.750     remembered element reads deafened=no
+23:36:12.890 press deafen on: OK | found in 33 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 315 reads
+23:36:12.890   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:13.997 press deafen off: FAILED | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 309 reads
+23:36:13.997   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:15.139 press deafen off: OK | found in 33 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 309 reads
+23:36:15.139   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:16.249 press deafen on: OK | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 312 reads
+23:36:16.249   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:17.390 press deafen off: OK | found in 33 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 307 reads
+23:36:17.390   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:18.499 press deafen on: OK | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 306 reads
+23:36:18.499   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:36:30.365 proof press, minimized: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:36:35.120 --- press, closed: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:35.120     remembered element reads deafened=no
+23:36:36.262 press deafen on: OK | found in 33 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 308 reads
+23:36:36.262   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:37.373 press deafen off: FAILED | found in 34 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 308 reads
+23:36:37.373   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:38.516 press deafen off: OK | found in 34 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 309 reads
+23:36:38.516   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:39.627 press deafen on: OK | found in 35 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 306 reads
+23:36:39.627   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:40.768 press deafen off: OK | found in 33 ms, 449 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 308 reads
+23:36:40.768   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:41.879 press deafen on: OK | found in 35 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 309 reads
+23:36:41.879   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:36:53.860 proof press, closed: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:36:58.535 restored: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:36:58.535 === way | window | result
+23:36:58.535 press | front | worked 6/6, not sent 0 | checked from the front: yes | switch min 0 ms, median 1 ms, max 1 ms
+23:36:58.535 press | back | worked 5/6, not sent 0 | checked from the front: yes | switch min 0 ms, median 0 ms, max 0 ms
+23:36:58.535 press | hidden | worked 5/6, not sent 0 | checked from the front: yes | switch min 0 ms, median 0 ms, max 0 ms
+23:36:58.535 press | minimized | worked 5/6, not sent 0 | checked from the front: yes | switch min 0 ms, median 0 ms, max 1 ms
+23:36:58.535 press | closed | worked 5/6, not sent 0 | checked from the front: yes | switch min 0 ms, median 0 ms, max 0 ms
+23:36:58.535 end
+
+### matrix press with an observer: the program that presses
+23:37:19.171 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:37:19.185 AXManualAccessibility on, status=0
+23:37:19.220 tree ready after 35 ms
+23:37:22.850 before: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:37:26.467 --- press, back: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:37:26.467     remembered element reads deafened=no
+23:37:31.588 press deafen on: OK | found in 32 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 1483 reads
+23:37:31.588   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:37:36.676 press deafen off: FAILED | found in 32 ms, 441 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 1521 reads
+23:37:36.676   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:37:52.474 proof press, back: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:37:57.197 --- press, closed: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:37:57.197     remembered element reads deafened=no
+23:38:02.330 press deafen on: OK | found in 46 ms, 437 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 1517 reads
+23:38:02.330   now mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:38:07.433 press deafen off: FAILED | found in 32 ms, 437 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 1526 reads
+23:38:07.433   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:38:23.350 proof press, closed: real no -> yes, seen there no -> yes, status=0, audio mic 1 -> 1
+23:38:28.017 restored: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:38:28.017 === way | window | result
+23:38:28.017 press | back | worked 1/2, not sent 0 | checked from the front: yes | switch min 0 ms, median 0 ms, max 0 ms
+23:38:28.017 press | closed | worked 1/2, not sent 0 | checked from the front: yes | switch min 1 ms, median 1 ms, max 1 ms
+23:38:28.017 end
+
+### matrix press with an observer: the observer
+23:37:18.258 watch, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:37:18.268 AXManualAccessibility on, status=0
+23:37:18.322 tree ready after 47 ms
+23:37:18.392 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 33 ms, 441 elements
+23:37:19.524 mic muted=? deafened=? in voice=? | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads ? | read in 102 ms, 104 elements
+23:37:20.978 mic muted=? deafened=? in voice=? | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads ? | read in 1344 ms, 14161 elements
+23:37:21.162 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 72 ms, 442 elements
+23:37:24.463 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads no | read in 92 ms, 441 elements
+23:37:26.615 mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads yes | read in 46 ms, 441 elements
+23:37:31.715 mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads yes | read in 47 ms, 449 elements
+23:37:36.783 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 70 ms, 445 elements
+23:37:41.809 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads no | read in 66 ms, 441 elements
+23:37:43.930 mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no | remembered element reads yes | read in 49 ms, 441 elements
+23:37:49.005 mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads yes | read in 104 ms, 445 elements
+23:37:52.564 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 58 ms, 437 elements
+23:37:55.197 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes | remembered element reads no | read in 89 ms, 437 elements
+23:37:57.289 mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes | remembered element reads yes | read in 52 ms, 437 elements
+23:38:02.441 mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes | remembered element reads yes | read in 42 ms, 445 elements
+23:38:07.477 mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads yes | read in 80 ms, 445 elements
+23:38:07.640 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 49 ms, 437 elements
+23:38:12.683 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes | remembered element reads no | read in 65 ms, 437 elements
+23:38:14.775 mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes | remembered element reads yes | read in 51 ms, 437 elements
+23:38:19.792 mic muted=no deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=no | remembered element reads yes | read in 60 ms, 437 elements
+23:38:19.942 mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads yes | read in 47 ms, 445 elements
+23:38:23.544 mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no | remembered element reads no | read in 49 ms, 437 elements
+23:38:33.357 end
+
+### matrix key, key-pid
+23:38:58.593 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:38:58.611 AXManualAccessibility on, status=0
+23:38:58.667 tree ready after 56 ms
+23:39:02.292 before: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:39:05.862 --- key, front: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:39:05.863     remembered element reads deafened=no
+23:39:07.490 key deafen on: FAILED | found in 39 ms, 441 elements | sent in 87 ms, switch -, audio mic -, audio out -, 423 reads
+23:39:07.490   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:39:07.522 key deafen off: already so, nothing sent
+23:39:19.912 proof key, front: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:39:23.540 --- key, back: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:39:23.540     remembered element reads deafened=no
+23:39:25.177 key deafen on: FAILED | found in 45 ms, 441 elements | sent in 83 ms, switch -, audio mic -, audio out -, 430 reads
+23:39:25.177   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:39:25.224 key deafen off: already so, nothing sent
+23:39:37.610 proof key, back: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:39:41.183 --- key, hidden: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:39:41.183     remembered element reads deafened=no
+23:39:42.804 key deafen on: FAILED | found in 34 ms, 441 elements | sent in 85 ms, switch -, audio mic -, audio out -, 420 reads
+23:39:42.804   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:39:42.838 key deafen off: already so, nothing sent
+23:39:55.206 proof key, hidden: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:39:58.791 --- key, minimized: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:39:58.791     remembered element reads deafened=no
+23:40:00.439 key deafen on: FAILED | found in 40 ms, 441 elements | sent in 86 ms, switch -, audio mic -, audio out -, 422 reads
+23:40:00.439   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:40:00.483 key deafen off: already so, nothing sent
+23:40:12.870 proof key, minimized: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:40:16.559 --- key, closed: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:40:16.559     remembered element reads deafened=no
+23:40:18.182 key deafen on: FAILED | found in 32 ms, 441 elements | sent in 83 ms, switch -, audio mic -, audio out -, 412 reads
+23:40:18.182   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:40:18.215 key deafen off: already so, nothing sent
+23:40:30.692 proof key, closed: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:40:34.274 --- key-pid, front: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:40:34.274     remembered element reads deafened=no
+23:40:35.905 key-pid deafen on: FAILED | found in 34 ms, 441 elements | sent in 73 ms, switch -, audio mic -, audio out -, 421 reads
+23:40:35.905   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:40:35.939 key-pid deafen off: already so, nothing sent
+23:40:43.022 --- key-pid, back: mic muted=? deafened=? in voice=? | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:40:43.023     remembered element reads deafened=?
+23:40:43.036 key-pid deafen on: state unreadable, nothing sent
+23:40:43.040 key-pid deafen off: state unreadable, nothing sent
+23:40:55.409 proof key-pid, back: real no -> yes, seen there no -> no, audio mic 1 -> 1
+23:41:00.028 --- key-pid, hidden: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:41:00.028     remembered element reads deafened=?
+23:41:01.651 key-pid deafen on: FAILED | found in 33 ms, 441 elements | sent in 73 ms, switch -, audio mic -, audio out -, 426 reads
+23:41:01.651   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:41:01.682 key-pid deafen off: already so, nothing sent
+23:41:14.028 proof key-pid, hidden: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:41:17.613 --- key-pid, minimized: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:41:17.613     remembered element reads deafened=?
+23:41:19.266 key-pid deafen on: FAILED | found in 35 ms, 441 elements | sent in 72 ms, switch -, audio mic -, audio out -, 427 reads
+23:41:19.267   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=1 on screen=0 active=no hidden=no
+23:41:19.303 key-pid deafen off: already so, nothing sent
+23:41:31.665 proof key-pid, minimized: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:41:35.360 --- key-pid, closed: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:41:35.360     remembered element reads deafened=?
+23:41:36.989 key-pid deafen on: FAILED | found in 33 ms, 441 elements | sent in 68 ms, switch -, audio mic -, audio out -, 430 reads
+23:41:36.989   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=0 active=no hidden=yes
+23:41:37.022 key-pid deafen off: already so, nothing sent
+23:41:49.502 proof key-pid, closed: real no -> no, seen there no -> no, audio mic 1 -> 1
+23:41:53.108 restored: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:41:53.108 === way | window | result
+23:41:53.108 key | front | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key | back | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key | hidden | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key | minimized | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key | closed | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key-pid | front | worked 0/2, not sent 1 | checked from the front: ? | switch min -, median -, max -
+23:41:53.108 key-pid | back | worked 0/2, not sent 2 | checked from the front: yes | switch min -, median -, max -
+23:41:53.108 key-pid | hidden | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key-pid | minimized | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 key-pid | closed | worked 0/2, not sent 1 | checked from the front: no | switch min -, median -, max -
+23:41:53.108 end
+
+### matrix key-pid again
+23:42:21.864 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:42:21.881 AXManualAccessibility on, status=0
+23:42:21.939 tree ready after 58 ms
+23:42:25.581 before: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:42:29.175 --- key-pid, front: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:29.175     remembered element reads deafened=no
+23:42:30.516 key-pid deafen on: FAILED | found in 32 ms, 441 elements | sent in 75 ms, switch -, audio mic -, audio out -, 337 reads
+23:42:30.516   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:30.550 key-pid deafen off: already so, nothing sent
+23:42:31.893 key-pid deafen on: OK | found in 34 ms, 441 elements | sent in 72 ms, switch 72 ms, audio mic -, audio out -, 344 reads
+23:42:31.893   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:33.205 key-pid deafen off: OK | found in 35 ms, 449 elements | sent in 73 ms, switch 74 ms, audio mic -, audio out -, 343 reads
+23:42:33.205   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:34.546 key-pid deafen on: OK | found in 32 ms, 441 elements | sent in 72 ms, switch 72 ms, audio mic -, audio out -, 340 reads
+23:42:34.546   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:35.856 key-pid deafen off: OK | found in 35 ms, 449 elements | sent in 73 ms, switch 74 ms, audio mic -, audio out -, 342 reads
+23:42:35.856   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:37.201 key-pid deafen on: OK | found in 32 ms, 441 elements | sent in 73 ms, switch 74 ms, audio mic -, audio out -, 343 reads
+23:42:37.201   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:38.504 key-pid deafen off: OK | found in 36 ms, 449 elements | sent in 69 ms, switch 70 ms, audio mic -, audio out -, 341 reads
+23:42:38.504   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:42:50.632 proof key-pid, front: real no -> yes, seen there no -> yes, audio mic 1 -> 1
+23:42:55.317 --- key-pid, back: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:42:55.317     remembered element reads deafened=no
+23:42:56.657 key-pid deafen on: FAILED | found in 32 ms, 441 elements | sent in 73 ms, switch -, audio mic -, audio out -, 336 reads
+23:42:56.657   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:42:56.691 key-pid deafen off: already so, nothing sent
+23:42:58.028 key-pid deafen on: FAILED | found in 33 ms, 441 elements | sent in 73 ms, switch -, audio mic -, audio out -, 340 reads
+23:42:58.028   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:42:58.062 key-pid deafen off: already so, nothing sent
+23:42:59.401 key-pid deafen on: FAILED | found in 32 ms, 441 elements | sent in 71 ms, switch -, audio mic -, audio out -, 336 reads
+23:42:59.401   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:42:59.434 key-pid deafen off: already so, nothing sent
+23:43:00.772 key-pid deafen on: FAILED | found in 33 ms, 441 elements | sent in 73 ms, switch -, audio mic -, audio out -, 339 reads
+23:43:00.772   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=no hidden=no
+23:43:00.807 key-pid deafen off: already so, nothing sent
+23:43:12.967 proof key-pid, back: real yes -> no, seen there yes -> yes, audio mic 1 -> 1
+23:43:18.673 restored: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:18.673 === way | window | result
+23:43:18.673 key-pid | front | worked 6/8, not sent 1 | checked from the front: yes | switch min 70 ms, median 74 ms, max 74 ms
+23:43:18.673 key-pid | back | worked 0/8, not sent 4 | checked from the front: yes | switch min -, median -, max -
+23:43:18.673 end
+
+### mic-only
+23:43:31.947 mic-only, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+23:43:31.961 AXManualAccessibility on, status=0
+23:43:32.011 tree ready after 50 ms
+23:43:32.083 before: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:35.232 press deafen on: OK | found in 67 ms, 441 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 456 reads
+23:43:35.232   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:36.840 press deafen off: OK | found in 35 ms, 445 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 453 reads
+23:43:36.840   now mic muted=yes deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:36.840 mic muted before=yes after=yes
+23:43:39.986 press deafen on: OK | found in 66 ms, 437 elements, status=0 | sent in 0 ms, switch 1 ms, audio mic -, audio out -, 455 reads
+23:43:39.986   now mic muted=yes deafened=yes in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:41.598 press deafen off: OK | found in 35 ms, 445 elements, status=0 | sent in 0 ms, switch 0 ms, audio mic -, audio out -, 458 reads
+23:43:41.598   now mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:41.598 mic muted before=no after=no
+23:43:42.673 after: mic muted=no deafened=no in voice=yes | audio mic=1 out=1 | windows=1 minimized=0 on screen=1 active=yes hidden=no
+23:43:42.673 end
+
+######## PART 2, fixed build
+
+### watch: the owner presses the hotkey by hand, leaves the voice channel and comes back
+12:25:56.493 watch, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:25:58.612 tree on, status=0, switches found after 2107 ms
+12:25:58.748 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:26:17.264 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:32.357 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:26:41.331 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:41.873 mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:42.523 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:42.868 mic muted=no deafened=no red=no voice=none | audio mic=0 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:44.290 mic muted=no deafened=no red=no voice=none | audio mic=0 out=0 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:53.394 mic muted=no deafened=no red=no voice=Connecting | audio mic=0 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:53.775 mic muted=no deafened=no red=no voice=Connecting | audio mic=0 out=0 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:53.965 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:26:54.339 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+
+### refresh: ways to make a hidden window report its real state
+12:27:29.414 refresh, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:27:29.463 tree on, status=0, switches found after 38 ms
+12:27:31.183 before: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:27:35.451 front, nudge none status=0, deafen on: value 0 ms, red 33 ms, mic switch 33 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:27:39.724 front, nudge none status=0, deafen off: value 0 ms, red 23 ms, mic switch 23 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:27:43.991 front, nudge scroll status=0, deafen on: value 0 ms, red 22 ms, mic switch 22 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:27:48.265 front, nudge scroll status=0, deafen off: value 0 ms, red 22 ms, mic switch 22 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:27:52.540 front, nudge hit status=0, deafen on: value 0 ms, red 20 ms, mic switch 20 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:27:56.817 front, nudge hit status=0, deafen off: value 0 ms, red 23 ms, mic switch 23 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:27:59.999 front, nudge rebuild status=0, deafen on: not sent | shown there: value ? red ? | real: ?
+12:28:03.166 front, nudge rebuild status=0, deafen off: not sent | shown there: value ? red ? | real: ?
+12:28:08.410 back, nudge none status=0, deafen on: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value yes red no | real: yes
+12:28:13.619 back, nudge none status=0, deafen off: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value no red yes | real: no
+12:28:18.829 back, nudge scroll status=0, deafen on: value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:28:24.036 back, nudge scroll status=0, deafen off: value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:28:29.223 back, nudge hit status=0, deafen on: value 0 ms, red 30 ms, mic switch 30 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:28:34.425 back, nudge hit status=0, deafen off: value 0 ms, red 26 ms, mic switch 27 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:28:38.509 back, nudge rebuild status=0, deafen on: not sent | shown there: value ? red ? | real: ?
+12:28:42.590 back, nudge rebuild status=0, deafen off: not sent | shown there: value ? red ? | real: ?
+12:28:47.885 closed, nudge none status=0, deafen on: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value yes red no | real: yes
+12:28:53.195 closed, nudge none status=0, deafen off: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value no red yes | real: no
+12:28:58.502 closed, nudge scroll status=0, deafen on: value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | shown there: value yes red yes | real: yes
+12:29:03.805 closed, nudge scroll status=0, deafen off: value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | shown there: value no red no | real: no
+12:29:09.122 closed, nudge hit status=0, deafen on: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value yes red no | real: yes
+12:29:14.433 closed, nudge hit status=0, deafen off: value 0 ms, red -, mic switch -, audio mic -, audio out - | shown there: value no red yes | real: no
+12:29:18.624 closed, nudge rebuild status=0, deafen on: not sent | shown there: value ? red ? | real: ?
+12:29:22.801 closed, nudge rebuild status=0, deafen off: not sent | shown there: value ? red ? | real: ?
+12:29:24.477 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:24.477 end
+
+### matrix press (a first attempt at 12:29:31 stopped: the screen was locked)
+12:32:20.680 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:32:20.721 tree on, status=0, switches found after 34 ms
+12:32:22.433 before: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:24.086 --- press, front: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:24.932 press deafen on: OK, status=0 | value 0 ms, red 24 ms, mic switch 24 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:29.005 press deafen off: OK, status=0 | value 0 ms, red 23 ms, mic switch 23 ms, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:29.837 press deafen on: OK, status=0 | value 0 ms, red 23 ms, mic switch 24 ms, audio mic -, audio out - | found in 21 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:30.670 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 22 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:34.762 press deafen on: OK, status=0 | value 0 ms, red 24 ms, mic switch 24 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:38.835 press deafen off: OK, status=0 | value 0 ms, red 22 ms, mic switch 22 ms, audio mic -, audio out - | found in 36 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:39.670 press deafen on: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:40.503 press deafen off: OK, status=0 | value 0 ms, red 25 ms, mic switch 25 ms, audio mic -, audio out - | found in 22 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:44.585 press deafen on: OK, status=0 | value 0 ms, red 25 ms, mic switch 25 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:48.651 press deafen off: OK, status=0 | value 0 ms, red 22 ms, mic switch 22 ms, audio mic -, audio out - | found in 35 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:49.481 press deafen on: OK, status=0 | value 0 ms, red 24 ms, mic switch 24 ms, audio mic -, audio out - | found in 21 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:50.322 press deafen off: OK, status=0 | value 0 ms, red 38 ms, mic switch 38 ms, audio mic -, audio out - | found in 30 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:53.662 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:56.297 --- press, back: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:32:57.145 press deafen on: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:02.147 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 35 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:02.991 press deafen on: OK, status=0 | value 0 ms, red 30 ms, mic switch 30 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:03.846 press deafen off: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 21 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:08.838 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 34 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:13.832 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 35 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:14.674 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 22 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:15.525 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 24 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:20.517 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 34 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:25.527 press deafen off: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 37 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:26.366 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:27.215 press deafen off: OK, status=0 | value 0 ms, red 32 ms, mic switch 32 ms, audio mic -, audio out - | found in 25 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:33:30.567 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:33:33.129 --- press, hidden: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:33.973 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 22 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:38.962 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:39.794 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 21 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:40.638 press deafen off: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:45.629 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 34 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:50.597 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:51.430 press deafen on: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:52.272 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:33:57.249 press deafen on: OK, status=0 | value 0 ms, red 25 ms, mic switch 25 ms, audio mic -, audio out - | found in 30 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:02.229 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 36 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:03.073 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:03.918 press deafen off: OK, status=0 | value 0 ms, red 25 ms, mic switch 25 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:07.269 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:34:09.844 --- press, minimized: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:10.683 press deafen on: OK, status=0 | value 0 ms, red 28 ms, mic switch 29 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:15.678 press deafen off: OK, status=0 | value 0 ms, red 30 ms, mic switch 30 ms, audio mic -, audio out - | found in 33 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:16.522 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:17.370 press deafen off: OK, status=0 | value 0 ms, red 27 ms, mic switch 25 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:22.357 press deafen on: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:27.363 press deafen off: OK, status=0 | value 0 ms, red 30 ms, mic switch 30 ms, audio mic -, audio out - | found in 36 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:28.200 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 22 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:29.043 press deafen off: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:34.044 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:39.040 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 33 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:39.881 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:40.731 press deafen off: OK, status=0 | value 0 ms, red 27 ms, mic switch 28 ms, audio mic -, audio out - | found in 26 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:34:44.073 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:34:46.740 --- press, closed: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:47.581 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:52.670 press deafen off: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 33 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:53.512 press deafen on: OK, status=0 | value 0 ms, red 33 ms, mic switch 33 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:54.358 press deafen off: OK, status=0 | value 0 ms, red 30 ms, mic switch 30 ms, audio mic -, audio out - | found in 25 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:34:59.471 press deafen on: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:04.562 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:05.403 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:06.245 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:11.329 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:16.428 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:17.267 press deafen on: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:18.108 press deafen off: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:35:21.463 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:35:25.601 --- press, space: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:26.439 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:34.494 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 29 ms, audio mic -, audio out - | found in 31 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:35.332 press deafen on: OK, status=0 | value 0 ms, red 31 ms, mic switch 31 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:36.169 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:44.202 press deafen on: OK, status=0 | value 0 ms, red 29 ms, mic switch 29 ms, audio mic -, audio out - | found in 29 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:52.241 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 31 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:53.081 press deafen on: OK, status=0 | value 0 ms, red 26 ms, mic switch 26 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:35:53.919 press deafen off: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 25 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:36:01.978 press deafen on: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 30 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:36:10.018 press deafen off: OK, status=0 | value 0 ms, red 25 ms, mic switch 25 ms, audio mic -, audio out - | found in 32 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:36:10.851 press deafen on: OK, status=0 | value 0 ms, red 27 ms, mic switch 27 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:36:11.691 press deafen off: OK, status=0 | value 0 ms, red 28 ms, mic switch 28 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:36:16.570 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:36:16.571 === way | window | result
+12:36:16.571 press | front | worked 12/12, not sent 0 | state read right 6/6 | red after min 22 ms, median 24 ms, max 38 ms
+12:36:16.571 press | back | worked 12/12, not sent 0 | state read right 6/6 | red after min 26 ms, median 27 ms, max 32 ms
+12:36:16.571 press | hidden | worked 12/12, not sent 0 | state read right 6/6 | red after min 25 ms, median 26 ms, max 29 ms
+12:36:16.571 press | minimized | worked 12/12, not sent 0 | state read right 6/6 | red after min 26 ms, median 27 ms, max 30 ms
+12:36:16.571 press | closed | worked 12/12, not sent 0 | state read right 6/6 | red after min 26 ms, median 28 ms, max 33 ms
+12:36:16.571 press | space | worked 12/12, not sent 0 | state read right 6/6 | red after min 25 ms, median 28 ms, max 31 ms
+12:36:16.571 end
+
+### matrix key-pid
+12:29:39.498 matrix, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:29:39.539 tree on, status=0, switches found after 33 ms
+12:29:41.237 before: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:42.887 --- key-pid, front: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:43.716 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 19 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:47.047 key-pid deafen off: already so, nothing sent
+12:29:47.872 key-pid deafen on: OK | value 74 ms, red 74 ms, mic switch 74 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:48.701 key-pid deafen off: OK | value 73 ms, red 73 ms, mic switch 73 ms, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:52.782 key-pid deafen on: OK | value 73 ms, red 73 ms, mic switch 73 ms, audio mic -, audio out - | found in 35 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:56.850 key-pid deafen off: OK | value 74 ms, red 74 ms, mic switch 74 ms, audio mic -, audio out - | found in 37 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:57.677 key-pid deafen on: OK | value 71 ms, red 71 ms, mic switch 71 ms, audio mic -, audio out - | found in 20 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:29:58.514 key-pid deafen off: OK | value 72 ms, red 72 ms, mic switch 72 ms, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:30:01.914 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:30:04.539 --- key-pid, back: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:05.384 key-pid deafen on: OK | value 81 ms, red 81 ms, mic switch 81 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:10.396 key-pid deafen off: OK | value 72 ms, red 72 ms, mic switch 72 ms, audio mic -, audio out - | found in 36 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:11.239 key-pid deafen on: OK | value 81 ms, red 81 ms, mic switch 81 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:12.085 key-pid deafen off: OK | value 79 ms, red 79 ms, mic switch 79 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:17.087 key-pid deafen on: OK | value 81 ms, red 81 ms, mic switch 81 ms, audio mic -, audio out - | found in 39 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:22.084 key-pid deafen off: OK | value 81 ms, red 81 ms, mic switch 81 ms, audio mic -, audio out - | found in 35 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:22.930 key-pid deafen on: OK | value 80 ms, red 80 ms, mic switch 80 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:23.769 key-pid deafen off: OK | value 80 ms, red 80 ms, mic switch 80 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:30:27.119 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:30:29.682 --- key-pid, hidden: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:30:30.523 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:30:34.754 key-pid deafen off: already so, nothing sent
+12:30:35.597 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 22 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:30:35.700 key-pid deafen off: already so, nothing sent
+12:30:40.681 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 32 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:30:44.908 key-pid deafen off: already so, nothing sent
+12:30:45.756 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:30:45.858 key-pid deafen off: already so, nothing sent
+12:30:49.208 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:30:51.777 --- key-pid, minimized: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:30:52.625 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:30:56.882 key-pid deafen off: already so, nothing sent
+12:30:57.725 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 17 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:30:57.823 key-pid deafen off: already so, nothing sent
+12:31:02.823 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 35 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:31:07.062 key-pid deafen off: already so, nothing sent
+12:31:07.908 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:31:08.014 key-pid deafen off: already so, nothing sent
+12:31:11.371 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:31:14.048 --- key-pid, closed: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:31:14.898 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:31:19.246 key-pid deafen off: already so, nothing sent
+12:31:20.090 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:31:20.192 key-pid deafen off: already so, nothing sent
+12:31:25.279 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 34 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:31:29.639 key-pid deafen off: already so, nothing sent
+12:31:30.494 key-pid deafen on: FAILED | value -, red -, mic switch -, audio mic -, audio out - | found in 23 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:31:30.596 key-pid deafen off: already so, nothing sent
+12:31:33.955 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:31:38.093 --- key-pid, space: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:31:38.935 key-pid deafen on: OK | value 79 ms, red 79 ms, mic switch 79 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:31:46.982 key-pid deafen off: OK | value 80 ms, red 80 ms, mic switch 80 ms, audio mic -, audio out - | found in 31 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:31:47.816 key-pid deafen on: OK | value 79 ms, red 79 ms, mic switch 79 ms, audio mic -, audio out - | found in 23 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:31:48.652 key-pid deafen off: OK | value 77 ms, red 77 ms, mic switch 77 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:31:56.715 key-pid deafen on: OK | value 79 ms, red 79 ms, mic switch 79 ms, audio mic -, audio out - | found in 32 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:32:04.765 key-pid deafen off: OK | value 80 ms, red 80 ms, mic switch 80 ms, audio mic -, audio out - | found in 31 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:32:05.606 key-pid deafen on: OK | value 76 ms, red 76 ms, mic switch 76 ms, audio mic -, audio out - | found in 24 ms | now mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:32:06.447 key-pid deafen off: OK | value 79 ms, red 79 ms, mic switch 79 ms, audio mic -, audio out - | found in 24 ms | now mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:32:11.321 restored: mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:32:11.321 === way | window | result
+12:32:11.321 key-pid | front | worked 6/8, not sent 1 | state read right 4/4 | red after min 71 ms, median 73 ms, max 74 ms
+12:32:11.321 key-pid | back | worked 8/8, not sent 0 | state read right 4/4 | red after min 72 ms, median 81 ms, max 81 ms
+12:32:11.321 key-pid | hidden | worked 0/8, not sent 4 | state read right 4/4 | red after min -, median -, max -
+12:32:11.321 key-pid | minimized | worked 0/8, not sent 4 | state read right 4/4 | red after min -, median -, max -
+12:32:11.321 key-pid | closed | worked 0/8, not sent 4 | state read right 4/4 | red after min -, median -, max -
+12:32:11.321 key-pid | space | worked 8/8, not sent 0 | state read right 4/4 | red after min 76 ms, median 79 ms, max 80 ms
+12:32:11.322 end
+
+### tree off and on while the screen was locked
+12:36:26.555 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:36:31.690 tree on, status=0, switches found after 5127 ms
+12:36:33.731 front 
+12:36:33.750 tree-off status=0
+12:36:33.750 tree-on status=0
+12:36:35.760 wait=2 
+12:36:36.341 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:36:36.341 end
+
+### accessibility tree turned on while the window is: front
+12:37:44.189 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:37:44.230 tree on, status=0, switches found after 35 ms
+12:37:45.796 front 
+12:37:45.798 tree-off status=0
+12:37:47.803 wait=2 
+12:37:47.804 tree-on status=0
+12:37:48.806 wait=1 
+12:37:48.895 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:37:50.400 wait=1.5 
+12:37:50.448 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:37:58.453 wait=8 
+12:37:58.502 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:38:00.082 truth deafened=no
+12:38:00.083 end
+
+### accessibility tree turned on while the window is: back
+12:38:00.213 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:38:00.262 tree on, status=0, switches found after 39 ms
+12:38:02.773 back 
+12:38:02.779 tree-off status=0
+12:38:04.783 wait=2 
+12:38:04.784 tree-on status=0
+12:38:05.788 wait=1 
+12:38:05.864 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:38:07.370 wait=1.5 
+12:38:07.382 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:38:15.387 wait=8 
+12:38:15.397 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:38:16.984 truth deafened=no
+12:38:16.984 end
+
+### accessibility tree turned on while the window is: space
+12:38:17.102 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:38:17.152 tree on, status=0, switches found after 40 ms
+12:38:21.203 space 
+12:38:21.208 tree-off status=0
+12:38:23.213 wait=2 
+12:38:23.214 tree-on status=0
+12:38:24.217 wait=1 
+12:38:24.287 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:38:25.792 wait=1.5 
+12:38:25.801 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:38:33.806 wait=8 
+12:38:33.814 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:38:36.928 truth deafened=no
+12:38:36.928 end
+
+### accessibility tree turned on while the window is: minimized
+12:38:37.062 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:38:37.106 tree on, status=0, switches found after 36 ms
+12:38:39.578 minimized 
+12:38:39.584 tree-off status=0
+12:38:41.588 wait=2 
+12:38:41.589 tree-on status=0
+12:38:42.592 wait=1 
+12:38:42.666 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:38:44.171 wait=1.5 
+12:38:44.183 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:38:52.188 wait=8 
+12:38:52.198 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=1 on screen=0 active=no hidden=no
+12:38:53.786 truth deafened=no
+12:38:53.786 end
+
+### accessibility tree turned on while the window is: closed
+12:38:53.909 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:38:53.955 tree on, status=0, switches found after 37 ms
+12:38:56.531 closed 
+12:38:56.537 tree-off status=0
+12:38:58.538 wait=2 
+12:38:58.539 tree-on status=0
+12:38:59.544 wait=1 
+12:38:59.614 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:39:01.119 wait=1.5 
+12:39:01.128 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:39:09.132 wait=8 
+12:39:09.142 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:39:10.726 truth deafened=no
+12:39:10.726 end
+
+### mic-only, then deafen and undeafen in a hidden window
+12:39:10.862 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:39:10.911 tree on, status=0, switches found after 39 ms
+12:39:12.467 front 
+12:39:12.510 press-mic status=0
+12:39:13.015 wait=0.5 
+12:39:13.102 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:39:15.524 hidden 
+12:39:15.568 nudge=scroll status=0
+12:39:15.673 wait=0.1 
+12:39:15.716 press-headphones status=0
+12:39:15.741 nudge=scroll status=0
+12:39:15.846 wait=0.1 
+12:39:15.889 read mic muted=yes deafened=yes red=yes voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:39:15.908 press-headphones status=0
+12:39:15.927 nudge=scroll status=0
+12:39:16.032 wait=0.1 
+12:39:16.064 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:39:17.598 front 
+12:39:18.145 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:39:18.626 press-mic switch not found
+12:39:19.136 wait=0.5 
+12:39:19.664 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:39:19.664 end
+
+### watch: the screen is locked, then unlocked
+12:40:01.624 watch, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:40:06.833 tree on, status=0, switches found after 5202 ms
+12:40:07.942 mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:40:34.964 mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:40:38.174 mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:41:06.897 end
+
+### microphone put back
+12:41:13.103 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:41:13.151 tree on, status=0, switches found after 39 ms
+12:41:13.273 read mic muted=yes deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:41:13.290 press-mic status=0
+12:41:13.311 nudge=scroll status=0
+12:41:13.816 wait=0.5 
+12:41:13.855 nudge=scroll status=0
+12:41:13.958 wait=0.1 
+12:41:14.002 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:41:14.002 end
+
+### window states without pressing anything
+12:44:46.062 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:44:46.116 tree on, status=0, switches found after 43 ms
+12:44:48.581 hidden 
+12:44:48.670 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:44:50.197 front 
+12:44:51.203 wait=1 
+12:44:51.253 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:44:53.796 closed 
+12:44:53.845 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:44:55.378 front 
+12:44:56.383 wait=1 
+12:44:56.428 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:45:00.450 space 
+12:45:00.504 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=0 from=AXMainWindow minimized=0 on screen=0 active=no hidden=no
+12:45:03.564 front 
+12:45:04.570 wait=1 
+12:45:04.614 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:45:07.049 back 
+12:45:07.099 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:45:08.636 front 
+12:45:09.641 wait=1 
+12:45:09.691 read mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:45:09.691 end
+
+### watch, the screen is locked at 12:46:18
+12:45:09.830 watch, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:45:09.877 tree on, status=0, switches found after 39 ms
+12:45:10.012 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=yes hidden=no
+12:46:19.289 mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:10.754 end
+
+### steps while the screen is locked: nothing brings the switches back
+12:49:24.212 steps, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:49:29.462 tree on, status=0, switches found after 5243 ms
+12:49:30.533 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:31.543 wait=1 
+12:49:32.107 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:32.108 tree-off status=0
+12:49:33.118 wait=1 
+12:49:33.119 tree-on status=0
+12:49:36.130 wait=3 
+12:49:36.665 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:39.675 wait=3 
+12:49:40.223 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:42.684 hidden 
+12:49:43.230 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=0 active=no hidden=yes
+12:49:44.767 front 
+12:49:45.318 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:46.328 wait=1 
+12:49:46.870 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:48.880 wait=2 
+12:49:49.430 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:52.440 wait=3 
+12:49:52.973 read mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:49:52.973 end
+
+### watch with outlines: switches present, then the screen is locked at 12:56:36 and 13:00:51
+12:52:15.147 watch, parent pid=1, Accessibility allowed=yes, keys allowed=yes
+12:52:15.239 tree on, status=0, switches found after 77 ms
+12:52:15.388 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:52:15.388 switches present, outline:
+12:52:15.388 window AXStandardWindow 1253x845 full screen=no modal=no
+12:52:15.388 AXGroup  RootView [1] at depth 1
+12:52:15.389  AXGroup  NonClientView [1] at depth 2
+12:52:15.389   AXGroup  NativeFrameViewMac [1] at depth 3
+12:52:15.389    AXGroup  ClientView [1] at depth 4
+12:52:15.389     AXGroup  View [1] at depth 5
+12:52:15.389      AXGroup  View [1] at depth 6
+12:52:15.389       AXWebArea   [3] at depth 7
+12:52:15.390        AXGroup  appMount_gEkNtR [6] at depth 8
+12:52:15.390         AXGroup  app_YRXZu0 [1] at depth 9
+12:52:15.392          AXGroup AXLandmarkNavigation wrapper_5dqHTG.guilds_pog62O.theme-dark [3] at depth 16
+12:52:15.398          AXGroup AXLandmarkNavigation container_H5ozaj [5] at depth 16
+12:52:15.421          AXGroup AXLandmarkRegion panels_pog62O [2] at depth 16
+12:52:15.425           AXCheckBox AXSwitch button_Y-8oZW.audioButtonWithMenu_gKpIZP.enabled_Y-8oZW [1] at depth 18
+12:52:15.426           AXCheckBox AXSwitch button_Y-8oZW.audioButtonWithMenu_gKpIZP.enabled_Y-8oZW [1] at depth 18
+12:52:15.426         AXGroup AXEmptyGroup layerContainer_VVADeK [1] at depth 9
+12:52:15.427         AXGroup  contents_qZv3Qq [3] at depth 9
+12:52:15.427         AXImage  canvas_BTwURp [0] at depth 9
+12:52:15.427        AXGroup AXEmptyGroup drag-previewer [0] at depth 8
+12:52:15.430 outline: 441 elements, 2 switches
+12:56:36.688 mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+12:56:38.552 mic muted=no deafened=no red=no voice=Connected | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+13:00:51.658 mic muted=? deafened=? red=? voice=? | audio mic=1 out=1 | windows=1 from=list minimized=0 on screen=1 active=no hidden=no
+13:00:55.034 switches missing, outline:
+13:00:55.034 window ? 0x0 full screen=? modal=?
+13:00:56.666 outline: 17881 elements, 0 switches
+
+### screen lock times, from "pmset -g log" and com.apple.screenIsLocked / screenIsUnlocked
+2026-12-18 locked 23:37:19 - 23:37:21
+2026-12-18 locked 23:45:18 - 12:18:07 the next day
+2026-12-19 locked 12:29:26 - 12:29:39
+2026-12-19 locked 12:36:18 - 12:37:01
+2026-12-19 locked 12:39:17 - 12:40:34
+2026-12-19 locked 12:46:18 - 12:51:57
+2026-12-19 locked 12:56:36 - 12:56:38
+2026-12-19 locked 13:00:51 - after the end of the log

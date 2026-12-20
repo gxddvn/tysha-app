@@ -1,0 +1,412 @@
+DM-APP-002, 2026-12-20, macOS 15.5. ~ is the home folder, in part 1 a pretend one in a temporary folder.
+
+########## PART 1. A TEST COPY: THE REAL SCRIPTS AND STARTUP, OTHER NAMES, A PRETEND MICROPHONE, DISCORD AND PERMISSION ##########
+"###": the script of the check. Built from the code of the commit, only with the pretend parts in place of the real ones.
+
+=== 1. uninstall with nothing installed
+Tysha is not installed, there is nothing to remove.
+
+Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
+tccutil reset Accessibility dev.tysha.test
+security delete-identity -c "Tysha Local Signing"
+exit 0
+=== 2. no certificate
+There is no certificate "No Such Certificate" on this Mac. Create it once: scripts/certificate.sh create
+exit 1
+files:
+launchd:
+processes:
+=== 3. install
+installed:   0.1.0 (one), ~/Applications/TyshaTest.app
+at login:    starts
+running:     process 14699 since 20 Dec 2026 11:27:44, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+2026-12-20 11:27:44.435 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:27:44.446 Accessibility permission: yes
+files:
+~/Library/Application Support/TyshaTest
+~/Library/Logs/TyshaTest.log
+~/Library/LaunchAgents/dev.tysha.test.plist
+~/Applications/TyshaTest.app
+launchd:
+14699	0	dev.tysha.test
+processes:
+14699 TyshaTest
+=== 4. install again, a new version, in the middle of a dictation
+11:27:54.586 ### Claude starts listening
+11:27:55.657 ### Discord: headphones off, the mark: headphones-off, process: 14699
+installed:   0.1.0 (two), ~/Applications/TyshaTest.app
+at login:    starts
+running:     process 14819 since 20 Dec 2026 11:27:56, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+2026-12-20 11:27:56.671 Tysha stopped
+2026-12-20 11:27:56.948 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:27:56.953 Claude started listening (launch)
+2026-12-20 11:27:56.966 Accessibility permission: yes
+2026-12-20 11:27:57.003 turn off: done, Discord switched in 30 ms
+11:27:59.118 ### Discord: headphones off, the mark: headphones-off, process: 14819
+11:27:59.151 ### Claude stops listening
+11:28:01.750 ### Discord: headphones on, the mark: , process: 14819
+--- the log
+2026-12-20 11:27:44.435 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:27:44.446 Accessibility permission: yes
+2026-12-20 11:27:54.602 Claude started listening (event)
+2026-12-20 11:27:54.647 turn off: done, Discord switched in 30 ms
+2026-12-20 11:27:56.671 turn on: done, Discord switched in 30 ms
+2026-12-20 11:27:56.671 Tysha stopped
+2026-12-20 11:27:56.948 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:27:56.953 Claude started listening (launch)
+2026-12-20 11:27:56.966 Accessibility permission: yes
+2026-12-20 11:27:57.003 turn off: done, Discord switched in 30 ms
+2026-12-20 11:27:59.180 Claude stopped listening (event)
+2026-12-20 11:28:00.745 turn on: done, Discord switched in 30 ms
+=== 5. kill -9 in the middle of a dictation, which then goes on
+11:28:10.821 ### Claude starts listening
+11:28:11.914 ### Discord: headphones off, the mark: headphones-off, process: 14819
+11:28:11.958 ### kill -9 14819
+11:28:12.087 ### Discord: headphones off, the mark: headphones-off, process: 14928
+11:28:13.157 ### Claude stops listening
+11:28:15.755 ### Discord: headphones on, the mark: , process: 14928
+=== 6. kill -9, and the dictation ends meanwhile
+11:28:24.824 ### Claude starts listening
+11:28:25.914 ### Discord: headphones off, the mark: headphones-off, process: 14928
+11:28:25.945 ### Claude stops listening
+11:28:25.991 ### kill -9 14928
+11:28:27.077 ### Discord: headphones on, the mark: , process: 15004
+=== 7. kill -9 twice in a row: the second time launchd waits
+11:28:27.117 ### kill -9 15004
+11:28:36.209 ### Discord: headphones on, the mark: , process: 15267
+--- the log
+2026-12-20 11:28:00.745 turn on: done, Discord switched in 30 ms
+2026-12-20 11:28:10.835 Claude started listening (event)
+2026-12-20 11:28:10.878 turn off: done, Discord switched in 30 ms
+2026-12-20 11:28:11.980 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:28:11.984 the last run turned the headphones off, seen so 0 s ago: will put them back
+2026-12-20 11:28:11.984 Claude started listening (launch)
+2026-12-20 11:28:11.992 Accessibility permission: yes
+2026-12-20 11:28:11.992 turn off: nothing pressed, already so
+2026-12-20 11:28:13.185 Claude stopped listening (event)
+2026-12-20 11:28:14.752 turn on: done, Discord switched in 30 ms
+2026-12-20 11:28:24.846 Claude started listening (event)
+2026-12-20 11:28:24.893 turn off: done, Discord switched in 30 ms
+2026-12-20 11:28:25.964 Claude stopped listening (event)
+2026-12-20 11:28:26.020 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:28:26.024 the last run turned the headphones off, seen so 0 s ago: will put them back
+2026-12-20 11:28:26.030 Accessibility permission: yes
+2026-12-20 11:28:26.065 turn on: done, Discord switched in 30 ms
+2026-12-20 11:28:36.153 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:28:36.162 Accessibility permission: yes
+	state = running
+	exit timeout = 10
+	runs = 4
+	last terminating signal = Killed: 9
+	spawn type = interactive (4)
+=== 8. a second copy by hand
+2026-12-20 11:28:36.221 another Tysha is already running, this one stops
+exit 0
+11:28:36.264 ### Discord: headphones on, the mark: , process: 15267
+=== 9. pkill: an ordinary stop in the middle of a dictation, launchd must not start it again
+11:28:36.294 ### Claude starts listening
+11:28:49.426 ### Discord: headphones on, the mark: , process: 
+state = not running runs = 4 last exit code = 0
+11:28:49.461 ### Claude stops listening
+=== 10. launchd starts the second copy while one by hand is running
+11:29:02.578 ### Discord: headphones on, the mark: , process: 15337
+state = not running runs = 5 last exit code = 0
+2026-12-20 11:28:37.387 Tysha stopped
+2026-12-20 11:28:50.509 another Tysha is already running, this one stops
+=== 11. install while the one by hand is running
+installed:   0.1.0 (two), ~/Applications/TyshaTest.app
+at login:    starts
+running:     process 15428 since 20 Dec 2026 11:29:03, ~/Applications/TyshaTest.app/Contents/MacOS/TyshaTest
+permission:  yes
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+11:29:04.876 ### Discord: headphones on, the mark: , process: 15428
+--- by hand:
+2026-12-20 11:28:49.473 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:28:49.477 Accessibility permission: yes
+2026-12-20 11:29:03.487 Tysha stopped
+=== 12. the folder cannot be used: tries again every 10 s, then goes on by itself
+state = spawn scheduled runs = 4 last exit code = 1
+2026-12-20 11:29:15.966 problem: cannot use the folder of Tysha, The file “TyshaTest” couldn’t be saved in the folder “Application Support” because a file with the same name already exists.
+2026-12-20 11:29:26.001 problem: cannot use the folder of Tysha, The file “TyshaTest” couldn’t be saved in the folder “Application Support” because a file with the same name already exists.
+2026-12-20 11:29:36.041 problem: cannot use the folder of Tysha, The file “TyshaTest” couldn’t be saved in the folder “Application Support” because a file with the same name already exists.
+2026-12-20 11:29:46.077 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:29:46.090 Accessibility permission: yes
+11:29:49.070 ### Discord: headphones on, the mark: , process: 15489
+=== 13. the log is larger than 1 MB
+ 
+1000839 TyshaTest.log
+11:29:49.108 ### Claude starts listening
+11:29:50.175 ### Claude stops listening
+ 
+245 TyshaTest.log
+1000839 TyshaTest.old.log
+2026-12-20 11:29:49.125 Claude started listening (event)
+2026-12-20 11:29:49.172 turn off: done, Discord switched in 30 ms
+2026-12-20 11:29:50.202 Claude stopped listening (event)
+2026-12-20 11:29:51.751 turn on: done, Discord switched in 30 ms
+11:29:52.262 ### where the output and the errors go now
+FD NAME
+1w ~/Library/Logs/TyshaTest.log
+2w ~/Library/Logs/TyshaTest.log
+=== 14. the new version cannot be put there: the old one goes on
+built build/TyshaTest.app 0.1.0 (two)
+The signature is the same as before, so the permission stays.
+ditto: ~/Applications/TyshaTest.app.new: Permission denied
+11:29:52.984 ### Discord: headphones on, the mark: , process: 15489
+~/Applications:
+TyshaTest.app
+
+~/Library/LaunchAgents:
+dev.tysha.test.plist
+=== 15. status without the permission, and when stopped
+installed:   0.1.0 (two), ~/Applications/TyshaTest.app
+at login:    starts
+running:     no
+             To start it: launchctl kickstart gui/501/dev.tysha.test
+permission:  no
+             Turn on Tysha in System Settings → Privacy & Security → Accessibility. If it is on there,
+             the signature has changed: tccutil reset Accessibility dev.tysha.test, then install again.
+log:         ~/Library/Logs/TyshaTest.log, the last lines:
+2026-12-20 11:29:49.125 Claude started listening (event)
+2026-12-20 11:29:49.172 turn off: done, Discord switched in 30 ms
+2026-12-20 11:29:50.202 Claude stopped listening (event)
+2026-12-20 11:29:51.751 turn on: done, Discord switched in 30 ms
+2026-12-20 11:29:53.003 Tysha stopped
+=== 16. uninstall in the middle of a dictation
+11:29:57.357 ### Claude starts listening
+11:29:58.447 ### Discord: headphones off, the mark: headphones-off, process: 15648
+--- before
+files:
+~/Library/Application Support/TyshaTest
+~/Library/Application Support/TyshaTest/headphones-off
+~/Library/Logs/TyshaTest.log
+~/Library/Logs/TyshaTest.old.log
+~/Library/LaunchAgents/dev.tysha.test.plist
+~/Applications/TyshaTest.app
+launchd:
+15648	0	dev.tysha.test
+processes:
+15648 TyshaTest
+removed ~/Library/LaunchAgents/dev.tysha.test.plist
+removed ~/Applications/TyshaTest.app
+removed ~/Library/Application Support/TyshaTest
+removed ~/Library/Logs/TyshaTest.log
+removed ~/Library/Logs/TyshaTest.old.log
+
+Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
+tccutil reset Accessibility dev.tysha.test
+security delete-identity -c "Tysha Local Signing"
+--- after
+files:
+launchd:
+processes:
+11:29:58.691 ### Claude stops listening
+11:29:58.740 ### Discord: headphones on, the mark: , process: 
+=== 17. uninstall when Discord has quit meanwhile
+11:30:00.709 ### Claude starts listening
+11:30:01.798 ### Discord: headphones off, the mark: headphones-off, process: 15778
+Tysha turned your headphones in Discord off and could not put them back. Please turn them on yourself.
+removed ~/Library/LaunchAgents/dev.tysha.test.plist
+removed ~/Applications/TyshaTest.app
+removed ~/Library/Application Support/TyshaTest
+removed ~/Library/Logs/TyshaTest.log
+
+Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
+tccutil reset Accessibility dev.tysha.test
+security delete-identity -c "Tysha Local Signing"
+files:
+launchd:
+processes:
+11:30:01.905 ### Claude stops listening
+
+########## PART 2. THE INSTALLED TYSHA, THE OWNER IN A VOICE CHANNEL ##########
+
+=== the first install
+--- before
+files:
+launchd:
+processes:
+--- scripts/tysha.sh install
+[0/1] Planning build
+Building for production...
+[0/5] Write sources
+[2/5] Write swift-version--1AB21518FC5DEDBE.txt
+[4/6] Compiling TyshaCore ButtonRequest.swift
+[5/7] Compiling Tysha AccessibilityElement.swift
+[5/7] Write Objects.LinkFileList
+[6/7] Linking Tysha
+Build complete! (2.24s)
+build/new.yxWTtD/Tysha.app: replacing existing signature
+built build/Tysha.app 0.1.0 (6ee7be9-dirty)
+The signature is the same as before, so the permission stays.
+
+installed:   0.1.0 (6ee7be9-dirty), ~/Applications/Tysha.app
+at login:    starts
+running:     process 15999 since 20 Dec 2026 11:30:47, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes
+log:         ~/Library/Logs/Tysha.log, the last lines:
+2026-12-20 11:30:47.396 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:30:47.507 Accessibility permission: yes
+exit 0
+--- after
+files:
+~/Applications/Tysha.app
+~/Library/Application Support/Tysha
+~/Library/LaunchAgents/dev.tysha.app.plist
+~/Library/Logs/Tysha.log
+launchd:
+15999	0	dev.tysha.app
+processes:
+15999 Tysha
+Identifier=dev.tysha.app
+CDHash=20a779200e7361cfd1f61a7df5e74aa8b52a12a9
+TeamIdentifier=not set
+	state = running
+	exit timeout = 10
+	runs = 1
+	pid = 15999
+	spawn type = interactive (4)
+	job state = running
+
+=== three dictations: an ordinary one, one with kill -9, one with an update. "###": the script of the check
+2026-12-20 11:32:25.636 ### dictation 1: an ordinary one
+2026-12-20 11:32:40.985 ### dictation 1 is over
+2026-12-20 11:32:45.745 ### dictation 2: kill -9 15999, the mark: headphones-off
+2026-12-20 11:32:45.773 ### launchd has started 18366
+2026-12-20 11:33:01.789 ### dictation 2 is over, the mark: 
+2026-12-20 11:33:12.043 ### dictation 3: scripts/tysha.sh install, the old process 18366
+built build/Tysha.app 0.1.0 (6ee7be9-dirty)
+The signature is the same as before, so the permission stays.
+installed:   0.1.0 (6ee7be9-dirty), ~/Applications/Tysha.app
+at login:    starts
+running:     process 18976 since 20 Dec 2026 11:33:13, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes
+log:         ~/Library/Logs/Tysha.log, the last lines:
+2026-12-20 11:33:13.670 Tysha stopped
+2026-12-20 11:33:13.961 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:33:14.018 Claude started listening (launch)
+2026-12-20 11:33:14.029 Accessibility permission: yes
+2026-12-20 11:33:14.144 turn off: done, Discord switched in 31 ms
+2026-12-20 11:33:15.145 ### installed, the new process 18976
+2026-12-20 11:33:36.211 ### dictation 3 is over, the mark: 
+--- the log of Tysha
+2026-12-20 11:30:47.396 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:30:47.507 Accessibility permission: yes
+2026-12-20 11:32:25.412 Claude started listening (event)
+2026-12-20 11:32:25.563 turn off: done, Discord switched in 26 ms
+2026-12-20 11:32:39.175 Claude stopped listening (event)
+2026-12-20 11:32:40.860 turn on: done, Discord switched in 24 ms
+2026-12-20 11:32:42.461 Claude started listening (event)
+2026-12-20 11:32:42.619 turn off: done, Discord switched in 28 ms
+2026-12-20 11:32:45.772 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:32:45.776 the last run turned the headphones off, seen so 0 s ago: will put them back
+2026-12-20 11:32:45.831 Claude started listening (launch)
+2026-12-20 11:32:45.842 Accessibility permission: yes
+2026-12-20 11:32:45.935 turn off: nothing pressed, already so
+2026-12-20 11:32:59.950 Claude stopped listening (event)
+2026-12-20 11:33:01.617 turn on: done, Discord switched in 26 ms
+2026-12-20 11:33:09.790 Claude started listening (event)
+2026-12-20 11:33:09.946 turn off: done, Discord switched in 24 ms
+2026-12-20 11:33:13.669 turn on: done, Discord switched in 22 ms
+2026-12-20 11:33:13.670 Tysha stopped
+2026-12-20 11:33:13.961 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:33:14.018 Claude started listening (launch)
+2026-12-20 11:33:14.029 Accessibility permission: yes
+2026-12-20 11:33:14.144 turn off: done, Discord switched in 31 ms
+2026-12-20 11:33:34.384 Claude stopped listening (event)
+2026-12-20 11:33:36.083 turn on: done, Discord switched in 24 ms
+--- an independent reader
+2026-12-20 11:31:19.292 watch: headphones on, microphone on, in voice
+2026-12-20 11:32:25.582 watch: headphones off, microphone off, in voice
+2026-12-20 11:32:40.940 watch: headphones on, microphone on, in voice
+2026-12-20 11:32:43.334 watch: headphones off, microphone off, in voice
+2026-12-20 11:33:02.396 watch: headphones on, microphone on, in voice
+2026-12-20 11:33:10.599 watch: headphones off, microphone off, in voice
+2026-12-20 11:33:15.453 watch: headphones off, microphone off, in voice
+2026-12-20 11:33:36.652 watch: headphones on, microphone on, in voice
+
+########## PART 3. THE REAL UNINSTALL AND INSTALL AGAIN. Nobody has touched the permission ##########
+The crash report and its .plist are from macOS, from an early version of DM-CORE-003. The Unity log only has the letters in its name.
+
+--- before, 2026-12-20 11:33:53
+files in ~/Applications and ~/Library with Tysha in the name:
+~/Applications/Tysha.app
+~/Library/Application Support/Tysha
+~/Library/Application Support/CrashReporter/Tysha_21620BA2-92F0-527C-B8CF-36D0D8D4C06F.plist
+~/Library/Logs/Tysha.log
+~/Library/Logs/DiagnosticReports/Retired/Tysha-2026-12-19-1946513.ips
+~/Library/LaunchAgents/dev.tysha.app.plist
+~/Library/Caches/folkheim-render/Logs/shadercompiler-UnityShaderCompiler-0.log
+launchd jobs:
+18976	0	dev.tysha.app
+processes:
+18976 Tysha
+--- scripts/tysha.sh uninstall
+removed ~/Library/LaunchAgents/dev.tysha.app.plist
+removed ~/Applications/Tysha.app
+removed ~/Library/Application Support/Tysha
+removed ~/Library/Logs/Tysha.log
+
+Only you can give Tysha its permission and its certificate, so they stay for the next install. To remove them too:
+tccutil reset Accessibility dev.tysha.app
+security delete-identity -c "Tysha Local Signing"
+exit 0
+--- after
+files in ~/Applications and ~/Library with Tysha in the name:
+~/Library/Application Support/CrashReporter/Tysha_21620BA2-92F0-527C-B8CF-36D0D8D4C06F.plist
+~/Library/Logs/DiagnosticReports/Retired/Tysha-2026-12-19-1946513.ips
+~/Library/Caches/folkheim-render/Logs/shadercompiler-UnityShaderCompiler-0.log
+launchd jobs:
+processes:
+--- scripts/tysha.sh status
+installed:   no
+at login:    does not start
+running:     no
+log:         none
+--- scripts/tysha.sh uninstall once more
+Tysha is not installed, there is nothing to remove.
+--- the certificate: 9002AD45776B83DCBB18CAE9534A9DC23D079D84
+--- the other files in ~/Library/LaunchAgents are the owner's, the same five as before
+--- scripts/tysha.sh install
+built build/Tysha.app 0.1.0 (6ee7be9-dirty)
+The signature is the same as before, so the permission stays.
+installed:   0.1.0 (6ee7be9-dirty), ~/Applications/Tysha.app
+at login:    starts
+running:     process 19582 since 20 Dec 2026 11:34:36, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes
+log:         ~/Library/Logs/Tysha.log, the last lines:
+2026-12-20 11:34:36.208 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 11:34:36.281 Accessibility permission: yes
+--- after
+files in ~/Applications and ~/Library with Tysha in the name:
+~/Applications/Tysha.app
+~/Library/Application Support/Tysha
+~/Library/Application Support/CrashReporter/Tysha_21620BA2-92F0-527C-B8CF-36D0D8D4C06F.plist
+~/Library/Logs/Tysha.log
+~/Library/Logs/DiagnosticReports/Retired/Tysha-2026-12-19-1946513.ips
+~/Library/LaunchAgents/dev.tysha.app.plist
+~/Library/Caches/folkheim-render/Logs/shadercompiler-UnityShaderCompiler-0.log
+launchd jobs:
+19582	0	dev.tysha.app
+processes:
+19582 Tysha
+
+########## PART 4. HALF AN HOUR LATER, an ordinary dictation of the owner. The Mac has not been restarted ##########
+
+installed:   0.1.0 (6ee7be9-dirty), ~/Applications/Tysha.app
+at login:    starts
+running:     process 19582 since 20 Dec 2026 11:34:36, ~/Applications/Tysha.app/Contents/MacOS/Tysha
+permission:  yes
+log:         ~/Library/Logs/Tysha.log, the last lines:
+2026-12-20 11:34:36.281 Accessibility permission: yes
+2026-12-20 12:06:23.316 Claude started listening (event)
+2026-12-20 12:06:23.480 turn off: done, Discord switched in 34 ms
+2026-12-20 12:06:39.851 Claude stopped listening (event)
+2026-12-20 12:06:41.533 turn on: done, Discord switched in 25 ms
+--- the process, parent 1 is launchd
+  PID  PPID      TIME ELAPSED
+19582     1   0:02.25   32:45
