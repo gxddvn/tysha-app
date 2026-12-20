@@ -46,9 +46,9 @@ struct PermissionTrackerTests {
     }
 
     @Test(arguments: [PermissionChange.missing, .takenAway])
-    func fromATerminalItSendsToTheAppInsteadOfTheSettings(change: PermissionChange) {
+    func fromATerminalItSendsToTheInstallInsteadOfTheSettings(change: PermissionChange) {
         let message = change.message(belongsToTysha: false)
-        #expect(message.contains("scripts/make-app.sh"))
+        #expect(message.contains("scripts/tysha.sh install"))
         #expect(!message.contains("System Settings"))
     }
 }

@@ -31,7 +31,7 @@ extension PermissionChange {
             belongsToTysha
             ? "turn on Tysha in System Settings → Privacy & Security → Accessibility. Tysha will notice by itself"
             : "Tysha was started from another program, and the permission would be that program's. "
-                + "Build the app with scripts/make-app.sh and start it with: open -n build/Tysha.app"
+                + "Install it: scripts/tysha.sh install"
         return switch self {
         case .given: "Accessibility permission: yes"
         case .missing: "Accessibility permission: no, so Tysha cannot press anything in Discord. What to do: \(whatToDo)"

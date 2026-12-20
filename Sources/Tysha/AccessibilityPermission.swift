@@ -50,6 +50,7 @@ enum AccessibilityPermission {
         let process = Process()
         process.executableURL = Bundle.main.executableURL
         process.arguments = [LaunchCommand.tellPermissionArgument]
+        process.standardOutput = FileHandle.nullDevice  // Its exit status is enough.
         let ended = DispatchSemaphore(value: 0)
         process.terminationHandler = { _ in ended.signal() }
         guard (try? process.run()) != nil else { return nil }

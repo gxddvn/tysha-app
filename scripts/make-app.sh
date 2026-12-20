@@ -10,6 +10,8 @@ certificate=$(scripts/certificate.sh find)
 swift build -c release
 program=.build/release/Tysha
 version=$("$program" --version | cut -d ' ' -f 2)
+# Tells one build from another: the version stays the same for many of them.
+commit=$(git describe --always --dirty 2> /dev/null || echo unknown)
 
 # Everything happens next to the old app, which stays in its place until the new one is signed.
 mkdir -p build
@@ -30,6 +32,7 @@ cat > "$new/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key><string>Tysha</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$version</string>
+    <key>CFBundleVersion</key><string>$commit</string>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
     <key>LSUIElement</key><true/>
 </dict>
@@ -47,8 +50,10 @@ app=build/Tysha.app
 old_requirement=$(requirement "$app")
 rm -rf "$app"
 mv "$new" "$app"
-echo "built $app $version"
-if [ "$(requirement "$app")" = "$old_requirement" ]; then
+echo "built $app $version ($commit)"
+if [ -z "$old_requirement" ]; then
+    : # Nothing to compare with.
+elif [ "$(requirement "$app")" = "$old_requirement" ]; then
     echo "The signature is the same as before, so the permission stays."
 else
     echo "The signature is new. Forget the old permission and give a new one, switching the old one off and on does not help:"

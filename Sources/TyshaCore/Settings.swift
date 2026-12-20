@@ -23,6 +23,9 @@ public struct Settings: Sendable {
 
     /// The folder in Application Support where Tysha keeps its mark.
     public var folderName = "Tysha"
+    /// When the log gets larger, it becomes the old one and a new one begins, so there are at most two of this size.
+    /// One dictation takes about 300 bytes.
+    public var largestLogBytes = 1_000_000
 
     public var discord = Discord()
 

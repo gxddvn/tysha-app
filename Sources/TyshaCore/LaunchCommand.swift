@@ -3,7 +3,8 @@ public enum LaunchCommand: Equatable, Sendable {
     /// No arguments: the normal background run.
     case run
     case printVersion
-    /// For Tysha itself: tells by the exit status whether macOS gives a new process the Accessibility permission.
+    /// For Tysha itself and `scripts/tysha.sh status`: tells, in a word and by the exit status, whether macOS gives a new
+    /// process the Accessibility permission.
     case tellPermission
     /// One action with Discord by hand, without the microphone.
     case discord(DiscordCheckCommand)

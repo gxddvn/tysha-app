@@ -11,7 +11,8 @@ case .run:
         driver = try DictationDriver(settings: settings, mark: mark)
     } catch OwnFolder.Problem.anotherTyshaIsRunning {
         Log.write("another Tysha is already running, this one stops")
-        exit(EXIT_FAILURE)
+        // Not a failure: after one launchd would start it again and again.
+        exit(EXIT_SUCCESS)
     } catch {
         Log.write("problem: cannot use the folder of Tysha, \(error.localizedDescription)")
         exit(EXIT_FAILURE)
@@ -41,7 +42,9 @@ case .discord(let command):
 case .printVersion:
     print("Tysha \(tyshaVersion)")
 case .tellPermission:
-    exit(AccessibilityPermission.statusOfNewProcess)
+    let status = AccessibilityPermission.statusOfNewProcess
+    print(status == EXIT_SUCCESS ? "yes" : "no")
+    exit(status)
 case .unknown(let arguments):
     FileHandle.standardError.write(Data("Tysha: unknown arguments: \(arguments)\n".utf8))
     exit(64)  // EX_USAGE
