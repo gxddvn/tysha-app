@@ -1,0 +1,120 @@
+DM-RES-003 raw data, 2026-12-20, the owner's Mac (macOS 15.5, Apple M4, 24 GB).
+Nothing here ran on Windows. No Discord button was pressed, the installed Tysha was not touched.
+$SCRATCH is the temporary folder of the session; it is deleted afterwards.
+
+== 1. Versions of the apps on this Mac (Electron Framework strings, Info.plist)
+
+Discord 0.0.429   Chrome/152.0.7977.169 Electron/44.13.2
+Claude 19.39161.4 Chrome/156.0.8078.129 Electron/45.7.0
+
+== 2. Identifiers in the app code of Discord 0.0.429 (app.asar, read only; counts, no code copied)
+
+MINIMIZE_TO_TRAY                         10 matches in 3 files
+setThumbarButtons                         6 matches in 2 files
+start-minimized                           6 matches in 2 files
+disable-renderer-backgrounding            1 matches in 1 files
+disable-background-timer-throttling       1 matches in 1 files
+runas                                     0 matches in 0 files
+requestedExecutionLevel                   0 matches in 0 files
+win32                                    76 matches in 3 files
+
+Read by hand around these places:
+- the close button calls setWindowVisible(false), which hides the main window when MINIMIZE_TO_TRAY is on; it is on by default
+- the main window is created with show: <visible at start>; --start-minimized leaves it hidden
+- on win32 Discord sets taskbar thumbnail buttons, one of them is DEAFEN
+- nothing asks for elevation
+
+== 3. Identifiers in the app code of Claude 19.39161.4
+
+app.asar:
+Claude_pzs8sxrjxfjjc                      8 matches in 3 files   (MSIX package family)
+AnthropicPBC.Claude_fnn82j28hfe8t         2 matches in 2 files   (Microsoft Store package)
+ClaudeNestBeta_pzs8sxrjxfjjc              2 matches in 1 files   (beta package)
+AnthropicClaude                           3 matches in 3 files   (old Squirrel install, %LOCALAPPDATA%\AnthropicClaude)
+quickEntryDictation                      18 matches in 3 files   (macOS only: unavailable when platform is not darwin)
+audio.mojom.AudioService                  1 matches in 1 files   (process metrics of the audio utility process)
+getUserMedia                             14 (byte count in app.asar)
+ion-dist.asar (the web pages):
+micPermissionProbe 5; getUserMedia 13; getTracks().forEach 17; sableOtter 59
+  micPermissionProbe asks getUserMedia({audio:true}) and stops the tracks at once, before the real request.
+
+== 4. Chromium source, tags 152.0.7977.169 (Discord) and 156.0.8078.129 (Claude)
+
+t152 ui/accessibility/platform/ax_platform.h:250
+  bool uia_provider_enabled_ GUARDED_BY_CONTEXT(thread_checker_) = true;
+t152 ui/accessibility/platform/ax_platform_node_win.cc:1442
+  case ax::mojom::Role::kSwitch:  -> UIA_ButtonControlTypeId, aria role L"switch"
+t152 ui/accessibility/platform/ax_platform_node_win.cc:5404, 5420
+  UIA_AriaRolePropertyId -> aria_role;  UIA_ClassNamePropertyId -> StringAttribute::kClassName (the HTML class)
+t152 content/browser/accessibility/browser_accessibility_state_impl.cc:780-782
+  // Only update the WebContents if it is not hidden.
+  if (web_contents->GetVisibility() != Visibility::HIDDEN) { SetAccessibilityMode(...) }
+  // else the WebContents will be updated when it is revealed.
+t152 content/browser/renderer_host/render_widget_host_view_aura.cc:772, 3336
+  legacy_render_widget_host_HWND_->UpdateParent(ui::GetHiddenWindow());   (on hide and on occlusion)
+t152 content/browser/renderer_host/legacy_render_widget_host_win.cc:359-404
+  WM_GETOBJECT: UiaRootObjectId -> UIA provider; OBJID_CLIENT -> MSAA; served from WM_CREATE until WM_DESTROY
+t152 ui/aura/native_window_occlusion_tracker_win.cc:306, 475-483
+  IsIconic(hwnd) -> OcclusionState::HIDDEN, otherwise covered / other virtual desktop -> OCCLUDED
+t156 content/public/common/content_features.cc:161 and content/browser/audio/audio_service.cc:52
+  kAudioServiceOutOfProcess enabled on Windows: the microphone is held by the audio utility process
+
+== 5. A Windows program built on this Mac (.NET SDK 10.0.403, already installed in ~/.dotnet)
+
+5a. net10.0-windows, WPF + WinForms + System.Windows.Automation + P/Invoke EnumWindows, win-x64,
+    framework-dependent single file. NUGET_PACKAGES=$SCRATCH/nuget.
+  Restored Probe.csproj (in 3,47 sec).
+  Probe -> $SCRATCH/build/probe/out/
+  dotnet publish  5.469 total
+  171627 Probe.exe   PE32+ executable (GUI) x86-64, for MS Windows
+
+  Downloaded by that restore (more than the 13.5 MB announced in the session: dotnet also took the runtime packs):
+     5.8 MB  microsoft.netcore.app.host.win-x64.10.0.14.nupkg
+    12.8 MB  microsoft.aspnetcore.app.runtime.win-x64.10.0.14.nupkg
+     1.5 MB  microsoft.net.illink.tasks.10.0.14.nupkg
+    39.2 MB  microsoft.windowsdesktop.app.runtime.win-x64.10.0.14.nupkg
+    40.0 MB  microsoft.netcore.app.runtime.win-x64.10.0.14.nupkg
+     7.7 MB  microsoft.windowsdesktop.app.ref.10.0.14.nupkg
+   107.0 MB total, from api.nuget.org, into $SCRATCH/nuget only, deleted after the measurements
+
+5b. The same, self-contained and compressed, offline (--source $SCRATCH/nuget):
+  75411201 Probe.exe
+
+5c. net48 (.NET Framework 4.8), WPF window from XAML + WinForms NotifyIcon + UIAutomationClient,
+    offline, only the NuGet cache that was on this Mac before (--source ~/.nuget/packages):
+  Restored Probe.csproj (in 54 ms).
+  Build succeeded.  0 Warning(s)  0 Error(s)  Time Elapsed 00:00:00.57
+  9216 Probe.exe     PE32 executable (GUI) Intel 80386 Mono/.Net assembly, for MS Windows
+
+None of these files was started: this Mac cannot run them.
+
+== 6. Logic tests in C# on this Mac, offline (xunit 2.9.2 from the existing cache)
+
+Core: netstandard2.0;net10.0, a tiny stand-in for ListeningTracker. Tests: net10.0, arm64.
+  Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 3 ms - Tests.dll (net10.0)
+
+== 7. What TyshaCore imports today (portability of the Swift logic)
+
+Sources/TyshaCore: import Foundation in 9 files, nothing from Apple frameworks
+  macOS-only calls inside: LogLimit.swift fcntl(F_GETPATH), dup2; Places.swift PropertyListSerialization for launchd
+Sources/Tysha: AppKit 8, SwiftUI 3, CoreAudio 1, ApplicationServices 1
+Lines: TyshaCore 1264, tests 2245, the macOS program 1804
+
+== 8. Links checked with curl, HTTP status
+
+200 https://github.com/OpenWhispr/openwhispr/blob/main/resources/windows-mic-listener.c
+200 https://github.com/vercel-labs/agent-desktop/pull/400
+200 https://github.com/tauri-apps/tauri/issues/15624
+200 https://github.com/Yu-tao-Li/dsh-computer-use-win/issues/50
+200 https://github.com/Yu-tao-Li/dsh-computer-use-win/pull/52
+200 https://github.com/copylee711/dsh-computer-use/pull/3
+200 https://github.com/Yu-tao-Li/dsh-computer-use-win/actions/runs/50663445349
+200 https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows
+200 https://github.com/anthropics/claude-code/issues/59471
+
+== 9. GitHub Actions, from docs.github.com on 2026-12-20
+
+GitHub Free: artifact storage 500 MB, included compute $12 USD per month; Pro: 1 GB, $18
+Windows 2-core (x64) $0.010 per minute, Linux 2-core $0.006
+"If your account does not have a valid payment method on file, usage is blocked once you consume the included compute usage."
+windows-latest image (Windows Server 2025, 20261213): .NET SDK 8.0-11.0, .NET Framework 4.8/4.8.1, InnoSetup 6.7.1, WiX 3.14, Rust 1.100.1; no Swift
