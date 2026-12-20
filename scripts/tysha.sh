@@ -19,7 +19,7 @@ agent="$HOME/Library/LaunchAgents/$bundle_id.plist"
 log="$HOME/Library/Logs/$name.log"
 old_log="$HOME/Library/Logs/$name.old.log"
 folder="$HOME/Library/Application Support/$name"
-# The language of the menu, and where the icon stands in the menu bar: that macOS saves by itself.
+# The language and the theme of the menu, and where the icon stands in the menu bar: that macOS saves by itself.
 preferences="$HOME/Library/Preferences/$bundle_id.plist"
 
 is_loaded() { launchctl print "$job" > /dev/null 2>&1; }

@@ -58,7 +58,7 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
 - `~/Library/Application Support/Tysha/paused` — the mark "the owner has paused Tysha", it lasts through restarts. It is the owner's choice: do not remove it.
 - `scripts/tysha.sh` — install, uninstall, status. `launchd` starts Tysha again only after a failure, so an ordinary stop and a second copy must end with the status 0.
-- `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
+- `~/Applications/Tysha.app`, `~/Library/LaunchAgents/dev.tysha.app.plist`, `~/Library/Logs/Tysha.log`, `~/Library/Preferences/dev.tysha.app.plist` with the language, the theme and the place of the icon — the installed Tysha, outside the repo. The program itself keeps the log small, see `LogLimit.swift`.
 - `scripts/log-summary.py` — sums up that log. It knows the lines by their words: if you change a line, change it there too.
 - `scripts/make-app.sh` — packs the program into an app and signs it.
 - `scripts/certificate.sh` — creates and finds the local certificate for that.

@@ -227,3 +227,36 @@ A test copy as in part 2. "### shows": what the menu is told to show, each time 
 15:45:22.280 turn off: done, Discord switched in 24 ms
 15:45:27.134 Claude stopped listening (event)
 15:45:28.841 turn on: done, Discord switched in 37 ms
+
+########## PART 7. THE THEME ##########
+A test copy as in part 2, the theme of macOS was pretended. "saved": the key theme in its preferences. swift test: 153 tests passed.
+=== clicks on the sun and the moon, and macOS changing its theme
+15:49:11.801 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:49:14.671 ### macOS dark, menu dark, saved nothing
+15:49:15.614 ### macOS dark, menu light, saved light
+15:49:16.430 ### macOS dark, menu dark, saved nothing
+15:49:16.922 ### macOS light, menu light, saved nothing
+15:49:17.417 ### macOS dark, menu dark, saved nothing
+15:49:17.902 ### macOS dark, menu light, saved light
+15:49:18.394 ### macOS light, menu light, saved light
+15:49:19.215 ### macOS light, menu dark, saved dark
+15:49:19.701 ### macOS dark, menu dark, saved dark
+15:49:20.198 ### macOS dark, menu light, saved light
+15:49:21.962 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+15:49:25.693 ### macOS dark, menu light, saved light
+=== a click in the middle of a dictation and one more
+15:51:43.514 ### mic on
+15:51:43.611 turn off: done, Discord switched in 30 ms
+15:51:43.612 ### shows soundOff: Тсс… Друзі тебе не чують. Звук поверну сама
+15:51:44.555 ### macOS dark, menu light, saved light
+15:51:44.985 ### macOS dark, menu dark, saved nothing
+15:51:45.048 ### mic off
+15:51:46.600 ### shows soundOff: Повертаю звук у Discord
+15:51:46.706 turn on: done, Discord switched in 30 ms
+15:51:46.707 ### shows active: Чекаю, коли почнеш диктувати
+15:51:47.323 ### headphones on, presses 2, status waiting
+15:51:47.386 ### icon active coloured false, place 964, highlighted true, tooltip: Активна. Чекаю, коли почнеш диктувати
+15:51:47.386 ### menu open true, frame 833 655 300x259, key false, Tysha active false, in front false, dock false
+15:51:47.450 ### why closed: front Safari, event 2
+=== pictures
+DM-APP-004-theme.png: both themes, with a pretend pointer over the button. DM-APP-004-menu*.png were taken anew with the button. For them the states were set through the hook; that each comes when it should is in part 2 and in the tests.

@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import TyshaCore
 
 /// The small window under the icon in the menu bar.
 ///
@@ -29,6 +30,10 @@ final class MenuPanel {
     /// Also when the owner has clicked somewhere else.
     var onClose: () -> Void = {}
     var isOpen: Bool { panel.isVisible }
+    /// `nil`: as macOS.
+    var theme: Theme? {
+        didSet { panel.appearance = theme.flatMap { NSAppearance(named: $0 == .dark ? .darkAqua : .aqua) } }
+    }
 
     init(model: MenuModel) {
         self.model = model

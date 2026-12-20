@@ -48,7 +48,7 @@ It stops Tysha, which puts the headphones back first, and removes everything tha
 | `~/Library/LaunchAgents/dev.tysha.app.plist` | tells macOS to start it at login and after a crash |
 | `~/Library/Logs/Tysha.log`, `Tysha.old.log` | its log |
 | `~/Library/Application Support/Tysha` | where it remembers that it has turned the headphones off and that you have paused it |
-| `~/Library/Preferences/dev.tysha.app.plist` | the language of its menu, and the place of its icon in the menu bar, saved by macOS |
+| `~/Library/Preferences/dev.tysha.app.plist` | the language and the theme of its menu, and the place of its icon in the menu bar, saved by macOS |
 
 The permission and the certificate stay, because only you can give them again. To remove them too:
 
@@ -90,6 +90,7 @@ With the last three your friends will hear a dictation. If the headphones were a
 
 - **Pause**: Tysha turns nothing off until you choose Resume, even after a restart of Tysha or of the Mac. If it has turned the headphones off just now, it puts them back at once. Resume in the middle of a dictation turns them off.
 - **Quit**: puts the headphones back and stops Tysha until you log in again or open it yourself.
+- **The moon or the sun** in the corner: a dark or a light menu. At first it looks like macOS, and a second click brings that back.
 - **The flag**: the menu is in Ukrainian or in English. At first it is in Ukrainian if that is among the languages of your Mac. The log is always in English.
 
 A click anywhere else closes the menu. It does not listen to the keyboard, so that Claude never loses it in the middle of a dictation.

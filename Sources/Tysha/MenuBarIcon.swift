@@ -6,10 +6,13 @@ import TyshaCore
 final class MenuBarIcon: NSObject {
     /// In the preferences of Tysha, next to the place of the icon that macOS keeps there.
     private static let languageKey = "language"
+    private static let themeKey = "theme"
 
     private let item: NSStatusItem
     private let model: MenuModel
     private let menu: MenuPanel
+    private var themeChoice: ThemeChoice
+    private var systemThemeObserver: NSKeyValueObservation?
 
     init(
         settings: Settings, status: Status,
@@ -19,8 +22,12 @@ final class MenuBarIcon: NSObject {
         UserDefaults.standard.register(defaults: ["NSStatusItem Preferred Position Item-0": settings.menuBarPlace])
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let saved = UserDefaults.standard.string(forKey: Self.languageKey)
-        model = MenuModel(status: status, language: Language(saved: saved, preferred: Locale.preferredLanguages))
+        model = MenuModel(
+            status: status, language: Language(saved: saved, preferred: Locale.preferredLanguages),
+            systemTheme: Self.systemTheme)
         menu = MenuPanel(model: model)
+        themeChoice = ThemeChoice(saved: UserDefaults.standard.string(forKey: Self.themeKey))
+        menu.theme = themeChoice.chosen
         super.init()
 
         model.onPause = onPause
@@ -30,6 +37,10 @@ final class MenuBarIcon: NSObject {
             onQuit()
         }
         model.onLanguage = { [weak self] in self?.choose($0) }
+        model.onTheme = { [weak self] in self?.toggleTheme() }
+        systemThemeObserver = NSApp.observe(\.effectiveAppearance) { [model] _, _ in
+            MainActor.assumeIsolated { model.systemTheme = Self.systemTheme }
+        }
         model.onSettings = { [menu] in
             menu.close()
             AccessibilityPermission.openSettings()
@@ -54,6 +65,17 @@ final class MenuBarIcon: NSObject {
         model.language = language
         UserDefaults.standard.set(language.rawValue, forKey: Self.languageKey)
         nameIcon()
+    }
+
+    /// The menu only: the icon is as light or dark as the menu bar.
+    private func toggleTheme() {
+        themeChoice.toggle(system: Self.systemTheme)
+        menu.theme = themeChoice.chosen
+        UserDefaults.standard.set(themeChoice.chosen?.rawValue, forKey: Self.themeKey)
+    }
+
+    private static var systemTheme: Theme {
+        NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? .dark : .light
     }
 
     private func nameIcon() {

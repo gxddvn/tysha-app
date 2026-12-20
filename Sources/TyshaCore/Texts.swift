@@ -134,6 +134,13 @@ public struct Texts: Sendable {
     public var quitHint: String {
         say("Вийти: запуститься знову після входу в систему", "Quit: starts again when you log in")
     }
+    /// What a click on the sun or the moon brings.
+    public func themeHint(_ theme: Theme, isSystem: Bool) -> String {
+        switch theme {
+        case .light: say("Світла тема", "Light theme") + (isSystem ? say(", як у macOS", ", like macOS") : "")
+        case .dark: say("Темна тема", "Dark theme") + (isSystem ? say(", як у macOS", ", like macOS") : "")
+        }
+    }
     public var chooseLanguage: String { say("Мова", "Language") }
     public var openSettings: String { say("Відкрити налаштування", "Open Settings") }
     public var showDetails: String { say("Докладніше", "Details") }

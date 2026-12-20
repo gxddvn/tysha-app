@@ -12,6 +12,7 @@ struct TextsTests {
         let texts = Texts(language)
         return Status.Mood.allCases.map(texts.title) + messages.map(texts.text) + messages.compactMap(texts.details) + [
             texts.pause, texts.pauseHint, texts.resume, texts.resumeHint, texts.quit, texts.quitHint,
+            texts.themeHint(.light, isSystem: true), texts.themeHint(.dark, isSystem: false),
             texts.chooseLanguage, texts.openSettings, texts.showDetails, texts.hideDetails,
         ]
     }

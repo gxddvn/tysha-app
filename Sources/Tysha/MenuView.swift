@@ -6,6 +6,8 @@ import TyshaCore
 final class MenuModel: ObservableObject {
     @Published var status: Status
     @Published var language: Language
+    /// The theme of macOS. The one of the menu itself is in its environment.
+    @Published var systemTheme: Theme
     @Published var showsDetails = false
     @Published var showsLanguages = false
 
@@ -13,11 +15,13 @@ final class MenuModel: ObservableObject {
     var onResume: () -> Void = {}
     var onQuit: () -> Void = {}
     var onLanguage: (Language) -> Void = { _ in }
+    var onTheme: () -> Void = {}
     var onSettings: () -> Void = {}
 
-    init(status: Status, language: Language) {
+    init(status: Status, language: Language, systemTheme: Theme) {
         self.status = status
         self.language = language
+        self.systemTheme = systemTheme
     }
 
     var texts: Texts { Texts(language) }
@@ -32,17 +36,19 @@ struct MenuView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var isQuitHovered = false
+    @State private var isThemeHovered = false
 
     static let width = 300.0
     private static let corners = RoundedRectangle(cornerRadius: 16, style: .continuous)
 
-    private var look: MenuLook { MenuLook(isDark: colorScheme == .dark) }
+    private var theme: Theme { colorScheme == .dark ? .dark : .light }
+    private var look: MenuLook { MenuLook(isDark: theme == .dark) }
     private var status: Status { model.status }
     private var texts: Texts { model.texts }
 
     var body: some View {
         VStack(spacing: 0) {
-            CatScene(status: status, texts: texts)
+            CatScene(status: status, texts: texts).overlay(alignment: .topTrailing) { themeButton }
             VStack(spacing: 0) {
                 whatToDo
                 buttons
@@ -61,6 +67,26 @@ struct MenuView: View {
         .fixedSize()
         .onGeometryChange(for: CGSize.self, of: \.size, action: onSize)
     }
+
+    // MARK: - The theme
+
+    /// Shows the theme of the menu now, and the last line says what a click brings.
+    private var themeButton: some View {
+        Button(action: model.onTheme) {
+            Image(systemName: theme == .dark ? "moon.stars.fill" : "sun.max.fill")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(MenuLook.ink.opacity(0.75))
+                .frame(width: 22, height: 22)
+                .background(.white.opacity(0.45), in: .circle)
+                .padding(8)
+                .contentShape(.rect)
+        }
+        .buttonStyle(MenuButtonStyle())
+        .onHover { isThemeHovered = $0 }
+        .accessibilityLabel(themeHint)
+    }
+
+    private var themeHint: String { texts.themeHint(theme.other, isSystem: theme.other == model.systemTheme) }
 
     // MARK: - What to do about a problem
 
@@ -153,6 +179,7 @@ struct MenuView: View {
 
     private var hint: String {
         if isQuitHovered { return texts.quitHint }
+        if isThemeHovered { return themeHint }
         return status.isPaused ? texts.resumeHint : texts.pauseHint
     }
 
@@ -219,9 +246,9 @@ private struct CatScene: View {
     }
 
     @ViewBuilder private var snore: some View {
-        Text(verbatim: "z").letter(size: 13, opacity: 0.55).offset(x: 244, y: 30)
-        Text(verbatim: "z").letter(size: 18, opacity: 0.7).offset(x: 256, y: 16)
-        Text(verbatim: "Z").letter(size: 23, opacity: 0.85).offset(x: 271, y: 2)
+        Text(verbatim: "z").letter(size: 13, opacity: 0.55).offset(x: 219, y: 30)
+        Text(verbatim: "z").letter(size: 18, opacity: 0.7).offset(x: 231, y: 16)
+        Text(verbatim: "Z").letter(size: 23, opacity: 0.85).offset(x: 246, y: 2)
     }
 }
 
