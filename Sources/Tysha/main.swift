@@ -3,6 +3,10 @@ import TyshaCore
 
 switch LaunchCommand(arguments: Array(CommandLine.arguments.dropFirst())) {
 case .run:
+    if Handover.toLaunchd() {
+        Log.write("opened as an app, launchd runs Tysha instead of this one")
+        exit(EXIT_SUCCESS)
+    }
     let settings = Settings()
     let driver: DictationDriver
     do {

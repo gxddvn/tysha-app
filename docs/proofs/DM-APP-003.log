@@ -422,3 +422,90 @@ observer 2026-12-20 13:43:26.053 icon at x 1002, NOT visible, menu closed, anoth
 13:43:18, before it was started again: state = not running, runs = 1, last exit code = 0, no file headphones-off
 13:43:25 launchctl kickstart: running, permission yes
 13:43:42 NOT visible: every window of the menu bar is off the screen, the clock too, so the bar itself is hidden.
+
+########## PART 6. TYSHA OPENED LIKE ANY OTHER APP: A TEST COPY, A PRETEND MICROPHONE, DISCORD AND PERMISSION ##########
+How macOS calls the process, XPC_SERVICE_NAME
+started by launchd      dev.tysha.test
+opened with open        application.dev.tysha.test.103556699.103556704
+launchctl kickstart while another one runs: status 0, the same process goes on. Without the job: status 113.
+
+=== install
+build/new.uv46Um/TyshaTest.app: replacing existing signature
+13:51:17.408 ### ok  started by the install: 41453 by launchd | state = running, runs = 1, last exit code = (never exited) | headphones on, presses 0, files []
+=== quit, then open
+13:51:28.491 ### ok  after the quit: none | state = not running, runs = 1, last exit code = 0 | headphones on, presses 0, files []
+13:51:29.681 ### ok  open said 0 '', runs after 0.04 s: 41500 by launchd | state = running, runs = 2, last exit code = 0 | headphones on, presses 0, files []
+13:51:30.831 ### ok  open once more, the same process: 41500 by launchd | state = running, runs = 2, last exit code = 0 | headphones on, presses 0, files []
+13:51:32.453 ### ok  open -n, the same process: 41500 by launchd | state = running, runs = 2, last exit code = 0 | headphones on, presses 0, files []
+13:51:43.898 ### ok  kill -9, launchd starts it again after 0.05 s: 41540 by launchd | state = running, runs = 3, last terminating signal = Killed: 9 | headphones on, presses 0, files []
+=== the way Finder opens it
+NSWorkspace: no error, process -1
+13:51:56.373 ### ok  opened like from Finder: 41577 by launchd | state = running, runs = 4, last exit code = 0 | headphones on, presses 0, files []
+=== the other copy, from the build folder
+13:52:08.804 ### ok  runs /home/Applications/TyshaTest.app/Contents/MacOS/TyshaTest: 41612 by launchd | state = running, runs = 5, last exit code = 0 | headphones on, presses 0, files []
+=== in the middle of a dictation
+13:52:20.109 ### ok  quit in the middle, they are back: none | state = not running, runs = 5, last exit code = 0 | headphones on, presses 2, files []
+13:52:20.464 ### ok  opened in the middle, off after 0.22 s: 41669 by launchd | state = running, runs = 6, last exit code = 0 | headphones OFF, presses 3, files ['headphones-off']
+13:52:22.654 ### ok  the end, back after 1.63 s: 41669 by launchd | state = running, runs = 6, last exit code = 0 | headphones on, presses 4, files []
+=== paused
+13:52:35.216 ### ok  still paused: 41705 by launchd | state = running, runs = 7, last exit code = 0 | headphones on, presses 4, files ['paused']
+=== at once after a start and a quit: the limit of launchd
+13:52:56.950 ### ok  runs after 9.09 s: 42315 by launchd | state = running, runs = 9, last exit code = 0 | headphones on, presses 4, files []
+=== five at the same time
+13:53:16.179 ### ok  one is left: 42348 by launchd | state = running, runs = 10, last exit code = 0 | headphones on, presses 4, files []
+=== the log of all this
+2026-12-20 13:51:28.440 the owner quits Tysha from the menu
+2026-12-20 13:51:28.440 Tysha stopped
+2026-12-20 13:51:28.588 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:51:28.689 Accessibility permission: yes
+2026-12-20 13:51:43.507 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:51:43.605 Accessibility permission: yes
+2026-12-20 13:51:54.910 the owner quits Tysha from the menu
+2026-12-20 13:51:54.910 Tysha stopped
+2026-12-20 13:51:55.199 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:51:55.294 Accessibility permission: yes
+2026-12-20 13:52:07.396 the owner quits Tysha from the menu
+2026-12-20 13:52:07.396 Tysha stopped
+2026-12-20 13:52:07.639 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:52:07.710 Accessibility permission: yes
+2026-12-20 13:52:19.813 Claude started listening (event)
+2026-12-20 13:52:19.923 turn off: done, Discord switched in 37 ms
+2026-12-20 13:52:19.936 the owner quits Tysha from the menu
+2026-12-20 13:52:20.043 turn on: done, Discord switched in 37 ms
+2026-12-20 13:52:20.043 Tysha stopped
+2026-12-20 13:52:20.190 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:52:20.270 Claude started listening (launch)
+2026-12-20 13:52:20.286 Accessibility permission: yes
+2026-12-20 13:52:20.378 turn off: done, Discord switched in 37 ms
+2026-12-20 13:52:20.465 Claude stopped listening (event)
+2026-12-20 13:52:22.095 turn on: done, Discord switched in 37 ms
+2026-12-20 13:52:33.682 paused by the owner, will turn nothing off
+2026-12-20 13:52:34.010 the owner quits Tysha from the menu
+2026-12-20 13:52:34.011 Tysha stopped
+2026-12-20 13:52:34.130 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:52:34.132 still paused by the owner since an earlier run
+2026-12-20 13:52:34.206 Accessibility permission: yes
+2026-12-20 13:52:35.220 resumed by the owner
+2026-12-20 13:52:46.569 the owner quits Tysha from the menu
+2026-12-20 13:52:46.569 Tysha stopped
+2026-12-20 13:52:46.681 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:52:46.756 Accessibility permission: yes
+2026-12-20 13:52:47.770 the owner quits Tysha from the menu
+2026-12-20 13:52:47.770 Tysha stopped
+2026-12-20 13:52:56.852 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:52:56.920 Accessibility permission: yes
+2026-12-20 13:53:07.972 the owner quits Tysha from the menu
+2026-12-20 13:53:07.972 Tysha stopped
+2026-12-20 13:53:08.083 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+2026-12-20 13:53:08.179 Accessibility permission: yes
+=== the job is not loaded
+at login:    macOS has not loaded it, see System Settings → General → Login Items & Extensions
+running:     no
+13:53:18.054 ### ok  opened, it runs by itself as before: 42399 BY HAND |  | headphones on, presses 4, files []
+13:53:21.486 ### ok  install over it: 0: 42471 by launchd | state = running, runs = 1, last exit code = (never exited) | headphones on, presses 4, files []
+at login:    starts
+running:     no
+             To start it: open ~/Applications/TyshaTest.app
+13:53:22.887 ### ok  uninstall: 0: none |  | headphones on, presses 4, files None
+BAD: 0
+✔ Test run with 122 tests passed after 0.370 seconds.

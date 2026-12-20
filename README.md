@@ -66,11 +66,13 @@ To stop Tysha only until the next login, choose «Вийти» in its menu, or:
 pkill -x Tysha
 ```
 
-To start it again:
+To start it again, open Tysha like any other app: it is in the Applications folder of your home folder, and Spotlight finds it. Or:
 
 ```bash
-launchctl kickstart gui/$(id -u)/dev.tysha.app
+open ~/Applications/Tysha.app
 ```
+
+Either way it runs as it does after a login, with its log and with a new start after a crash: the Tysha you open only tells macOS to start the installed one, and ends.
 
 ## The icon in the menu bar
 
@@ -86,7 +88,7 @@ The menu is in Ukrainian.
 With the two filled ones your friends will hear a dictation. The first line of the menu says the same in words. Without the permission there is also «Дати дозвіл…», which opens the right place in System Settings.
 
 - **«Пауза»**: Tysha turns nothing off until you choose «Продовжити», even after a restart of Tysha or of the Mac. If it has turned the headphones off just now, it puts them back at once. «Продовжити» in the middle of a dictation turns them off.
-- **«Вийти»**: puts the headphones back and stops Tysha until you log in again.
+- **«Вийти»**: puts the headphones back and stops Tysha until you log in again or open it yourself.
 
 If there is no room in the menu bar, macOS hides icons from the left, on a MacBook behind the notch. So Tysha asks for a place nearer to the clock. To move its icon, hold ⌘ and drag it.
 

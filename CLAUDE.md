@@ -41,7 +41,7 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 
 The owner uses the installed Tysha every day, and `launchd` keeps it running. Ask the owner before you stop or remove it, and leave it installed and running. A change in the code does nothing for the owner until `scripts/tysha.sh install`, which needs no new permission. Only one Tysha runs at a time: while the installed one does, one started by hand stops at once.
 
-macOS gives the Accessibility permission to the program that starts Tysha, so start it with `launchd` or `open`, not from the shell. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
+macOS gives the Accessibility permission to the program that starts Tysha, so start it with `launchd` or `open`, not from the shell. Opened without arguments, any copy of Tysha, also `build/Tysha.app`, only has `launchd` start the installed one and ends, see `Handover.swift`. The permission is tied to the bundle ID and to the certificate `Tysha Local Signing` in the owner's login keychain, so it survives every rebuild. Never delete or recreate the certificate and never sign with `--sign -`: either one loses the permission, and only the owner can give it again.
 
 The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 

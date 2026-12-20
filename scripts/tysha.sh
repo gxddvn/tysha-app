@@ -139,7 +139,7 @@ status() {
     processes=$(LC_ALL=C ps -x -U "$user" -ww -o pid=,lstart=,args= | grep "/$name\$" || true)
     if [ -z "$processes" ]; then
         echo "running:     no"
-        if is_loaded; then echo "             To start it: launchctl kickstart $job"; fi
+        if is_loaded; then echo "             To start it: open $app"; fi
     else
         echo "$processes" | while read -r process _ month day time year program; do
             echo "running:     process $process since $day $month $year $time, $program"
