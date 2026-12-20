@@ -1,0 +1,337 @@
+DM-CORE-003. Raw data of the checks. No text of any dictation is here.
+
+########## PART 1. LIVE, 2026-12-20, macOS 15.5, Discord 0.0.429, the owner in an empty voice channel ##########
+build/Tysha.app, CDHash=04c819faa5ebd2a6ccdb8814218c8ab48ce89486, started with open at 20:40 the evening before.
+run: the normal run. run 2: the normal run started again after kill -9. watch: Tysha discord watch, a separate process that only reads, once a second.
+observer: a separate program that polls the microphone of Claude every 20 ms, and the front app and the place of the Discord window every 40 ms.
+###: the script that killed Tysha in the last dictation of the scenario and started it again 5 s after the microphone was off.
+
+run      2026-12-19 20:40:32.447 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+run      2026-12-19 20:40:32.568 Accessibility permission: yes
+run      2026-12-20 11:05:26.849 Claude started listening (event)
+run      2026-12-20 11:05:26.988 turn off: done, Discord switched in 24 ms
+run      2026-12-20 11:05:38.942 Claude stopped listening (event)
+run      2026-12-20 11:05:40.611 turn on: done, Discord switched in 27 ms
+run      2026-12-20 11:05:45.429 Claude started listening (event)
+run      2026-12-20 11:05:45.574 turn off: done, Discord switched in 25 ms
+run      2026-12-20 11:05:59.792 Claude stopped listening (event)
+run      2026-12-20 11:06:01.479 turn on: done, Discord switched in 25 ms
+run      2026-12-20 11:06:06.511 Claude started listening (event)
+run      2026-12-20 11:06:06.662 turn off: done, Discord switched in 25 ms
+run      2026-12-20 11:06:43.437 Claude stopped listening (event)
+run      2026-12-20 11:06:45.081 turn on: done, Discord switched in 25 ms
+run      2026-12-20 11:06:52.899 Claude started listening (event)
+run      2026-12-20 11:06:53.039 turn off: done, Discord switched in 23 ms
+run      2026-12-20 11:06:56.793 Claude stopped listening (event)
+run      2026-12-20 11:06:57.543 Claude started listening (event)
+run      2026-12-20 11:07:06.005 Claude stopped listening (event)
+run      2026-12-20 11:07:07.653 turn on: done, Discord switched in 25 ms
+run      2026-12-20 11:07:21.445 Claude started listening (event)
+run      2026-12-20 11:07:21.563 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+run      2026-12-20 11:07:30.840 Claude stopped listening (event)
+run      2026-12-20 11:07:37.194 Claude started listening (event)
+run      2026-12-20 11:07:37.322 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+run      2026-12-20 11:07:42.177 Claude stopped listening (event)
+run      2026-12-20 11:07:49.544 Claude started listening (event)
+run      2026-12-20 11:07:49.687 turn off: done, Discord switched in 24 ms
+run      2026-12-20 11:08:01.497 Claude stopped listening (event)
+run      2026-12-20 11:08:03.167 turn on: done, Discord switched in 26 ms
+run      2026-12-20 11:08:05.604 Claude started listening (event)
+run      2026-12-20 11:08:05.757 turn off: done, Discord switched in 25 ms
+run      2026-12-20 11:08:13.148 Claude stopped listening (event)
+run      2026-12-20 11:08:14.801 turn on: done, Discord switched in 13 ms
+run      2026-12-20 11:08:29.560 Claude started listening (event)
+run      2026-12-20 11:08:29.658 turn off: nothing pressed, not in voice
+run      2026-12-20 11:08:41.364 turn off: done, Discord switched in 23 ms
+run      2026-12-20 11:08:52.537 Claude stopped listening (event)
+run      2026-12-20 11:08:54.209 turn on: done, Discord switched in 22 ms
+run      2026-12-20 11:09:02.476 Claude started listening (event)
+run      2026-12-20 11:09:02.616 turn off: done, Discord switched in 25 ms
+run      2026-12-20 11:09:14.473 look: headphones on. The owner's choice, so hands off until the end of the dictation
+run      2026-12-20 11:09:23.400 Claude stopped listening (event)
+run      2026-12-20 11:09:27.761 Claude started listening (event)
+run      2026-12-20 11:09:27.899 turn off: done, Discord switched in 22 ms
+
+script   2026-12-20 11:09:30.970 ### kill -9 63713
+script   2026-12-20 11:09:31.344 ### the mark: headphones-off
+script   2026-12-20 11:09:48.719 ### started again
+script   2026-12-20 11:09:53.770 ### the mark: headphones-off, Tysha 9235
+
+run 2    2026-12-20 11:09:48.697 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+run 2    2026-12-20 11:09:48.701 the last run turned the headphones off, seen so 18 s ago: will put them back
+run 2    2026-12-20 11:09:48.768 Accessibility permission: yes
+run 2    2026-12-20 11:09:48.988 turn on: done, Discord switched in 25 ms
+run 2    2026-12-20 11:09:51.744 Claude started listening (event)
+run 2    2026-12-20 11:09:51.888 turn off: done, Discord switched in 22 ms
+run 2    2026-12-20 11:10:00.289 Claude stopped listening (event)
+run 2    2026-12-20 11:10:01.971 turn on: done, Discord switched in 25 ms
+run 2    2026-12-20 11:10:48.304 Tysha stopped
+
+watch    2026-12-20 11:02:54.630 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:05:27.518 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:05:41.724 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:05:46.457 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:06:01.539 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:06:07.389 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:06:46.205 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:06:53.304 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:07:08.607 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:07:20.246 watch: headphones unknown: Discord is not running
+watch    2026-12-20 11:07:21.434 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:07:45.906 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:07:48.207 watch: headphones on, microphone off, in voice
+watch    2026-12-20 11:07:50.545 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:08:03.553 watch: headphones on, microphone off, in voice
+watch    2026-12-20 11:08:05.902 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:08:15.271 watch: headphones on, microphone off, in voice
+watch    2026-12-20 11:08:16.457 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:08:25.864 watch: headphones on, microphone on, not in voice
+watch    2026-12-20 11:08:41.122 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:08:42.306 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:08:55.284 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:09:03.550 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:09:14.177 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:09:28.382 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:09:49.634 watch: headphones on, microphone on, in voice
+watch    2026-12-20 11:09:51.980 watch: headphones off, microphone off, in voice
+watch    2026-12-20 11:10:02.587 watch: headphones on, microphone on, in voice
+
+observer 2026-12-20 11:05:23.750 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:05:23.752 front app: Claude
+observer 2026-12-20 11:05:26.867 claude microphone ON
+observer 2026-12-20 11:05:30.723 front app: Discord
+observer 2026-12-20 11:05:30.776 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:05:35.541 front app: Claude
+observer 2026-12-20 11:05:35.595 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:05:38.963 claude microphone off
+observer 2026-12-20 11:05:40.594 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:05:40.596 front app: Discord
+observer 2026-12-20 11:05:41.839 front app: Claude
+observer 2026-12-20 11:05:41.888 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:05:45.451 claude microphone ON
+observer 2026-12-20 11:05:59.809 claude microphone off
+observer 2026-12-20 11:06:06.542 claude microphone ON
+observer 2026-12-20 11:06:43.448 claude microphone off
+observer 2026-12-20 11:06:52.915 claude microphone ON
+observer 2026-12-20 11:06:56.801 claude microphone off
+observer 2026-12-20 11:06:57.543 claude microphone ON
+observer 2026-12-20 11:07:06.022 claude microphone off
+observer 2026-12-20 11:07:07.292 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:07.294 front app: Discord
+observer 2026-12-20 11:07:11.120 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:11.123 front app: Claude
+observer 2026-12-20 11:07:18.247 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:18.248 front app: Discord
+observer 2026-12-20 11:07:20.265 front app: Claude
+observer 2026-12-20 11:07:20.319 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:21.460 claude microphone ON
+observer 2026-12-20 11:07:30.846 claude microphone off
+observer 2026-12-20 11:07:33.683 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:33.684 front app: Discord
+observer 2026-12-20 11:07:35.313 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:35.314 front app: Claude
+observer 2026-12-20 11:07:37.201 claude microphone ON
+observer 2026-12-20 11:07:42.180 claude microphone off
+observer 2026-12-20 11:07:44.241 front app: Discord
+observer 2026-12-20 11:07:44.295 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:47.849 front app: Claude
+observer 2026-12-20 11:07:47.900 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:07:49.559 claude microphone ON
+observer 2026-12-20 11:08:01.510 claude microphone off
+observer 2026-12-20 11:08:02.741 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:02.742 front app: Discord
+observer 2026-12-20 11:08:04.327 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:04.328 front app: Claude
+observer 2026-12-20 11:08:05.611 claude microphone ON
+observer 2026-12-20 11:08:13.160 claude microphone off
+observer 2026-12-20 11:08:13.793 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:13.795 front app: Discord
+observer 2026-12-20 11:08:17.039 front app: Claude
+observer 2026-12-20 11:08:17.085 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:24.394 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:24.395 front app: Discord
+observer 2026-12-20 11:08:26.452 front app: Claude
+observer 2026-12-20 11:08:26.503 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:29.448 claude microphone ON
+observer 2026-12-20 11:08:29.487 claude microphone off
+observer 2026-12-20 11:08:29.568 claude microphone ON
+observer 2026-12-20 11:08:32.300 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:32.302 front app: Discord
+observer 2026-12-20 11:08:33.449 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:33.453 front app: Claude
+observer 2026-12-20 11:08:39.256 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:39.258 front app: Discord
+observer 2026-12-20 11:08:42.285 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:42.288 front app: Claude
+observer 2026-12-20 11:08:52.535 claude microphone off
+observer 2026-12-20 11:08:54.355 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:08:54.356 front app: Discord
+observer 2026-12-20 11:08:55.353 front app: Claude
+observer 2026-12-20 11:08:55.403 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:09:02.481 claude microphone ON
+observer 2026-12-20 11:09:12.303 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:09:12.305 front app: Discord
+observer 2026-12-20 11:09:15.013 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:09:15.015 front app: Claude
+observer 2026-12-20 11:09:23.404 claude microphone off
+observer 2026-12-20 11:09:27.781 claude microphone ON
+observer 2026-12-20 11:09:43.564 claude microphone off
+observer 2026-12-20 11:09:48.912 discord window: number 1 from the front, 94,38 1253x845
+observer 2026-12-20 11:09:48.914 front app: Discord
+observer 2026-12-20 11:09:50.170 front app: Claude
+observer 2026-12-20 11:09:50.220 discord window: number 2 from the front, 94,38 1253x845
+observer 2026-12-20 11:09:51.760 claude microphone ON
+observer 2026-12-20 11:10:00.289 claude microphone off
+
+After SIGTERM: no processes, no launchd jobs, no mark. state: headphones on, microphone on, in voice
+CPU time of watch, which looks at Discord once a second: 0.80 s in 60 s on 2026-12-19.
+
+########## PART 2. THE REAL PROGRAM WITH A PRETEND MICROPHONE AND A PRETEND DISCORD WINDOW, 2026-12-19 ##########
+A temporary copy. Replaced: MicrophoneListener (a file instead of Core Audio), AccessibilityElement (files instead of the window),
+the search for the Discord process and the permission. Everything else, also the mark, the lock, the signals and the press, is the code of the commit.
+"ok": the headphones, the mark and the number of presses are as expected at that moment. Lines about the permission are left out.
+
+The first version, stopped with Ctrl-C in the middle of a dictation: exit -5 (SIGTRAP), the headphones stayed off, the mark stayed. Fixed, then everything again:
+
+ok   ordinary 
+ok   ordinary 
+ok   ordinary 
+      2026-12-19 19:58:42.951 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:43.295 Claude started listening (event)
+      2026-12-19 19:58:43.443 turn off: done, Discord switched in 57 ms
+      2026-12-19 19:58:45.205 Claude stopped listening (event)
+      2026-12-19 19:58:46.852 turn on: done, Discord switched in 55 ms
+
+ok   two, 0.68 s apart 
+ok   two, 0.68 s apart 
+      2026-12-19 19:58:47.228 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:47.728 Claude started listening (event)
+      2026-12-19 19:58:47.876 turn off: done, Discord switched in 58 ms
+      2026-12-19 19:58:49.428 Claude stopped listening (event)
+      2026-12-19 19:58:50.118 Claude started listening (event)
+      2026-12-19 19:58:52.128 Claude stopped listening (event)
+      2026-12-19 19:58:53.774 turn on: done, Discord switched in 58 ms
+
+ok   kill -9, then the next run 
+ok   kill -9, then the next run 
+      2026-12-19 19:58:54.148 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:54.639 Claude started listening (event)
+      2026-12-19 19:58:54.777 turn off: done, Discord switched in 55 ms
+      2026-12-19 19:58:57.664 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:57.669 the last run turned the headphones off, seen so 2 s ago: will put them back
+      2026-12-19 19:58:57.887 turn on: done, Discord switched in 54 ms
+
+ok   kill -9, the dictation goes on 
+ok   kill -9, the dictation goes on 
+      2026-12-19 19:58:58.177 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:58.681 Claude started listening (event)
+      2026-12-19 19:58:58.826 turn off: done, Discord switched in 55 ms
+      2026-12-19 19:58:59.699 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:58:59.704 the last run turned the headphones off, seen so 0 s ago: will put them back
+      2026-12-19 19:58:59.705 Claude started listening (launch)
+      2026-12-19 19:58:59.784 turn off: nothing pressed, already so
+      2026-12-19 19:59:01.201 Claude stopped listening (event)
+      2026-12-19 19:59:02.845 turn on: done, Discord switched in 56 ms
+
+      exit 0 after 0.15 s
+ok   stopped by SIGINT 
+      2026-12-19 19:59:03.226 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:59:03.730 Claude started listening (event)
+      2026-12-19 19:59:03.863 turn off: done, Discord switched in 49 ms
+      2026-12-19 19:59:04.870 turn on: done, Discord switched in 54 ms
+      2026-12-19 19:59:04.871 Tysha stopped
+
+      exit 0 after 0.14 s
+ok   stopped by SIGTERM 
+      2026-12-19 19:59:04.886 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:59:05.394 Claude started listening (event)
+      2026-12-19 19:59:05.539 turn off: done, Discord switched in 57 ms
+      2026-12-19 19:59:06.529 turn on: done, Discord switched in 47 ms
+      2026-12-19 19:59:06.529 Tysha stopped
+
+      exit 0 after 0.18 s
+ok   stopped by SIGHUP 
+      2026-12-19 19:59:06.553 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 19:59:07.057 Claude started listening (event)
+      2026-12-19 19:59:07.189 turn off: done, Discord switched in 57 ms
+      2026-12-19 19:59:08.202 turn on: done, Discord switched in 55 ms
+      2026-12-19 19:59:08.202 Tysha stopped
+
+ok   SIGTERM at any moment 60 times, not restored: 0, exit codes {0}, longest stop 0.30 s
+ok   Discord quits first, then SIGTERM 
+ok   Discord quits first, then SIGTERM 
+      2026-12-19 20:00:22.417 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:22.920 Claude started listening (event)
+      2026-12-19 20:00:23.059 turn off: done, Discord switched in 57 ms
+      2026-12-19 20:00:23.929 turn on: nothing pressed, state unknown: Discord is not running
+      2026-12-19 20:00:23.929 Tysha stopped
+      2026-12-19 20:00:23.943 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:23.947 the last run turned the headphones off, seen so 0 s ago: will put them back
+      2026-12-19 20:00:23.948 turn on: nothing pressed, state unknown: Discord is not running
+      2026-12-19 20:00:26.178 turn on: done, Discord switched in 59 ms
+
+      exit of the second 1
+ok   a second copy 
+ok   a second copy 
+      2026-12-19 20:00:27.264 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:27.771 another Tysha is already running, this one stops
+      2026-12-19 20:00:27.786 Claude started listening (event)
+      2026-12-19 20:00:27.923 turn off: done, Discord switched in 52 ms
+      2026-12-19 20:00:28.297 Claude stopped listening (event)
+      2026-12-19 20:00:29.939 turn on: done, Discord switched in 60 ms
+
+ok   the mark cannot be saved 
+ok   the mark cannot be saved 
+ok   the mark cannot be saved 
+      2026-12-19 20:00:30.319 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:30.817 Claude started listening (event)
+      2026-12-19 20:00:30.895 turn off: nothing pressed, cannot save the mark on the disk
+      2026-12-19 20:00:33.109 turn off: done, Discord switched in 48 ms
+      2026-12-19 20:00:33.538 Claude stopped listening (event)
+      2026-12-19 20:00:35.185 turn on: done, Discord switched in 59 ms
+
+ok   the owner turns them on, then off 
+ok   the owner turns them on, then off 
+      2026-12-19 20:00:35.552 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:36.055 Claude started listening (event)
+      2026-12-19 20:00:36.197 turn off: done, Discord switched in 56 ms
+      2026-12-19 20:00:37.284 look: headphones on. The owner's choice, so hands off until the end of the dictation
+      2026-12-19 20:00:39.375 Claude stopped listening (event)
+
+ok   an old mark 
+      2026-12-19 20:00:41.895 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:42.399 Claude started listening (event)
+      2026-12-19 20:00:42.538 turn off: done, Discord switched in 53 ms
+      2026-12-19 20:00:42.917 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:42.923 the last run turned the headphones off, seen so 700 s ago: too long ago, leaving them as they are
+
+ok   no permission for a while 
+ok   no permission for a while 
+      2026-12-19 20:00:43.929 Tysha 0.1.0 started, watching com.anthropic.claudefordesktop
+      2026-12-19 20:00:44.434 Claude started listening (event)
+      2026-12-19 20:00:44.564 turn off: done, Discord switched in 45 ms
+      2026-12-19 20:00:45.590 look: headphones unknown: no Accessibility permission
+      2026-12-19 20:00:47.453 Claude stopped listening (event)
+      2026-12-19 20:00:48.977 turn on: nothing pressed, state unknown: no Accessibility permission
+      2026-12-19 20:00:53.204 turn on: done, Discord switched in 57 ms
+
+ok   kill -9 around the press 200 times, not restored: 0, state after the kill: {'nothing': 78, 'mark_only': 17, 'off_and_mark': 105, 'off_no_mark': 0}
+
+########## PART 3. THE LOGIC BROKEN ON PURPOSE, 2026-12-19 ##########
+CAUGHT: swift test failed. Then the number of failed tests and some of their names.
+
+CAUGHT  the owner's mute counts as Tysha's | 5 aCrashAtAnyMomentLosesNothing, aStoppedTyshaTouchesNothingThatIsNotItsOwn, headphonesThatTheOwnerPutBackAfterACrashAreNotTouched, headphonesTurnedOffB
+CAUGHT  a look never notices the owner | 25 aClockThatWasMovedMakesTheMarkUseless, aCrashAtAnyMomentLosesNothing, aCrashWhilePuttingThemBackLosesNothing, aDictationTurnsTheHeadphonesOffAndPutsTh
+CAUGHT  no pause before putting back | 4 aDictationTurnsTheHeadphonesOffAndPutsThemBack, aNewDictationBeforeTheyAreBackKeepsThemOff, aShortPauseDoesNotBringTheSoundBack, aShortPauseDoesNotEnd
+CAUGHT  giving up when the state is unknown | 5 aNewDictationBeforeTheyAreBackKeepsThemOff, aRestartOfDiscordDoesNotLoseThem, ifItCannotPutThemBackBeforeStoppingTheNextRunDoes, puttingThemBackIsNeve
+CAUGHT  the mark of the last run is ignored | 8 aClockThatWasMovedMakesTheMarkUseless, aCrashAroundThePressLosesNothing, aCrashAtAnyMomentLosesNothing, aCrashWhilePuttingThemBackLosesNothing, aLongD
+CAUGHT  an old mark is always good | 2 aClockThatWasMovedMakesTheMarkUseless, afterALongTimeWithoutTyshaTheyBelongToTheOwner
+CAUGHT  turning off in the pause | 3 aNewDictationDoesNotPressAgainBeforeDiscordHasSettled, afterTheDictationItIsTooLateToTurnThemOff, withoutDiscordNothingIsPressed
+CAUGHT  an unconfirmed press does not count | 3 aNewDictationDoesNotPressAgainBeforeDiscordHasSettled, aPressThatWasNotConfirmedIsNotRepeatedAtOnce, aPressThatWorksLateIsStillUndone
+CAUGHT  a try right after an unconfirmed press | 4 aLatePressBackDoesNotSpoilTheNewDictation, aNewDictationDoesNotPressAgainBeforeDiscordHasSettled, aPressThatWasNotConfirmedIsNotRepeatedAtOnce, aPress
+CAUGHT  a late look spoils a new dictation | 1 aLastLookAtTheOldDictationDoesNotSpoilTheNewOne
+CAUGHT  a stop without putting back | 2 aStopAtTheVeryStartLosesNothing, aStoppedTyshaPutsThemBackEvenInTheMiddle
+CAUGHT  a new dictation in the pause starts over | 1 aShortPauseDoesNotEndThePeaceWithTheOwner
+CAUGHT  going idle in a new dictation | 2 aLastLookAtTheOldDictationDoesNotSpoilTheNewOne, aNewDictationMayStartAtAnyMoment
+CAUGHT  unknown looks as if the owner did it | 5 aNewDictationBeforeTheyAreBackKeepsThemOff, aRestartOfDiscordDoesNotLoseThem, anUnknownStateInTheMiddleIsNotTheOwner, puttingThemBackIsNeverGivenUp, w
+CAUGHT  outside a channel it gives up | 1 anOwnerWhoEntersAChannelDuringADictationIsNotHeard

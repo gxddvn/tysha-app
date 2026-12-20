@@ -25,12 +25,13 @@ actor DiscordHeadphones {
         look().reading
     }
 
-    func turnOff() -> HeadphonesResult {
-        carryOut(.turnOff)
+    /// - Parameter beforePress: called only when the button is about to be pressed. If it throws, nothing is pressed.
+    func turnOff(beforePress: @Sendable () throws -> Void = {}) -> HeadphonesResult {
+        carryOut(.turnOff, beforePress: beforePress)
     }
 
     func turnOn() -> HeadphonesResult {
-        carryOut(.turnOn)
+        carryOut(.turnOn, beforePress: {})
     }
 
     /// Discord shows the buttons only after it was asked to, and only once its window has been visible.
@@ -47,11 +48,12 @@ actor DiscordHeadphones {
         readyTimer = timer
     }
 
-    private func carryOut(_ command: HeadphonesCommand) -> HeadphonesResult {
+    private func carryOut(_ command: HeadphonesCommand, beforePress: () throws -> Void) -> HeadphonesResult {
         let (reading, panel) = look()
         if case .leaveAlone(let reason) = command.decision(for: reading) { return .leftAlone(reason) }
         guard let panel, let button = panel.headphones else { return .leftAlone(.unknown(.buttonsNotRecognized)) }
 
+        guard (try? beforePress()) != nil else { return .leftAlone(.markNotSaved) }
         let pressed = ContinuousClock.now
         button.press()
         while pressed.duration(to: .now) < .seconds(settings.confirmSeconds) {
@@ -72,8 +74,9 @@ actor DiscordHeadphones {
         func unknown(_ reason: UnknownReason) -> (DiscordReading, Panel?) { (DiscordReading(unknown: reason), nil) }
 
         guard let process = process() else { return unknown(.discordNotRunning) }
-        guard AccessibilityPermission.isGiven else { return unknown(.notAllowed) }
+        // Before the permission: this costs nothing, and the screen may stay locked all night.
         guard !isScreenLocked else { return unknown(.screenLocked) }
+        guard AccessibilityPermission.isGiven else { return unknown(.notAllowed) }
         let discord = AccessibilityElement(processID: process, answerSeconds: settings.answerSeconds)
         do {
             guard let panel = try freshPanel(of: discord) else {

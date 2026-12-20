@@ -4,7 +4,7 @@ A small background program for macOS. When you start dictating to Claude, Tysha 
 
 It restores only what it turned off itself: if you were already deafened, it touches nothing. The Discord window stays where it was.
 
-**Status:** in progress. Both halves work on their own: the program sees when Claude starts and stops listening, and it can turn the headphones in Discord off and on. They are not connected yet.
+**Status:** in progress. The program does its job while it is running. It does not start together with the Mac yet, you start it yourself.
 
 ## Build
 
@@ -20,18 +20,33 @@ Run the tests:
 swift test
 ```
 
-Run it, and stop it with Ctrl-C:
+To use it, build the app and give it its permission, see below. `swift run Tysha` works as well, but there it has only the permission of your terminal, and without one it presses nothing.
 
-```bash
-swift run Tysha
+## What it does
+
+| | |
+|---|---|
+| You start dictating in a voice channel | turns the headphones off |
+| You finish | waits 1.5 s, in case you start again, and puts them back |
+| The headphones are already off, or you turn them on during the dictation | touches nothing until the dictation ends |
+| Only your microphone is off | it is off afterwards too |
+| You enter a channel in the middle of a dictation | turns them off then |
+| It cannot tell the state of Discord, for example the screen is locked | presses nothing and tries again every second |
+| Tysha crashes or is killed | the next run puts them back |
+| You stop Tysha | puts them back first |
+
+While the headphones are off because of Tysha, there is a file that says so: `~/Library/Application Support/Tysha/headphones-off`. That is how the next run knows. If Tysha was not running for more than ten minutes, it does not trust the file: you may have turned the headphones off yourself since then.
+
+Tysha writes what it does and why:
+
+```
+2026-12-19 19:46:08.221 Claude started listening (event)
+2026-12-19 19:46:08.345 turn off: done, Discord switched in 44 ms
+2026-12-19 19:46:31.017 Claude stopped listening (event)
+2026-12-19 19:46:32.642 turn on: done, Discord switched in 45 ms
 ```
 
-It writes a line each time Claude starts or stops using the microphone, and how it found out: from a macOS event, from the check it makes once a second in case an event is lost, or at launch.
-
-```
-2026-12-19 14:05:10.456 Claude started listening (event)
-2026-12-19 14:05:31.789 Claude stopped listening (event)
-```
+In brackets is how it found out about the microphone: from a macOS event, from the check it makes once a second in case an event is lost, or at launch.
 
 ## The app and its permission
 
@@ -61,7 +76,11 @@ Without the permission macOS shows a dialog that leads to System Settings → Pr
 
 If the signature has changed, switching the old permission off and on does nothing. `make-app.sh` then prints the command that forgets it.
 
-To stop Tysha: `pkill -x Tysha`. To remove everything:
+To stop Tysha: `pkill -x Tysha`. Only one runs at a time, a second one stops at once. To remove everything:
+
+```bash
+rm -r ~/Library/Application\ Support/Tysha
+```
 
 ```bash
 tccutil reset Accessibility dev.tysha.app
@@ -88,10 +107,10 @@ Instead of `state` you can say:
 
 When Tysha cannot tell the state, for example because the screen is locked, it presses nothing and says why. Discord shows its buttons only after its window has been visible at least once, and hides them while its settings are open.
 
-## How it will work
+## How it works
 
 1. Core Audio tells Tysha that the Claude app has started or stopped using the microphone. Tysha never reads the sound itself.
-2. The logic decides what to turn off and what to restore.
+2. The logic decides what to turn off and what to restore. It restores only what Tysha turned off itself.
 3. Tysha presses the headphones button in Discord through the macOS Accessibility permission, which you grant yourself.
 
 It sends nothing to the internet and does not read Discord messages.

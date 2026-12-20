@@ -13,6 +13,8 @@ public enum LeaveAloneReason: Equatable, Sendable {
     /// Only for `turnOff`: nobody is heard, so there is nothing to turn off.
     case notInVoice
     case unknown(UnknownReason)
+    /// Only for `turnOff`: after a crash nobody would know that Tysha did it.
+    case markNotSaved
 }
 
 /// How a command ended.
@@ -52,6 +54,7 @@ extension LeaveAloneReason: CustomStringConvertible {
         case .alreadySo: "already so"
         case .notInVoice: "not in voice"
         case .unknown(let reason): "state unknown: \(reason)"
+        case .markNotSaved: "cannot save the mark on the disk"
         }
     }
 }

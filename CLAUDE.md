@@ -30,7 +30,7 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Build | `swift build` |
 | Test | `swift test` |
 | Test one suite | `swift test --filter LaunchCommandTests` |
-| Run | `swift run Tysha`: runs until Ctrl-C and writes the log to standard output |
+| Run | `open -n -g --stdout out.log --stderr out.log build/Tysha.app`: **presses the button in Discord at every dictation**, stop it with `pkill -x Tysha`. Only one runs at a time |
 | Check that it starts | `swift run Tysha --version` |
 | Build `build/Tysha.app` for checks with Discord | `scripts/make-app.sh` |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
@@ -44,9 +44,10 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 
 ## Structure
 
-- `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility).
-- `Sources/TyshaCore/` — the logic. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude or the class names of Discord, live only in `Settings.swift`.
-- `Tests/TyshaCoreTests/` — tests of the logic.
+- `Sources/Tysha/` — the program: startup and everything that touches macOS and Discord (Core Audio, Accessibility). `DictationDriver.swift` connects the microphone, the logic, Discord and the mark on the disk.
+- `Sources/TyshaCore/` — the logic, the main part is `DictationLogic.swift`. It never imports Core Audio, Accessibility or AppKit, so its tests need neither Claude nor Discord. Values that may need changing, such as the bundle ID prefix of Claude or the class names of Discord, live only in `Settings.swift`.
+- `Tests/TyshaCoreTests/` — tests of the logic. `Simulation.swift` plays Claude, Discord, the disk and the owner with a clock of its own: add a case there before you try it live.
+- `~/Library/Application Support/Tysha/headphones-off`, outside the repo — the mark "Tysha turned the headphones off". It exists only between that and putting them back. If a check leaves it behind, start Tysha once more within ten minutes: it puts the headphones back and removes it. Do not just delete it, or the owner stays deafened.
 - `scripts/make-app.sh` — packs the program into an app and signs it.
 - `scripts/certificate.sh` — creates and finds the local certificate for that.
 - `build/` — not in git. Holds `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
@@ -62,7 +63,7 @@ No third-party dependencies (ADR-003).
 4. Prove it: fill in the spec's Result section with real output and an honest list of what was not tested. Raw data goes to `docs/proofs/<task ID>.*`.
 5. Make one commit in `dev`. The owner starts the next task in a new session.
 
-Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel.
+Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel. The normal run presses at every dictation, also at one that is not meant for the check.
 
 ## Git
 

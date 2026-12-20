@@ -10,6 +10,20 @@ public struct Settings: Sendable {
     /// 20 ms. This is only for the log: before it asks Discord anything, Tysha looks anyway.
     public var permissionIntervalSeconds = 5.0
 
+    /// How long Claude must be silent before the dictation counts as over. At the start of a dictation the microphone may
+    /// go away for 75 ms, and the shortest pause between two dictations in a row was 0.68 s.
+    public var pauseSeconds = 1.5
+    /// How often to look at Discord while the headphones are off because of Tysha, and to try again while its state is
+    /// unknown.
+    public var lookIntervalSeconds = 1.0
+    /// How long to wait after a press that Discord did not confirm: a slow Discord may still carry it out.
+    public var pressAgainSeconds = 10.0
+    /// If Tysha has not been running for longer than this, it no longer knows who has turned the headphones off.
+    public var oldestMarkSeconds = 600.0
+
+    /// The folder in Application Support where Tysha keeps its mark.
+    public var folderName = "Tysha"
+
     public var discord = Discord()
 
     public init() {}
