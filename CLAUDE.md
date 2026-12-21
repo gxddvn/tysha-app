@@ -20,7 +20,7 @@ The source of truth is the owner's Obsidian vault, project codename `dictation-m
 
 - `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind the work: check `git log dev`, `git log dev-windows` and `docs/specs/`.
 - `design.md` — behaviour table and architecture.
-- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005.
+- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005, the Windows version in C# on .NET Framework 4.8 ADR-006.
 
 From this repo the vault is read-only, unless the owner allows a specific edit. Do not settle in code anything that contradicts an ADR: stop and ask.
 
