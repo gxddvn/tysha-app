@@ -110,11 +110,25 @@ That is all. Join a voice channel and start dictating to Claude. From now on Tys
 - **Update:** download the new Tysha.dmg and open it the same way. The Accessibility permission stays, but macOS will most likely ask for step 3 again.
 - **Remove:** open Tysha once more, for example with Spotlight, and click **Remove Tysha…**. Do not just drag it to the Trash: what starts it at login would stay.
 
+### On Windows
+
+You need Windows 10 or 11 and the [Claude](https://claude.com/download) and [Discord](https://discord.com/download) apps for Windows. You need no administrator password and no terminal. Tysha.exe comes to the releases once it has been tried on a real Windows laptop; this is how it will go then.
+
+1. Download **Tysha.exe** from [the latest release](https://github.com/gxddvn/tysha-app/releases/latest). If the browser asks whether to keep the file, choose **Keep**.
+2. Double-click it. Windows shows a blue window, "Windows protected your PC", because Tysha has no signature of a known publisher. Click **More info** under the text, then **Run anyway** at the bottom.
+3. Click **Install**. Tysha appears near the clock as headphones. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
+
+That is all. From now on Tysha starts with Windows, and again by itself if it ever crashes. You can delete the downloaded file.
+
+- **Update:** download the new Tysha.exe and open it the same way. Windows will most likely show the blue window of step 2 again.
+- **Remove:** open **Settings → Apps**, find Tysha among the installed apps and choose **Uninstall**. Tysha puts the headphones back first and leaves nothing behind.
+- **Smart App Control** of Windows 11, if it is on, blocks apps without a signature and offers no button to run them anyway. Then Tysha opens only if you turn it off in **Windows Security → App & browser control**. That is your choice, and it has not been tried with Tysha.
+
 ## Privacy
 
 - **It does not listen to you.** macOS tells Tysha only *that* Claude is using the microphone. The sound and the text of a dictation never reach it.
 - **It does not read Discord.** It looks for the microphone and headphones buttons, sees whether you are in a voice channel, and never asks for a message, a name or any other text.
-- **It sends nothing to the internet.** Its log, `~/Library/Logs/Tysha.log`, stays on your Mac and never takes more than 2 MB.
+- **It sends nothing to the internet.** Its log, `~/Library/Logs/Tysha.log`, stays on your Mac and never takes more than 2 MB. On Windows it is `%LOCALAPPDATA%\Tysha\Tysha.log`, with the same limit.
 
 ## Good to know
 
@@ -126,7 +140,7 @@ Tysha is young, and some things have not been checked yet:
 - So far it has run on only one Mac: a MacBook Air M4 with macOS 15.5. A Mac with Intel has been tried only under Rosetta, and a newer macOS not at all.
 - A week of everyday use is under way until 2026-12-27. The start after a real restart of the Mac is still to be checked.
 - An update of Discord may change its buttons. Then Tysha presses nothing and shows an error in its menu.
-- It is only for the Mac so far. A version for Windows is in the works and not ready yet.
+- The version for Windows is being checked: Tysha.exe comes to the releases after a try on a real Windows laptop.
 
 If something is wrong, [open an issue](https://github.com/gxddvn/tysha-app/issues) with what the menu says under *Details* and the end of the log.
 
@@ -258,11 +272,25 @@ Tysha живе у верхньому рядку біля годинника. Н�
 - **Оновити:** завантаж новий Tysha.dmg і відкрий його так само. Дозвіл у списку Accessibility лишиться, а крок 3 macOS, найімовірніше, попросить знову.
 - **Прибрати:** відкрий Tysha ще раз, наприклад через Spotlight, і натисни **Прибрати Tysha…**. Не перетягуй її просто в смітник: тоді лишиться її завдання автозапуску.
 
+### На Windows
+
+Потрібні Windows 10 або 11 і програми [Claude](https://claude.com/download) і [Discord](https://discord.com/download) для Windows. Ні пароля адміністратора, ні термінала не треба. Tysha.exe з'явиться в релізах, щойно її спробують на справжньому ноутбуці з Windows; тоді все буде так.
+
+1. Завантаж **Tysha.exe** з [останнього релізу](https://github.com/gxddvn/tysha-app/releases/latest). Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
+2. Двічі клікни його. Windows покаже синє вікно «Windows захистила ваш ПК» (Windows protected your PC), бо Tysha не має підпису відомого видавця. Натисни посилання **Докладніше** (More info) під текстом, потім кнопку **Усе одно запустити** (Run anyway) внизу.
+3. Натисни **Встановити**. Tysha з'явиться біля годинника як навушники. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
+
+Це все. Далі Tysha сама запускатиметься разом із Windows і знову, якщо раптом впаде. Завантажений файл можна видалити.
+
+- **Оновити:** завантаж новий Tysha.exe і відкрий його так само. Синє вікно з кроку 2 Windows, найімовірніше, покаже знову.
+- **Прибрати:** відкрий **Параметри → Програми**, знайди Tysha серед установлених програм і обери **Видалити**. Tysha спершу поверне навушники й нічого по собі не лишить.
+- **Smart App Control** (Інтелектуальне керування програмами) у Windows 11, якщо він увімкнений, блокує програми без підпису й не дає кнопки, щоб усе одно запустити. Тоді Tysha відкриється, лише якщо вимкнути його в **Безпека Windows → Керування програмами й браузером**. Це твій вибір, і з Tysha це ще не пробували.
+
 ## Приватність
 
 - **Вона тебе не слухає.** macOS каже Tysha лише те, *що* Claude користується мікрофоном. Ні звук, ні текст диктовки до неї не потрапляють.
 - **Вона не читає Discord.** Вона шукає кнопки мікрофона й навушників, бачить, чи ти в голосовому каналі, і ніколи не питає про повідомлення, імена чи будь-який інший текст.
-- **Вона нічого не надсилає в інтернет.** Журнал `~/Library/Logs/Tysha.log` лежить лише на твоєму Mac і не займає більш як 2 МБ.
+- **Вона нічого не надсилає в інтернет.** Журнал `~/Library/Logs/Tysha.log` лежить лише на твоєму Mac і не займає більш як 2 МБ. На Windows це `%LOCALAPPDATA%\Tysha\Tysha.log`, з тією самою межею.
 
 ## Що варто знати
 
@@ -274,7 +302,7 @@ Tysha ще молода, і дещо досі не перевірено:
 - Вона працювала лише на одному Mac: MacBook Air M4, macOS 15.5. Mac з Intel пробували тільки через Rosetta, а новішу macOS — ні.
 - До 27 грудня 2026 триває тиждень щоденного користування. Запуск після справжнього перезавантаження Mac ще треба перевірити.
 - Оновлення Discord може змінити кнопки. Тоді Tysha нічого не натискає й показує помилку в меню.
-- Поки вона лише для Mac. Версія для Windows у роботі й ще не готова.
+- Версію для Windows ще перевіряють: Tysha.exe з'явиться в релізах після спроби на справжньому ноутбуці з Windows.
 
 Якщо щось не так, [створи issue](https://github.com/gxddvn/tysha-app/issues): додай те, що меню пише під *Докладніше*, і кінець журналу.
 

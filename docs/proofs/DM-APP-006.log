@@ -1,0 +1,33 @@
+DM-APP-006 · Windows: installation, autostart and removal — raw data
+
+== 1. Signing and the warnings of Windows, researched 2026-12-21 before the owner chose ==
+
+Sources the research gave (read by a scout agent on 2026-12-21):
+
+- https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation
+  SmartScreen warns about a new file until it has reputation, signed or not; a certificate only adds the publisher's name.
+  An EV certificate no longer gives reputation at once.
+- https://textslashplain.com/2023/08/23/smartscreen-application-reputation-in-pictures
+  The English window: "Windows protected your PC", the link "More info", then "Run anyway", "Publisher: Unknown publisher".
+- https://textslashplain.com/2016/04/04/downloads-and-the-mark-of-the-web/
+  The mark of the web is the stream Zone.Identifier; SmartScreen looks only at files that carry it.
+- https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview
+  Smart App Control blocks unsigned apps that have no reputation and offers no "run anyway".
+- https://www.neowin.net/news/this-windows-11-feature-no-longer-requires-clean-installing-the-system-to-activate-it/
+- https://www.ghacks.net/2026/10/17/microsoft-confirms-windows-11-kb5127648-update-can-block-users-from-turning-on-smart-app-control/
+  Secondary sources only: Smart App Control can be turned on again without reinstalling Windows since 2026, and an update
+  of October 2026 could keep it from being turned on. Not confirmed by Microsoft's documentation.
+- https://shop.certum.eu/open-source-code-signing-on-simplysign.html
+  Certum Open Source Code Signing, about EUR 49; whether an individual from Ukraine is accepted was not confirmed.
+- https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key
+  The values of the key Uninstall. That Settings → Apps reads HKCU\...\Uninstall too is confirmed only in part:
+- https://learn.microsoft.com/en-us/answers/a/1860761
+
+Azure Artifact Signing (USD 9.99 a month, individuals only in the USA and Canada) and SignPath Foundation (free for open
+source, wants a project with a reputation and an approval of each release) came from the same research; their pages were
+not kept in this session.
+
+Not confirmed by any source: the Ukrainian words of the SmartScreen window ("Windows захистила ваш ПК", "Докладніше",
+"Усе одно запустити"), and whether Telegram or Discord add the mark of the web to a file. Both are for DM-QA-002.
+
+The owner's choice, 2026-12-21: no signature; the file goes to GitHub Releases, as on the Mac.

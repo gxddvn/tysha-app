@@ -12,7 +12,7 @@ This table explains the tests that have no twin with the same name. The script r
 |---|---|---|
 | `PermissionTrackerTests.*` | | Windows needs no permission to press a button in another app (ADR-006) |
 | `LaunchCommandTests.aNewProcessCanBeAskedAboutThePermission` | | Windows needs no such permission, so there is nothing to ask about |
-| `PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly` | | launchd is only on macOS; Windows starts Tysha in its own way (DM-RES-003), with tests of their own |
+| `PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly` | `PlacesTests.WindowsStartsTheWatchdogAtLogin` | the name says who starts Tysha: `launchd` on the Mac; on Windows the key Run starts the watchdog, whose tests are `WatchdogTests` (DM-APP-006) |
 | `ButtonRequestTests.*` | | on the Mac a request for the buttons builds Discord's page anew, so Tysha makes one only now and then; on Windows any question builds it and one more changes nothing (DM-RES-003), so there is nothing to limit (DM-CORE-006) |
 | `StatusTests.withoutThePermissionItSaysSo` | `StatusTests.WithoutAccessToDiscordItSaysSo` | Windows has no permission to give; a Discord run as administrator is what keeps Tysha away from it (DM-CORE-006), and the status says so in the same place (DM-CORE-007) |
 | `TroubleTests.aLostPermissionTakesItsPlace` | `TroubleTests.ALostAccessToDiscordTakesItsPlace` | the same: a Discord run as administrator takes the place of the lost permission |
@@ -23,11 +23,13 @@ This table explains the tests that have no twin with the same name. The script r
 | `LanguageTests.theFirstRunLooksAtTheLanguagesOfMacOS` | `LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows` | the name says which system's languages are read (DM-APP-005) |
 | `ThemeTests.withoutAChoiceItLooksLikeMacOS` | `ThemeTests.WithoutAChoiceItLooksLikeWindows` | the name says which system the menu follows (DM-APP-005) |
 | `ThemeTests.theChoiceStaysWhenMacOSChanges` | `ThemeTests.TheChoiceStaysWhenWindowsChanges` | the same |
-| `LaunchOriginTests.*` | | whether a copy was opened by hand or started at login is decided by the installation and autostart of Windows, in DM-APP-006 |
-| `OpeningTests.*` | | what a copy opened by hand offers, install, update or nothing, comes with the installation, in DM-APP-006 |
-| `PlacesTests.everythingIsWhereItHasAlwaysBeen` | | where Tysha is installed on Windows is decided in DM-APP-006; the folder of its marks and log is already `%LOCALAPPDATA%\Tysha` |
-| `PlacesTests.onlyOwnThingsAreRemoved` | | removing Tysha comes with its installation, in DM-APP-006 |
-| `LaunchCommandTests.theScriptCanInstallAndUninstall` | | the same: installing and removing on Windows come in DM-APP-006 |
+| `LaunchCommandTests.noArgumentsStartTheNormalRun` | `LaunchCommandTests.NoArgumentsAreACopyOpenedByHand` | on the Mac `launchd` starts Tysha without words, and `LaunchOrigin` tells a person's double click from it; Windows has no `launchd`, so no words mean a person, and the watchdog starts the normal run with `--run` (DM-APP-006) |
+| `LaunchOriginTests.theJobOfLaunchdIsNotAnAppOpenedByHand` | `LaunchOriginTests.TheAutostartIsNotAnAppOpenedByHand` | the name says who starts Tysha at login: `launchd` on the Mac, the key Run and the watchdog on Windows (DM-APP-006) |
+| | `LaunchCommandTests.TheRunAndTheWatchdogHaveWordsOfTheirOwn` | the Mac needs no words for them: `launchd` runs Tysha and starts it again itself (DM-APP-006) |
+| | `LaunchCommandTests.SettingsRemoveItWithTheWindows` | only Windows has Settings → Apps → Uninstall, which runs `--remove`; on the Mac the removal is a button of the window (DM-APP-006) |
+| | `PlacesTests.SettingsShowTysha` | the same: what Settings → Apps shows and runs exists only on Windows |
+| | `PlacesTests.TheIconOfTyshaIsKnownByItsProgram` | Windows 11 remembers each icon next to the clock by the path of its program, and the removal takes that away too; macOS keeps no such list (DM-APP-006) |
+| | `WatchdogTests.*` | on the Mac `launchd` starts Tysha again after a crash, and the end of the session cannot be cancelled once Tysha has stopped; on Windows the watchdog does the first and starts Tysha again after a cancelled end of the session (DM-APP-006) |
 | | `LogicBoundaryTests.*` | on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md` |
 | | `MicrophoneUseTests.*` | macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005) |
 | | `MicrophoneListenerTests.*` | on the Mac the listener lives next to Core Audio and was checked live in DM-CORE-001; on Windows it is apart from the system, so that the way to see the microphone can be replaced, and it is not checked live before DM-QA-002 |
@@ -52,4 +54,4 @@ This table explains the tests that have no twin with the same name. The script r
 | | `PreferencesTests.*` | the Mac keeps the choices of the menu in its defaults; Windows in `%LOCALAPPDATA%\Tysha\preferences.ini` (DM-APP-005) |
 | | `MenuPlacementTests.*` | the menu bar of the Mac is always at the top; the taskbar of Windows may be at any edge, and the icon may hide under the arrow (DM-APP-005) |
 
-The logic, its simulation and its marks came over in DM-CORE-007, test by test, and the words, the language and the theme of the menu in DM-APP-005. What is still only on the Mac waits for the installation (DM-APP-006): that task brings the twins and takes their rows out of this table.
+The logic, its simulation and its marks came over in DM-CORE-007, test by test, the words, the language and the theme of the menu in DM-APP-005, and the installation, its places and its windows in DM-APP-006.

@@ -4,7 +4,7 @@ namespace TyshaCore
     /// All the words of the menu, in both languages: the only place for them on Windows. They are the words of Texts.swift,
     /// and TextsTests.TheWordsAreTheSameAsOnTheMac fails when the two drift apart. Only what is about Windows itself differs:
     /// the names of the system and its settings, and the Discord run as administrator, which stands where the Mac has the
-    /// missing permission (DM-APP-005). The windows of an opened copy come with the installation, in DM-APP-006.
+    /// missing permission (DM-APP-005), and in the windows of an opened copy the installation of Windows (DM-APP-006).
     /// </summary>
     public sealed class Texts
     {
@@ -160,5 +160,76 @@ namespace TyshaCore
         public string HowToFix => Say("Як виправити", "How to fix");
         public string ShowDetails => Say("Докладніше", "Details");
         public string HideDetails => Say("Згорнути", "Hide details");
+
+        // The windows of an opened copy: Texts.swift after the same MARK. Windows asks for no permission, so the window
+        // "One step left" is not here, and the windows tell about the arrow ^ next to the clock, the owner's choice in
+        // DM-APP-005. TheWordsAreTheSameAsOnTheMac knows each difference.
+
+        public string InstallTitle => Say("Встановити Tysha?", "Install Tysha?");
+        public string InstallText =>
+            Say("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
+                + "не чуєш друзів.\n\nЯ житиму на панелі задач біля годинника й запускатимуся разом із Windows. Жодних "
+                + "дозволів мені не треба.",
+                "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
+                + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live on the taskbar near the clock and start "
+                + "with Windows. I don’t need any permission.");
+        public string Install => Say("Встановити", "Install");
+        public string UpdateTitle => Say("Оновити Tysha?", "Update Tysha?");
+        public string UpdateText(string old, string next) =>
+            Say($"Зараз стоїть версія {old}, а це {next}. Налаштування залишаться.",
+                $"You have version {old}, and this is {next}. The settings will stay.");
+        public string Update => Say("Оновити", "Update");
+        public string Cancel => Say("Скасувати", "Cancel");
+
+        public string InstalledTitle => Say("Готово", "All set");
+        public string InstalledText =>
+            Say("Я на панелі задач біля годинника, шукай навушники. Якщо мене там нема, натисни стрілку ^ поруч: Windows "
+                + "ховає туди нові значки, і звідти мене можна перетягнути до годинника. Зайди в голосовий канал Discord і "
+                + "почни диктувати Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, "
+                + "відкрий Параметри → Програми.",
+                "I’m on the taskbar near the clock, look for the headphones. If I’m not there, click the ^ arrow next to "
+                + "it: Windows hides new icons there, and you can drag me from there to the clock. Join a voice channel in "
+                + "Discord and start dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded "
+                + "file any more. To remove me, open Settings → Apps.");
+        public string UpdatedTitle => Say("Оновлено", "Updated");
+        public string UpdatedText(string version) =>
+            Say($"Тепер працює версія {version}. Завантажений файл уже не потрібен.",
+                $"Version {version} is running now. You don’t need the downloaded file any more.");
+        public string Fine => Say("Гаразд", "OK");
+
+        public string RunningTitle(string version) => Say($"Tysha {version} працює", $"Tysha {version} is running");
+        public string RunningText =>
+            Say("Я на панелі задач біля годинника. Натисни там на мій значок, щоб відкрити меню. Якщо його не видно, він "
+                + "під стрілкою ^.",
+                "I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under "
+                + "the ^ arrow.");
+        public string Remove => Say("Прибрати Tysha…", "Remove Tysha…");
+        public string RemoveTitle => Say("Прибрати Tysha з цього комп’ютера?", "Remove Tysha from this computer?");
+        public string RemoveText =>
+            Say("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
+                + "Windows, налаштування й журнал.",
+                "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
+                + "Windows, the settings and the log will be gone.");
+        public string RemoveNow => Say("Прибрати", "Remove");
+        public string RemovedTitle => Say("Tysha прибрано", "Tysha has been removed");
+
+        /// <param name="leavesHeadphonesOff">Tysha has turned them off and could not put them back.</param>
+        public string RemovedText(bool leavesHeadphonesOff) => leavesHeadphonesOff
+            ? Say("Повернути навушники в Discord мені не вдалося. Увімкни їх, будь ласка, вручну.",
+                "I couldn’t put the headphones in Discord back. Please turn them on by hand.")
+            : Say("Бувай! Щоб повернути мене, завантаж Tysha знову.", "Bye! To get me back, download Tysha again.");
+
+        public string ProblemTitle => Say("Не вийшло", "That didn’t work");
+
+        public string Text(InstallationProblem problem) => problem.Kind switch
+        {
+            InstallationProblemKind.DoesNotStop =>
+                Say("Tysha, яка зараз працює, не зупиняється. Вийди з неї в її меню й спробуй ще раз.",
+                    "The Tysha that is running now doesn’t stop. Quit it in its menu and try again."),
+            InstallationProblemKind.DoesNotStart =>
+                Say("Я на місці, але не запускаюся. Причина може бути в журналі: %LOCALAPPDATA%\\Tysha\\Tysha.log.",
+                    "I’m in my place, but I don’t start. The reason may be in the log: %LOCALAPPDATA%\\Tysha\\Tysha.log."),
+            _ => Say("Windows каже: ", "Windows says: ") + problem.Reason,
+        };
     }
 }

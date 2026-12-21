@@ -6,10 +6,13 @@ using TyshaCore;
 namespace Tysha
 {
     /// <summary>
-    /// Lets Tysha put everything back before it ends, like StopSignals.swift: on Ctrl+C, when the window of its console is
-    /// closed (SIGHUP on the Mac), on taskkill without /F, and when the owner logs off or turns the computer off. Windows tells
-    /// the last two only to a window, so Tysha has one of its own, on a thread of its own. The window is never shown and
-    /// cannot be activated: it only hears messages.
+    /// Lets Tysha put everything back before it ends, like StopSignals.swift: on taskkill without /F, when the owner logs off
+    /// or turns the computer off, when the installation or the watchdog sets the stop event (Running.StopEvent), and on
+    /// Ctrl+C or a closed console if one is there. Windows tells the first two only to a window, so Tysha has one of its own,
+    /// on a thread of its own. The window is never shown and cannot be activated: it only hears messages.
+    ///
+    /// The end of the session ends Tysha with 2 instead of 0: if another program or the owner cancels that end, the watchdog
+    /// starts Tysha again (DM-APP-006).
     ///
     /// At the end of the session Windows waits for every program about 5 s before it offers the owner to close it. Tysha uses
     /// that time for its one try, as the Mac does when launchd stops it (DM-RES-003). taskkill /F and a crash give no time at
@@ -26,6 +29,10 @@ namespace Tysha
         private readonly NativeMethods.WindowProcedure procedure;
         private readonly NativeMethods.ConsoleControlHandler console;
         private int requests;
+        private static volatile bool isEndOfSession;
+
+        /// <summary>How the program ends after the one try: 2 when Windows ends the session, otherwise 0.</summary>
+        public static int ExitCode => isEndOfSession ? ExitCodes.EndOfSession : ExitCodes.Stopped;
 
         private StopRequests(Settings settings, DictationDriver driver)
         {
@@ -38,8 +45,23 @@ namespace Tysha
         public static StopRequests Start(Settings settings, DictationDriver driver)
         {
             var requests = new StopRequests(settings, driver);
-            if (!NativeMethods.SetConsoleCtrlHandler(requests.console, true))
+            // Tysha.exe has no console of its own since DM-APP-006; only a check may give it one.
+            if (NativeMethods.GetConsoleWindow() != IntPtr.Zero && !NativeMethods.SetConsoleCtrlHandler(requests.console, true))
                 Log.Write($"problem: cannot hear Ctrl+C and the closing of the console, error {Marshal.GetLastWin32Error()}");
+            try
+            {
+                var stop = Running.StopEvent(settings);
+                new Thread(() =>
+                {
+                    stop.WaitOne();
+                    requests.Stop();
+                })
+                { IsBackground = true, Name = "stop event" }.Start();
+            }
+            catch (Exception failure)
+            {
+                Log.Write($"problem: cannot hear the installation, {failure.Message}");
+            }
             var ready = new ManualResetEventSlim(false);
             var thread = new Thread(() => requests.Run(ready)) { IsBackground = true, Name = "stop requests" };
             // A window wants a single-threaded apartment.
@@ -91,6 +113,7 @@ namespace Tysha
                         return IntPtr.Zero;
                     case NativeMethods.WmQueryEndSession:
                         // Now, while Discord is still there: at WM_ENDSESSION it may be ending too.
+                        isEndOfSession = true;
                         NativeMethods.ShutdownBlockReasonCreate(window, "Tysha is turning the headphones in Discord back on");
                         Stop();
                         driver.Stopped.WaitOne(TimeSpan.FromSeconds(settings.QuitSeconds));
@@ -98,6 +121,7 @@ namespace Tysha
                     case NativeMethods.WmEndSession:
                         if (wParam != IntPtr.Zero)
                         {
+                            isEndOfSession = true;
                             Stop();
                             driver.Stopped.WaitOne(TimeSpan.FromSeconds(settings.QuitSeconds));
                         }

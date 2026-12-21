@@ -6,9 +6,10 @@ namespace TyshaCore.Tests
     public class LaunchCommandTests
     {
         [Fact]
-        public void NoArgumentsStartTheNormalRun()
+        public void TheScriptCanInstallAndUninstall()
         {
-            Assert.Equal(LaunchCommand.Run, LaunchCommand.Parse(new string[0]));
+            Assert.Equal(LaunchCommand.Install, LaunchCommand.Parse(new[] { "--install" }));
+            Assert.Equal(LaunchCommand.Uninstall, LaunchCommand.Parse(new[] { "--uninstall" }));
         }
 
         [Fact]
@@ -35,6 +36,7 @@ namespace TyshaCore.Tests
         {
             new[] { "--verison" }, new[] { "--version", "extra" }, new[] { "" }, new[] { "discord" },
             new[] { "discord", "toggle" }, new[] { "discord", "off", "now" }, new[] { "off" }, new[] { "--uninstall", "now" },
+            new[] { "--run", "now" }, new[] { "--remove", "--uninstall" },
         };
 
         [Theory]
@@ -44,7 +46,31 @@ namespace TyshaCore.Tests
             Assert.Equal(LaunchCommand.Unknown(string.Join(" ", arguments)), LaunchCommand.Parse(arguments));
         }
 
-        // Only on Windows, see windows/tests-on-one-system.md: the words for the first try on a real Windows.
+        // Only on Windows, see windows/tests-on-one-system.md.
+
+        /// <summary>On the Mac no words start the run, and launchd tells a person's double click apart; Windows cannot, so the
+        /// run has a word of its own, and no words are a person who has opened the file (DM-APP-006).</summary>
+        [Fact]
+        public void NoArgumentsAreACopyOpenedByHand()
+        {
+            Assert.Equal(LaunchCommand.OpenedByHand, LaunchCommand.Parse(new string[0]));
+        }
+
+        [Fact]
+        public void TheRunAndTheWatchdogHaveWordsOfTheirOwn()
+        {
+            Assert.Equal(LaunchCommand.Run, LaunchCommand.Parse(new[] { "--run" }));
+            Assert.Equal(LaunchCommand.Watchdog, LaunchCommand.Parse(new[] { "--watchdog" }));
+        }
+
+        /// <summary>What Settings → Apps → Uninstall runs: the windows of the removal.</summary>
+        [Fact]
+        public void SettingsRemoveItWithTheWindows()
+        {
+            Assert.Equal(LaunchCommand.Remove, LaunchCommand.Parse(new[] { "--remove" }));
+        }
+
+        // The words for the first try on a real Windows.
 
         [Fact]
         public void TheMicrophoneCanBeLookedAtOnceOrWatched()

@@ -21,14 +21,39 @@ namespace FakeDiscordCheck
         private static int Main(string[] args)
         {
             if (args.Length == 5 && args[0] == "whole-run") return WholeRunOf(args);
+            if (args.Length == 6 && args[0] == "install") return InstallingOf(args);
             if (args.Length != 3)
             {
                 Console.Error.WriteLine("usage: FakeDiscordCheck <Tysha.exe> <fake Discord.exe> <output folder>");
                 Console.Error.WriteLine("       FakeDiscordCheck whole-run <Tysha.exe> <TyshaWithFakeMicrophone.exe> <fake Discord.exe> <output folder>");
+                Console.Error.WriteLine("       FakeDiscordCheck install <Tysha.exe> <TyshaWithFakeMicrophone.exe> <the same, CheckNewer> <fake Discord.exe> <output folder>");
                 return 64;
             }
             Directory.CreateDirectory(args[2]);
             using (var check = new Check(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), Path.GetFullPath(args[2])))
+            {
+                try
+                {
+                    return check.Run();
+                }
+                catch (Exception failure)
+                {
+                    check.Fail($"the check itself failed: {failure}");
+                    return 1;
+                }
+                finally
+                {
+                    check.Save();
+                }
+            }
+        }
+
+        /// <summary>The check of DM-APP-006, see Installing.</summary>
+        private static int InstallingOf(string[] args)
+        {
+            var outputs = Path.GetFullPath(args[5]);
+            Directory.CreateDirectory(outputs);
+            using (var check = new Installing(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Path.GetFullPath(args[3]), Path.GetFullPath(args[4]), outputs))
             {
                 try
                 {

@@ -173,6 +173,18 @@ namespace Tysha
         [return: MarshalAs(UnmanagedType.Bool)]
         public delegate bool ConsoleControlHandler(uint type);
 
+        /// <summary>Zero when the process has no console.</summary>
+        [DllImport("kernel32.dll")]
+        public static extern IntPtr GetConsoleWindow();
+
+        /// <summary>The console of the process that started this one, for AttachConsole.</summary>
+        public const int AttachParentProcess = -1;
+
+        /// <summary>False when the parent has no console: then there is no Ctrl+C to hear either.</summary>
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool AttachConsole(int processId);
+
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetConsoleCtrlHandler(ConsoleControlHandler handler, [MarshalAs(UnmanagedType.Bool)] bool add);
@@ -277,6 +289,99 @@ namespace Tysha
             uint filter,
             SafeWaitHandle changed,
             [MarshalAs(UnmanagedType.Bool)] bool asynchronous);
+
+        // The installation, the watchdog and the removal (DM-APP-006).
+
+        public const uint MoveReplaceExisting = 0x1; // MOVEFILE_REPLACE_EXISTING
+        public const uint MoveWriteThrough = 0x8; // MOVEFILE_WRITE_THROUGH
+        public const uint CreateNoWindow = 0x08000000; // CREATE_NO_WINDOW: a console program without a console window
+
+        /// <summary>Replaces a file with another in one move.</summary>
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "MoveFileExW")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool MoveFileEx(string existing, string replacement, uint flags);
+
+        /// <summary>Process.Start of .NET Framework lets the new process inherit every handle that may be inherited, also the
+        /// pipes of whoever started this one, and the watchdog lives long: this inherits none.</summary>
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "CreateProcessW")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool CreateProcess(string application, StringBuilder commandLine, IntPtr processAttributes, IntPtr threadAttributes,
+            [MarshalAs(UnmanagedType.Bool)] bool inheritHandles, uint flags, IntPtr environment, string? currentDirectory,
+            ref StartupInfo startup, out ProcessInformation information);
+
+        [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "GetExitCodeProcess")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetExitCodeOf(SafeWaitHandle process, out int exitCode);
+
+        /// <summary>Only the copy that a person has opened calls this (OpenedByHand), never the Tysha that turns off the
+        /// headphones: ProgramBoundaryTests checks that.</summary>
+        [DllImport("comctl32.dll", SetLastError = true)]
+        public static extern int TaskDialogIndirect(ref TaskDialogConfig config, out int button, IntPtr radioButton, IntPtr verificationChecked);
+    }
+
+    /// <summary>STARTUPINFOW.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct StartupInfo
+    {
+        public int Size;
+        public IntPtr Reserved;
+        public IntPtr Desktop;
+        public IntPtr Title;
+        public int X;
+        public int Y;
+        public int Width;
+        public int Height;
+        public int ColumnCount;
+        public int RowCount;
+        public int FillAttribute;
+        public int Flags;
+        public short ShowWindow;
+        public short Reserved2Size;
+        public IntPtr Reserved2;
+        public IntPtr StandardInput;
+        public IntPtr StandardOutput;
+        public IntPtr StandardError;
+    }
+
+    /// <summary>PROCESS_INFORMATION.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct ProcessInformation
+    {
+        public IntPtr Process;
+        public IntPtr Thread;
+        public int ProcessId;
+        public int ThreadId;
+    }
+
+    /// <summary>TASKDIALOGCONFIG. Packed to one byte in commctrl.h. The strings are pointers that Dialogs allocates and frees
+    /// itself.</summary>
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    internal struct TaskDialogConfig
+    {
+        public uint Size;
+        public IntPtr Owner;
+        public IntPtr Instance;
+        public uint Flags;
+        public uint CommonButtons;
+        public IntPtr WindowTitle;
+        public IntPtr MainIcon;
+        public IntPtr MainInstruction;
+        public IntPtr Content;
+        public uint ButtonCount;
+        public IntPtr Buttons;
+        public int DefaultButton;
+        public uint RadioButtonCount;
+        public IntPtr RadioButtons;
+        public int DefaultRadioButton;
+        public IntPtr VerificationText;
+        public IntPtr ExpandedInformation;
+        public IntPtr ExpandedControlText;
+        public IntPtr CollapsedControlText;
+        public IntPtr FooterIcon;
+        public IntPtr Footer;
+        public IntPtr Callback;
+        public IntPtr CallbackData;
+        public uint Width;
     }
 
     /// <summary>WNDCLASSEXW.</summary>

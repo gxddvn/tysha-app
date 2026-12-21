@@ -7,8 +7,9 @@ using TyshaCore;
 namespace Tysha
 {
     /// <summary>
-    /// The normal run, without arguments: joins the microphone, the logic and Discord and works in the background until it
-    /// is stopped. The same as the case .run of main.swift.
+    /// The normal run, "--run": joins the microphone, the logic and Discord and works in the background until it is stopped.
+    /// The same as the case .run of main.swift. The watchdog starts it and decides by its exit code whether to start it again
+    /// (ExitCodes, DM-APP-006).
     /// </summary>
     internal static class Background
     {
@@ -18,7 +19,7 @@ namespace Tysha
         /// null.</param>
         /// <param name="withDriver">For the same check: gets the driver once it runs.</param>
         /// <returns>Only when the run cannot start: 0 when another Tysha is running, 1 on a failure. Otherwise the program
-        /// ends from the driver, with 0.</returns>
+        /// ends from the driver, with 0, or with 2 when Windows ends the session.</returns>
         public static int Run(Settings settings, MicrophoneOpener? open = null, string? watching = null,
             Action<DictationDriver>? withDriver = null)
         {
@@ -30,7 +31,7 @@ namespace Tysha
             catch (Exception failure)
             {
                 Log.Write($"problem: cannot use the folder of Tysha, {failure.Message}");
-                return 1;
+                return ExitCodes.Failed;
             }
             Log.UseFile(new LogFile(Path.Combine(folder, $"{settings.Name}.log"), settings.LargestLogBytes));
             try
@@ -41,13 +42,13 @@ namespace Tysha
             catch (OwnFolder.AnotherTyshaIsRunning)
             {
                 Log.Write("another Tysha is already running, this one stops");
-                // Not a failure: the watchdog of DM-APP-006 would start it again and again.
-                return 0;
+                // Not a failure: the watchdog would start it again and again.
+                return ExitCodes.Stopped;
             }
             catch (Exception failure)
             {
                 Log.Write($"problem: cannot use the folder of Tysha, {failure.Message}");
-                return 1;
+                return ExitCodes.Failed;
             }
             // launchd sends the errors of the Mac to its log; here Tysha writes them there itself.
             AppDomain.CurrentDomain.UnhandledException += (_, failure) => Log.Write($"problem: Tysha failed, {failure.ExceptionObject}");
@@ -59,12 +60,12 @@ namespace Tysha
             DictationDriver driver;
             try
             {
-                driver = new DictationDriver(settings, folder, discord, () => Environment.Exit(0));
+                driver = new DictationDriver(settings, folder, discord, () => Environment.Exit(StopRequests.ExitCode));
             }
             catch (Exception failure)
             {
                 Log.Write($"problem: cannot use the folder of Tysha, {failure.Message}");
-                return 1;
+                return ExitCodes.Failed;
             }
             started = driver;
             // The icon next to the clock and its menu, on a thread of their own. Before the driver starts, so that they hear

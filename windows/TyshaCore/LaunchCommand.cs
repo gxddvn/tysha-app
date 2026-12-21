@@ -6,8 +6,21 @@ namespace TyshaCore
 {
     public enum LaunchKind
     {
-        /// <summary>No arguments: the normal background run.</summary>
+        /// <summary>No arguments: a person has opened the file, the downloaded one or the installed one. Shows the windows of
+        /// the installation, or starts the installed Tysha. The same as an app opened by hand on the Mac (LaunchOrigin).</summary>
+        OpenedByHand,
+        /// <summary>"--run": the normal background run. The watchdog starts it so; on the Mac launchd runs it without
+        /// arguments.</summary>
         Run,
+        /// <summary>"--watchdog": what Windows starts at login. Runs Tysha and starts it again after a crash, as launchd does
+        /// on the Mac (DM-APP-006).</summary>
+        Watchdog,
+        /// <summary>"--install" and "--uninstall": what the windows do, without the windows. Prints and ends with a status, as
+        /// for scripts/tysha.sh on the Mac.</summary>
+        Install,
+        Uninstall,
+        /// <summary>"--remove": the windows of the removal. Settings → Apps → Uninstall runs it.</summary>
+        Remove,
         PrintVersion,
         /// <summary>For the first try on a real Windows: what Tysha sees of the microphone. Presses nothing.</summary>
         Microphone,
@@ -37,7 +50,9 @@ namespace TyshaCore
     }
 
     /// <summary>
-    /// What the program was asked to do when it was started. The same as LaunchCommand.swift, and the words for the
+    /// What the program was asked to do when it was started. The same as LaunchCommand.swift with LaunchOrigin.swift, but
+    /// Windows has no launchd to tell a person's double click from the start at login, so here the words tell it: nothing
+    /// for a person, "--watchdog" for the autostart, "--run" for the background run (DM-APP-006). The words for the
     /// microphone follow its words for Discord: "discord state" and "discord watch" there, "microphone state" and
     /// "microphone watch" here. Both watches may end after some seconds, which GitHub needs.
     /// </summary>
@@ -46,7 +61,20 @@ namespace TyshaCore
         /// <summary>A day: longer than any try, short enough to catch a mistyped number.</summary>
         public const int LongestWatchSeconds = 86400;
 
+        public static readonly LaunchCommand OpenedByHand = new LaunchCommand(LaunchKind.OpenedByHand);
         public static readonly LaunchCommand Run = new LaunchCommand(LaunchKind.Run);
+        public static readonly LaunchCommand Watchdog = new LaunchCommand(LaunchKind.Watchdog);
+        public static readonly LaunchCommand Install = new LaunchCommand(LaunchKind.Install);
+        public static readonly LaunchCommand Uninstall = new LaunchCommand(LaunchKind.Uninstall);
+        public static readonly LaunchCommand Remove = new LaunchCommand(LaunchKind.Remove);
+
+        /// <summary>The words of the run, the watchdog and the installation. Places writes the watchdog into the autostart of
+        /// Windows, and the last two into Settings → Apps.</summary>
+        public const string RunWord = "--run";
+        public const string WatchdogWord = "--watchdog";
+        public const string InstallWord = "--install";
+        public const string UninstallWord = "--uninstall";
+        public const string RemoveWord = "--remove";
         public static readonly LaunchCommand PrintVersion = new LaunchCommand(LaunchKind.PrintVersion);
         public static readonly LaunchCommand MicrophoneState =
             new LaunchCommand(LaunchKind.Microphone, microphone: MicrophoneCheckCommand.State);
@@ -90,8 +118,19 @@ namespace TyshaCore
         /// <param name="arguments">The command line without the program name.</param>
         public static LaunchCommand Parse(IReadOnlyList<string> arguments)
         {
-            if (arguments.Count == 0) return Run;
-            if (arguments.Count == 1 && arguments[0] == "--version") return PrintVersion;
+            if (arguments.Count == 0) return OpenedByHand;
+            if (arguments.Count == 1)
+            {
+                switch (arguments[0])
+                {
+                    case RunWord: return Run;
+                    case WatchdogWord: return Watchdog;
+                    case InstallWord: return Install;
+                    case UninstallWord: return Uninstall;
+                    case RemoveWord: return Remove;
+                    case "--version": return PrintVersion;
+                }
+            }
             if (arguments.Count >= 2 && arguments[0] == "microphone")
             {
                 if (arguments.Count == 2 && arguments[1] == "state") return MicrophoneState;

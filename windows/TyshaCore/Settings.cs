@@ -30,6 +30,30 @@ namespace TyshaCore
         /// </summary>
         public string MutexName { get; set; } = @"Local\Tysha";
 
+        /// <summary>Taken by the watchdog, so that one watchdog runs at a time (DM-APP-006).</summary>
+        public string WatchdogMutexName { get; set; } = @"Local\Tysha.Watchdog";
+
+        /// <summary>
+        /// An event that the installation sets to ask the running Tysha and its watchdog to stop the ordinary way: Tysha puts
+        /// the headphones back first, as at taskkill. Both wait for it while they run.
+        /// </summary>
+        public string StopEventName { get; set; } = @"Local\Tysha.Stop";
+
+        /// <summary>The watchdog starts Tysha again no more often than this, as launchd does on the Mac: one that fails at
+        /// once does not run again and again.</summary>
+        public double RestartIntervalSeconds { get; set; } = 10.0;
+
+        /// <summary>How long the watchdog waits to hear how the end of the session ended when it has heard nothing itself. If
+        /// Windows is still there after this, the session has gone on, and Tysha starts again.</summary>
+        public double SessionWaitSeconds { get; set; } = 30.0;
+
+        /// <summary>How long the installation waits for the running Tysha to stop. Usually 0.3 s is enough, but Discord may
+        /// be slow to give the headphones back. The same 15 s as on the Mac.</summary>
+        public double StopWaitSeconds { get; set; } = 15.0;
+
+        /// <summary>The page of the project, for Settings → Apps.</summary>
+        public string ProjectPage { get; set; } = "https://github.com/gxddvn/tysha-app";
+
         /// <summary>How long Claude must be silent before the dictation counts as over. At the start of a dictation the
         /// microphone may go away for 75 ms, and the shortest pause between two dictations in a row was 0.68 s (on the Mac,
         /// DM-CORE-001).</summary>

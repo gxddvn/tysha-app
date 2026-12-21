@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
+using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using Xunit;
 
@@ -109,7 +110,114 @@ namespace TyshaCore.Tests
                 }
             }
             Assert.Equal(new[] { "AudioSessions" }, microphones.ToArray());
-            Assert.DoesNotContain("TyshaWithFakeMicrophone", File.ReadAllText(Path.Combine(Windows(), "Tysha", "Tysha.csproj")));
+            var project = File.ReadAllText(Path.Combine(Windows(), "Tysha", "Tysha.csproj"));
+            Assert.DoesNotContain("TyshaWithFakeMicrophone", project);
+            // The check of DM-APP-006 gives the fake one its folder in a variable of the environment, and builds a newer
+            // version to update with. Tysha.exe knows neither.
+            Assert.DoesNotContain("NEWER_FOR_CHECK", project);
+            Assert.DoesNotContain(Strings(), text => text.Contains("TYSHA_CHECK_CONTROL"));
+        }
+
+        [Fact]
+        public void TheFileTellsItsVersion()
+        {
+            // The installation reads the version of the installed Tysha from here (DM-APP-006).
+            var properties = System.Diagnostics.FileVersionInfo.GetVersionInfo(Program());
+            Assert.Equal(TyshaVersion.Value, properties.ProductVersion);
+            Assert.Equal(TyshaVersion.FileVersion, properties.FileVersion);
+            Assert.Equal("Tysha", properties.FileDescription);
+            Assert.Matches(@"^\d+\.\d+\.\d+$", TyshaVersion.Value);
+        }
+
+        /// <summary>
+        /// The windows of the installation make their thread wait for a person. The Tysha that turns off the headphones must
+        /// never wait so (DM-APP-006): only the copy that a person has opened shows them. Reads which types call which in the
+        /// code of Tysha.exe; a lambda counts for the type it is written in.
+        /// </summary>
+        [Fact]
+        public void TheWindowsAreOnlyForACopyOpenedByHand()
+        {
+            var calls = Calls();
+            Assert.Equal(new[] { "Dialogs" }, CallersOf(calls, "NativeMethods.TaskDialogIndirect"));
+            Assert.Equal(new[] { "OpenedByHand" }, CallersOf(calls, "Dialogs.Show"));
+            Assert.Equal(new[] { "Launch" }, CallersOf(calls, "OpenedByHand.Handle"));
+            Assert.Equal(new[] { "Launch" }, CallersOf(calls, "OpenedByHand.Remove"));
+            // Nothing else reaches OpenedByHand at all.
+            Assert.Equal(new[] { "Launch", "OpenedByHand" }, calls.Where(call => call.Callee.StartsWith("OpenedByHand.", StringComparison.Ordinal))
+                .Select(call => call.Caller).Distinct().OrderBy(name => name, StringComparer.Ordinal).ToArray());
+        }
+
+        private static string[] CallersOf(List<(string Caller, string Callee)> calls, string callee) =>
+            calls.Where(call => call.Callee == callee && call.Caller != callee.Split('.')[0]).Select(call => call.Caller).Distinct()
+                .OrderBy(name => name, StringComparer.Ordinal).ToArray();
+
+        /// <summary>Every call, newobj and ldftn in Tysha.exe of a method of Tysha.exe, as (the outermost type of the caller,
+        /// the outermost type of the callee and the name of the method).</summary>
+        private static List<(string Caller, string Callee)> Calls()
+        {
+            var operandSizes = typeof(System.Reflection.Emit.OpCodes).GetFields()
+                .Select(field => (System.Reflection.Emit.OpCode)field.GetValue(null)!)
+                .ToDictionary(code => (ushort)code.Value, code => code.OperandType);
+            var calls = new List<(string, string)>();
+            using var file = File.OpenRead(Program());
+            using var pe = new PEReader(file);
+            var metadata = pe.GetMetadataReader();
+            string Outermost(TypeDefinitionHandle handle)
+            {
+                var type = metadata.GetTypeDefinition(handle);
+                while (type.IsNested) type = metadata.GetTypeDefinition(type.GetDeclaringType());
+                return metadata.GetString(type.Name);
+            }
+            foreach (var typeHandle in metadata.TypeDefinitions)
+            {
+                var caller = Outermost(typeHandle);
+                foreach (var methodHandle in metadata.GetTypeDefinition(typeHandle).GetMethods())
+                {
+                    var method = metadata.GetMethodDefinition(methodHandle);
+                    if (method.RelativeVirtualAddress == 0) continue;
+                    var il = pe.GetMethodBody(method.RelativeVirtualAddress).GetILBytes()!;
+                    for (var at = 0; at < il.Length;)
+                    {
+                        var value = il[at] == 0xFE ? (ushort)(0xFE00 | il[at + 1]) : il[at];
+                        at += il[at] == 0xFE ? 2 : 1;
+                        var operand = operandSizes[value];
+                        if (operand == System.Reflection.Emit.OperandType.InlineMethod)
+                        {
+                            var handle = MetadataTokens.EntityHandle(BitConverter.ToInt32(il, at));
+                            if (handle.Kind == HandleKind.MethodDefinition)
+                            {
+                                var callee = metadata.GetMethodDefinition((MethodDefinitionHandle)handle);
+                                calls.Add((caller, $"{Outermost(callee.GetDeclaringType())}.{metadata.GetString(callee.Name)}"));
+                            }
+                        }
+                        at += operand switch
+                        {
+                            System.Reflection.Emit.OperandType.InlineNone => 0,
+                            System.Reflection.Emit.OperandType.ShortInlineBrTarget or System.Reflection.Emit.OperandType.ShortInlineI
+                                or System.Reflection.Emit.OperandType.ShortInlineVar => 1,
+                            System.Reflection.Emit.OperandType.InlineVar => 2,
+                            System.Reflection.Emit.OperandType.InlineI8 or System.Reflection.Emit.OperandType.InlineR => 8,
+                            System.Reflection.Emit.OperandType.InlineSwitch => 4 + 4 * BitConverter.ToInt32(il, at),
+                            _ => 4,
+                        };
+                    }
+                }
+            }
+            Assert.NotEmpty(calls);
+            return calls;
+        }
+
+        /// <summary>The literal strings of Tysha.exe.</summary>
+        private static List<string> Strings()
+        {
+            var strings = new List<string>();
+            using var file = File.OpenRead(Program());
+            using var pe = new PEReader(file);
+            var metadata = pe.GetMetadataReader();
+            for (var handle = MetadataTokens.UserStringHandle(1); !handle.IsNil; handle = metadata.GetNextHandle(handle))
+                strings.Add(metadata.GetUserString(handle));
+            Assert.NotEmpty(strings);
+            return strings;
         }
 
         private static string WithoutCharacterSet(string function) =>

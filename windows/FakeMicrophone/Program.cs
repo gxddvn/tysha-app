@@ -6,24 +6,29 @@ using TyshaCore;
 namespace Tysha
 {
     /// <summary>
-    /// Tysha as Tysha.exe is, but with a microphone that the check controls: Claude listens while the file claude-listening
-    /// is in the folder given as the argument. The file pause asks for the pause of the menu of DM-APP-005, which does not
-    /// exist yet: while it is there, Tysha is paused. Everything else, the logic, the marks, the log, the single run, Discord
-    /// and the stop, is the code of Tysha.exe.
+    /// Tysha as Tysha.exe is, with the same words (Launch), but with a microphone that the check controls: Claude listens
+    /// while the file claude-listening is in the folder named by the variable TYSHA_CHECK_CONTROL of the environment. A
+    /// variable and not a word, because the installation, the watchdog and the normal run pass their environment on, and so
+    /// a fake Tysha installed by the check of DM-APP-006 still has its fake microphone after an update. The file pause asks
+    /// for the pause of the menu: while it is there, Tysha is paused. Everything else, the logic, the marks, the log, the
+    /// single run, Discord, the stop, the installation and the watchdog, is the code of Tysha.exe.
     /// </summary>
     internal static class FakeMicrophoneProgram
     {
+        public const string ControlVariable = "TYSHA_CHECK_CONTROL";
+
         private static int Main(string[] args)
         {
-            if (args.Length != 1)
+            var named = Environment.GetEnvironmentVariable(ControlVariable);
+            if (string.IsNullOrEmpty(named))
             {
-                Console.Error.WriteLine("usage: TyshaWithFakeMicrophone <control folder>");
+                Console.Error.WriteLine($"TyshaWithFakeMicrophone: set {ControlVariable} to the control folder");
                 return 64;
             }
-            var control = Path.GetFullPath(args[0]);
+            var control = Path.GetFullPath(named);
             Directory.CreateDirectory(control);
-            return Background.Run(
-                new Settings(),
+            return Launch.Run(
+                args,
                 open: (onEvent, _) => new FolderMicrophone(Path.Combine(control, "claude-listening"), onEvent),
                 watching: $"the fake microphone of the check in {control}",
                 withDriver: driver => FollowPause(Path.Combine(control, "pause"), driver));

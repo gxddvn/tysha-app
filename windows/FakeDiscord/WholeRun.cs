@@ -269,10 +269,10 @@ namespace FakeDiscordCheck
                 return ($"{stopped}; last lines: {string.Join(" / ", lines.Skip(Math.Max(0, lines.Count - 2)))}; page: {page}", ok);
             });
 
-            Case("the end of the session in the middle of a dictation, WM_QUERYENDSESSION", "back before the end, exit 0, no mark",
+            Case("the end of the session in the middle of a dictation, WM_QUERYENDSESSION", "back before the end, exit 2, no mark",
                 () => EndOfSession(WmQueryEndSession, IntPtr.Zero));
 
-            Case("the end of the session told only by WM_ENDSESSION", "back before the end, exit 0, no mark",
+            Case("the end of the session told only by WM_ENDSESSION", "back before the end, exit 2, no mark",
                 () => EndOfSession(WmEndSession, new IntPtr(1)));
 
             Case("a crash in the middle of a dictation", "they stay off, the mark stays", () =>
@@ -359,7 +359,8 @@ namespace FakeDiscordCheck
             var lines = LogSince(offset).Select(Text).ToList();
             var page = Page();
             Listen(false);
-            var ok = off != null && ended && running.ExitCode == 0 && lines.Any(each => each.StartsWith("turn on: done", StringComparison.Ordinal))
+            // 2 and not 0: the watchdog starts Tysha again if the end of the session is cancelled (DM-APP-006).
+            var ok = off != null && ended && running.ExitCode == 2 && lines.Any(each => each.StartsWith("turn on: done", StringComparison.Ordinal))
                 && lines.LastOrDefault() == "Tysha stopped" && !page.Deafened && !File.Exists(mark);
             return ($"window 0x{window.ToInt64():X}; ended in {clock.ElapsedMilliseconds} ms, exit {running.ExitCode}; page: {page}", ok);
         }
@@ -438,7 +439,8 @@ namespace FakeDiscordCheck
 
         private TyshaProcess StartTysha(bool fakeMicrophone)
         {
-            var process = fakeMicrophone ? TyshaProcess.Start(withFakeMicrophone, $"\"{control}\"") : TyshaProcess.Start(tysha, "");
+            // "--run", which the watchdog starts since DM-APP-006. The fake microphone gets its folder in the environment.
+            var process = fakeMicrophone ? TyshaProcess.Start(withFakeMicrophone, "--run", control) : TyshaProcess.Start(tysha, "--run");
             started.Add(process);
             Write($"started {(fakeMicrophone ? "TyshaWithFakeMicrophone.exe" : "Tysha.exe")}, pid {process.Id}");
             return process;
@@ -583,15 +585,18 @@ namespace FakeDiscordCheck
             this.process = process;
         }
 
-        public static TyshaProcess Start(string program, string arguments)
+        /// <param name="control">The folder of the fake microphone, for TyshaWithFakeMicrophone.exe.</param>
+        public static TyshaProcess Start(string program, string arguments, string? control = null)
         {
-            var process = Process.Start(new ProcessStartInfo(program, arguments)
+            var start = new ProcessStartInfo(program, arguments)
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
-            })!;
+            };
+            if (control != null) start.EnvironmentVariables["TYSHA_CHECK_CONTROL"] = control;
+            var process = Process.Start(start)!;
             process.OutputDataReceived += (_, _) => { };
             process.ErrorDataReceived += (_, _) => { };
             process.BeginOutputReadLine();

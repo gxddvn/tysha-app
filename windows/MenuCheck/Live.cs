@@ -117,7 +117,8 @@ namespace MenuCheck
 
         private void StartTysha()
         {
-            var start = new ProcessStartInfo(tysha)
+            // The normal run, which the watchdog starts since DM-APP-006.
+            var start = new ProcessStartInfo(tysha, "--run")
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
