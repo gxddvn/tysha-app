@@ -414,6 +414,8 @@ namespace Tysha
     {
         private static readonly ControlTemplate Plain = MakeTemplate();
         private readonly Func<ButtonState, UIElement> look;
+        /// <summary>The left button went down on this one and has not come up yet.</summary>
+        private bool isHeld;
 
         public MenuButton(string name, Func<ButtonState, UIElement> look, Action action)
         {
@@ -440,18 +442,40 @@ namespace Tysha
         protected override void OnMouseLeave(MouseEventArgs e)
         {
             base.OnMouseLeave(e);
+            // Gone without holding on to the pointer: the press is over. Losing the capture alone does not end it, as a quick tap
+            // may come up before Windows ever gave the capture.
+            if (!IsMouseCaptured) isHeld = false;
             Refresh();
             Hovered?.Invoke(false);
         }
 
-        protected override void OnIsPressedChanged(DependencyPropertyChangedEventArgs e)
+        // A press is counted from the messages of the mouse themselves, not as Button does it: Button asks Windows whether
+        // the left button is still down when the message of its going down arrives, which a quick tap, the button down and
+        // up at once as a touchpad sends it, may already have left behind. On GitHub two buttons of the menu let such taps
+        // go by without a click while a third worked; counted this way, a press depends only on the messages it is made of.
+
+        protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
         {
-            base.OnIsPressedChanged(e);
+            e.Handled = true;
+            isHeld = true;
+            CaptureMouse();
             Refresh();
         }
 
+        protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            e.Handled = true;
+            var wasHeld = isHeld;
+            isHeld = false;
+            if (IsMouseCaptured) ReleaseMouseCapture();
+            Refresh();
+            // As everywhere: letting go outside the button takes the press back.
+            var point = e.GetPosition(this);
+            if (wasHeld && point.X >= 0 && point.Y >= 0 && point.X < ActualWidth && point.Y < ActualHeight) OnClick();
+        }
+
         private void Refresh() =>
-            Content = look(IsPressed ? ButtonState.Pressed : IsMouseOver ? ButtonState.Hovered : ButtonState.Normal);
+            Content = look(isHeld ? ButtonState.Pressed : IsMouseOver ? ButtonState.Hovered : ButtonState.Normal);
 
         /// <summary>Only the content, on a transparent background, so that the whole of it can be clicked.</summary>
         private static ControlTemplate MakeTemplate()

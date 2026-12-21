@@ -71,6 +71,10 @@ namespace MenuCheck
         [DllImport("user32.dll")]
         public static extern int GetSystemMetrics(int index);
 
+        /// <summary>The window a click at this point goes to.</summary>
+        [DllImport("user32.dll")]
+        public static extern IntPtr WindowFromPoint(Point point);
+
         [DllImport("user32.dll")]
         public static extern uint GetDpiForSystem();
 
@@ -113,6 +117,15 @@ namespace MenuCheck
             SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(Input)));
         }
 
+        /// <summary>As a person does it: the pointer comes first and rests a moment, then a quick tap, the button down and up at
+        /// once, as a touchpad sends it.</summary>
+        public static void Tap(int x, int y)
+        {
+            SetCursorPos(x, y);
+            System.Threading.Thread.Sleep(200);
+            Click(x, y);
+        }
+
         /// <summary>Presses the keys one after another.</summary>
         public static void Type(params ushort[] keys)
         {
@@ -143,7 +156,16 @@ namespace MenuCheck
 
             public bool Contains(int x, int y) => x >= Left && x < Right && y >= Top && y < Bottom;
 
+            public bool Overlaps(Rect other) => Left < other.Right && other.Left < Right && Top < other.Bottom && other.Top < Bottom;
+
             public override string ToString() => $"{Left},{Top} {Right - Left}x{Bottom - Top}";
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Point
+        {
+            public int X;
+            public int Y;
         }
 
         [StructLayout(LayoutKind.Sequential)]

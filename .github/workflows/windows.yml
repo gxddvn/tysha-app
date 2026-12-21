@@ -82,46 +82,6 @@ jobs:
       # a window that stands in for Claude, opens the menu, clicks every button and checks after each click that Claude is
       # still the active window with the keyboard; it ends with 1 only if Tysha broke that. The pictures and the screens go
       # to the artifact menu-pictures of the run, the table to the summary and to the notices.
-      - name: The menu next to the clock
-        if: ${{ !cancelled() }}
-        run: |
-          $PSNativeCommandUseErrorActionPreference = $false
-          dotnet build MenuCheck/MenuCheck.csproj -c Release
-          if ($LASTEXITCODE -ne 0) { throw "MenuCheck does not build" }
-          $check = (Resolve-Path ./MenuCheck/bin/Release/net48/MenuCheck.exe).Path
-          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
-          $pictures = Join-Path $env:RUNNER_TEMP 'menu-pictures'
-
-          & $check pictures (Join-Path $pictures 'drawn') (Resolve-Path ../docs/images).Path
-          $drawn = $LASTEXITCODE
-          & $check live $tysha (Join-Path $pictures 'live')
-          $live = $LASTEXITCODE
-
-          function Notices($title, $text, $most) {
-            $part = 1
-            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
-              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
-              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
-              Write-Output "::notice title=${title} ${part}::${message}"
-              $part++
-            }
-          }
-          $table = Get-Content (Join-Path $pictures 'live/menu.md') -Raw
-          Add-Content $env:GITHUB_STEP_SUMMARY "### The menu next to the clock`n`n$table`n"
-          Notices "Menu table" $table 3
-          $steps = (Get-Content (Join-Path $pictures 'live/menu.log') | Out-String).TrimEnd()
-          Notices "Menu steps" $steps 3
-          if ($drawn -ne 0) { throw "MenuCheck could not draw the menu" }
-          exit $live
-
-      - name: Pictures of the menu
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: menu-pictures
-          path: ${{ runner.temp }}/menu-pictures
-          retention-days: 30
-
       # The first real calls of the audio sessions of Windows (DM-CORE-005). The runner most likely has no microphone and
       # keeps the audio service off, so the diagnosis must say what it sees and end with 0, not fall. The output goes to the
       # run summary and to one notice per run: the log of a step is shown only to a signed-in user, those two to anyone.
@@ -268,3 +228,45 @@ jobs:
           Add-Content $env:GITHUB_STEP_SUMMARY "### scripts/log-summary.py on that log`n`n``````text`n$summary`n```````n"
           Notices "Whole run log summary" $summary 2
           exit $code
+
+      # DM-APP-005: the icon next to the clock and its menu, last, so that a broken menu hides none of the checks above. It
+      # draws the menu next to docs/images and clicks it next to a stand-in for Claude, which must never lose the keyboard.
+      - name: The menu next to the clock
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          dotnet build MenuCheck/MenuCheck.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "MenuCheck does not build" }
+          $check = (Resolve-Path ./MenuCheck/bin/Release/net48/MenuCheck.exe).Path
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $pictures = Join-Path $env:RUNNER_TEMP 'menu-pictures'
+
+          & $check pictures (Join-Path $pictures 'drawn') (Resolve-Path ../docs/images).Path
+          $drawn = $LASTEXITCODE
+          & $check live $tysha (Join-Path $pictures 'live')
+          $live = $LASTEXITCODE
+
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $pictures 'live/menu.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The menu next to the clock`n`n$table`n"
+          Notices "Menu table" $table 3
+          $steps = (Get-Content (Join-Path $pictures 'live/menu.log') | Out-String).TrimEnd()
+          Notices "Menu steps" $steps 3
+          if ($drawn -ne 0) { throw "MenuCheck could not draw the menu" }
+          exit $live
+
+      - name: Pictures of the menu
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: menu-pictures
+          path: ${{ runner.temp }}/menu-pictures
+          retention-days: 30

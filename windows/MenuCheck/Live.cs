@@ -161,30 +161,29 @@ namespace MenuCheck
         /// there; Windows then closes the small window, which changes the active window. The menu must stay open.</summary>
         private void FromTheArrow()
         {
-            var shell = Win.FindWindowW("Shell_TrayWnd", null);
-            var arrow = shell == IntPtr.Zero ? null : AutomationElement.FromHandle(shell)
-                .FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
-                .Cast<AutomationElement>()
-                .FirstOrDefault(button => button.Current.Name.IndexOf("hidden icons", StringComparison.OrdinalIgnoreCase) >= 0);
-            if (arrow == null)
+            var arrowButton = Arrow();
+            if (arrowButton == null)
             {
                 Fact("a click on the icon under the arrow", "not tried: no button for the hidden icons on the taskbar");
                 return;
             }
+            var (button, arrow) = arrowButton.Value;
             Front();
-            var where = arrow.Current.BoundingRectangle;
-            Win.Click((int)(where.Left + where.Width / 2), (int)(where.Top + where.Height / 2));
+            Win.Tap(arrow.CenterX, arrow.CenterY);
             Thread.Sleep(1000);
-            var place = IconPlace();
-            Fact("the icon in the window of hidden icons", $"arrow «{arrow.Current.Name}»; icon {Where(place)}");
+            var told = IconPlace();
+            var place = InTheHiddenIcons(out var seen);
+            Fact("the window of hidden icons", seen);
+            Fact("the icon in it", $"arrow «{button.Current.Name}» {arrow}; Windows says {Where(told)}; the window shows {(place is Win.Rect found ? found.ToString() : "no icon of Tysha")}");
             Screen("hidden-icons", null);
+            if (place == null && told is Win.Rect said && !arrow.Overlaps(said)) place = said;
             if (place == null)
             {
-                Fact("a click on the icon under the arrow", "not tried: Windows does not say where the icon is");
+                Fact("a click on the icon under the arrow", "not tried: the icon was not found in the window of hidden icons");
                 Win.Click(claude!.FieldPlace.CenterX, claude.FieldPlace.CenterY);
                 return;
             }
-            Win.Click(place.Value.CenterX, place.Value.CenterY);
+            Win.Tap(place.Value.CenterX, place.Value.CenterY);
             Thread.Sleep(1200);
             var menu = Menu();
             Fact("the active window after the click under the arrow", Describe(Win.GetForegroundWindow()));
@@ -201,10 +200,53 @@ namespace MenuCheck
             return Win.Shell_NotifyIconGetRect(ref identifier, out var place) == 0 ? place : (Win.Rect?)null;
         }
 
-        private bool OnTheTaskbar(Win.Rect place) => taskbar is Win.Rect bar && bar.Contains(place.CenterX, place.CenterY);
+        /// <summary>On the taskbar itself. For an icon under the arrow ^ Windows may give the place of the arrow.</summary>
+        private bool OnTheTaskbar(Win.Rect place) =>
+            taskbar is Win.Rect bar && bar.Contains(place.CenterX, place.CenterY) && !(Arrow()?.Place is Win.Rect arrow && arrow.Overlaps(place));
 
-        private string Where(Win.Rect? place) =>
-            place is Win.Rect shown ? $"{shown}, {(OnTheTaskbar(shown) ? "on the taskbar" : "not on the taskbar: under the arrow")}" : "Windows does not say";
+        private string Where(Win.Rect? place)
+        {
+            if (!(place is Win.Rect shown)) return "Windows does not say";
+            if (OnTheTaskbar(shown)) return $"{shown}, on the taskbar";
+            if (Arrow()?.Place is Win.Rect arrow && arrow.Overlaps(shown)) return $"{shown}, the place of the arrow ^: the icon is under it";
+            return $"{shown}, not on the taskbar";
+        }
+
+        /// <summary>The button ^ of the hidden icons on the taskbar.</summary>
+        private (AutomationElement Button, Win.Rect Place)? Arrow()
+        {
+            var shell = Win.FindWindowW("Shell_TrayWnd", null);
+            if (shell == IntPtr.Zero) return null;
+            var button = AutomationElement.FromHandle(shell)
+                .FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                .Cast<AutomationElement>()
+                .FirstOrDefault(each => each.Current.Name.IndexOf("hidden icons", StringComparison.OrdinalIgnoreCase) >= 0);
+            if (button == null) return null;
+            var where = button.Current.BoundingRectangle;
+            return (button, new Win.Rect { Left = (int)where.Left, Top = (int)where.Top, Right = (int)where.Right, Bottom = (int)where.Bottom });
+        }
+
+        /// <summary>Tysha's icon in the small window of the hidden icons, by its tooltip, which starts with a title of Tysha.</summary>
+        private Win.Rect? InTheHiddenIcons(out string seen)
+        {
+            seen = "no window of the hidden icons";
+            var titles = new[] { Ukrainian, English }
+                .SelectMany(texts => Enum.GetValues(typeof(TyshaCore.Mood)).Cast<TyshaCore.Mood>().Select(mood => texts.Title(mood) + ". "))
+                .ToList();
+            foreach (var window in Win.WindowsOf(Win.ProcessOf(Win.FindWindowW("Shell_TrayWnd", null))))
+            {
+                if (!Win.IsWindowVisible(window) || !Win.ClassOf(window).Contains("Overflow")) continue;
+                var buttons = AutomationElement.FromHandle(window)
+                    .FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                    .Cast<AutomationElement>().ToList();
+                seen = $"{Win.ClassOf(window)}: " + string.Join("; ", buttons.Select(button => $"«{button.Current.Name}» {Rect(button)}"));
+                var icon = buttons.FirstOrDefault(button => titles.Any(title => button.Current.Name.StartsWith(title, StringComparison.Ordinal)));
+                if (icon == null) continue;
+                var where = icon.Current.BoundingRectangle;
+                return new Win.Rect { Left = (int)where.Left, Top = (int)where.Top, Right = (int)where.Right, Bottom = (int)where.Bottom };
+            }
+            return null;
+        }
 
         private string Promote()
         {
@@ -233,7 +275,7 @@ namespace MenuCheck
                 return;
             }
             Front();
-            Win.Click(place.Value.CenterX, place.Value.CenterY);
+            Win.Tap(place.Value.CenterX, place.Value.CenterY);
             var menu = WaitForMenu(true);
             var foreground = Win.GetForegroundWindow();
             Fact("the active window after the click", Describe(foreground));
@@ -243,11 +285,11 @@ namespace MenuCheck
             Rule("a real click on the icon opens the menu, and it stays open", menu != IntPtr.Zero && Menu() != IntPtr.Zero ? $"menu {Rect(menu)}" : "no menu after 1 s",
                 menu != IntPtr.Zero && Menu() != IntPtr.Zero);
             Screen("click-on-the-icon", null);
-            Win.Click(place.Value.CenterX, place.Value.CenterY);
+            Win.Tap(place.Value.CenterX, place.Value.CenterY);
             var closed = WaitForMenu(false) == IntPtr.Zero;
             Thread.Sleep(500);
             Rule("a second click on the icon closes the menu", closed && Menu() == IntPtr.Zero ? "closed" : "open", closed && Menu() == IntPtr.Zero);
-            Win.Click(place.Value.CenterX, place.Value.CenterY);
+            Win.Tap(place.Value.CenterX, place.Value.CenterY);
             Thread.Sleep(1000);
             Rule("a third click opens it again", Menu() != IntPtr.Zero ? "open" : "closed", Menu() != IntPtr.Zero);
             Win.Click(claude!.FieldPlace.CenterX, claude.FieldPlace.CenterY);
@@ -291,9 +333,10 @@ namespace MenuCheck
                 if (second != null) Rule("the log says so", LastLine(), LogHas(paused ? "resumed by the owner" : "paused by the owner"));
             }
 
-            var opened = Press("details", Ukrainian.ShowDetails, English.ShowDetails, Ukrainian.HowToFix, English.HowToFix);
-            if (opened != null)
+            var details = new[] { Ukrainian.ShowDetails, English.ShowDetails, Ukrainian.HowToFix, English.HowToFix };
+            if (Find(details) != null)
             {
+                Press("details", details);
                 Rule("the details are open", "", Find(Ukrainian.HideDetails, English.HideDetails) != null);
                 Press("hide details", Ukrainian.HideDetails, English.HideDetails);
             }
@@ -304,8 +347,14 @@ namespace MenuCheck
                 Ukrainian.ThemeHint(TyshaCore.Theme.Light, false), English.ThemeHint(TyshaCore.Theme.Light, false),
                 Ukrainian.ThemeHint(TyshaCore.Theme.Dark, false), English.ThemeHint(TyshaCore.Theme.Dark, false),
             };
-            if (PressWhere("theme", name => hints.Any(hint => name.StartsWith(hint, StringComparison.Ordinal))) != null)
+            bool IsTheme(string name) => hints.Any(hint => name.StartsWith(hint, StringComparison.Ordinal));
+            var before = PressWhere("theme", IsTheme);
+            if (before != null)
+            {
+                var after = FindWhere(IsTheme)?.Current.Name ?? "no theme button";
+                Rule("the menu changes its theme", $"«{before}» → «{after}»", after != before && after != "no theme button");
                 Rule("the theme is saved", Preferences(), Preferences().Contains("theme="));
+            }
 
             var languageButton = Press("language", Ukrainian.ChooseLanguage, English.ChooseLanguage);
             if (languageButton != null)
@@ -410,13 +459,38 @@ namespace MenuCheck
             }
             var label = button.Current.Name;
             var place = button.Current.BoundingRectangle;
-            Win.Click((int)(place.Left + place.Width / 2), (int)(place.Top + place.Height / 2));
+            var x = (int)(place.Left + place.Width / 2);
+            var y = (int)(place.Top + place.Height / 2);
+            Win.SetCursorPos(x, y);
+            Thread.Sleep(200);
+            Fact($"{step}: under the pointer at {x},{y}", UnderThePointer(x, y));
+            Win.Click(x, y);
             Thread.Sleep(700);
+            var menu = Menu();
+            if (menu != IntPtr.Zero) Fact($"{step}: the menu after it", $"{Rect(menu)}; " + string.Join("; ", Buttons(menu).Select(each => each.Current.Name)));
             var isQuit = label == Ukrainian.Quit || label == English.Quit;
             if (!isQuit) Rule($"click {step} ({label}): the menu stays open", Menu() != IntPtr.Zero ? "open" : "closed", Menu() != IntPtr.Zero);
             Rule($"click {step} ({label}): Claude keeps the keyboard", Keyboard(), KeepsKeyboard());
             if (!isQuit) Screen(step.Replace(' ', '-'), null);
             return label;
+        }
+
+        /// <summary>What a click at this point reaches: the window of Windows, and the element of WPF in it.</summary>
+        private string UnderThePointer(int x, int y)
+        {
+            var window = Win.WindowFromPoint(new Win.Point { X = x, Y = y });
+            string element;
+            try
+            {
+                var found = AutomationElement.FromPoint(new System.Windows.Point(x, y));
+                element = $"«{found.Current.Name}» {found.Current.ControlType.ProgrammaticName.Replace("ControlType.", "")} {Rect(found)}";
+            }
+            catch (Exception failure)
+            {
+                element = $"none ({failure.GetType().Name})";
+            }
+            var menu = Menu();
+            return $"window {Describe(window)}{(window == menu && menu != IntPtr.Zero ? " (the menu)" : "")}; element {element}";
         }
 
         // Claude.
