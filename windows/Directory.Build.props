@@ -1,0 +1,12 @@
+<Project>
+  <!-- Shared by the three projects of the Windows version. -->
+  <PropertyGroup>
+    <!-- Pinned, so that the Mac and GitHub, whatever SDK 10 each has, compile the same language. -->
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

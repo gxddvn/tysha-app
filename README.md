@@ -126,6 +126,7 @@ Tysha is young, and some things have not been checked yet:
 - So far it has run on only one Mac: a MacBook Air M4 with macOS 15.5. A Mac with Intel has been tried only under Rosetta, and a newer macOS not at all.
 - A week of everyday use is under way until 2026-12-27. The start after a real restart of the Mac is still to be checked.
 - An update of Discord may change its buttons. Then Tysha presses nothing and shows an error in its menu.
+- It is only for the Mac so far. A version for Windows is in the works and not ready yet.
 
 If something is wrong, [open an issue](https://github.com/gxddvn/tysha-app/issues) with what the menu says under *Details* and the end of the log.
 
@@ -273,6 +274,7 @@ Tysha ще молода, і дещо досі не перевірено:
 - Вона працювала лише на одному Mac: MacBook Air M4, macOS 15.5. Mac з Intel пробували тільки через Rosetta, а новішу macOS — ні.
 - До 27 грудня 2026 триває тиждень щоденного користування. Запуск після справжнього перезавантаження Mac ще треба перевірити.
 - Оновлення Discord може змінити кнопки. Тоді Tysha нічого не натискає й показує помилку в меню.
+- Поки вона лише для Mac. Версія для Windows у роботі й ще не готова.
 
 Якщо щось не так, [створи issue](https://github.com/gxddvn/tysha-app/issues): додай те, що меню пише під *Докладніше*, і кінець журналу.
 

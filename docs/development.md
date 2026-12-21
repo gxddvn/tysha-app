@@ -7,6 +7,7 @@ What Tysha is and how to just use it: [README](../README.md).
 - [The permission and the certificate](#the-permission-and-the-certificate)
 - [Work on it](#work-on-it)
 - [How it works](#how-it-works)
+- [The Windows version](#the-windows-version)
 - [Layout](#layout)
 
 ## Build and install
@@ -161,6 +162,42 @@ When Tysha cannot tell the state, for example because the screen is locked, it p
 
 It sends nothing to the internet and does not read Discord messages.
 
+## The Windows version
+
+It is in the works and not ready yet: so far `Tysha.exe` only starts, tells its version with `--version` and refuses an unknown argument. There is nothing to install. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
+
+You need the .NET SDK 10 on any system. Run the commands in `windows/`, where `global.json` chooses SDK 10:
+
+```bash
+cd windows
+```
+
+```bash
+dotnet test
+```
+
+It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .NET 10. Only Windows can start `Tysha.exe`. For the build alone, `dotnet build`. The build and the tests use NuGet packages of Microsoft and xUnit, which never get into `Tysha.exe`.
+
+| | |
+|---|---|
+| `windows/TyshaCore/` | the logic, as `netstandard2.0`: no Windows API, a test checks that |
+| `windows/Tysha/` | the program. It compiles the files of the logic itself, so that it is a single file |
+| `windows/TyshaCore.Tests/` | the tests of the logic, with xUnit |
+
+### The same behaviour as on the Mac
+
+The logic exists twice, in Swift and in C#, so the tests keep the two the same. A test of the Mac and its twin on Windows have the same suite and the same name, only C# writes it with a capital first letter. Tests that exist on one system only, or under another name, are listed with the reason in `windows/tests-on-one-system.md`. To see what is missing on each side:
+
+```bash
+scripts/compare-tests.py
+```
+
+With `--check` it ends with status 1 if anything is not explained.
+
+### On GitHub
+
+`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself, because the minutes of Windows are limited.
+
 ## Layout
 
 | | |
@@ -169,9 +206,11 @@ It sends nothing to the internet and does not read Discord messages.
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
 | `Resources/` | the icon and the cats of the menu, as SVG; the help inside the disk image |
-| `scripts/` | install and uninstall, the certificate, packing the program into an app and a release |
+| `scripts/` | install and uninstall, the certificate, packing the program into an app and a release, comparing the tests of the Mac and Windows |
+| `windows/` | the Windows version, not ready yet |
+| `.github/workflows/` | the build and the tests of the Windows version on GitHub |
 | `docs/release/` | the texts of the releases |
 | `docs/images/` | the pictures of the README, drawn by `scripts/readme-images.sh` |
 | `docs/specs/`, `docs/proofs/` | task specs in Ukrainian and raw measurements |
 
-No third-party dependencies. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](../CLAUDE.md) says where.
+No third-party code in the program, on either system. The plan and the decision records live in a private Obsidian vault; [CLAUDE.md](../CLAUDE.md) says where.

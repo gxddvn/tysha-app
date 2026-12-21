@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The logic. netstandard2.0 has no Windows API, so what builds here does not touch the system,
+    and its tests run on the Mac. Tysha.exe compiles these files itself, see Tysha.csproj.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>TyshaCore</RootNamespace>
+  </PropertyGroup>
+</Project>

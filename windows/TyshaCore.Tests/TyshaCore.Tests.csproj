@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Tests of the logic. net10.0, because .NET 10 is what this Mac has; TyshaCore itself is netstandard2.0.
+    A test that has a twin on the Mac has its name, with a capital first letter: see scripts/compare-tests.py.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>TyshaCore.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The versions that were already in the NuGet cache of the Mac. A new one only with the owner's consent. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TyshaCore/TyshaCore.csproj" />
+    <!-- Not used by the tests: only builds Tysha.exe first, so that `dotnet test` alone checks the whole Windows version. -->
+    <ProjectReference Include="../Tysha/Tysha.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+</Project>

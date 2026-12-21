@@ -1,0 +1,337 @@
+DM-TECH-003 · raw data. 2026-12-21, the owner's Mac: macOS 15.5, arm64, Apple Swift 6.1.2,
+.NET SDK 10.0.403 in ~/.dotnet (another project's, nothing installed or changed in it).
+
+$CLEAN and $CLEAN2 are two empty folders in the scratchpad with exactly the files of this commit
+(`git ls-files -z -co --exclude-standard` copied with rsync), so nothing from the working folder helps:
+no .build/, bin/ or obj/. Every command ran under `env -i HOME=$HOME PATH=...` with
+DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 only.
+
+== 1. NuGet cache of this Mac, before and after everything below
+
+  37 package versions in ~/.nuget/packages before and after, `diff` of the two lists is empty: nothing was downloaded.
+  Resolved for the three projects (obj/project.assets.json), all of them already in the cache:
+    Microsoft.NETFramework.ReferenceAssemblies 1.0.3 (+ .net48 1.0.3)   Tysha, build only
+    NETStandard.Library 2.0.3, Microsoft.NETCore.Platforms 1.1.0          TyshaCore, added by the SDK
+    Microsoft.NET.Test.Sdk 17.11.1, Microsoft.CodeCoverage 17.11.1,
+    Microsoft.TestPlatform.TestHost 17.11.1, Microsoft.TestPlatform.ObjectModel 17.11.1, Newtonsoft.Json 13.0.1,
+    xunit 2.9.2, xunit.core/assert/extensibility.* 2.9.2, xunit.abstractions 2.0.3, xunit.analyzers 1.16.0,
+    xunit.runner.visualstudio 2.8.2                                       TyshaCore.Tests
+
+== 2. $CLEAN/windows: restore only from the cache, then the tests
+
+  == dotnet --version
+  10.0.403
+  == dotnet restore --source ~/.nuget/packages (offline, only the cache)
+    Determining projects to restore...
+    Restored $CLEAN/windows/TyshaCore/TyshaCore.csproj (in 49 ms).
+    Restored $CLEAN/windows/Tysha/Tysha.csproj (in 49 ms).
+    Restored $CLEAN/windows/TyshaCore.Tests/TyshaCore.Tests.csproj (in 50 ms).
+  exit 0
+  == dotnet test --no-restore
+    Tysha -> $CLEAN/windows/Tysha/bin/Debug/net48/Tysha.exe
+    TyshaCore -> $CLEAN/windows/TyshaCore/bin/Debug/netstandard2.0/TyshaCore.dll
+    TyshaCore.Tests -> $CLEAN/windows/TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll
+  Test run for $CLEAN/windows/TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+
+  Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 14 ms - TyshaCore.Tests.dll (net10.0)
+  exit 0
+
+== 3. $CLEAN2/windows: the documented command alone, `dotnet test`, then a Release build
+
+  == dotnet test (plain, the documented command)
+    Determining projects to restore...
+    Restored $CLEAN2/windows/TyshaCore.Tests/TyshaCore.Tests.csproj (in 108 ms).
+    Restored $CLEAN2/windows/Tysha/Tysha.csproj (in 107 ms).
+    Restored $CLEAN2/windows/TyshaCore/TyshaCore.csproj (in 107 ms).
+    Tysha -> $CLEAN2/windows/Tysha/bin/Debug/net48/Tysha.exe
+    TyshaCore -> $CLEAN2/windows/TyshaCore/bin/Debug/netstandard2.0/TyshaCore.dll
+    TyshaCore.Tests -> $CLEAN2/windows/TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll
+  Test run for $CLEAN2/windows/TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+
+  Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 14 ms - TyshaCore.Tests.dll (net10.0)
+
+  real	0m3.070s
+  user	0m1.461s
+  sys	0m0.400s
+  exit 0
+  == dotnet build -c Release
+  Build succeeded.
+      0 Warning(s)
+      0 Error(s)
+
+  Time Elapsed 00:00:01.65
+
+  The run left two MSBuild nodes (nodeReuse); they were stopped by their process ids. With --disable-build-servers
+  (sections 2 and 6) none is left.
+
+== 4. What the build makes ($CLEAN2/windows, Release), read with System.Reflection.Metadata
+
+  7168 Tysha.exe
+   169 Tysha.exe.config
+  2424 Tysha.pdb
+  Tysha.exe: 7168 bytes; machine I386; subsystem WindowsCui; corflags ILOnly; references [mscorlib]; P/Invoke 0; resources 0
+  TyshaCore.dll: 6144 bytes; machine I386; subsystem WindowsCui; corflags ILOnly; references [netstandard]; P/Invoke 0; resources 0
+
+  ILOnly without 32BitRequired/32BitPreferred: a 64-bit process on a 64-bit Windows.
+  Tysha.exe.config: <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8" />
+  TyshaCore.dll is not next to Tysha.exe: the program compiles the files of the logic itself.
+  None of these files was started: this Mac cannot run them.
+
+== 5. The Mac version in $CLEAN, `env -i HOME=$HOME PATH=/usr/bin:/bin:/usr/sbin:/sbin`
+
+  swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+  == swift build
+  [46/48] Linking Tysha
+  [47/48] Applying Tysha
+  Build complete! (36.14s)
+  == swift test
+  ✔ Test whateverHappensWithPausesTheOwnerGetsWhatTheyLeft() passed after 0.425 seconds.
+  ✔ Test whateverHappensTheOwnerGetsWhatTheyLeft() passed after 0.430 seconds.
+  ✔ Suite OtherCasesTests passed after 0.430 seconds.
+  ✔ Test run with 162 tests passed after 0.430 seconds.
+  == swift run Tysha --version
+  Tysha 1.0.0
+
+  The output is the end of each command (tail). SwiftPM takes only Sources/ and Tests/, windows/ does not disturb it.
+
+== 6. A deliberately broken copy ($CLEAN/windows, then put back)
+
+6a. LaunchCommand.Parse: "--version" returns Run instead of PrintVersion.
+
+  Test run for $CLEAN/windows/TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll (.NETCoreApp,Version=v10.0)
+  A total of 1 test files matched the specified pattern.
+  [xUnit.net 00:00:00.07]     TyshaCore.Tests.LaunchCommandTests.VersionFlagPrintsTheVersion [FAIL]
+    Failed TyshaCore.Tests.LaunchCommandTests.VersionFlagPrintsTheVersion [< 1 ms]
+    Error Message:
+     Assert.Equal() Failure: Values differ
+  Expected: PrintVersion
+  Actual:   Run
+    Stack Trace:
+       at TyshaCore.Tests.LaunchCommandTests.VersionFlagPrintsTheVersion() in $CLEAN/windows/TyshaCore.Tests/LaunchCommandTests.cs:line 17
+     at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+     at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed!  - Failed:     1, Passed:    11, Skipped:     0, Total:    12, Duration: 14 ms - TyshaCore.Tests.dll (net10.0)
+  exit 1
+
+6b. TyshaCore gets a file with [DllImport("user32.dll")] GetForegroundWindow.
+
+  [xUnit.net 00:00:00.07]     TyshaCore.Tests.LogicBoundaryTests.TheLogicDeclaresNoWindowsFunction [FAIL]
+    Failed TyshaCore.Tests.LogicBoundaryTests.TheLogicDeclaresNoWindowsFunction [2 ms]
+    Error Message:
+     Assert.Empty() Failure: Collection was not empty
+  Collection: ["TyshaCore.Sneaky.GetForegroundWindow"]
+    Stack Trace:
+       at TyshaCore.Tests.LogicBoundaryTests.TheLogicDeclaresNoWindowsFunction() in $CLEAN/windows/TyshaCore.Tests/LogicBoundaryTests.cs:line 32
+  Failed!  - Failed:     1, Passed:    11, Skipped:     0, Total:    12, Duration: 15 ms - TyshaCore.Tests.dll (net10.0)
+  exit 1
+
+  With both put back: Passed!  - Failed: 0, Passed: 12, Skipped: 0, Total: 12; exit 0.
+
+== 7. scripts/compare-tests.py in $CLEAN
+
+  Mac:     162 tests in Tests/TyshaCoreTests
+  Windows: 5 tests in windows/TyshaCore.Tests
+
+  Twins: 3
+
+  Missing on Windows: 150
+    ButtonRequestTests (3)
+      asksOnceAndLeavesDiscordInPeace
+      asksAgainMuchLaterInCaseTheRequestGotLost
+      aNewDiscordProcessIsAskedAtOnce
+    BehaviourTableTests (16)
+      aDictationTurnsTheHeadphonesOffAndPutsThemBack
+      headphonesTurnedOffByTheOwnerAreNotTouched
+      aMicrophoneTurnedOffByTheOwnerStaysOff
+      outsideAVoiceChannelNothingIsPressed
+      withoutDiscordNothingIsPressed
+      anOwnerWhoTurnsThemOnDuringADictationIsNotArguedWith
+      anOwnerWhoTurnsThemOnAndOffAgainKeepsThemOff
+      aShortPauseDoesNotBringTheSoundBack
+      aMicrophoneThatBlinksAtTheStartChangesNothing
+      aShortPauseDoesNotEndThePeaceWithTheOwner
+      claudeThatQuitsInTheMiddleEndsTheDictation
+      afterACrashTheNextRunPutsThemBack
+      inAnUnknownStateNothingIsPressedAndItTriesAgain
+      afterTheDictationItIsTooLateToTurnThemOff
+      puttingThemBackIsNeverGivenUp
+      anUnknownStateInTheMiddleIsNotTheOwner
+    OtherCasesTests (26)
+      anOwnerWhoEntersAChannelDuringADictationIsNotHeard
+      anOwnerWhoLeavesTheChannelGetsTheHeadphonesBack
+      aNewDictationBeforeTheyAreBackKeepsThemOff
+      aNewDictationTurnsThemOffAgainIfTheOwnerHasPutThemBack
+      aNewDictationMayStartAtAnyMoment
+      aLastLookAtTheOldDictationDoesNotSpoilTheNewOne
+      aRestartOfDiscordDoesNotLoseThem
+      aDiscordThatForgetsAfterARestartIsLeftAlone
+      aStoppedTyshaPutsThemBackEvenInTheMiddle
+      aStopAtTheVeryStartLosesNothing
+      aStoppedTyshaTouchesNothingThatIsNotItsOwn
+      ifItCannotPutThemBackBeforeStoppingTheNextRunDoes
+      aCrashAtAnyMomentLosesNothing
+      aCrashAroundThePressLosesNothing
+      aCrashWhilePuttingThemBackLosesNothing
+      headphonesThatTheOwnerPutBackAfterACrashAreNotTouched
+      afterALongTimeWithoutTyshaTheyBelongToTheOwner
+      aLongDictationDoesNotMakeTheMarkOld
+      aClockThatWasMovedMakesTheMarkUseless
+      withoutAMarkNothingIsPressed
+      aPressThatWasNotConfirmedIsNotRepeatedAtOnce
+      aPressThatWorksLateIsStillUndone
+      aNewDictationDoesNotPressAgainBeforeDiscordHasSettled
+      aLatePressBackDoesNotSpoilTheNewDictation
+      whateverHappensTheOwnerGetsWhatTheyLeft
+      whateverHappensWithPausesTheOwnerGetsWhatTheyLeft
+    DiscordPanelTests (6)
+      findsTheSwitchesInTheirOrderAndTheVoiceConnection
+      switchesOutsideThePanelDoNotCount
+      neverLooksInsideTheChat
+      aWindowWithoutThePanelGivesNothing
+      stopsWhenTheWindowHasTooManyElements
+      aSilentDiscordIsAnErrorAndNotAnEmptyWindow
+    DiscordReadingTests (7)
+      bothSignsOfTheButtonGiveTheState
+      thePressedButtonAloneIsNotBelieved
+      withoutTheRedLookTheMicrophoneIsTheSecondSign
+      tellsTheMicrophoneAndTheVoiceChannelApartFromTheHeadphones
+      anotherNumberOfButtonsIsUnknown
+      aButtonThatCannotBeReadIsUnknown
+      theLogLineNamesTheStateOrTheReason
+    HeadphonesCommandTests (7)
+      pressesOnlyToChangeTheState
+      aRepeatedCommandDoesNotToggleBack
+      aMicrophoneTurnedOffByHandChangesNothing
+      outsideAVoiceChannelOnlyTurningOnWorks
+      anUnknownStateNeverLeadsToAPress
+      aPressCountsOnlyWhenDiscordShowsIt
+      theLogLineSaysWhatHappenedAndWhy
+    LaunchCommandTests (2)
+      theScriptCanInstallAndUninstall
+      discordTakesOneKnownWord
+    LaunchOriginTests (3)
+      anAppOpenedByHandIsRecognised
+      theJobOfLaunchdIsNotAnAppOpenedByHand
+      neitherIsAnythingElse
+    ListeningTrackerTests (9)
+      reportsTheStartAndTheEnd
+      reportsTheStartWhenClaudeWasAlreadyListeningAtLaunch
+      oneListeningProcessOfSeveralIsEnough
+      movingTheMicrophoneBetweenProcessesChangesNothing
+      aProcessThatQuitsWhileListeningEndsTheDictation
+      seesADictationAfterClaudeRestarts
+      repeatedReadingsAreReportedOnce
+      aBlinkIsReportedAsItIs
+      anUnknownStateKeepsTheLastAnswer
+    LogLimitTests (7)
+      aFileWithinTheLimitStays
+      aLargerFileBecomesTheOldOne
+      errorsThatShareTheFileMoveWithIt
+      errorsWithAPlaceOfTheirOwnStayThere
+      thereAreNeverMoreThanTwoFiles
+      goesOnInTheSameFileWhenItCannotStartANewOne
+      aPipeIsLeftAlone
+    OpeningTests (5)
+      withoutAnInstalledOneItOffersToInstall
+      theJobAloneIsNotAnInstallation
+      theAppAloneIsNotAnInstallation
+      aNewerOneOffersToUpdate
+      theSameOrAnOlderOneChangesNothing
+    PauseTests (13)
+      aPausedTyshaTurnsNothingOff
+      afterThePauseTheNextDictationTurnsThemOff
+      aPauseAtAnyMomentPutsThemBackAtOnce
+      aPauseDoesNotTouchWhatTheOwnerHasTurnedOff
+      aPauseNeverGivesUpPuttingThemBack
+      aPressThatWorksLateIsStillUndoneInAPause
+      resumingInTheMiddleOfADictationTurnsThemOff
+      aDictationThatHasBegunInAPauseIsTurnedOffWhenResumed
+      resumingInTheSilenceAfterADictationWaitsForTheNextOne
+      choosingTheSameTwiceChangesNothing
+      aRestartDoesNotEndThePause
+      afterACrashAPausedRunStillPutsThemBack
+      quittingRightAfterAPauseLosesNothing
+    PauseMarkTests (2)
+      isThereOnlyBetweenSavingAndRemoving
+      saysWhenItCannotBeSaved
+    PlacesTests (2)
+      everythingIsWhereItHasAlwaysBeen
+      onlyOwnThingsAreRemoved
+    SettingsTests (2)
+      everyClaudeProcessCounts
+      otherAppsDoNotCount
+    StatusTests (10)
+      followsAnOrdinaryDictation
+      nothingFlashesWhileDiscordIsBeingAsked
+      aDictationToLeaveAloneIsNamedOnceThatIsKnown
+      resumeIsSeenAtOnceOnTheButton
+      aDictationThatStartsAtTheEndOfAnotherDoesNotFlash
+      saysThatItLeavesADictationAlone
+      aPauseIsSeenAllTheTime
+      headphonesThatAreStillOffComeBeforeThePause
+      withoutThePermissionItSaysSo
+      withoutTheMicrophoneItSaysSo
+    TextsTests (3)
+      everyTextIsInItsLanguage
+      onlyAnErrorHasDetails
+      theCatHasRoomForItsWords
+    LanguageTests (2)
+      theChoiceOfTheOwnerComesFirst
+      theFirstRunLooksAtTheLanguagesOfMacOS  — twin: LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows
+    ThemeTests (4)
+      withoutAChoiceItLooksLikeMacOS  — twin: ThemeTests.WithoutAChoiceItLooksLikeWindows
+      everyClickChangesWhatIsSeen
+      theChoiceStaysWhenMacOSChanges  — twin: ThemeTests.TheChoiceStaysWhenWindowsChanges
+      theChoiceSurvivesARestart
+    TroubleTests (17)
+      aDictationThatFriendsHearIsAnError
+      anOrdinaryStateIsNotAnError
+      outsideAVoiceChannelThereIsNoError
+      itGoesAwayInTheSameDictation
+      itGoesAwayWithoutADictation
+      aClosedDiscordEndsIt
+      aLockedScreenDoesNotHideIt
+      aPauseLooksAtNothing
+      aDictationMayStartDuringACheck
+      aDictationWaitsForOneSlowCheckAtMost
+      aPauseMayComeInTheMiddleOfASlowCheck
+      itLooksOnlyOnceInAWhile
+      aLostPermissionTakesItsPlace
+      aPressThatDiscordIgnoresIsAnError
+      headphonesThatDoNotComeBackAreAnError
+      aFullDiskIsAnErrorUntilTheNextDictation
+      aQuitDoesNotWaitForTheCheck
+    TurnedOffMarkTests (4)
+      isThereOnlyBetweenSaveAndRemove
+      removingWhatIsNotThereIsFine
+      tellsItsAgeAndGetsYoungAgain
+      saysWhenItCannotBeSaved
+
+  Missing on the Mac: 0
+
+  Only on the Mac, as windows/tests-on-one-system.md explains: 9
+    PermissionTrackerTests.* (7)  — Windows needs no permission to press a button in another app (ADR-006)
+    LaunchCommandTests.aNewProcessCanBeAskedAboutThePermission  — Windows needs no such permission, so there is nothing to ask about
+    PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly  — launchd is only on macOS; Windows starts Tysha in its own way (DM-RES-003), with tests of their own
+
+  Only on Windows, as windows/tests-on-one-system.md explains: 2
+    LogicBoundaryTests.* (2)  — on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md`
+
+  Problems in the names or the table: 0
+  exit 0
+  --check exit 1
+
+  A copy with four bad rows in the table and a renamed C# test (VersionFlagShowsTheVersion) gave:
+    Missing on the Mac: 1 (VersionFlagShowsTheVersion)
+    Problems in the names or the table: 5
+      ...: LaunchCommandTests.noArgumentsStartTheNormalRun has a twin, it is not on the Mac only
+      ...: the Mac has no test NoSuchTests.*
+      ...: no reason
+      ...: Windows has no test LaunchCommandTests.Nothing
+      ...: twins with other names are one test each, not a suite
+
+== 8. GitHub Actions, windows-latest
+
+  Not run yet: it needs the first push of dev-windows, which needs the owner's consent.

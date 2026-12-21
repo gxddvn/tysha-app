@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The program. .NET Framework 4.8 is part of every Windows 10 and 11, so the friend installs nothing (ADR-006).
+    It compiles the files of TyshaCore itself instead of using TyshaCore.dll: then the friend gets one file.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <!-- A console program for now, so that its answers can be seen. DM-APP-005 makes it a WinExe. -->
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Tysha</RootNamespace>
+    <AssemblyName>Tysha</AssemblyName>
+    <!-- A 64-bit process on a 64-bit Windows: no redirected registry and files, and other 64-bit processes can be read. -->
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lets this Mac build for .NET Framework. Only reference assemblies: nothing of it goes into Tysha.exe. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

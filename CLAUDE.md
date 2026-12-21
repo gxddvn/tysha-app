@@ -1,6 +1,6 @@
 # Tysha: notes for Claude sessions
 
-A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
+A small background program for macOS in Swift, and its version for Windows in C#, which is being built in `windows/` (phase F3, branch `dev-windows`). When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
 
 Two rules decide every argument about behaviour:
 
@@ -41,6 +41,8 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Draw the pictures of the README again, after a change in the menu or its words | `scripts/readme-images.sh`, shows nothing on the screen |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
 | One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
+| Windows: build `Tysha.exe` and run the tests of its logic | `cd windows && dotnet test`. This Mac builds it but cannot start it |
+| Compare the tests of the Mac and Windows | `scripts/compare-tests.py`, only reads. `--check` ends with 1 if anything is not explained |
 
 The owner uses the installed Tysha every day, and `launchd` keeps it running. Ask the owner before you stop or remove it, and leave it installed and running. A change in the code does nothing for the owner until `scripts/tysha.sh install`, which needs no new permission. Only one Tysha runs at a time: while the installed one does, one started by hand stops at once.
 
@@ -49,6 +51,8 @@ macOS gives the Accessibility permission to the program that starts Tysha, so st
 The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 
 This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
+
+For Windows this Mac has the .NET SDK 10.0.403 in `~/.dotnet`, installed by another project of the owner: use it, but install and change nothing in it, neither workloads nor tools nor the global NuGet settings. Run `dotnet` from `windows/`, where `global.json` pins SDK 10. The packages in the `.csproj` files are the versions that were already in the NuGet cache of this Mac; before a new package or version, ask the owner, with its name and size. A real Windows is only on GitHub, after a push to `dev-windows`, and every push needs the owner's consent. The owner's laptop with Windows is for the last task, DM-QA-002: ask for no checks on it before.
 
 ## Structure
 
@@ -71,8 +75,11 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `scripts/certificate.sh` — creates and finds the local certificate for that.
 - `build/` — not in git. Holds `Tysha.dmg` after a release and `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
+- `windows/` — the Windows version (ADR-006). `TyshaCore/` is the logic as `netstandard2.0`: no Windows API, and `LogicBoundaryTests` fails if it references anything but `netstandard` or declares a function of Windows. `Tysha/` is the program on .NET Framework 4.8; it compiles the files of `TyshaCore` itself, so that the friend gets one file. `TyshaCore.Tests/` — xUnit tests of the logic on .NET 10; `dotnet test` builds `Tysha.exe` too.
+- `windows/tests-on-one-system.md` and `scripts/compare-tests.py` — a test of the Mac and its twin on Windows have the same suite and name, only with a capital first letter in C#. What exists on one system only, or under another name, that table explains. A change of behaviour on one system needs the same change and test on the other.
+- `.github/workflows/windows.yml` — build and tests on `windows-latest`, only for pushes to `dev-windows` that change `windows/`: the repository is private and its minutes are limited.
 
-No third-party dependencies (ADR-003).
+No third-party code in the program: on the Mac only what macOS and Swift have (ADR-003), on Windows only what Windows and .NET Framework 4.8 have (ADR-006). The build and tests of the Windows version use packages of Microsoft and xUnit, which never get into `Tysha.exe`.
 
 ## How a task goes
 

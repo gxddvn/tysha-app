@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TyshaCore/TyshaCore.csproj" />
+  <Project Path="Tysha/Tysha.csproj" />
+  <Project Path="TyshaCore.Tests/TyshaCore.Tests.csproj" />
+</Solution>
