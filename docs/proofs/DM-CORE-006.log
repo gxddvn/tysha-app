@@ -1,0 +1,43 @@
+# DM-CORE-006 · raw data
+
+## 1. Build and tests on this Mac, 2026-12-21 10:05
+macOS 15.5, arm64, .NET SDK 10.0.403, swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+branch dev-windows, on top of c153d42 docs(DM-CORE-005): recorded what the microphone diagnosis saw on windows-latest
+
+### cd windows && dotnet test
+  Tysha -> Tysha/bin/Debug/net48/Tysha.exe
+  TyshaCore -> TyshaCore/bin/Debug/netstandard2.0/TyshaCore.dll
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll
+Passed!  - Failed:     0, Passed:   186, Skipped:     0, Total:   186, Duration: 19 ms - TyshaCore.Tests.dll (net10.0)
+
+### cd windows && dotnet build -c Release
+  Tysha -> Tysha/bin/Release/net48/Tysha.exe
+  TyshaCore -> TyshaCore/bin/Release/netstandard2.0/TyshaCore.dll
+  FakeDiscord -> FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Release/net10.0/TyshaCore.Tests.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+### Tysha.exe and FakeDiscordCheck.exe, Release
+45568 windows/FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+121856 windows/Tysha/bin/Release/net48/Tysha.exe
+
+### swift build && swift test
+Build complete! (0.15s)
+✔ Test run with 162 tests passed after 0.432 seconds.
+
+### scripts/compare-tests.py
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 92 tests in windows/TyshaCore.Tests
+Twins: 35
+Missing on Windows: 115
+Missing on the Mac: 0
+Only on the Mac, as windows/tests-on-one-system.md explains: 12
+Only on Windows, as windows/tests-on-one-system.md explains: 57
+Problems in the names or the table: 0
+--check: exit 1
+
+### Electron 44.13.2: the checksum in the official SHASUMS256.txt and the size, read on 2026-12-21
+82eaf19f727e003616dd43143426a02dbd92a9263a9a0a3b6739bc4b79a0b9be *electron-v44.13.2-win32-x64.zip
+content-length: 158836875

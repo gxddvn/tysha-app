@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  A page with what Tysha looks for in Discord (DM-CORE-006): the panel at the bottom left with the voice connection and the
+  two switches, microphone first, then headphones. The classes have Discord's beginnings and made-up endings, as Discord's
+  own change with each update. A switch outside the panel and one in the chat must not count.
+  Pressing the headphones changes the button itself at once and the rest about 25 ms later, as Discord does.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Fake Discord</title>
+  <style>
+    body { margin: 0; font: 14px sans-serif; background: #313338; color: #dbdee1; }
+    .app_k3d9 { display: flex; height: 100vh; }
+    .sidebar_q81m { width: 240px; display: flex; flex-direction: column; background: #2b2d31; }
+    .channels_v2x0 { flex: 1; padding: 8px; }
+    .panels_a7f3e1 { background: #232428; padding: 8px; }
+    .container_e40c { display: flex; align-items: center; gap: 4px; }
+    .avatar_m2c1 { flex: 1; }
+    button { background: #383a40; color: inherit; border: 0; padding: 6px 8px; border-radius: 4px; }
+    button[aria-checked="true"] { background: #4e5058; }
+    .redGlow_c91b2a { background: #da373c !important; }
+    .chat_w5u6 { flex: 1; padding: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app_k3d9">
+    <nav class="sidebar_q81m">
+      <div class="channels_v2x0">
+        <div class="channel_t1y8">voice channel</div>
+        <!-- Outside the panel: must not count. -->
+        <button role="switch" aria-checked="false" class="switch_h4n2">Show all channels</button>
+      </div>
+      <section class="panels_a7f3e1" aria-label="User area">
+        <div class="wrapper_f0b7 rtcConnectionStatus_d2e8a0" id="voice">Voice Connected</div>
+        <div class="container_e40c">
+          <div class="avatar_m2c1">owner</div>
+          <button role="switch" aria-checked="false" aria-label="Mute" class="button_p9z4 enabled_l0r6" id="microphone">mic</button>
+          <button role="switch" aria-checked="false" aria-label="Deafen" class="button_p9z4 enabled_l0r6" id="headphones">phones</button>
+          <button aria-label="User Settings" class="button_p9z4">settings</button>
+        </div>
+      </section>
+    </nav>
+    <main class="chat_w5u6">
+      <div class="messagesWrapper_j6g1">
+        <!-- In the chat: must not count. -->
+        <button role="switch" aria-checked="true" class="switch_h4n2">a switch in a message</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    const microphone = document.getElementById('microphone');
+    const headphones = document.getElementById('headphones');
+    const panel = document.querySelector('[class^="panels_"]');
+    const voiceElement = document.getElementById('voice');
+    const state = { deafened: false, muted: false, voice: true, red: true, presses: 0, microphonePresses: 0 };
+
+    function show() {
+      microphone.setAttribute('aria-checked', String(state.muted || state.deafened));
+      headphones.setAttribute('aria-checked', String(state.deafened));
+      headphones.classList.toggle('redGlow_c91b2a', state.deafened && state.red);
+      if (state.voice && !voiceElement.isConnected) panel.insertBefore(voiceElement, panel.firstChild);
+      if (!state.voice && voiceElement.isConnected) voiceElement.remove();
+    }
+
+    function report(why) {
+      console.log(`state ${why}: ${JSON.stringify(state)}`);
+    }
+
+    headphones.addEventListener('click', () => {
+      state.presses++;
+      // At once only the button, as in Discord; the microphone and the red look follow.
+      headphones.setAttribute('aria-checked', String(!state.deafened));
+      setTimeout(() => {
+        state.deafened = !state.deafened;
+        show();
+        report('headphones pressed');
+      }, 25);
+    });
+
+    microphone.addEventListener('click', () => {
+      state.microphonePresses++;
+      setTimeout(() => {
+        // As in Discord: turning the microphone on while deafened also turns the headphones on.
+        if (state.deafened) {
+          state.deafened = false;
+          state.muted = false;
+        } else {
+          state.muted = !state.muted;
+        }
+        show();
+        report('microphone pressed');
+      }, 25);
+    });
+
+    // For the check, through the main process: changes without a press.
+    window.fake = {
+      state: () => JSON.stringify(state),
+      reset: () => { Object.assign(state, { deafened: false, muted: false, voice: true, red: true }); show(); report('reset'); return JSON.stringify(state); },
+      voice: (on) => { state.voice = on; show(); report('voice'); return JSON.stringify(state); },
+      red: (on) => { state.red = on; show(); report('red'); return JSON.stringify(state); },
+      mute: () => { microphone.click(); return 'clicked'; },
+    };
+    show();
+    report('loaded');
+  </script>
+</body>
+</html>

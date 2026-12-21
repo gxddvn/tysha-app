@@ -164,7 +164,7 @@ It sends nothing to the internet and does not read Discord messages.
 
 ## The Windows version
 
-It is in the works and not ready yet: so far `Tysha.exe` tells its version with `--version`, refuses an unknown argument and can show what it sees of the microphone. It does not touch Discord yet, and there is nothing to install. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
+It is in the works and not ready yet: so far `Tysha.exe` tells its version with `--version`, refuses an unknown argument, shows what it sees of the microphone and of Discord, and turns the headphones in Discord off and on when asked by hand. It does not do that at a dictation yet, that comes with DM-CORE-007, and there is nothing to install. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
 
 You need the .NET SDK 10 on any system. Run the commands in `windows/`, where `global.json` chooses SDK 10:
 
@@ -183,6 +183,7 @@ It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .
 | `windows/TyshaCore/` | the logic, as `netstandard2.0`: no Windows API, a test checks that |
 | `windows/Tysha/` | the program. It compiles the files of the logic itself, so that it is a single file |
 | `windows/TyshaCore.Tests/` | the tests of the logic, with xUnit |
+| `windows/FakeDiscord/` | the check with a fake Discord on GitHub, see below. Never part of `Tysha.exe` |
 
 ### What it sees of the microphone
 
@@ -194,6 +195,19 @@ Tysha.exe microphone watch
 ```
 
 `state` looks once; `watch` writes every change until Ctrl+C, or for as many seconds as the number after it says. Both only look and write: capture devices, audio sessions, the processes behind them and which are Claude's, the events of Windows, and the ConsentStore keys of the registry. `watch` also keeps a copy in `%LOCALAPPDATA%\Tysha\microphone-<time>.log`. The way Tysha sees the microphone, the audio sessions of Windows, is one class, `windows/Tysha/AudioSessions.cs`, behind `IMicrophoneSource`; see `docs/specs/DM-CORE-005.md`.
+
+### What it sees of Discord
+
+On a Windows, in a terminal, in the folder of `Tysha.exe`:
+
+```
+Tysha.exe discord state
+Tysha.exe discord watch
+```
+
+`state` reads once: are the headphones on, is the microphone on, are you in a voice channel, and what Tysha sees of Discord's processes and windows, without their titles. `watch` writes every change until Ctrl+C, or for as many seconds as the number after it says, and keeps a copy in `%LOCALAPPDATA%\Tysha\discord-<time>.log`. Both press nothing. `discord off` and `discord on` turn the headphones off and put them back, as on the Mac, and say whether the window in front or the windows of Discord changed meanwhile.
+
+Tysha reaches Discord through UI Automation of Windows, which shows the same buttons and classes as on the Mac (DM-RES-003). It never moves, shows or activates a window of Discord and sets the focus nowhere: a test checks that `Tysha.exe` does not even declare a function that could. When Discord runs as administrator, Windows keeps Tysha away from it, and Tysha says so instead of pressing. The way to Discord is one class, `windows/Tysha/UiaDiscord.cs`, behind `IDiscordWay`, and what it does with the button is in the logic; see `docs/specs/DM-CORE-006.md`.
 
 ### The same behaviour as on the Mac
 
@@ -207,7 +221,9 @@ With `--check` it ends with status 1 if anything is not explained.
 
 ### On GitHub
 
-`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there, also its microphone diagnosis. The output of the diagnosis is in the summary of the run and in its notices, which GitHub shows without signing in, unlike the log of a step. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
+`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there, also its microphone diagnosis. The output of the diagnosis is in the summary of the run and in its notices, which GitHub shows without signing in, unlike the log of a step.
+
+Then Tysha meets a fake Discord, since the real one needs a login. `windows/FakeDiscord/app` is a page with Discord's panel and its two switches, run by Electron 44.13.2, the runtime of Discord itself. The workflow downloads Electron from its official release on the runner only, checks its SHA-256 and renames it `Discord.exe`; nothing of it gets into `Tysha.exe`, and nothing is downloaded on your computer. `FakeDiscordCheck.exe` puts the window in front, behind Notepad, minimized, in the tray and on another desktop, and in each runs `discord state`, `off`, `off`, `on`, `on` while it watches the window every 5 ms. Its table is in the summary and the notices. The run fails if Tysha pressed where it must not, pressed twice, moved or raised the window, or could not even read and switch a Discord in front. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
 
 ## Layout
 

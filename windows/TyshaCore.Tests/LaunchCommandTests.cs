@@ -17,6 +17,20 @@ namespace TyshaCore.Tests
             Assert.Equal(LaunchCommand.PrintVersion, LaunchCommand.Parse(new[] { "--version" }));
         }
 
+        /// <summary>The words of the Mac without "allow": Windows asks for no permission.</summary>
+        [Theory]
+        [InlineData("state", DiscordCheckCommand.State)]
+        [InlineData("off", DiscordCheckCommand.Off)]
+        [InlineData("on", DiscordCheckCommand.On)]
+        [InlineData("watch", DiscordCheckCommand.Watch)]
+        public void DiscordTakesOneKnownWord(string word, DiscordCheckCommand command)
+        {
+            var parsed = LaunchCommand.Parse(new[] { "discord", word });
+            Assert.Equal(LaunchCommand.DiscordCheck(command), parsed);
+            Assert.Equal(LaunchKind.Discord, parsed.Kind);
+            Assert.Null(parsed.Seconds);
+        }
+
         public static readonly TheoryData<string[]> OtherArguments = new TheoryData<string[]>
         {
             new[] { "--verison" }, new[] { "--version", "extra" }, new[] { "" }, new[] { "discord" },
@@ -62,6 +76,32 @@ namespace TyshaCore.Tests
         [Theory]
         [MemberData(nameof(OtherMicrophoneArguments))]
         public void AnythingElseAboutTheMicrophoneIsUnknown(string[] arguments)
+        {
+            Assert.Equal(LaunchCommand.Unknown(string.Join(" ", arguments)), LaunchCommand.Parse(arguments));
+        }
+
+        [Theory]
+        [InlineData("1", 1)]
+        [InlineData("20", 20)]
+        [InlineData("86400", 86400)]
+        public void WatchingDiscordMayEndAfterSomeSeconds(string word, int seconds)
+        {
+            var command = LaunchCommand.Parse(new[] { "discord", "watch", word });
+            Assert.Equal(LaunchCommand.DiscordWatch(seconds), command);
+            Assert.Equal(seconds, command.Seconds);
+            Assert.NotEqual(LaunchCommand.MicrophoneWatch(seconds), command);
+        }
+
+        public static readonly TheoryData<string[]> OtherDiscordArguments = new TheoryData<string[]>
+        {
+            new[] { "discord", "allow" }, new[] { "discord", "Off" }, new[] { "discord", "state", "5" }, new[] { "discord", "off", "5" },
+            new[] { "discord", "watch", "0" }, new[] { "discord", "watch", "5s" }, new[] { "discord", "watch", "86401" },
+            new[] { "discord", "watch", "5", "now" }, new[] { "Discord", "state" }, new[] { "state" },
+        };
+
+        [Theory]
+        [MemberData(nameof(OtherDiscordArguments))]
+        public void AnythingElseAboutDiscordIsUnknown(string[] arguments)
         {
             Assert.Equal(LaunchCommand.Unknown(string.Join(" ", arguments)), LaunchCommand.Parse(arguments));
         }

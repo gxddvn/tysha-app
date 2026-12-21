@@ -17,7 +17,7 @@ namespace TyshaCore
 
     /// <summary>
     /// Everything that may need changing without touching the logic. The only place for such values, like Settings.swift
-    /// on the Mac. Values that belong to Discord and to the pause arrive with DM-CORE-006 and DM-CORE-007.
+    /// on the Mac. Values that belong to the pause arrive with DM-CORE-007.
     /// </summary>
     public sealed class Settings
     {
@@ -48,6 +48,8 @@ namespace TyshaCore
         /// keep the headphones off for good. See ReadFailures.
         /// </summary>
         public double UnreadableMicrophoneSeconds { get; set; } = 10.0;
+
+        public DiscordSettings Discord { get; set; } = new DiscordSettings();
 
         /// <summary>
         /// Whether a process is Claude's. Every process of Claude counts, not only the main one: on Windows the microphone
@@ -120,6 +122,82 @@ namespace TyshaCore
                 if (!string.Equals(path[i], root[i], StringComparison.OrdinalIgnoreCase)) return false;
             }
             return true;
+        }
+    }
+
+    /// <summary>
+    /// What Tysha knows about Discord, like Settings.Discord in Settings.swift. The classes of its page are those seen on the
+    /// Mac in versions 0.0.421 and 0.0.429; Electron gives the same page on Windows (DM-RES-003). Another update may change
+    /// any of it. Class names there end with random letters, so only their beginnings are used.
+    /// </summary>
+    public sealed class DiscordSettings
+    {
+        /// <summary>
+        /// The program of the usual Discord, in %LOCALAPPDATA%\Discord\app-&lt;version&gt;. Like on the Mac, only the usual one:
+        /// PTB is DiscordPTB.exe and Canary DiscordCanary.exe. Its helper processes have the same name.
+        /// </summary>
+        public IReadOnlyList<string> ProgramNames { get; set; } = new[] { "Discord.exe" };
+
+        /// <summary>
+        /// The window of the page in Chromium. It moves under a hidden window of Chromium while Discord is hidden or covered, so
+        /// Tysha looks for it among all the windows of Discord, not under its main window (DM-RES-003).
+        /// </summary>
+        public string PageWindowClass { get; set; } = "Chrome_RenderWidgetHostHWND";
+
+        /// <summary>The other windows of Chromium: tried only when Discord has no window of the page at all.</summary>
+        public string ChromiumWindowClassPrefix { get; set; } = "Chrome_WidgetWin_";
+
+        /// <summary>What UI Automation calls an element with role="switch" (AriaRole). Chromium gives it to the two buttons.</summary>
+        public string SwitchRole { get; set; } = "switch";
+
+        /// <summary>The bottom-left panel: voice connection, microphone and headphones.</summary>
+        public string PanelClassPrefix { get; set; } = "panels_";
+
+        /// <summary>The look of a button that has turned something off.</summary>
+        public string RedClassPrefix { get; set; } = "redGlow";
+
+        /// <summary>In the panel only while the owner is in a voice channel or is connecting to one.</summary>
+        public string VoiceClassPrefix { get; set; } = "rtcConnectionStatus";
+
+        /// <summary>Parts of the window that Tysha never looks into.</summary>
+        public IReadOnlyList<string> ChatClassPrefixes { get; set; } = new[] { "chat_", "chatContent", "messagesWrapper" };
+
+        /// <summary>The whole window had about 450 elements on the Mac. A limit in case a window never ends.</summary>
+        public int MaximumElements { get; set; } = 5000;
+
+        /// <summary>How long Discord needs to show the real state of a window that is not visible.</summary>
+        public double RefreshSeconds { get; set; } = 0.05;
+
+        /// <summary>How long to wait until Discord shows that it has switched. It took 12–50 ms on the Mac.</summary>
+        public double ConfirmSeconds { get; set; } = 1.0;
+
+        /// <summary>How long one question to Discord may take, through UI Automation.</summary>
+        public double AnswerSeconds { get; set; } = 1.0;
+
+        /// <summary>How long one look may take in all. A slow Discord answers each question in time but may still have many
+        /// elements; then it counts as not answering instead of holding the command.</summary>
+        public double LookSeconds { get; set; } = 5.0;
+
+        /// <summary>How often to look for a new Discord, or for the buttons of one that has not shown them yet.</summary>
+        public double ReadyIntervalSeconds { get; set; } = 2.0;
+
+        /// <summary>A Discord that does not show its buttons for long, on its login screen for example, is asked less and less
+        /// often, up to this.</summary>
+        public double ReadyMaximumIntervalSeconds { get; set; } = 30.0;
+
+        /// <summary>Whether a program is the usual Discord, by its file name. The folder decides nothing: Discord may be
+        /// installed elsewhere.</summary>
+        /// <param name="imagePath">The full path of the program, or only its file name; null when it could not be read.</param>
+        public bool IsDiscord(string? imagePath)
+        {
+            if (string.IsNullOrEmpty(imagePath)) return false;
+            var path = imagePath!;
+            var name = path.Substring(path.LastIndexOfAny(new[] { '\\', '/' }) + 1);
+            foreach (var program in ProgramNames)
+            {
+                if (string.Equals(program, name, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            return false;
         }
     }
 }
