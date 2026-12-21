@@ -101,6 +101,8 @@
       voice: (on) => { state.voice = on; show(); report('voice'); return JSON.stringify(state); },
       red: (on) => { state.red = on; show(); report('red'); return JSON.stringify(state); },
       mute: () => { microphone.click(); return 'clicked'; },
+      // The owner's own click on the headphones, for DM-CORE-007. It counts as a press like any other.
+      press: () => { headphones.click(); return 'clicked'; },
     };
     show();
     report('loaded');

@@ -46,6 +46,32 @@ namespace TyshaCore.Tests
             Assert.Contains("IUIAutomation2.SetAutoSetFocus", methods);
         }
 
+        [Fact]
+        public void TheProgramSeesTheMicrophoneOnlyThroughWindows()
+        {
+            // The check on GitHub gives Tysha a fake microphone (windows/FakeMicrophone). Tysha.exe must have no such way:
+            // its only microphone is the audio sessions of Windows, and only its Program.cs picks one.
+            var microphones = new List<string>();
+            using (var file = File.OpenRead(Program()))
+            using (var pe = new PEReader(file))
+            {
+                var metadata = pe.GetMetadataReader();
+                foreach (var typeHandle in metadata.TypeDefinitions)
+                {
+                    var type = metadata.GetTypeDefinition(typeHandle);
+                    foreach (var implementation in type.GetInterfaceImplementations())
+                    {
+                        var handle = metadata.GetInterfaceImplementation(implementation).Interface;
+                        if (handle.Kind == HandleKind.TypeDefinition
+                            && metadata.GetString(metadata.GetTypeDefinition((TypeDefinitionHandle)handle).Name) == "IMicrophoneSource")
+                            microphones.Add(metadata.GetString(type.Name));
+                    }
+                }
+            }
+            Assert.Equal(new[] { "AudioSessions" }, microphones.ToArray());
+            Assert.DoesNotContain("TyshaWithFakeMicrophone", File.ReadAllText(Path.Combine(Windows(), "Tysha", "Tysha.csproj")));
+        }
+
         private static string WithoutCharacterSet(string function) =>
             function.Length > 1 && (function.EndsWith("W", StringComparison.Ordinal) || function.EndsWith("A", StringComparison.Ordinal))
                 && char.IsLower(function[function.Length - 2])
@@ -87,10 +113,13 @@ namespace TyshaCore.Tests
         {
             var output = new DirectoryInfo(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar));
             var configuration = output.Parent!.Name;
-            var windows = output.Parent.Parent!.Parent!.Parent!.FullName;
-            var program = Path.Combine(windows, "Tysha", "bin", configuration, "net48", "Tysha.exe");
+            var program = Path.Combine(Windows(), "Tysha", "bin", configuration, "net48", "Tysha.exe");
             Assert.True(File.Exists(program), $"no {program}");
             return program;
         }
+
+        /// <summary>The folder windows/ of the repository.</summary>
+        private static string Windows() =>
+            new DirectoryInfo(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)).Parent!.Parent!.Parent!.Parent!.FullName;
     }
 }

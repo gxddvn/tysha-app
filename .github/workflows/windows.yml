@@ -1,5 +1,5 @@
 # Builds the Windows version and runs its tests on a real Windows (DM-TECH-003), then lets Tysha.exe see the microphone
-# (DM-CORE-005) and a fake Discord (DM-CORE-006).
+# (DM-CORE-005) and a fake Discord (DM-CORE-006), and runs the whole of Tysha with that Discord (DM-CORE-007).
 # It runs only for dev-windows, and only when something in windows/ or this file has changed:
 # a change of the Mac version needs no Windows. The repository is public, so these minutes cost nothing.
 name: Windows
@@ -22,8 +22,9 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: windows-latest
-    # The fake Discord of DM-CORE-006 takes a few minutes: Tysha.exe runs about 40 times there.
-    timeout-minutes: 30
+    # The fake Discord of DM-CORE-006 takes a few minutes: Tysha.exe runs about 40 times there. The whole run of
+    # DM-CORE-007 takes about two more.
+    timeout-minutes: 40
     defaults:
       run:
         shell: pwsh
@@ -53,9 +54,21 @@ jobs:
           "--version: $version, exit $LASTEXITCODE"
           if ($LASTEXITCODE -ne 0 -or $version -notmatch '^Tysha \d+\.\d+\.\d+$') { throw "--version does not work" }
 
-          $answer = & $exe
-          "no arguments: $answer, exit $LASTEXITCODE"
-          if ($LASTEXITCODE -ne 0) { throw "the normal run failed" }
+          # Without arguments Tysha works in the background until it is asked to stop (DM-CORE-007): taskkill without /F
+          # asks its hidden window to close, and it must end with 0 and write so to its log.
+          $log = Join-Path $env:LOCALAPPDATA 'Tysha\Tysha.log'
+          $process = Start-Process $exe -PassThru -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP/run-out.txt" -RedirectStandardError "$env:RUNNER_TEMP/run-err.txt"
+          $null = $process.Handle
+          $clock = [Diagnostics.Stopwatch]::StartNew()
+          while (-not ((Test-Path $log) -and (Select-String -Path $log -Pattern ' Tysha \S+ started, ' -Quiet)) -and $clock.Elapsed.TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
+          Start-Sleep -Seconds 2
+          if ($process.HasExited) { throw "the normal run ended by itself with $($process.ExitCode)" }
+          taskkill /PID $process.Id
+          if (-not $process.WaitForExit(15000)) { $process.Kill(); throw "the normal run did not stop within 15 s" }
+          "no arguments: ran in the background, stopped by taskkill with exit $($process.ExitCode)"
+          Get-Content $log
+          if ($process.ExitCode -ne 0) { throw "the normal run must stop with 0" }
+          if ((Get-Content $log -Tail 1) -notmatch ' Tysha stopped$') { throw "the normal run did not write that it stopped" }
 
           $answer = & $exe --no-such-argument 2>&1
           $code = $LASTEXITCODE
@@ -163,4 +176,49 @@ jobs:
             Select-String -Pattern ' (windows of discord|discord process|panel: |  switch \d|look: |UI Automation: |tysha: |screen: )' |
             Select-Object -First 40 | ForEach-Object { $_.Line }
           Notices "Fake Discord as Tysha sees it" (($first | Out-String).TrimEnd()) 2
+          exit $code
+
+      # DM-CORE-007: the whole of Tysha with the fake Discord of the step above: a dictation, its end, a pause, a stop, the end
+      # of the session, a crash and the next run. GitHub has no microphone, and Tysha.exe has no way to be given a fake one:
+      # what needs a dictation runs TyshaWithFakeMicrophone.exe, every file of Tysha.exe but Program.cs, with a microphone
+      # that is a file (windows/FakeMicrophone). What needs none, the headphones that a crash left off included, runs the
+      # real Tysha.exe. The log of Tysha is summed up by scripts/log-summary.py, as on the Mac.
+      - name: The whole run with a fake Discord
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          dotnet build FakeDiscord/FakeDiscord.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "FakeDiscordCheck does not build" }
+          dotnet build FakeMicrophone/FakeMicrophone.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "TyshaWithFakeMicrophone does not build" }
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $withFake = (Resolve-Path ./FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe).Path
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $discord = Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe'
+          if (-not (Test-Path $discord)) { throw "the fake Discord of the step above is not there" }
+          $results = Join-Path $env:RUNNER_TEMP 'whole-run-results'
+          New-Item -ItemType Directory -Force $results | Out-Null
+
+          & $check whole-run $tysha $withFake $discord $results
+          $code = $LASTEXITCODE
+
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $results 'whole-run.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The whole run with a fake Discord`n`n$table`n"
+          Notices "Whole run table" $table 4
+          $log = (Get-Content (Join-Path $results 'Tysha.log') | Out-String).TrimEnd()
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The log of Tysha in the whole run`n`n``````text`n$log`n```````n"
+          Notices "Whole run log of Tysha" $log 3
+          $summary = (python ../scripts/log-summary.py (Join-Path $results 'Tysha.log') --all 2>&1 | Out-String).TrimEnd()
+          "log-summary: exit $LASTEXITCODE"
+          Add-Content $env:GITHUB_STEP_SUMMARY "### scripts/log-summary.py on that log`n`n``````text`n$summary`n```````n"
+          Notices "Whole run log summary" $summary 2
           exit $code

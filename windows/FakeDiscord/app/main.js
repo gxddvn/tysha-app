@@ -73,6 +73,9 @@ async function command(line) {
     case 'mute':
       await page('window.fake.mute()');
       break;
+    case 'press':
+      await page('window.fake.press()');
+      break;
     case 'quit':
       quitting = true;
       setTimeout(() => app.quit(), 50);

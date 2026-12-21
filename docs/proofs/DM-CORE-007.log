@@ -1,0 +1,55 @@
+DM-CORE-007: the gates on this Mac, the raw output of each command, trimmed to its result lines.
+Section 2, from GitHub, is added after the push.
+
+## 1. This Mac
+
+== 2026-12-21 10:47:06 +0100, macOS 15.5 arm64, git 68a3a47 on dev-windows with the changes of DM-CORE-007
+== dotnet 10.0.403, swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+
+== cd windows && dotnet restore --source ~/.nuget/packages
+  Determining projects to restore...
+  Restored ~/GithubPersonal/tysha-app/windows/FakeDiscord/FakeDiscord.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/TyshaCore/TyshaCore.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/Tysha/Tysha.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/TyshaCore.Tests/TyshaCore.Tests.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/FakeMicrophone/FakeMicrophone.csproj (in 50 ms).
+
+== cd windows && dotnet test
+Passed!  - Failed:     0, Passed:  1137, Skipped:     0, Total:  1137, Duration: 268 ms - TyshaCore.Tests.dll (net10.0)
+
+== cd windows && dotnet build -c Release
+  TyshaCore -> TyshaCore/bin/Release/netstandard2.0/TyshaCore.dll
+  Tysha -> Tysha/bin/Release/net48/Tysha.exe
+  FakeMicrophone -> FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Release/net10.0/TyshaCore.Tests.dll
+  FakeDiscord -> FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+    0 Warning(s)
+    0 Error(s)
+
+== the random stories of 10 000 seeds each, as on the Mac
+Passed TyshaCore.Tests.OtherCasesTests.WhateverHappensWithPausesTheOwnerGetsWhatTheyLeft [108 ms]
+Passed TyshaCore.Tests.OtherCasesTests.WhateverHappensTheOwnerGetsWhatTheyLeft [101 ms]
+
+== swift build
+Build complete! (0.15s)
+
+== swift test
+✔ Test run with 162 tests passed after 0.445 seconds.
+
+== python3 scripts/compare-tests.py --check
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 185 tests in windows/TyshaCore.Tests
+
+Twins: 127
+
+Missing on Windows: 0
+
+Missing on the Mac: 0
+
+Only on the Mac, as windows/tests-on-one-system.md explains: 35
+Only on Windows, as windows/tests-on-one-system.md explains: 58
+Problems in the names or the table: 0
+exit 0
+
+== git status of the Mac code
+(empty: the Mac code is unchanged)

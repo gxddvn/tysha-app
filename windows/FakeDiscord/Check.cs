@@ -20,9 +20,11 @@ namespace FakeDiscordCheck
     {
         private static int Main(string[] args)
         {
+            if (args.Length == 5 && args[0] == "whole-run") return WholeRunOf(args);
             if (args.Length != 3)
             {
                 Console.Error.WriteLine("usage: FakeDiscordCheck <Tysha.exe> <fake Discord.exe> <output folder>");
+                Console.Error.WriteLine("       FakeDiscordCheck whole-run <Tysha.exe> <TyshaWithFakeMicrophone.exe> <fake Discord.exe> <output folder>");
                 return 64;
             }
             Directory.CreateDirectory(args[2]);
@@ -40,6 +42,29 @@ namespace FakeDiscordCheck
                 finally
                 {
                     check.Save();
+                }
+            }
+        }
+
+        /// <summary>The check of DM-CORE-007, see WholeRun.</summary>
+        private static int WholeRunOf(string[] args)
+        {
+            var outputs = Path.GetFullPath(args[4]);
+            Directory.CreateDirectory(outputs);
+            using (var run = new WholeRun(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), Path.GetFullPath(args[3]), outputs))
+            {
+                try
+                {
+                    return run.Run();
+                }
+                catch (Exception failure)
+                {
+                    run.Fail($"the check itself failed: {failure}");
+                    return 1;
+                }
+                finally
+                {
+                    run.Save();
                 }
             }
         }

@@ -14,9 +14,19 @@ This table explains the tests that have no twin with the same name. The script r
 | `LaunchCommandTests.aNewProcessCanBeAskedAboutThePermission` | | Windows needs no such permission, so there is nothing to ask about |
 | `PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly` | | launchd is only on macOS; Windows starts Tysha in its own way (DM-RES-003), with tests of their own |
 | `ButtonRequestTests.*` | | on the Mac a request for the buttons builds Discord's page anew, so Tysha makes one only now and then; on Windows any question builds it and one more changes nothing (DM-RES-003), so there is nothing to limit (DM-CORE-006) |
-| `ThemeTests.withoutAChoiceItLooksLikeMacOS` | `ThemeTests.WithoutAChoiceItLooksLikeWindows` | the name says the system |
-| `ThemeTests.theChoiceStaysWhenMacOSChanges` | `ThemeTests.TheChoiceStaysWhenWindowsChanges` | the name says the system |
-| `LanguageTests.theFirstRunLooksAtTheLanguagesOfMacOS` | `LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows` | the name says the system |
+| `StatusTests.withoutThePermissionItSaysSo` | `StatusTests.WithoutAccessToDiscordItSaysSo` | Windows has no permission to give; a Discord run as administrator is what keeps Tysha away from it (DM-CORE-006), and the status says so in the same place (DM-CORE-007) |
+| `TroubleTests.aLostPermissionTakesItsPlace` | `TroubleTests.ALostAccessToDiscordTakesItsPlace` | the same: a Discord run as administrator takes the place of the lost permission |
+| `LogLimitTests.errorsThatShareTheFileMoveWithIt` | | on the Mac `launchd` sends the output and the errors of Tysha to its log, and the limit has to move them along; on Windows Tysha writes its log itself, one line at a time, and nothing else writes there (DM-CORE-007) |
+| `LogLimitTests.errorsWithAPlaceOfTheirOwnStayThere` | | the same: there is no second output to keep apart on Windows |
+| `LogLimitTests.aPipeIsLeftAlone` | | the same: the log of Windows is always a file of Tysha's own, never a pipe |
+| `TextsTests.*` | | the words of the menu come to Windows with the menu, in DM-APP-005 |
+| `LanguageTests.*` | | the choice of the language comes with the menu, in DM-APP-005; `theFirstRunLooksAtTheLanguagesOfMacOS` will then have a twin named after Windows |
+| `ThemeTests.*` | | the theme comes with the menu, in DM-APP-005; `withoutAChoiceItLooksLikeMacOS` and `theChoiceStaysWhenMacOSChanges` will then have twins named after Windows |
+| `LaunchOriginTests.*` | | whether a copy was opened by hand or started at login is decided by the installation and autostart of Windows, in DM-APP-006 |
+| `OpeningTests.*` | | what a copy opened by hand offers, install, update or nothing, comes with the installation, in DM-APP-006 |
+| `PlacesTests.everythingIsWhereItHasAlwaysBeen` | | where Tysha is installed on Windows is decided in DM-APP-006; the folder of its marks and log is already `%LOCALAPPDATA%\Tysha` |
+| `PlacesTests.onlyOwnThingsAreRemoved` | | removing Tysha comes with its installation, in DM-APP-006 |
+| `LaunchCommandTests.theScriptCanInstallAndUninstall` | | the same: installing and removing on Windows come in DM-APP-006 |
 | | `LogicBoundaryTests.*` | on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md` |
 | | `MicrophoneUseTests.*` | macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005) |
 | | `MicrophoneListenerTests.*` | on the Mac the listener lives next to Core Audio and was checked live in DM-CORE-001; on Windows it is apart from the system, so that the way to see the microphone can be replaced, and it is not checked live before DM-QA-002 |
@@ -36,4 +46,4 @@ This table explains the tests that have no twin with the same name. The script r
 | | `LaunchCommandTests.AnythingElseAboutDiscordIsUnknown` | the Mac checks such words among all the others; on Windows `discord allow` must be unknown too, as there is no permission (DM-CORE-006) |
 | | `ProgramBoundaryTests.*` | on the Mac the rule that Discord is never raised lives in `CLAUDE.md` and was checked live; on Windows the program must not even declare a function that raises a window or presses a key (DM-CORE-006) |
 
-Which other tests stay on the Mac is decided by DM-CORE-007, which brings the logic over, and by DM-APP-005 for a Discord run as administrator, the state that Windows has instead of the missing permission.
+The logic, its simulation and its marks came over in DM-CORE-007, test by test. What is still only on the Mac waits for the menu (DM-APP-005) and the installation (DM-APP-006): those tasks bring the twins and take their rows out of this table.

@@ -17,12 +17,49 @@ namespace TyshaCore
 
     /// <summary>
     /// Everything that may need changing without touching the logic. The only place for such values, like Settings.swift
-    /// on the Mac. Values that belong to the pause arrive with DM-CORE-007.
+    /// on the Mac.
     /// </summary>
     public sealed class Settings
     {
-        /// <summary>The program, its folder and its log are called so.</summary>
+        /// <summary>The program, its folder in %LOCALAPPDATA% and its log are called so.</summary>
         public string Name { get; set; } = "Tysha";
+
+        /// <summary>
+        /// Taken while Tysha runs, so that only one runs at a time: two would press the same button twice. Local, because
+        /// every user of the computer has a Discord of their own. Windows lets it go when the program ends, even by force.
+        /// </summary>
+        public string MutexName { get; set; } = @"Local\Tysha";
+
+        /// <summary>How long Claude must be silent before the dictation counts as over. At the start of a dictation the
+        /// microphone may go away for 75 ms, and the shortest pause between two dictations in a row was 0.68 s (on the Mac,
+        /// DM-CORE-001).</summary>
+        public double PauseSeconds { get; set; } = 1.5;
+
+        /// <summary>How often to look at Discord while the headphones are off because of Tysha, and to try again while its
+        /// state is unknown.</summary>
+        public double LookIntervalSeconds { get; set; } = 1.0;
+
+        /// <summary>How often to look whether the trouble is over, between dictations and only while there is
+        /// trouble.</summary>
+        public double CheckIntervalSeconds { get; set; } = 5.0;
+
+        /// <summary>How long to wait after a press that Discord did not confirm: a slow Discord may still carry it
+        /// out.</summary>
+        public double PressAgainSeconds { get; set; } = 10.0;
+
+        /// <summary>If Tysha has not been running for longer than this, it no longer knows who has turned the headphones
+        /// off.</summary>
+        public double OldestMarkSeconds { get; set; } = 600.0;
+
+        /// <summary>When the log gets larger, it becomes the old one and a new one begins, so there are at most two of this
+        /// size. One dictation takes about 300 bytes.</summary>
+        public int LargestLogBytes { get; set; } = 1000000;
+
+        /// <summary>
+        /// How long the end of the session waits for the headphones to come back. Windows gives a program 5 s before it lets
+        /// the owner close it, and Tysha asks Discord only once then, as on the Mac.
+        /// </summary>
+        public double QuitSeconds { get; set; } = 4.5;
 
         /// <summary>
         /// The package family names of Claude: the usual installation, the Microsoft Store and the beta. A name is the

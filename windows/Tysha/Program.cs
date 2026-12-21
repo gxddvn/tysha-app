@@ -11,10 +11,8 @@ namespace Tysha
             switch (command.Kind)
             {
                 case LaunchKind.Run:
-                    // The microphone and Discord are joined by DM-CORE-007; until then the run would never end.
-                    Console.WriteLine($"Tysha {TyshaVersion.Value}: nothing to do yet, DM-CORE-007 joins the microphone and Discord. "
-                        + "To see what Tysha sees: Tysha.exe microphone watch, Tysha.exe discord watch");
-                    return 0;
+                    // Only the audio sessions of Windows: Tysha.exe has no other way to see the microphone.
+                    return Background.Run(new Settings());
                 case LaunchKind.PrintVersion:
                     Console.WriteLine($"Tysha {TyshaVersion.Value}");
                     return 0;

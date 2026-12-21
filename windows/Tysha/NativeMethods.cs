@@ -131,6 +131,52 @@ namespace Tysha
         [DllImport("wtsapi32.dll")]
         public static extern void WTSFreeMemory(IntPtr memory);
 
+        // The hidden window that hears requests to stop: the end of the session and taskkill. It is never shown.
+
+        public const uint WmClose = 0x0010; // WM_CLOSE
+        public const uint WmQueryEndSession = 0x0011; // WM_QUERYENDSESSION
+        public const uint WmEndSession = 0x0016; // WM_ENDSESSION
+        public const uint PopupStyle = 0x80000000; // WS_POPUP, and no WS_VISIBLE
+        public const uint ToolWindowStyle = 0x00000080; // WS_EX_TOOLWINDOW: never on the taskbar
+        public const uint NoActivateStyle = 0x08000000; // WS_EX_NOACTIVATE
+
+        public delegate IntPtr WindowProcedure(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "RegisterClassExW")]
+        public static extern ushort RegisterClassEx(ref WindowClass windowClass);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "CreateWindowExW")]
+        public static extern IntPtr CreateWindowEx(uint extendedStyle, string className, string windowName, uint style, int x, int y,
+            int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr parameter);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "DefWindowProcW")]
+        public static extern IntPtr DefWindowProc(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetMessageW")]
+        public static extern int GetMessage(out WindowMessage message, IntPtr window, uint first, uint last);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "DispatchMessageW")]
+        public static extern IntPtr DispatchMessage(ref WindowMessage message);
+
+        /// <summary>What Windows shows next to Tysha if the end of the session has to wait for it.</summary>
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool ShutdownBlockReasonCreate(IntPtr window, string reason);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetModuleHandleW")]
+        public static extern IntPtr GetModuleHandle(string? module);
+
+        public const uint ControlC = 0; // CTRL_C_EVENT
+        public const uint ControlBreak = 1; // CTRL_BREAK_EVENT
+        public const uint ConsoleClosed = 2; // CTRL_CLOSE_EVENT: the window of the console was closed
+
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public delegate bool ConsoleControlHandler(uint type);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool SetConsoleCtrlHandler(ConsoleControlHandler handler, [MarshalAs(UnmanagedType.Bool)] bool add);
+
         [DllImport("advapi32.dll")]
         public static extern int RegNotifyChangeKeyValue(
             SafeRegistryHandle key,
@@ -138,6 +184,37 @@ namespace Tysha
             uint filter,
             SafeWaitHandle changed,
             [MarshalAs(UnmanagedType.Bool)] bool asynchronous);
+    }
+
+    /// <summary>WNDCLASSEXW.</summary>
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    internal struct WindowClass
+    {
+        public uint Size;
+        public uint Style;
+        public NativeMethods.WindowProcedure Procedure;
+        public int ClassExtra;
+        public int WindowExtra;
+        public IntPtr Instance;
+        public IntPtr Icon;
+        public IntPtr Cursor;
+        public IntPtr Background;
+        public string? MenuName;
+        public string ClassName;
+        public IntPtr SmallIcon;
+    }
+
+    /// <summary>MSG.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct WindowMessage
+    {
+        public IntPtr Window;
+        public uint Message;
+        public IntPtr WParam;
+        public IntPtr LParam;
+        public uint Time;
+        public int X;
+        public int Y;
     }
 
     [StructLayout(LayoutKind.Sequential)]

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The check of DM-CORE-007 on GitHub, whose Windows has no microphone: Tysha with a fake one. It compiles every file of
+    Tysha.exe but Program.cs, and Program.cs of its own sees the microphone in a folder instead of the audio sessions of
+    Windows. Only for the workflow: Tysha.exe has no way to be given a fake microphone, and nothing of this goes into it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Tysha</RootNamespace>
+    <AssemblyName>TyshaWithFakeMicrophone</AssemblyName>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
+    <Compile Include="../Tysha/**/*.cs" Exclude="../Tysha/obj/**;../Tysha/bin/**;../Tysha/Program.cs" LinkBase="Tysha" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lets this Mac build for .NET Framework, as for Tysha.exe. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

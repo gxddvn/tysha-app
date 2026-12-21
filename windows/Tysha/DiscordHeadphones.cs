@@ -30,6 +30,7 @@ namespace Tysha
         private readonly Settings settings;
         private readonly Action<string> onProblem;
         private readonly Action<UiaDiscord>? configure;
+        private readonly Action<DiscordReading>? onReadyLook;
         private readonly BlockingCollection<Action> work = new BlockingCollection<Action>();
         private readonly SteadyClock clock = new SteadyClock();
         private readonly Thread thread;
@@ -42,11 +43,15 @@ namespace Tysha
         /// <param name="onProblem">Called on the thread of Discord.</param>
         /// <param name="configure">For the diagnosis: called on the thread of Discord with the way, before the first
         /// command.</param>
-        public DiscordHeadphones(Settings settings, Action<string> onProblem, Action<UiaDiscord>? configure = null)
+        /// <param name="onReadyLook">What each look of <see cref="KeepReady"/> saw, on the thread of Discord. Only for the
+        /// status: whether Windows lets Tysha reach Discord is seen in no other way between dictations.</param>
+        public DiscordHeadphones(Settings settings, Action<string> onProblem, Action<UiaDiscord>? configure = null,
+            Action<DiscordReading>? onReadyLook = null)
         {
             this.settings = settings;
             this.onProblem = onProblem;
             this.configure = configure;
+            this.onReadyLook = onReadyLook;
             thread = new Thread(Run) { IsBackground = true, Name = "discord" };
             thread.SetApartmentState(ApartmentState.MTA);
             thread.Start();
@@ -62,8 +67,10 @@ namespace Tysha
         public HeadphonesResult TurnOff(Action? beforePress = null) =>
             Call(discord => HeadphonesSwitch.CarryOut(HeadphonesCommand.TurnOff, discord, settings.Discord, clock, beforePress ?? (() => { })));
 
-        public HeadphonesResult TurnOn() =>
-            Call(discord => HeadphonesSwitch.CarryOut(HeadphonesCommand.TurnOn, discord, settings.Discord, clock, () => { }));
+        /// <param name="beforePress">As for <see cref="TurnOff"/>; the normal run uses it to give up a command that took too
+        /// long.</param>
+        public HeadphonesResult TurnOn(Action? beforePress = null) =>
+            Call(discord => HeadphonesSwitch.CarryOut(HeadphonesCommand.TurnOn, discord, settings.Discord, clock, beforePress ?? (() => { })));
 
         /// <summary>
         /// Discord builds its buttons only after a question and only while its window is not hidden or minimized; a question
@@ -151,15 +158,17 @@ namespace Tysha
                 var processes = DiscordSystem.Processes(discord);
                 if (!processes.SetEquals(readyProcesses)) readyMisses = 0;
                 readyProcesses = processes;
-                if (processes.Count == 0) return discord.ReadyIntervalSeconds;
+                if (processes.Count == 0)
+                {
+                    TellReady(new DiscordReading(UnknownReason.DiscordNotRunning));
+                    return discord.ReadyIntervalSeconds;
+                }
                 if (way!.ReadyProcess is int ready && processes.Contains(ready))
                 {
                     readyMisses = 0;
                     return discord.ReadyIntervalSeconds;
                 }
-                using (way.Look())
-                {
-                }
+                using (var look = way.Look()) TellReady(look.Reading);
                 if (way.ReadyProcess != null)
                 {
                     readyMisses = 0;
@@ -172,6 +181,18 @@ namespace Tysha
             }
             readyMisses = Math.Min(readyMisses + 1, 10);
             return Math.Min(discord.ReadyIntervalSeconds * Math.Pow(2, readyMisses - 1), discord.ReadyMaximumIntervalSeconds);
+        }
+
+        private void TellReady(DiscordReading reading)
+        {
+            try
+            {
+                onReadyLook?.Invoke(reading);
+            }
+            catch (Exception unexpected)
+            {
+                Tell($"cannot pass on what Discord showed: {unexpected.Message}");
+            }
         }
 
         /// <summary>A problem with telling a problem must not end the thread.</summary>
