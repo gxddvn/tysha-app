@@ -35,6 +35,46 @@ namespace TyshaCore.Tests
             Assert.Equal(new string[0], declared.Where(function => Forbidden.Contains(WithoutCharacterSet(function))).ToArray());
         }
 
+        /// <summary>What WPF and Windows Forms offer to take the focus: a window of their own, a message box, the keyboard
+        /// focus. The menu is a popup of WPF, which Windows never activates, with buttons that cannot be focused
+        /// (DM-APP-005). Windows Forms is not used at all: its icon next to the clock activates its window for its menu.</summary>
+        private static readonly string[] FocusTypes =
+        {
+            "System.Windows.Window", "System.Windows.MessageBox", "System.Windows.Input.Keyboard", "System.Windows.Input.FocusManager",
+            "System.Windows.Controls.ContextMenu", "System.Windows.Controls.ToolTip", "System.Windows.Interop.WindowInteropHelper",
+        };
+
+        private static readonly string[] FocusMembers = { "Focus", "Activate", "ShowDialog", "MoveFocus" };
+
+        [Fact]
+        public void TheMenuCannotTakeTheFocus()
+        {
+            var types = new List<string>();
+            var members = new List<string>();
+            using (var file = File.OpenRead(Program()))
+            using (var pe = new PEReader(file))
+            {
+                var metadata = pe.GetMetadataReader();
+                foreach (var handle in metadata.TypeReferences)
+                {
+                    var type = metadata.GetTypeReference(handle);
+                    types.Add($"{metadata.GetString(type.Namespace)}.{metadata.GetString(type.Name)}");
+                }
+                foreach (var handle in metadata.MemberReferences)
+                {
+                    var member = metadata.GetMemberReference(handle);
+                    var parent = member.Parent.Kind == HandleKind.TypeReference
+                        ? metadata.GetString(metadata.GetTypeReference((TypeReferenceHandle)member.Parent).Name)
+                        : "";
+                    members.Add($"{parent}.{metadata.GetString(member.Name)}");
+                }
+            }
+            // The menu is there: otherwise this test would prove nothing.
+            Assert.Contains("System.Windows.Controls.Primitives.Popup", types);
+            Assert.Equal(new string[0], types.Where(type => FocusTypes.Contains(type) || type.StartsWith("System.Windows.Forms.", StringComparison.Ordinal)).ToArray());
+            Assert.Equal(new string[0], members.Where(member => FocusMembers.Any(name => member.EndsWith("." + name, StringComparison.Ordinal))).ToArray());
+        }
+
         [Fact]
         public void TheProgramAsksUiAutomationForNoFocus()
         {

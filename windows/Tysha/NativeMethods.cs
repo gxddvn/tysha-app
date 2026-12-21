@@ -177,6 +177,99 @@ namespace Tysha
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetConsoleCtrlHandler(ConsoleControlHandler handler, [MarshalAs(UnmanagedType.Bool)] bool add);
 
+        // The icon next to the clock and its menu (DM-APP-005). None of these shows, moves or activates a window of another
+        // program: the menu itself is a popup of WPF that is never activated.
+
+        public const uint NotifyAdd = 0; // NIM_ADD
+        public const uint NotifyModify = 1; // NIM_MODIFY
+        public const uint NotifyDelete = 2; // NIM_DELETE
+        public const uint NotifySetVersion = 4; // NIM_SETVERSION
+        public const uint NotifyIconVersion4 = 4; // NOTIFYICON_VERSION_4
+        public const uint NotifyMessage = 0x01; // NIF_MESSAGE
+        public const uint NotifyIcon = 0x02; // NIF_ICON
+        public const uint NotifyTip = 0x04; // NIF_TIP
+        public const uint NotifyShowTip = 0x80; // NIF_SHOWTIP
+        public const uint IconSelected = 0x0400; // NIN_SELECT: a click with the left button
+        public const uint IconKeySelected = 0x0401; // NIN_KEYSELECT: Enter or Space on the icon
+        public const uint WmContextMenu = 0x007B; // WM_CONTEXTMENU: a click with the right button
+        public const uint WmSettingChange = 0x001A; // WM_SETTINGCHANGE
+        public const int SmallIconWidth = 49; // SM_CXSMICON
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "Shell_NotifyIconW")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool Shell_NotifyIcon(uint message, ref NotifyIconData data);
+
+        /// <summary>Returns an HRESULT, 0 when the icon is found.</summary>
+        [DllImport("shell32.dll")]
+        public static extern int Shell_NotifyIconGetRect(ref NotifyIconIdentifier identifier, out Rect place);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "RegisterWindowMessageW")]
+        public static extern uint RegisterWindowMessage(string name);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern IntPtr CreateIconFromResourceEx(byte[] data, uint size, [MarshalAs(UnmanagedType.Bool)] bool isIcon,
+            uint version, int width, int height, uint flags);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool DestroyIcon(IntPtr icon);
+
+        [DllImport("user32.dll")]
+        public static extern int GetSystemMetrics(int index);
+
+        /// <summary>Windows 10 1607 and later.</summary>
+        [DllImport("user32.dll")]
+        public static extern uint GetDpiForSystem();
+
+        public const uint MonitorDefaultToNearest = 2; // MONITOR_DEFAULTTONEAREST
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr MonitorFromRect(ref Rect rect, uint flags);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetMonitorInfoW")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+
+        // While the menu is open: a click anywhere else or another active window closes it, as on the Mac. Both only listen.
+
+        public const int MouseHookLowLevel = 14; // WH_MOUSE_LL
+        public const uint WmLeftButtonDown = 0x0201;
+        public const uint WmLeftButtonUp = 0x0202;
+        public const uint WmRightButtonUp = 0x0205;
+        public const uint WmRightButtonDown = 0x0204;
+        public const uint WmMiddleButtonDown = 0x0207;
+        public const uint WmExtraButtonDown = 0x020B;
+        public const uint EventForeground = 0x0003; // EVENT_SYSTEM_FOREGROUND
+        public const uint WinEventOutOfContext = 0x0000; // WINEVENT_OUTOFCONTEXT
+        public const uint WinEventSkipOwnProcess = 0x0002; // WINEVENT_SKIPOWNPROCESS
+
+        public delegate IntPtr HookProcedure(int code, IntPtr message, IntPtr data);
+
+        public delegate void WinEventProcedure(IntPtr hook, uint happened, IntPtr window, int objectId, int childId, uint thread, uint time);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "SetWindowsHookExW")]
+        public static extern IntPtr SetWindowsHookEx(int kind, HookProcedure procedure, IntPtr module, uint thread);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool UnhookWindowsHookEx(IntPtr hook);
+
+        /// <summary>Only reads where the pointer is.</summary>
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetCursorPos(out ScreenPoint point);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr message, IntPtr data);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr SetWinEventHook(uint first, uint last, IntPtr module, WinEventProcedure procedure, uint process,
+            uint thread, uint flags);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool UnhookWinEvent(IntPtr hook);
+
         [DllImport("advapi32.dll")]
         public static extern int RegNotifyChangeKeyValue(
             SafeRegistryHandle key,
@@ -215,6 +308,69 @@ namespace Tysha
         public uint Time;
         public int X;
         public int Y;
+    }
+
+    /// <summary>NOTIFYICONDATAW.</summary>
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    internal struct NotifyIconData
+    {
+        public uint Size;
+        public IntPtr Window;
+        public uint Id;
+        public uint Flags;
+        public uint CallbackMessage;
+        public IntPtr Icon;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
+        public string Tip;
+        public uint State;
+        public uint StateMask;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string Info;
+        public uint TimeoutOrVersion;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
+        public string InfoTitle;
+        public uint InfoFlags;
+        public Guid Item;
+        public IntPtr BalloonIcon;
+    }
+
+    /// <summary>NOTIFYICONIDENTIFIER.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct NotifyIconIdentifier
+    {
+        public uint Size;
+        public IntPtr Window;
+        public uint Id;
+        public Guid Item;
+    }
+
+    /// <summary>MONITORINFO.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct MonitorInfo
+    {
+        public uint Size;
+        public Rect Monitor;
+        public Rect Work;
+        public uint Flags;
+    }
+
+    /// <summary>POINT.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct ScreenPoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    /// <summary>MSLLHOOKSTRUCT.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct MouseHookData
+    {
+        public ScreenPoint Point;
+        public uint MouseData;
+        public uint Flags;
+        public uint Time;
+        public IntPtr ExtraInfo;
     }
 
     [StructLayout(LayoutKind.Sequential)]

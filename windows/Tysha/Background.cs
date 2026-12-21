@@ -8,7 +8,7 @@ namespace Tysha
 {
     /// <summary>
     /// The normal run, without arguments: joins the microphone, the logic and Discord and works in the background until it
-    /// is stopped. The same as the case .run of main.swift, without the icon and its menu, which come with DM-APP-005.
+    /// is stopped. The same as the case .run of main.swift.
     /// </summary>
     internal static class Background
     {
@@ -67,6 +67,9 @@ namespace Tysha
                 return 1;
             }
             started = driver;
+            // The icon next to the clock and its menu, on a thread of their own. Before the driver starts, so that they hear
+            // its first status.
+            MenuThread.Start(folder, driver);
 
             var looked = new ManualResetEventSlim(false);
             var microphone = new MicrophoneThread(

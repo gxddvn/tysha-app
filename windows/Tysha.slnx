@@ -4,4 +4,5 @@
   <Project Path="TyshaCore.Tests/TyshaCore.Tests.csproj" />
   <Project Path="FakeDiscord/FakeDiscord.csproj" />
   <Project Path="FakeMicrophone/FakeMicrophone.csproj" />
+  <Project Path="MenuCheck/MenuCheck.csproj" />
 </Solution>

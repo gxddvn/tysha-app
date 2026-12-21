@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- The theme button while the menu is light. Like sun.max.fill on the Mac. -->
+  <circle cx="12" cy="12" r="5.4" fill="currentColor"/>
+  <path d="M19.60 12.00 L22.40 12.00 M17.37 17.37 L19.35 19.35 M12.00 19.60 L12.00 22.40 M6.63 17.37 L4.65 19.35 M4.40 12.00 L1.60 12.00 M6.63 6.63 L4.65 4.65 M12.00 4.40 L12.00 1.60 M17.37 6.63 L19.35 4.65" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

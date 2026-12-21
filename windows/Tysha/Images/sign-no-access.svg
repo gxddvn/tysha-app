@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Next to the title: Tysha cannot reach Discord. Like exclamationmark.triangle.fill on the Mac; the mark is white like the capsule. -->
+  <path d="M12 2.6 L22.4 20.6 L1.6 20.6 Z" fill="currentColor" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+  <rect x="10.7" y="8" width="2.6" height="7.4" rx="1.3" fill="#FFFFFF"/>
+  <circle cx="12" cy="18.2" r="1.5" fill="#FFFFFF"/>
+</svg>

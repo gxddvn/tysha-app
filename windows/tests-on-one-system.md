@@ -19,9 +19,10 @@ This table explains the tests that have no twin with the same name. The script r
 | `LogLimitTests.errorsThatShareTheFileMoveWithIt` | | on the Mac `launchd` sends the output and the errors of Tysha to its log, and the limit has to move them along; on Windows Tysha writes its log itself, one line at a time, and nothing else writes there (DM-CORE-007) |
 | `LogLimitTests.errorsWithAPlaceOfTheirOwnStayThere` | | the same: there is no second output to keep apart on Windows |
 | `LogLimitTests.aPipeIsLeftAlone` | | the same: the log of Windows is always a file of Tysha's own, never a pipe |
-| `TextsTests.*` | | the words of the menu come to Windows with the menu, in DM-APP-005 |
-| `LanguageTests.*` | | the choice of the language comes with the menu, in DM-APP-005; `theFirstRunLooksAtTheLanguagesOfMacOS` will then have a twin named after Windows |
-| `ThemeTests.*` | | the theme comes with the menu, in DM-APP-005; `withoutAChoiceItLooksLikeMacOS` and `theChoiceStaysWhenMacOSChanges` will then have twins named after Windows |
+| `TextsTests.onlyAnErrorHasDetails` | `TextsTests.OnlyAnErrorOrAMissingAccessHasDetails` | on the Mac a missing permission has the button Open Settings instead; Windows has no setting to open, so its yellow button How to fix shows how to reach a Discord run as administrator, the owner's choice in DM-APP-005 |
+| `LanguageTests.theFirstRunLooksAtTheLanguagesOfMacOS` | `LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows` | the name says which system's languages are read (DM-APP-005) |
+| `ThemeTests.withoutAChoiceItLooksLikeMacOS` | `ThemeTests.WithoutAChoiceItLooksLikeWindows` | the name says which system the menu follows (DM-APP-005) |
+| `ThemeTests.theChoiceStaysWhenMacOSChanges` | `ThemeTests.TheChoiceStaysWhenWindowsChanges` | the same |
 | `LaunchOriginTests.*` | | whether a copy was opened by hand or started at login is decided by the installation and autostart of Windows, in DM-APP-006 |
 | `OpeningTests.*` | | what a copy opened by hand offers, install, update or nothing, comes with the installation, in DM-APP-006 |
 | `PlacesTests.everythingIsWhereItHasAlwaysBeen` | | where Tysha is installed on Windows is decided in DM-APP-006; the folder of its marks and log is already `%LOCALAPPDATA%\Tysha` |
@@ -45,5 +46,10 @@ This table explains the tests that have no twin with the same name. The script r
 | | `LaunchCommandTests.WatchingDiscordMayEndAfterSomeSeconds` | the Mac's `discord watch` runs until it is stopped; GitHub needs it to end by itself (DM-CORE-006) |
 | | `LaunchCommandTests.AnythingElseAboutDiscordIsUnknown` | the Mac checks such words among all the others; on Windows `discord allow` must be unknown too, as there is no permission (DM-CORE-006) |
 | | `ProgramBoundaryTests.*` | on the Mac the rule that Discord is never raised lives in `CLAUDE.md` and was checked live; on Windows the program must not even declare a function that raises a window or presses a key (DM-CORE-006) |
+| | `TextsTests.TheWordsAreTheSameAsOnTheMac` | Windows copies the words of the Mac and reads `Texts.swift` to prove it; the Mac has nothing to compare with (DM-APP-005) |
+| | `MenuPicturesTests.*` | the Mac draws its menu with SwiftUI and SF Symbols; Windows draws the same cats from `Resources` and its own pictures with the colours of `MenuLook.swift`, and checks that they are there and the same (DM-APP-005) |
+| | `SvgTests.*` | macOS reads SVG itself; Windows has a small reader of its own in TyshaCore, which must refuse what it cannot draw (DM-APP-005) |
+| | `PreferencesTests.*` | the Mac keeps the choices of the menu in its defaults; Windows in `%LOCALAPPDATA%\Tysha\preferences.ini` (DM-APP-005) |
+| | `MenuPlacementTests.*` | the menu bar of the Mac is always at the top; the taskbar of Windows may be at any edge, and the icon may hide under the arrow (DM-APP-005) |
 
-The logic, its simulation and its marks came over in DM-CORE-007, test by test. What is still only on the Mac waits for the menu (DM-APP-005) and the installation (DM-APP-006): those tasks bring the twins and take their rows out of this table.
+The logic, its simulation and its marks came over in DM-CORE-007, test by test, and the words, the language and the theme of the menu in DM-APP-005. What is still only on the Mac waits for the installation (DM-APP-006): that task brings the twins and takes their rows out of this table.

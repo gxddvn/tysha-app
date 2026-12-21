@@ -5,7 +5,7 @@
   -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <!-- A console program for now, so that its answers can be seen. DM-APP-005 makes it a WinExe. -->
+    <!-- A console program for now, so that its answers can be seen. DM-APP-006 decides how it starts without a console. -->
     <OutputType>Exe</OutputType>
     <RootNamespace>Tysha</RootNamespace>
     <AssemblyName>Tysha</AssemblyName>
@@ -15,9 +15,27 @@
   <ItemGroup>
     <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
   </ItemGroup>
+  <PropertyGroup>
+    <!-- Aware of the scale of Windows, so that the menu is sharp at 125 % and 150 %. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
     <!-- Part of .NET Framework: WMI tells the diagnosis the parent and the command line of a process. -->
     <Reference Include="System.Management" />
+    <!-- Part of .NET Framework: WPF draws the menu next to the clock (DM-APP-005). -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      The pictures, inside Tysha.exe so that the friend still gets one file. The cats are the SVG files of the Mac,
+      taken from Resources as they are: one source for both systems. The rest is drawn for Windows only.
+    -->
+    <EmbeddedResource Include="../../Resources/cat-*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
+    <EmbeddedResource Include="Images/*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" />
   </ItemGroup>
   <ItemGroup>
     <!-- Lets this Mac build for .NET Framework. Only reference assemblies: nothing of it goes into Tysha.exe. -->

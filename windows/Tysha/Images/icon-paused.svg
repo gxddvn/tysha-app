@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Next to the clock: paused by the owner. Filled, because friends hear a dictation then. Like pause.circle.fill on the Mac. -->
+  <path d="M1 8 A7 7 0 1 1 15 8 A7 7 0 1 1 1 8 Z M5.6 4.6 H7.3 V11.4 H5.6 Z M8.7 4.6 H10.4 V11.4 H8.7 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>

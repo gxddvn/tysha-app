@@ -1,0 +1,155 @@
+# DM-APP-005: checks on this Mac, 2026-12-21 11:45
+
+## cd windows && dotnet test
+  Passed TyshaCore.Tests.ThemeTests.TheChoiceSurvivesARestart(chosen: Light)
+  Passed TyshaCore.Tests.MenuPlacementTests.OnASecondScreenOnTheLeft
+  Passed TyshaCore.Tests.ThemeTests.TheChoiceSurvivesARestart(chosen: Dark)
+  Passed TyshaCore.Tests.MenuPlacementTests.UnderATaskbarAtTheTop
+  Passed TyshaCore.Tests.ThemeTests.EveryClickChangesWhatIsSeen(system: Dark)
+  Passed TyshaCore.Tests.ThemeTests.EveryClickChangesWhatIsSeen(system: Light)
+  Passed TyshaCore.Tests.ThemeTests.TheChoiceStaysWhenWindowsChanges(system: Light)
+  Passed TyshaCore.Tests.ThemeTests.TheChoiceStaysWhenWindowsChanges(system: Dark)
+  Passed TyshaCore.Tests.ThemeTests.WithoutAChoiceItLooksLikeWindows(saved: "something else")
+  Passed TyshaCore.Tests.ThemeTests.WithoutAChoiceItLooksLikeWindows(saved: "")
+  Passed TyshaCore.Tests.ThemeTests.WithoutAChoiceItLooksLikeWindows(saved: null)
+  Passed TyshaCore.Tests.MenuPicturesTests.TheColoursAreThoseOfTheMac
+  Passed TyshaCore.Tests.MenuPlacementTests.AboveATaskbarAtTheBottom
+  Passed TyshaCore.Tests.MenuPlacementTests.TheShadowStaysOnTheScreen
+  Passed TyshaCore.Tests.MenuPlacementTests.BesideATaskbarAtTheSide
+  Passed TyshaCore.Tests.MenuPlacementTests.OnlyAClickElsewhereClosesIt
+  Passed TyshaCore.Tests.MenuPlacementTests.NeverCloserThanEightPointsToTheEdge
+  Passed TyshaCore.Tests.MenuPlacementTests.AboveTheHiddenIcons
+  Passed TyshaCore.Tests.MenuPlacementTests.ATaskbarThatHidesItselfIsAtTheNearestEdge
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<path d=\"M0 0 Q1 1 2 2\" fill=\"#000\"/>")
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<path d=\"M0 0 l1 1\" fill=\"#000\"/>")
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<defs><linearGradient id=\"g\" gradientUnits=\"use"···)
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<path d=\"M0 0 L1 1\" fill=\"red\"/>")
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<path d=\"M0 0 L1 1\" fill=\"#000\" filter=\"url(#"···)
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<rect width=\"1\" height=\"1\" fill=\"url(#missing"···)
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<path d=\"M0 0 L1 1\" fill=\"#000\" transform=\"sc"···)
+  Passed TyshaCore.Tests.SvgTests.AnythingElseFailsClearly(shape: "<text>Hi</text>")
+  Passed TyshaCore.Tests.MenuPicturesTests.OnlyTheTroublesHaveColouredIcons
+  Passed TyshaCore.Tests.SvgTests.TheViewBoxIsThePicture
+  Passed TyshaCore.Tests.LanguageTests.TheChoiceOfTheOwnerComesFirst
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: English, preferred: ["en-US", "de-DE"])
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: English, preferred: [])
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: English, preferred: ["ukx-XX"])
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: Ukrainian, preferred: ["en-US", "uk-ME", "ru-ME"])
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: Ukrainian, preferred: ["uk-UA"])
+  Passed TyshaCore.Tests.LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows(language: Ukrainian, preferred: ["uk"])
+  Passed TyshaCore.Tests.MenuPicturesTests.EveryPictureOfTheMenuExistsAndCanBeRead
+  Passed TyshaCore.Tests.SvgTests.NumbersMayBeWrittenTogether
+  Passed TyshaCore.Tests.ProgramBoundaryTests.TheProgramAsksUiAutomationForNoFocus
+  Passed TyshaCore.Tests.PreferencesTests.AChoiceSurvivesARestartAndCanBeTakenBack
+  Passed TyshaCore.Tests.SvgTests.ColoursGradientsAndClipsAreRead
+  Passed TyshaCore.Tests.ProgramBoundaryTests.TheMenuCannotTakeTheFocus
+  Passed TyshaCore.Tests.PreferencesTests.NothingChosenIsAnEmptyFile
+  Passed TyshaCore.Tests.SvgTests.ADocumentTypeIsRefused
+  Passed TyshaCore.Tests.SvgTests.APathWithoutAFillIsBlack
+  Passed TyshaCore.Tests.MenuPicturesTests.EveryMoodHasTheSceneOfTheMac(mood: Error, top: 4294949800)
+  Passed TyshaCore.Tests.MenuPicturesTests.EveryMoodHasTheSceneOfTheMac(mood: Active, top: 4288409816)
+  Passed TyshaCore.Tests.MenuPicturesTests.EveryMoodHasTheSceneOfTheMac(mood: NoAccess, top: 4294960026)
+  Passed TyshaCore.Tests.SvgTests.APathHasItsLinesCurvesAndArcs
+  Passed TyshaCore.Tests.PreferencesTests.TheFileCanBeReadByAPerson
+  Passed TyshaCore.Tests.PreferencesTests.TheCodesOfTheChoicesComeBack
+  Passed TyshaCore.Tests.PreferencesTests.WhatIsNotUnderstoodIsLeftOut
+  Passed TyshaCore.Tests.TextsTests.OnlyAnErrorOrAMissingAccessHasDetails(language: English)
+  Passed TyshaCore.Tests.TextsTests.OnlyAnErrorOrAMissingAccessHasDetails(language: Ukrainian)
+  Passed TyshaCore.Tests.MenuPicturesTests.TheCatsAreTheFilesOfTheMac
+  Passed TyshaCore.Tests.TextsTests.TheCatHasRoomForItsWords(language: English)
+  Passed TyshaCore.Tests.TextsTests.TheCatHasRoomForItsWords(language: Ukrainian)
+  Passed TyshaCore.Tests.ProgramBoundaryTests.TheProgramSeesTheMicrophoneOnlyThroughWindows
+  Passed TyshaCore.Tests.TextsTests.EveryTextIsInItsLanguage
+  Passed TyshaCore.Tests.ProgramBoundaryTests.TheProgramCannotRaiseAWindowOrPressAKey
+  Passed TyshaCore.Tests.TextsTests.TheWordsAreTheSameAsOnTheMac
+
+Total: Passed!  - Failed:     0, Passed:  1195, Skipped:     0, Total:  1195 - TyshaCore.Tests.dll (net10.0)
+
+## builds, Release
+Tysha/Tysha.csproj:  0 Warning(s)  0 Error(s) 
+FakeMicrophone/FakeMicrophone.csproj:  0 Warning(s)  0 Error(s) 
+FakeDiscord/FakeDiscord.csproj:  0 Warning(s)  0 Error(s) 
+MenuCheck/MenuCheck.csproj:  0 Warning(s)  0 Error(s) 
+
+## pictures inside Tysha.exe
+Tysha.Pictures.button-pause.svg
+Tysha.Pictures.button-play.svg
+Tysha.Pictures.button-power.svg
+Tysha.Pictures.cat-active.svg
+Tysha.Pictures.cat-error.svg
+Tysha.Pictures.cat-no-permission.svg
+Tysha.Pictures.cat-paused.svg
+Tysha.Pictures.cat-sound-off.svg
+Tysha.Pictures.checkmark.svg
+Tysha.Pictures.chevron-down.svg
+Tysha.Pictures.chevron-up.svg
+Tysha.Pictures.flag-gb.svg
+Tysha.Pictures.flag-ua.svg
+Tysha.Pictures.icon-active.svg
+Tysha.Pictures.icon-error.svg
+Tysha.Pictures.icon-no-access.svg
+Tysha.Pictures.icon-paused.svg
+Tysha.Pictures.icon-sound-off.svg
+Tysha.Pictures.sign-active.svg
+Tysha.Pictures.sign-error.svg
+Tysha.Pictures.sign-no-access.svg
+Tysha.Pictures.sign-paused.svg
+Tysha.Pictures.sign-sound-off.svg
+Tysha.Pictures.theme-dark.svg
+Tysha.Pictures.theme-light.svg
+
+## scripts/compare-tests.py --check
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 222 tests in windows/TyshaCore.Tests
+
+Twins: 136
+
+Missing on Windows: 0
+
+Missing on the Mac: 0
+
+Only on the Mac, as windows/tests-on-one-system.md explains: 26
+  PermissionTrackerTests.* (7)  — Windows needs no permission to press a button in another app (ADR-006)
+  LaunchCommandTests.aNewProcessCanBeAskedAboutThePermission  — Windows needs no such permission, so there is nothing to ask about
+  PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly  — launchd is only on macOS; Windows starts Tysha in its own way (DM-RES-003), with tests of their own
+  ButtonRequestTests.* (3)  — on the Mac a request for the buttons builds Discord's page anew, so Tysha makes one only now and then; on Windows any question builds it and one more changes nothing (DM-RES-003), so there is nothing to limit (DM-CORE-006)
+  LogLimitTests.errorsThatShareTheFileMoveWithIt  — on the Mac `launchd` sends the output and the errors of Tysha to its log, and the limit has to move them along; on Windows Tysha writes its log itself, one line at a time, and nothing else writes there (DM-CORE-007)
+  LogLimitTests.errorsWithAPlaceOfTheirOwnStayThere  — the same: there is no second output to keep apart on Windows
+  LogLimitTests.aPipeIsLeftAlone  — the same: the log of Windows is always a file of Tysha's own, never a pipe
+  LaunchOriginTests.* (3)  — whether a copy was opened by hand or started at login is decided by the installation and autostart of Windows, in DM-APP-006
+  OpeningTests.* (5)  — what a copy opened by hand offers, install, update or nothing, comes with the installation, in DM-APP-006
+  PlacesTests.everythingIsWhereItHasAlwaysBeen  — where Tysha is installed on Windows is decided in DM-APP-006; the folder of its marks and log is already `%LOCALAPPDATA%\Tysha`
+  PlacesTests.onlyOwnThingsAreRemoved  — removing Tysha comes with its installation, in DM-APP-006
+  LaunchCommandTests.theScriptCanInstallAndUninstall  — the same: installing and removing on Windows come in DM-APP-006
+
+Only on Windows, as windows/tests-on-one-system.md explains: 86
+  LogicBoundaryTests.* (2)  — on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md`
+  MicrophoneUseTests.* (9)  — macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005)
+  MicrophoneListenerTests.* (8)  — on the Mac the listener lives next to Core Audio and was checked live in DM-CORE-001; on Windows it is apart from the system, so that the way to see the microphone can be replaced, and it is not checked live before DM-QA-002
+  ReadFailuresTests.* (5)  — the Mac reads one list of processes or nothing; Windows reads each microphone apart, and one that never answers must not keep the headphones off for good (DM-CORE-005)
+  SettingsTests.WithoutTheFolderOfTheUserOnlyThePackageTells  — the Mac knows Claude by its bundle ID alone; Windows also by folders (DM-CORE-005)
+  ChromiumProcessTests.* (2)  — only for the microphone diagnosis of Windows, which the Mac does not need (DM-CORE-005)
+  LaunchCommandTests.TheMicrophoneCanBeLookedAtOnceOrWatched  — the microphone diagnosis exists only on Windows, for the first try in DM-QA-002 (DM-CORE-005)
+  LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds  — the same diagnosis; GitHub needs it to end by itself
+  LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown  — the same diagnosis
+  DiscordPanelTests.TheClassAttributeGivesTheClassNames  — macOS gives the classes of an element as a list; UI Automation gives the `class` attribute as one text, which Tysha splits (DM-CORE-006)
+  DiscordPanelTests.OnlyTheBeginningOfAClassCounts  — the same splitting
+  DiscordReadingTests.ADiscordThatRunsAsAdministratorHasAReasonOfItsOwn  — only Windows keeps a program away from Discord run as administrator; the Mac has the permission instead (DM-CORE-006)
+  DiscordReadingTests.TheSameReadingIsEqual  — Swift compares such values by itself; in C# the record must, because the watch writes only changes
+  DiscordWindowsTests.* (7)  — on the Mac Discord's page is one element of its app; on Windows Tysha looks for the window of the page among all windows of all Discord processes and checks the rights and the lock of the screen first (DM-CORE-006)
+  HeadphonesSwitchTests.* (12)  — on the Mac pressing and confirming live next to Accessibility and were checked on a real Discord in DM-CORE-002; on Windows they are apart from UI Automation, so that the way to Discord can be replaced, and a real Discord sees them first in DM-QA-002
+  LaunchCommandTests.WatchingDiscordMayEndAfterSomeSeconds  — the Mac's `discord watch` runs until it is stopped; GitHub needs it to end by itself (DM-CORE-006)
+  LaunchCommandTests.AnythingElseAboutDiscordIsUnknown  — the Mac checks such words among all the others; on Windows `discord allow` must be unknown too, as there is no permission (DM-CORE-006)
+  ProgramBoundaryTests.* (4)  — on the Mac the rule that Discord is never raised lives in `CLAUDE.md` and was checked live; on Windows the program must not even declare a function that raises a window or presses a key (DM-CORE-006)
+  TextsTests.TheWordsAreTheSameAsOnTheMac  — Windows copies the words of the Mac and reads `Texts.swift` to prove it; the Mac has nothing to compare with (DM-APP-005)
+  MenuPicturesTests.* (5)  — the Mac draws its menu with SwiftUI and SF Symbols; Windows draws the same cats from `Resources` and its own pictures with the colours of `MenuLook.swift`, and checks that they are there and the same (DM-APP-005)
+  SvgTests.* (7)  — macOS reads SVG itself; Windows has a small reader of its own in TyshaCore, which must refuse what it cannot draw (DM-APP-005)
+  PreferencesTests.* (5)  — the Mac keeps the choices of the menu in its defaults; Windows in `%LOCALAPPDATA%\Tysha\preferences.ini` (DM-APP-005)
+  MenuPlacementTests.* (9)  — the menu bar of the Mac is always at the top; the taskbar of Windows may be at any edge, and the icon may hide under the arrow (DM-APP-005)
+
+Problems in the names or the table: 0
+exit 0
+
+## swift build && swift test
+Build complete! (0.14s)
+✔ Test run with 162 tests passed after 0.448 seconds.

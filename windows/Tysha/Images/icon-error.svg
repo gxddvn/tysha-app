@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Next to the clock: an error. Its colours are the same on a light and a dark taskbar. -->
+  <path d="M14.65 10.76 L10.76 14.65 L5.24 14.65 L1.35 10.76 L1.35 5.24 L5.24 1.35 L10.76 1.35 L14.65 5.24 Z" fill="#F0483E" stroke="#F0483E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M5.5 5.5 L10.5 10.5 M10.5 5.5 L5.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
