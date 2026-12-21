@@ -17,5 +17,13 @@ This table explains the tests that have no twin with the same name. The script r
 | `ThemeTests.theChoiceStaysWhenMacOSChanges` | `ThemeTests.TheChoiceStaysWhenWindowsChanges` | the name says the system |
 | `LanguageTests.theFirstRunLooksAtTheLanguagesOfMacOS` | `LanguageTests.TheFirstRunLooksAtTheLanguagesOfWindows` | the name says the system |
 | | `LogicBoundaryTests.*` | on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md` |
+| | `MicrophoneUseTests.*` | macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005) |
+| | `MicrophoneListenerTests.*` | on the Mac the listener lives next to Core Audio and was checked live in DM-CORE-001; on Windows it is apart from the system, so that the way to see the microphone can be replaced, and it is not checked live before DM-QA-002 |
+| | `ReadFailuresTests.*` | the Mac reads one list of processes or nothing; Windows reads each microphone apart, and one that never answers must not keep the headphones off for good (DM-CORE-005) |
+| | `SettingsTests.WithoutTheFolderOfTheUserOnlyThePackageTells` | the Mac knows Claude by its bundle ID alone; Windows also by folders (DM-CORE-005) |
+| | `ChromiumProcessTests.*` | only for the microphone diagnosis of Windows, which the Mac does not need (DM-CORE-005) |
+| | `LaunchCommandTests.TheMicrophoneCanBeLookedAtOnceOrWatched` | the microphone diagnosis exists only on Windows, for the first try in DM-QA-002 (DM-CORE-005) |
+| | `LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds` | the same diagnosis; GitHub needs it to end by itself |
+| | `LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown` | the same diagnosis |
 
 Which other tests stay on the Mac is decided by DM-CORE-007, which brings the logic over, and by DM-APP-005 for a Discord run as administrator, the state that Windows has instead of the missing permission.

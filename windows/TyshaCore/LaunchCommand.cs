@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace TyshaCore
 {
@@ -8,44 +9,101 @@ namespace TyshaCore
         /// <summary>No arguments: the normal background run.</summary>
         Run,
         PrintVersion,
+        /// <summary>For the first try on a real Windows: what Tysha sees of the microphone. Presses nothing.</summary>
+        Microphone,
         /// <summary>An argument the program does not know. It must not start the background run by mistake.</summary>
         Unknown,
     }
 
-    /// <summary>What the program was asked to do when it was started. The same as LaunchCommand.swift.</summary>
+    public enum MicrophoneCheckCommand
+    {
+        /// <summary>One look at the devices, the sessions and Claude's processes.</summary>
+        State,
+        /// <summary>Writes every event and every change until stopped, or for some seconds.</summary>
+        Watch,
+    }
+
+    /// <summary>
+    /// What the program was asked to do when it was started. The same as LaunchCommand.swift, and the words for the
+    /// microphone follow its words for Discord: "discord state" and "discord watch" there, "microphone state" and
+    /// "microphone watch" here.
+    /// </summary>
     public sealed class LaunchCommand : IEquatable<LaunchCommand>
     {
-        public static readonly LaunchCommand Run = new LaunchCommand(LaunchKind.Run, "");
-        public static readonly LaunchCommand PrintVersion = new LaunchCommand(LaunchKind.PrintVersion, "");
+        /// <summary>A day: longer than any try, short enough to catch a mistyped number.</summary>
+        public const int LongestWatchSeconds = 86400;
+
+        public static readonly LaunchCommand Run = new LaunchCommand(LaunchKind.Run);
+        public static readonly LaunchCommand PrintVersion = new LaunchCommand(LaunchKind.PrintVersion);
+        public static readonly LaunchCommand MicrophoneState =
+            new LaunchCommand(LaunchKind.Microphone, microphone: MicrophoneCheckCommand.State);
 
         public LaunchKind Kind { get; }
 
         /// <summary>For <see cref="LaunchKind.Unknown"/>: the arguments as they were given, joined by spaces.</summary>
         public string Arguments { get; }
 
-        private LaunchCommand(LaunchKind kind, string arguments)
+        /// <summary>For <see cref="LaunchKind.Microphone"/>.</summary>
+        public MicrophoneCheckCommand? Microphone { get; }
+
+        /// <summary>For <see cref="MicrophoneCheckCommand.Watch"/>: how long to watch; null until stopped.</summary>
+        public int? Seconds { get; }
+
+        private LaunchCommand(LaunchKind kind, string arguments = "", MicrophoneCheckCommand? microphone = null, int? seconds = null)
         {
             Kind = kind;
             Arguments = arguments;
+            Microphone = microphone;
+            Seconds = seconds;
         }
 
         public static LaunchCommand Unknown(string arguments) => new LaunchCommand(LaunchKind.Unknown, arguments);
+
+        public static LaunchCommand MicrophoneWatch(int? seconds = null) =>
+            new LaunchCommand(LaunchKind.Microphone, microphone: MicrophoneCheckCommand.Watch, seconds: seconds);
 
         /// <param name="arguments">The command line without the program name.</param>
         public static LaunchCommand Parse(IReadOnlyList<string> arguments)
         {
             if (arguments.Count == 0) return Run;
             if (arguments.Count == 1 && arguments[0] == "--version") return PrintVersion;
+            if (arguments.Count >= 2 && arguments[0] == "microphone")
+            {
+                if (arguments.Count == 2 && arguments[1] == "state") return MicrophoneState;
+                if (arguments.Count == 2 && arguments[1] == "watch") return MicrophoneWatch();
+                if (arguments.Count == 3 && arguments[1] == "watch" && ParseSeconds(arguments[2]) is int seconds)
+                    return MicrophoneWatch(seconds);
+            }
             return Unknown(string.Join(" ", arguments));
         }
 
+        /// <summary>Only plain digits: "5s", "+5" or "1e3" are a typo rather than a number.</summary>
+        private static int? ParseSeconds(string word)
+        {
+            if (word.Length == 0 || word.Length > 5) return null;
+            foreach (var c in word)
+            {
+                if (c < '0' || c > '9') return null;
+            }
+            var seconds = int.Parse(word, NumberStyles.None, CultureInfo.InvariantCulture);
+            return seconds >= 1 && seconds <= LongestWatchSeconds ? seconds : (int?)null;
+        }
+
         public bool Equals(LaunchCommand? other) =>
-            other is not null && Kind == other.Kind && string.Equals(Arguments, other.Arguments, StringComparison.Ordinal);
+            other is not null && Kind == other.Kind && string.Equals(Arguments, other.Arguments, StringComparison.Ordinal)
+            && Microphone == other.Microphone && Seconds == other.Seconds;
 
         public override bool Equals(object? obj) => Equals(obj as LaunchCommand);
 
-        public override int GetHashCode() => ((int)Kind * 397) ^ StringComparer.Ordinal.GetHashCode(Arguments);
+        public override int GetHashCode() =>
+            ((((int)Kind * 397) ^ StringComparer.Ordinal.GetHashCode(Arguments)) * 397)
+            ^ ((Microphone.HasValue ? (int)Microphone.Value + 1 : 0) * 31) ^ (Seconds ?? 0);
 
-        public override string ToString() => Kind == LaunchKind.Unknown ? $"Unknown({Arguments})" : Kind.ToString();
+        public override string ToString() => Kind switch
+        {
+            LaunchKind.Unknown => $"Unknown({Arguments})",
+            LaunchKind.Microphone => Seconds is int seconds ? $"Microphone({Microphone}, {seconds} s)" : $"Microphone({Microphone})",
+            _ => Kind.ToString(),
+        };
     }
 }

@@ -164,7 +164,7 @@ It sends nothing to the internet and does not read Discord messages.
 
 ## The Windows version
 
-It is in the works and not ready yet: so far `Tysha.exe` only starts, tells its version with `--version` and refuses an unknown argument. There is nothing to install. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
+It is in the works and not ready yet: so far `Tysha.exe` tells its version with `--version`, refuses an unknown argument and can show what it sees of the microphone. It does not touch Discord yet, and there is nothing to install. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
 
 You need the .NET SDK 10 on any system. Run the commands in `windows/`, where `global.json` chooses SDK 10:
 
@@ -184,6 +184,17 @@ It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .
 | `windows/Tysha/` | the program. It compiles the files of the logic itself, so that it is a single file |
 | `windows/TyshaCore.Tests/` | the tests of the logic, with xUnit |
 
+### What it sees of the microphone
+
+On a Windows, in a terminal, in the folder of `Tysha.exe`:
+
+```
+Tysha.exe microphone state
+Tysha.exe microphone watch
+```
+
+`state` looks once; `watch` writes every change until Ctrl+C, or for as many seconds as the number after it says. Both only look and write: capture devices, audio sessions, the processes behind them and which are Claude's, the events of Windows, and the ConsentStore keys of the registry. `watch` also keeps a copy in `%LOCALAPPDATA%\Tysha\microphone-<time>.log`. The way Tysha sees the microphone, the audio sessions of Windows, is one class, `windows/Tysha/AudioSessions.cs`, behind `IMicrophoneSource`; see `docs/specs/DM-CORE-005.md`.
+
 ### The same behaviour as on the Mac
 
 The logic exists twice, in Swift and in C#, so the tests keep the two the same. A test of the Mac and its twin on Windows have the same suite and the same name, only C# writes it with a capital first letter. Tests that exist on one system only, or under another name, are listed with the reason in `windows/tests-on-one-system.md`. To see what is missing on each side:
@@ -196,7 +207,7 @@ With `--check` it ends with status 1 if anything is not explained.
 
 ### On GitHub
 
-`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
+`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there, also its microphone diagnosis. The output of the diagnosis is in the summary of the run and in its notices, which GitHub shows without signing in, unlike the log of a step. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
 
 ## Layout
 

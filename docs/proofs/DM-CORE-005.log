@@ -1,0 +1,188 @@
+# DM-CORE-005 raw data, 2026-12-21 09:08 CET, macOS 15.5 arm64
+# .NET SDK 10.0.403, Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+
+## 1. Clean copy: tracked and new files of windows/ and scripts/, no bin/ or obj/, empty environment
+$ dotnet restore --source ~/.nuget/packages
+  Determining projects to restore...
+  Restored <copy>/windows/TyshaCore.Tests/TyshaCore.Tests.csproj (in 46 ms).
+  Restored <copy>/windows/TyshaCore/TyshaCore.csproj (in 45 ms).
+  Restored <copy>/windows/Tysha/Tysha.csproj (in 45 ms).
+$ dotnet test --no-restore
+  Tysha -> <copy>/windows/Tysha/bin/Debug/net48/Tysha.exe
+  TyshaCore -> <copy>/windows/TyshaCore/bin/Debug/netstandard2.0/TyshaCore.dll
+Passed!  - Failed:     0, Passed:    87, Skipped:     0, Total:    87, Duration: 17 ms - TyshaCore.Tests.dll (net10.0)
+$ dotnet build -c Release --no-restore
+    0 Warning(s)
+    0 Error(s)
+$ ls -l Tysha/bin/Release/net48
+61440 Tysha.exe
+169 Tysha.exe.config
+18632 Tysha.pdb
+NuGet cache: 37 package versions before, 37 after
+
+## 2. What Tysha.exe references and declares (System.Reflection.Metadata, scratch tool)
+machine I386, corflags ILOnly
+reference mscorlib 4.0.0.0
+reference System 4.0.0.0
+reference System.Core 4.0.0.0
+reference System.Management 4.0.0.0
+P/Invoke 8: advapi32.dll!RegNotifyChangeKeyValue, kernel32.dll!CloseHandle, kernel32.dll!GetExitCodeProcess, kernel32.dll!GetPackageFamilyName, kernel32.dll!GetProcessTimes, kernel32.dll!OpenProcess, kernel32.dll!QueryFullProcessImageNameW, ole32.dll!PropVariantClear
+COM imported types 12
+
+## 3. The tests by name (xUnit, net10.0)
+ChromiumProcessTests.AnUnknownCommandLineHasNoKind
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x"···, kind: "crashpad-handler")
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x"···, kind: "gpu-process")
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x"···, kind: "main")
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x"···, kind: "renderer")
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x"···, kind: "utility audio.mojom.AudioService")
+ChromiumProcessTests.TellsTheKindFromTheCommandLine(commandLine: "\"C:\\x--type=renderer\\claude.exe\"", kind: "main")
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.AnythingElseIsUnknownAndNeverStartsTheRun(arguments:
+LaunchCommandTests.NoArgumentsStartTheNormalRun
+LaunchCommandTests.TheMicrophoneCanBeLookedAtOnceOrWatched
+LaunchCommandTests.VersionFlagPrintsTheVersion
+LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds(word: "1", seconds: 1)
+LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds(word: "30", seconds: 30)
+LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds(word: "86400", seconds: 86400)
+ListeningTrackerTests.ABlinkIsReportedAsItIs
+ListeningTrackerTests.AProcessThatQuitsWhileListeningEndsTheDictation
+ListeningTrackerTests.AnUnknownStateKeepsTheLastAnswer
+ListeningTrackerTests.MovingTheMicrophoneBetweenProcessesChangesNothing
+ListeningTrackerTests.OneListeningProcessOfSeveralIsEnough
+ListeningTrackerTests.RepeatedReadingsAreReportedOnce
+ListeningTrackerTests.ReportsTheStartAndTheEnd
+ListeningTrackerTests.ReportsTheStartWhenClaudeWasAlreadyListeningAtLaunch
+ListeningTrackerTests.SeesADictationAfterClaudeRestarts
+LogicBoundaryTests.TheLogicDeclaresNoWindowsFunction
+LogicBoundaryTests.TheLogicUsesNothingButNetStandard
+MicrophoneListenerTests.AFailureKeepsTheDictationAndIsWrittenOnce
+MicrophoneListenerTests.ANewReasonIsWrittenToo
+MicrophoneListenerTests.APartlyFailedLookStillSeesADictationButCannotEndIt
+MicrophoneListenerTests.OneFailureIsOnlyAMoment
+MicrophoneListenerTests.SaysNothingWhileNothingChanges
+MicrophoneListenerTests.SeesADictationAfterClaudeRestartsWithNewProcesses
+MicrophoneListenerTests.TellsWhatMadeItLook
+MicrophoneListenerTests.TheEndOfADictationDuringAFailureComesWithTheFirstGoodLook
+MicrophoneUseTests.ASessionThatCouldNotBeReadMakesItsProcessUnknown
+MicrophoneUseTests.ASharedSessionCountsByTheProcessThatCreatedIt
+MicrophoneUseTests.AnActiveSessionOnAnyMicrophoneIsEnough
+MicrophoneUseTests.AnUnreadableDeviceDoesNotEndADictationButDoesNotHideOne
+MicrophoneUseTests.EachUnreadableDeviceIsUnknown
+MicrophoneUseTests.NoSessionsOfClaudeMeanNoValues
+MicrophoneUseTests.OneValueForEachClaudeProcessInTheOrderSeen
+MicrophoneUseTests.OthersDoNotCountWhateverTheyDo
+MicrophoneUseTests.TheTrackerSeesTheEndOfADictationOnAnotherMicrophone
+ReadFailuresTests.ABrokenMicrophoneDoesNotKeepTheHeadphonesOffForGood
+ReadFailuresTests.AFailureStopsCountingAfterSomeTimeAndIsToldOnce
+ReadFailuresTests.AFailureThatEndsStartsOver
+ReadFailuresTests.AFreshFailureCountsAsUnknown
+ReadFailuresTests.EachPartHasItsOwnTime
+SettingsTests.EveryClaudeProcessCounts(package: "", path: "c:\\program files\\windowsapps\\claude_1.0.3218.0_"···, expected: ByPackageFolder)
+SettingsTests.EveryClaudeProcessCounts(package: "AnthropicPBC.Claude_fnn82j28hfe8t", path: "C:\\Program Files\\WindowsApps\\AnthropicPBC.Claud"···, expected: ByPackage)
+SettingsTests.EveryClaudeProcessCounts(package: "ClaudeNestBeta_pzs8sxrjxfjjc", path: null, expected: ByPackage)
+SettingsTests.EveryClaudeProcessCounts(package: "Claude_pzs8sxrjxfjjc", path: "C:\\Program Files\\WindowsApps\\Claude_1.0.3218.0_"···, expected: ByPackage)
+SettingsTests.EveryClaudeProcessCounts(package: "claude_PZS8SXRJXFJJC", path: null, expected: ByPackage)
+SettingsTests.EveryClaudeProcessCounts(package: null, path: "C:\\Program Files\\WindowsApps\\Claude_1.0.3218.0_"···, expected: ByPackageFolder)
+SettingsTests.EveryClaudeProcessCounts(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\AnthropicClaude\\"···, expected: ByFolder)
+SettingsTests.EveryClaudeProcessCounts(package: null, path: "D:\\WindowsApps\\Claude_1.0.3218.0_arm64__pzs8sxrj"···, expected: ByPackageFolder)
+SettingsTests.EveryClaudeProcessCounts(package: null, path: "c:\\users\\VLAD\\appdata\\local\\anthropicclaude\\"···, expected: ByFolder)
+SettingsTests.OtherAppsDoNotCount(package: "", path: "")
+SettingsTests.OtherAppsDoNotCount(package: "AnthropicPBC.Other_fnn82j28hfe8t", path: null)
+SettingsTests.OtherAppsDoNotCount(package: "Claude_8wekyb3d8bbwe", path: "C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x64"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Program Files\\Google\\Chrome\\Application\\ch"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\other\\AppData\\Local\\AnthropicClaude\"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\.local\\bin\\claude.exe")
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\AnthropicClaudeOl"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\Discord\\app-1.0."···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\Packages\\Claude_"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Roaming\\npm\\node_modul"···)
+SettingsTests.OtherAppsDoNotCount(package: null, path: null)
+SettingsTests.WithoutTheFolderOfTheUserOnlyThePackageTells
+
+## 4. The tests catch a broken logic (each change in the copy, then put back)
+### a. other apps count
+  Failed TyshaCore.Tests.MicrophoneUseTests.NoSessionsOfClaudeMeanNoValues
+  Failed TyshaCore.Tests.MicrophoneUseTests.OthersDoNotCountWhateverTheyDo
+  Failed TyshaCore.Tests.MicrophoneUseTests.ASharedSessionCountsByTheProcessThatCreatedIt
+Failed!  - Failed:     3, Passed:    84, Skipped:     0, Total:    87, Duration: 17 ms - TyshaCore.Tests.dll (net10.0)
+### b. an unknown state means not listening
+  Failed TyshaCore.Tests.ListeningTrackerTests.AnUnknownStateKeepsTheLastAnswer
+  Failed TyshaCore.Tests.ReadFailuresTests.ABrokenMicrophoneDoesNotKeepTheHeadphonesOffForGood
+  Failed TyshaCore.Tests.MicrophoneListenerTests.APartlyFailedLookStillSeesADictationButCannotEndIt
+  Failed TyshaCore.Tests.MicrophoneUseTests.AnUnreadableDeviceDoesNotEndADictationButDoesNotHideOne
+Failed!  - Failed:     4, Passed:    83, Skipped:     0, Total:    87, Duration: 18 ms - TyshaCore.Tests.dll (net10.0)
+### c. every claude.exe is Claude
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\AnthropicClaudeOl"···)
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Roaming\\npm\\node_modul"···)
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\AppData\\Local\\Packages\\Claude_"···)
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: "Claude_8wekyb3d8bbwe", path: "C:\\Program Files\\WindowsApps\\Claude_1.0.0.0_x64"···)
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\vlad\\.local\\bin\\claude.exe")
+  Failed TyshaCore.Tests.SettingsTests.OtherAppsDoNotCount(package: null, path: "C:\\Users\\other\\AppData\\Local\\AnthropicClaude\"···)
+  Failed TyshaCore.Tests.SettingsTests.EveryClaudeProcessCounts(package: null, path: "C:\\Program Files\\WindowsApps\\Claude_1.0.3218.0_"···, expected: ByPackageFolder)
+  Failed TyshaCore.Tests.SettingsTests.EveryClaudeProcessCounts(package: null, path: "D:\\WindowsApps\\Claude_1.0.3218.0_arm64__pzs8sxrj"···, expected: ByPackageFolder)
+  Failed TyshaCore.Tests.SettingsTests.WithoutTheFolderOfTheUserOnlyThePackageTells
+Failed!  - Failed:     9, Passed:    78, Skipped:     0, Total:    87, Duration: 21 ms - TyshaCore.Tests.dll (net10.0)
+### d. a look that failed in part counts as a good one
+  Failed TyshaCore.Tests.MicrophoneListenerTests.APartlyFailedLookStillSeesADictationButCannotEndIt
+Failed!  - Failed:     1, Passed:    86, Skipped:     0, Total:    87, Duration: 17 ms - TyshaCore.Tests.dll (net10.0)
+### e. a microphone that never answers keeps the dictation going for good
+  Failed TyshaCore.Tests.ReadFailuresTests.ABrokenMicrophoneDoesNotKeepTheHeadphonesOffForGood
+  Failed TyshaCore.Tests.ReadFailuresTests.AFailureThatEndsStartsOver
+  Failed TyshaCore.Tests.ReadFailuresTests.EachPartHasItsOwnTime
+  Failed TyshaCore.Tests.ReadFailuresTests.AFailureStopsCountingAfterSomeTimeAndIsToldOnce
+Failed!  - Failed:     4, Passed:    83, Skipped:     0, Total:    87, Duration: 18 ms - TyshaCore.Tests.dll (net10.0)
+### put back
+Passed!  - Failed:     0, Passed:    87, Skipped:     0, Total:    87, Duration: 15 ms - TyshaCore.Tests.dll (net10.0)
+
+## 5. scripts/compare-tests.py
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 44 tests in windows/TyshaCore.Tests
+
+Twins: 14
+
+Missing on the Mac: 0
+
+Only on the Mac, as windows/tests-on-one-system.md explains: 9
+  PermissionTrackerTests.* (7)  — Windows needs no permission to press a button in another app (ADR-006)
+  LaunchCommandTests.aNewProcessCanBeAskedAboutThePermission  — Windows needs no such permission, so there is nothing to ask about
+  PlacesTests.launchdStartsItAtLoginAndAfterACrashOnly  — launchd is only on macOS; Windows starts Tysha in its own way (DM-RES-003), with tests of their own
+
+Only on Windows, as windows/tests-on-one-system.md explains: 30
+  LogicBoundaryTests.* (2)  — on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md`
+  MicrophoneUseTests.* (9)  — macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005)
+  MicrophoneListenerTests.* (8)  — on the Mac the listener lives next to Core Audio and was checked live in DM-CORE-001; on Windows it is apart from the system, so that the way to see the microphone can be replaced, and it is not checked live before DM-QA-002
+  ReadFailuresTests.* (5)  — the Mac reads one list of processes or nothing; Windows reads each microphone apart, and one that never answers must not keep the headphones off for good (DM-CORE-005)
+  SettingsTests.WithoutTheFolderOfTheUserOnlyThePackageTells  — the Mac knows Claude by its bundle ID alone; Windows also by folders (DM-CORE-005)
+  ChromiumProcessTests.* (2)  — only for the microphone diagnosis of Windows, which the Mac does not need (DM-CORE-005)
+  LaunchCommandTests.TheMicrophoneCanBeLookedAtOnceOrWatched  — the microphone diagnosis exists only on Windows, for the first try in DM-QA-002 (DM-CORE-005)
+  LaunchCommandTests.WatchingTheMicrophoneMayEndAfterSomeSeconds  — the same diagnosis; GitHub needs it to end by itself
+  LaunchCommandTests.AnythingElseAboutTheMicrophoneIsUnknown  — the same diagnosis
+
+Problems in the names or the table: 0
+Missing on Windows: 139
+--check exit 1
+
+## 6. The Mac version
+$ swift build
+Build complete! (0.15s)
+$ swift test
+✔ Test run with 162 tests passed after 0.459 seconds.

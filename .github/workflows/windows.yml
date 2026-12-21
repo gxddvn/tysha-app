@@ -60,3 +60,49 @@ jobs:
           "an unknown argument: $answer, exit $code"
           if ($code -ne 64) { throw "an unknown argument must end with 64, not $code" }
           exit 0
+
+      # The first real calls of the audio sessions of Windows (DM-CORE-005). The runner most likely has no microphone and
+      # keeps the audio service off, so the diagnosis must say what it sees and end with 0, not fall. The output goes to the
+      # run summary and to one notice per run: the log of a step is shown only to a signed-in user, those two to anyone.
+      - name: What Tysha sees of the microphone
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $exe = "./Tysha/bin/Release/net48/Tysha.exe"
+
+          function Show($title, $lines) {
+            $text = ($lines | Out-String).TrimEnd()
+            Add-Content $env:GITHUB_STEP_SUMMARY "### $title`n`n``````text`n$text`n```````n"
+            # Titles have no comma or colon: in a workflow command those separate its properties.
+            $message = $text.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output "::notice title=$title::$message"
+          }
+
+          function Diagnose($title, [string[]] $arguments) {
+            $lines = & $exe @arguments 2>&1
+            $code = $LASTEXITCODE
+            $lines
+            Show $title (@($lines) + "exit $code")
+            if ($code -ne 0) { throw "$title ended with $code" }
+            if ($arguments[1] -eq 'watch' -and -not ($lines | Select-String 'summary: watched')) { throw "$title wrote no summary" }
+          }
+
+          $services = Get-Service Audiosrv, AudioEndpointBuilder -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name): $($_.Status), $($_.StartType)" }
+          Show "Audio services as the runner has them" $services
+          Diagnose "microphone state" @('microphone', 'state')
+          Diagnose "microphone watch 5" @('microphone', 'watch', '5')
+
+          # Only this throwaway runner: nothing is downloaded or installed.
+          try {
+            Set-Service Audiosrv -StartupType Manual
+            Start-Service Audiosrv
+          } catch {
+            "the audio service did not start: $_"
+          }
+          $services = Get-Service Audiosrv, AudioEndpointBuilder -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name): $($_.Status), $($_.StartType)" }
+          Show "Audio services after starting Audiosrv" $services
+          Diagnose "microphone watch 5 after starting Audiosrv" @('microphone', 'watch', '5')
+
+          $copies = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Tysha') -Filter 'microphone-*.log'
+          Show "Copies of the log" ($copies | ForEach-Object { "$($_.Name): $($_.Length) bytes" })
+          if ($copies.Count -lt 2) { throw "microphone watch must keep a copy of its lines" }
+          exit 0

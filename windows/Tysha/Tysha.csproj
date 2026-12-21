@@ -16,6 +16,10 @@
     <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Part of .NET Framework: WMI tells the diagnosis the parent and the command line of a process. -->
+    <Reference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Lets this Mac build for .NET Framework. Only reference assemblies: nothing of it goes into Tysha.exe. -->
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
