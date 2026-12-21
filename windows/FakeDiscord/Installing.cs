@@ -276,11 +276,17 @@ namespace FakeDiscordCheck
                 seen.Add($"in the dictation: {before}, mark {(File.Exists(mark) ? "there" : "missing")}");
                 ok &= before.Deafened && File.Exists(mark);
 
+                // The person opens the new file from a window of their own, Explorer or the browser, never from Discord.
+                var cover = Cover(seen);
+                ok &= cover != IntPtr.Zero;
                 offset = LogLength;
                 var opened = Spawn(newer, "");
                 ok &= Ask(opened, seen, t => t.UpdateTitle, t => new[] { t.Update, t.Cancel }, press: 0)
                     & Ask(opened, seen, t => t.UpdatedTitle, t => new[] { t.Fine }, press: 0)
                     & Ended(opened, seen, 0);
+                var front = Native.GetForegroundWindow();
+                seen.Add($"in front after the windows: {(front == cover ? "Notepad" : front == fake.Window ? "the fake Discord" : Native.ClassOf(front))}");
+                CloseCover();
                 ok &= InOrder(offset, seen, "^turn on: done", "^Tysha stopped$", $@"^Tysha {Regex.Escape(Newer)} started, ", "^turn off: done");
                 var during = fake.Page();
                 seen.Add($"after the update: {during}, mark {(File.Exists(mark) ? "there" : "missing")}");
@@ -799,6 +805,47 @@ namespace FakeDiscordCheck
             catch (Exception failure)
             {
                 Write($"cleaning up failed: {failure.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Notepad in front, as the window a person opens the downloaded Tysha.exe from. When the windows of the installation
+        /// close, Windows gives the activation to the window under them: on the first run here that was the fake Discord, the
+        /// only other window of the runner, and its page counted two focus events that were the doing of Windows, not of
+        /// Tysha. With Notepad there, any event of Discord's window is Tysha's.
+        /// </summary>
+        private static IntPtr Cover(List<string> seen)
+        {
+            Process.Start(new ProcessStartInfo("notepad.exe"))?.Dispose();
+            var window = IntPtr.Zero;
+            // The Notepad of Windows 11 may run in another process than the one started.
+            WaitUntil(() => (window = Process.GetProcessesByName("notepad").Select(each => FakeDiscordCheck.Order.MainWindowOf(each.Id, "Notepad"))
+                .FirstOrDefault(each => each != IntPtr.Zero)) != IntPtr.Zero, 10);
+            if (window == IntPtr.Zero)
+            {
+                seen.Add("no Notepad to open it from");
+                return IntPtr.Zero;
+            }
+            Native.Keys(Native.VkMenu);
+            Native.SetForegroundWindow(window);
+            Thread.Sleep(500);
+            seen.Add($"opened from Notepad, in front: {(Native.GetForegroundWindow() == window ? "yes" : "no")}");
+            return window;
+        }
+
+        private static void CloseCover()
+        {
+            foreach (var each in Process.GetProcessesByName("notepad"))
+            {
+                try
+                {
+                    each.Kill();
+                }
+                catch (Exception)
+                {
+                    // Gone already.
+                }
+                each.Dispose();
             }
         }
 
