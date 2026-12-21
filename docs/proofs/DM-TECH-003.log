@@ -356,5 +356,22 @@ DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 only.
     GET .../runs/50708000544/logs                      HTTP 403: the log needs a signed-in user
 
   The run page in the built-in browser, not signed in to GitHub: "Sign in to view logs".
-  So the lines of the log are not here; step 5 throws on any other answer than `Tysha x.y.z` with 0,
-  0 without arguments and 64 for an unknown argument, and step 4 fails on any failed test.
+  Step 5 throws on any other answer than `Tysha x.y.z` with 0, 0 without arguments and 64 for an unknown
+  argument, and step 4 fails on any failed test.
+
+  Run 2 (50708516430), pushed with 1dbd04a, which changed the comment of the workflow: completed success
+  in 37 s, every step success, "billable": {"WINDOWS": {"total_ms": 0}}, "run_duration_ms": 40000.
+  The owner, signed in, sent a screenshot of its step 5, "The program starts on .NET Framework 4.8":
+
+    Name             Length
+    ----             ------
+    Tysha.exe          7168
+    Tysha.exe.config    174
+    Tysha.pdb          2528
+
+    --version: Tysha 0.1.0, exit 0
+    no arguments: Tysha 0.1.0: nothing to do yet, the microphone listener comes with DM-CORE-005, exit 0
+    an unknown argument: Tysha: unknown arguments: --no-such-argument, exit 64
+
+  Tysha.exe.config is 169 bytes on the Mac: 5 line breaks, CRLF on Windows adds 5.
+  Step times in that screenshot: set up 1 s, checkout 6 s, SDK 3 s, build and tests 22 s, program 1 s.
