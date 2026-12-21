@@ -286,7 +286,6 @@ namespace FakeDiscordCheck
                     & Ended(opened, seen, 0);
                 var front = Native.GetForegroundWindow();
                 seen.Add($"in front after the windows: {(front == cover ? "Notepad" : front == fake.Window ? "the fake Discord" : Native.ClassOf(front))}");
-                CloseCover();
                 ok &= InOrder(offset, seen, "^turn on: done", "^Tysha stopped$", $@"^Tysha {Regex.Escape(Newer)} started, ", "^turn off: done");
                 var during = fake.Page();
                 seen.Add($"after the update: {during}, mark {(File.Exists(mark) ? "there" : "missing")}");
@@ -302,6 +301,8 @@ namespace FakeDiscordCheck
                 var events = fake.LogSince(pageOffset).Where(line => Regex.IsMatch(line, @" window (show|restore|focus|hide|minimize)$")).ToList();
                 seen.Add(events.Count == 0 ? "the window of the fake Discord: no event" : "the window of the fake Discord: " + string.Join(", ", events.Take(4)));
                 ok &= events.Count == 0;
+                // Only now: when Notepad goes, Windows gives the activation to the fake Discord, as on the run before.
+                CloseCover();
                 return (string.Join("; ", seen), ok);
             });
 
