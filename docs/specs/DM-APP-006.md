@@ -196,25 +196,53 @@ Tysha й далі закінчує роботу вже на `WM_QUERYENDSESSION`
 
 ## Done when
 
-- [ ] Один файл `Tysha.exe` встановлює, оновлює й прибирає себе без термінала й без прав адміністратора
-- [ ] Після входу у Windows запускається сам, після збою — знову
-- [ ] Оновлення посеред диктовки не лишає навушників вимкненими
-- [ ] Видалення через Параметри → Програми не лишає слідів
-- [ ] Скасований вихід із Windows більше не лишає Tysha зупиненою
-- [ ] Двійники тестів Mac: `OpeningTests`, `LaunchOriginTests`, `PlacesTests`, `LaunchCommandTests.TheScriptCanInstallAndUninstall`; `compare-tests.py --check` проходить
-- [ ] Слова вікон — лише в `Texts.cs`, `TheWordsAreTheSameAsOnTheMac` порівнює й їх
-- [ ] Інструкція для друга в README, обома мовами
-- [ ] `dotnet test`, `swift build`, `swift test` проходять на цьому Mac
-- [ ] На `windows-latest`: встановлення, автозапуск, збій, скасований вихід, оновлення посеред диктовки, видалення — або чесне «не вдалося»
-- [ ] Перелік для DM-QA-002
+- [x] Один файл `Tysha.exe` встановлює, оновлює й прибирає себе без термінала й без прав адміністратора
+- [x] Після входу у Windows запускається сам, після збою — знову (на GitHub — команда з `Run`, справжній вхід — DM-QA-002)
+- [x] Оновлення посеред диктовки не лишає навушників вимкненими
+- [x] Видалення через Параметри → Програми не лишає слідів (на GitHub — `UninstallString` і `QuietUninstallString`, саме вікно Параметрів — DM-QA-002)
+- [x] Скасований вихід із Windows більше не лишає Tysha зупиненою (на GitHub — повідомлення Windows, справжній вихід — DM-QA-002)
+- [x] Двійники тестів Mac: `OpeningTests`, `LaunchOriginTests`, `PlacesTests`, `LaunchCommandTests.TheScriptCanInstallAndUninstall`; `compare-tests.py --check` проходить
+- [x] Слова вікон — лише в `Texts.cs`, `TheWordsAreTheSameAsOnTheMac` порівнює й їх
+- [x] Інструкція для друга в README, обома мовами
+- [x] `dotnet test`, `swift build`, `swift test` проходять на цьому Mac
+- [x] На `windows-latest`: встановлення, автозапуск, збій, скасований вихід, оновлення посеред диктовки, видалення — або чесне «не вдалося»
+- [x] Перелік для DM-QA-002
 
 ## Result
 
-_Перевірку на `windows-latest` дописано нижче після запуску на GitHub._
+### На GitHub, `windows-latest` (Windows Server 2025, 26100)
+
+Прогін [50825992077](https://github.com/gxddvn/tysha-app/actions/runs/50825992077) на коміті `722c25e`: усі кроки зелені, «Install, start, update and remove» — 17 з 17 випадків як треба. Сирі дані — у `docs/proofs/DM-APP-006.log`.
+
+| Що | Побачено |
+|---|---|
+| Встановлення завантаженої копії | «Install Tysha?» → «All set» за 1,2 с; програма на місці без позначки завантаження, версія 0.1.0 у властивостях, `Run`, 11 значень Параметри → Програми, ярлик; працюють сторож, Tysha і її значок, усі з `…\Programs\Tysha` |
+| Відкрити ще раз | «Tysha 0.1.0 is running» [OK / Remove Tysha…], OK нічого не змінює |
+| Автозапуск | `taskkill` сторожа — обидва з кодом 0, `Tysha stopped`; команда з `Run` запускає обидва знову; другий сторож закінчується з 0 |
+| Збій | `taskkill /F` — код 1, сторож запускає знову за 9,8 с, рядок `problem: Tysha ended with 1, the watchdog starts it again in 10 s` |
+| Скасований вихід | Tysha — код 2, сторож чекає; після `WM_ENDSESSION(FALSE)` Tysha знову працює за 0,2 с, рядок `the session goes on, the watchdog starts Tysha again` |
+| Кінець сеансу почула лише Tysha | знову працює через 30,2 с |
+| Справжній кінець сеансу | сторож — код 0, нічого не запущено |
+| Оновлення | «Update Tysha?» з обома версіями → «Updated»; на місці 0.1.0.1, вона працює |
+| Оновлення посеред диктовки | у журналі по черзі `turn on: done`, `Tysha stopped`, `Tysha 0.1.0.1 started`, `turn off: done`; після диктовки навушники ввімкнені, позначки нема, рівно 3 натискання; вікно Discord — жодної події |
+| Старіша поверх новішої | «Tysha 0.1.0.1 is running», нічого не змінилось |
+| Видалення з Параметри → Програми | «Скасувати» нічого не змінює; «Прибрати» — `Tysha.exe` зникає за ~1 с після кінця процесу, не лишається нічого, також ключа значка й вимикача `StartupApproved` |
+| Видалення з вимкненими навушниками й закритим Discord | вікно просить увімкнути їх вручну, слідів нема |
+| `--install` і тихе видалення | усе встановлено й усе прибрано |
+
+Слова вікон на раннері англійські: UI Automation показала їх такими, як у `Texts.cs`, а кнопки TaskDialog — це `CCPushButton`, поруч із кнопкою заголовка «Close».
+
+Що знайшли прогони до зеленого:
+
+1. `50818998934`: PowerShell не чекає на програму без консолі й не бере її вивід, якщо його не пропустити через `|`. Tysha.exe тепер без консолі, тож workflow читає її через `| Out-String` (`f7db836`). Той самий спосіб уже радить `CLAUDE.md` для діагностики.
+2. `50820751396`: 16 з 17. У випадку 12 Discord двічі отримав фокус — коли закривались вікна оновлення, Windows віддала активність вікну під ними, а на раннері це був Discord. Людина відкриває файл із Провідника чи браузера, тож перевірка тепер відкриває його з Notepad (`46a755c`).
+3. `50822920245`: 16 з 17. Після вікон активною лишилась Notepad, як і має бути; одна подія фокусу Discord з'явилась, коли перевірка сама закрила Notepad. Тепер вона закриває її після підрахунку (`722c25e`).
+
+Сама Tysha в жодному з прогонів Discord не піднімала й не фокусувала.
 
 ### На цьому Mac
 
-- `cd windows && dotnet test`: усі тести логіки проходять, серед них нові `WatchdogTests` (12), `OpeningTests`, `PlacesTests`, `LaunchOriginTests` і нові `LaunchCommandTests`; `ProgramBoundaryTests` (6) стережуть, що вікна показує лише `OpenedByHand`, що `Tysha.exe` не знає ні фейкового мікрофона, ні `TYSHA_CHECK_CONTROL`, і що файл каже свою версію.
+- `cd windows && dotnet test`: 1251 тест проходить, серед них нові `WatchdogTests` (12), `OpeningTests`, `PlacesTests`, `LaunchOriginTests` і нові `LaunchCommandTests`; `ProgramBoundaryTests` (6) стережуть, що вікна показує лише `OpenedByHand`, що `Tysha.exe` не знає ні фейкового мікрофона, ні `TYSHA_CHECK_CONTROL`, і що файл каже свою версію.
 - `TextsTests.TheWordsAreTheSameAsOnTheMac` порівнює й слова вікон встановлення з `Texts.swift`. Розбір ловить і підстановки `$"…{old}…"`: перевірено зміною одного слова в `Texts.cs` — тест упав, файл повернуто.
 - Перевірка меж ловить вікно не на своєму місці: виклик `Dialogs.Show` у `Watchdog.cs` дав падіння з `["OpenedByHand","Watchdog"]`; файл повернуто.
 - `scripts/compare-tests.py --check`: 0 пропусків, 148 пар; рядки DM-APP-006 у `windows/tests-on-one-system.md` замінено поясненнями.

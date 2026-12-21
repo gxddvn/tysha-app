@@ -31,3 +31,556 @@ Not confirmed by any source: the Ukrainian words of the SmartScreen window ("Win
 "Усе одно запустити"), and whether Telegram or Discord add the mark of the web to a file. Both are for DM-QA-002.
 
 The owner's choice, 2026-12-21: no signature; the file goes to GitHub Releases, as on the Mac.
+
+== 2. GitHub, windows-latest ==
+
+Run 50818998934 (81021f4): failed in the step "The program starts on .NET Framework 4.8" at once. Tysha.exe has had no
+console since this task, and `$version = & $exe --version` neither waited for it nor took its output: PowerShell does
+that for a program without a console only through a pipe. The two steps that need the fake Discord of an earlier step
+then found none. The menu step passed. Fixed in f7db836: the workflow reads Tysha.exe through `| Out-String`.
+
+Run 50820751396 (f7db836): every step passed but "Install, start, update and remove": 16 of 17 cases. In case 12 the
+headphones went as they must (off, back on by the old one, off by the new one, back after the dictation, mark gone,
+3 presses), but the page of the fake Discord counted two "window focus" events, at the moments the windows "Update Tysha?"
+and "Updated" closed: Windows gives the activation to the window under a closed one, and on the runner that was the fake
+Discord, the only other window. Fixed in 46a755c: the check opens the update from Notepad, as a person opens it from
+Explorer or the browser; any event of Discord's window then is Tysha's.
+
+The annotations of run 50820751396, as GitHub gives them without signing in:
+
+===== failure 
+Process completed with exit code 1.
+===== notice Install log of Tysha 3
+ 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:23:40.988 Claude started listening (launch)
+2026-12-21 14:23:41.231 turn off: done, Discord switched in 50 ms
+2026-12-21 14:23:42.030 Claude stopped listening (event)
+2026-12-21 14:23:43.646 turn on: done, Discord switched in 46 ms
+2026-12-21 14:23:46.344 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:23:47.313 Claude started listening (event)
+2026-12-21 14:23:47.447 turn off: done, Discord switched in 49 ms
+2026-12-21 14:23:49.509 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+===== notice Install log of Tysha 2
+e, Discord switched in 41 ms
+2026-12-21 14:22:35.988 turn on: done, Discord switched in 35 ms
+2026-12-21 14:22:35.989 Tysha stopped
+2026-12-21 14:22:36.028 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:22:36.127 Claude started listening (launch)
+2026-12-21 14:22:36.369 turn off: done, Discord switched in 49 ms
+2026-12-21 14:22:38.470 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:22:38.476 the last run turned the headphones off, seen so 2 s ago: will put them back
+2026-12-21 14:22:38.821 turn on: done, Discord switched in 40 ms
+2026-12-21 14:22:38.969 another Tysha is already running, this one stops
+2026-12-21 14:22:39.017 Tysha stopped
+2026-12-21 14:22:39.263 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:22:39.269 the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+2026-12-21 14:22:42.340 Tysha stopped
+2026-12-21 14:22:47.929 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:22:49.733 Tysha stopped
+2026-12-21 14:22:49.812 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:22:50.080 another Tysha is already running, this watchdog stops
+2026-12-21 14:22:50.133 problem: Tysha ended with 1, the watchdog starts it again in 10 s
+2026-12-21 14:22:59.818 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:22:59.939 Tysha stopped
+2026-12-21 14:23:00.964 the session goes on, the watchdog starts Tysha again
+2026-12-21 14:23:00.991 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:23:01.170 Tysha stopped
+2026-12-21 14:23:31.182 the session goes on, the watchdog starts Tysha again
+2026-12-21 14:23:31.210 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:23:31.382 Tysha stopped
+2026-12-21 14:23:34.455 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:23:34.662 Tysha stopped
+2026-12-21 14:23:36.743 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:23:37.187 Tysha stopped
+2026-12-21 14:23:37.408 Tysha 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:23:38.892 Tysha stopped
+2026-12-21 14:23:39.120 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:23:40.079 Claude started listening (event)
+2026-12-21 14:23:40.208 turn off: done, Discord switched in 41 ms
+2026-12-21 14:23:40.684 turn on: done, Discord switched in 47 ms
+2026-12-21 14:23:40.685 Tysha stopped
+2026-12-21 14:23:40.889 Tysha
+===== notice Install log of Tysha 1
+2026-12-21 14:20:42.670 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:20:44.918 Tysha stopped
+2026-12-21 14:21:57.557 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:22:00.583 Claude started listening (event)
+2026-12-21 14:22:00.710 turn off: done, Discord switched in 38 ms
+2026-12-21 14:22:03.240 Claude stopped listening (event)
+2026-12-21 14:22:04.847 turn on: done, Discord switched in 37 ms
+2026-12-21 14:22:04.877 Claude started listening (event)
+2026-12-21 14:22:04.991 turn off: done, Discord switched in 44 ms
+2026-12-21 14:22:05.000 Claude stopped listening (event)
+2026-12-21 14:22:05.720 Claude started listening (event)
+2026-12-21 14:22:08.719 Claude stopped listening (event)
+2026-12-21 14:22:10.347 turn on: done, Discord switched in 48 ms
+2026-12-21 14:22:10.570 Claude started listening (event)
+2026-12-21 14:22:10.636 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+2026-12-21 14:22:12.667 Claude stopped listening (event)
+2026-12-21 14:22:15.875 Claude started listening (event)
+2026-12-21 14:22:15.987 turn off: done, Discord switched in 47 ms
+2026-12-21 14:22:17.063 look: headphones on. The owner's choice, so hands off until the end of the dictation
+2026-12-21 14:22:19.109 Claude stopped listening (event)
+2026-12-21 14:22:22.114 paused by the owner, will turn nothing off
+2026-12-21 14:22:22.124 Claude started listening (event)
+2026-12-21 14:22:25.149 Claude stopped listening (event)
+2026-12-21 14:22:27.163 resumed by the owner
+2026-12-21 14:22:27.489 Claude started listening (event)
+2026-12-21 14:22:27.599 turn off: done, Discord switched in 35 ms
+2026-12-21 14:22:27.603 paused by the owner, will turn nothing off
+2026-12-21 14:22:27.706 turn on: done, Discord switched in 38 ms
+2026-12-21 14:22:27.746 resumed by the owner
+2026-12-21 14:22:27.846 turn off: done, Discord switched in 35 ms
+2026-12-21 14:22:27.872 Claude stopped listening (event)
+2026-12-21 14:22:29.476 turn on: done, Discord switched in 36 ms
+2026-12-21 14:22:29.497 paused by the owner, will turn nothing off
+2026-12-21 14:22:29.547 Tysha stopped
+2026-12-21 14:22:29.583 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:22:29.593 still paused by the owner since an earlier run
+2026-12-21 14:22:29.680 Claude started listening (launch)
+2026-12-21 14:22:32.608 Claude stopped listening (event)
+2026-12-21 14:22:34.632 resumed by the owner
+2026-12-21 14:22:34.658 Claude started listening (event)
+2026-12-21 14:22:34.807 turn off: done, Discord switched in 39 ms
+2026-12-21 14:22:34.975 turn on: done, Discord switched in 35 ms
+2026-12-21 14:22:34.976 Tysha stopped
+2026-12-21 14:22:35.017 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:22:35.121 Claude started listening (launch)
+2026-12-21 14:22:35.369 turn off: done, Discord switched in 50 ms
+2026-12-21 14:22:35.506 turn on: done, Discord switched in 49 ms
+2026-12-21 14:22:35.506 Tysha stopped
+2026-12-21 14:22:35.545 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:22:35.648 Claude started listening (launch)
+2026-12-21 14:22:35.878 turn off: don
+===== notice Install steps 4
+xts: Tysha has been removed / I couldn’t put the headphones in Discord back. Please turn them on by hand.
+14:23:48.303 Claude stops listening
+14:23:49.370 16. the removal with the headphones off and Discord closed: pid 4248 ended with 0; «turn off: done, Discord switched in 49 ms»; Discord closed, mark there; window «Remove Tysha from this computer?» [Remove | Cancel] after 252 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 229 ms; pressed «OK»; pid 5508 ended with 0; the program gone after 1066 ms; nothing left => yes
+14:23:49.370 case: 17. --install and the quiet uninstall of Settings
+14:23:49.372 started D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe --install, pid 3348
+14:23:50.468 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --uninstall, pid 6100
+14:23:51.666 17. --install and the quiet uninstall of Settings: pid 3348 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 6100 ended with 0; the program gone after 1040 ms; nothing left => yes
+===== notice Install steps 3
+on, in voice, presses 3, mark there; «turn on: done, Discord switched in 46 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: 2026-12-21T14:23:40.561Z window focus, 2026-12-21T14:23:41.912Z window focus => NO
+14:23:43.679 case: 13. the older one opened over the newer
+14:23:43.681 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe , pid 1272
+14:23:43.922 its buttons: «OK» CCPushButton, «Remove Tysha…» CCPushButton, «Close» 
+14:23:43.941 its texts: Tysha 0.1.0.1 is running / I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under the ^ arrow.
+14:23:44.061 13. the older one opened over the newer: window «Tysha 0.1.0.1 is running» [OK | Remove Tysha…] after 259 ms; pressed «OK»; pid 1272 ended with 0; installed 0.1.0.1, Tysha pid 7880 → 7880 => yes
+14:23:44.061 case: 14. Settings → Apps → Uninstall, then Cancel
+14:23:44.063 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 1872
+14:23:44.310 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:23:44.329 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:23:44.436 14. Settings → Apps → Uninstall, then Cancel: UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove | Cancel] after 264 ms; pressed «Cancel»; pid 1872 ended with 0; still installed: yes => yes
+14:23:44.436 case: 15. Settings → Apps → Uninstall
+14:23:44.440 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 8392
+14:23:44.687 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:23:44.705 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:23:45.045 its buttons: «OK» CCPushButton, «Close» 
+14:23:45.057 its texts: Tysha has been removed / Bye! To get me back, download Tysha again.
+14:23:46.197 15. Settings → Apps → Uninstall: Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove | Cancel] after 264 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 229 ms; pressed «OK»; pid 8392 ended with 0; the program gone after 1023 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 => yes
+14:23:46.197 case: 16. the removal with the headphones off and Discord closed
+14:23:46.199 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe --install, pid 4248
+14:23:47.301 Claude starts listening
+14:23:47.602 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 5508
+14:23:47.835 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:23:47.855 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:23:48.181 its buttons: «OK» CCPushButton, «Close» 
+14:23:48.193 its te
+===== notice Install steps 2
+with 2; waits for the session: yes; started again 204 ms after the cancel; «the session goes on, the watchdog starts Tysha again» => yes
+14:23:01.168 case: 8. the end of the session told only to Tysha
+14:23:31.380 8. the end of the session told only to Tysha: pid 1608 ended with 2; started again 30.2 s after the message => yes
+14:23:31.380 case: 9. the end of the session, real
+14:23:34.398 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 9484
+14:23:34.613 9. the end of the session, real: pid 7616 ended with 2; pid 9788 ended with 0; nothing started again: yes; the command of Run started the watchdog 9484 and Tysha 9896 => yes
+14:23:34.613 case: 10. taskkill of Tysha, as Quit in the menu
+14:23:36.680 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 7656
+14:23:36.887 10. taskkill of Tysha, as Quit in the menu: taskkill: SUCCESS: Sent termination signal to the process with PID 9896.; pid 9896 ended with 0; pid 9484 ended with 0; nothing started again: yes; the command of Run started the watchdog 7656 and Tysha 8116 => yes
+14:23:36.887 case: 11. an update
+14:23:36.894 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\CheckNewer\net48\TyshaWithFakeMicrophone.exe , pid 9348
+14:23:37.139 its buttons: «Update» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:23:37.159 its texts: Update Tysha? / You have version 0.1.0, and this is 0.1.0.1. The settings will stay.
+14:23:38.503 its buttons: «OK» CCPushButton, «Close» 
+14:23:38.517 its texts: Updated / Version 0.1.0.1 is running now. You don’t need the downloaded file any more.
+14:23:38.632 11. an update: window «Update Tysha?» [Update | Cancel] after 265 ms; pressed «Update»; window «Updated» [OK] after 1236 ms; pressed «OK»; pid 9348 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 8208, Tysha pid 4000, icon of pid 4000, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control» => yes
+14:23:38.632 case: 12. an update in the middle of a dictation
+14:23:38.863 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe --install, pid 9452
+14:23:40.069 Claude starts listening
+14:23:40.284 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\CheckNewer\net48\TyshaWithFakeMicrophone.exe , pid 7436
+14:23:40.526 its buttons: «Update» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:23:40.544 its texts: Update Tysha? / You have version 0.1.0, and this is 0.1.0.1. The settings will stay.
+14:23:41.885 its buttons: «OK» CCPushButton, «Close» 
+14:23:41.897 its texts: Updated / Version 0.1.0.1 is running now. You don’t need the downloaded file any more.
+14:23:42.017 Claude stops listening
+14:23:43.679 12. an update in the middle of a dictation: pid 9452 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 41 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; window «Update Tysha?» [Update | Cancel] after 261 ms; pressed «Update»; window «Updated» [OK] after 1246 ms; pressed «OK»; pid 7436 ended with 0; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 started, , ^turn off: done; after the update: headphones off, microphone 
+===== notice Install steps 1
+14:22:46.959 the check of DM-APP-006, installation, autostart and removal, 2026-12-21 14:22:46
+14:22:46.969 case: 1. the downloaded Tysha.exe, opened
+14:22:46.977 started D:\a\_temp\install-results\Downloads\Tysha.exe , pid 8768
+14:22:47.715 its buttons: «Install» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:22:47.741 its texts: Install Tysha? / While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends don’t hear the dictation, and you don’t hear them.
+
+I’ll live on the taskbar near the clock and start with Windows. I don’t need any permission.
+14:22:49.111 its buttons: «OK» CCPushButton, «Close» 
+14:22:49.123 its texts: All set / I’m on the taskbar near the clock, look for the headphones. If I’m not there, click the ^ arrow next to it: Windows hides new icons there, and you can drag me from there to the clock. Join a voice channel in Discord and start dictating to Claude: the sound will go off by itself.
+
+You don’t need the downloaded file any more. To remove me, open Settings → Apps.
+14:22:49.232 1. the downloaded Tysha.exe, opened: the download is marked: yes; window «Install Tysha?» [Install | Cancel] after 554 ms; pressed «Install»; window «All set» [OK] after 1253 ms; pressed «OK»; pid 8768 ended with 0 => yes
+14:22:49.232 case: 2. in its place
+14:22:49.321 2. in its place: the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 6608, Tysha pid 8488, icon of pid 8488, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe => yes
+14:22:49.321 case: 3. the same file opened again
+14:22:49.323 started D:\a\_temp\install-results\Downloads\Tysha.exe , pid 9912
+14:22:49.553 its buttons: «OK» CCPushButton, «Remove Tysha…» CCPushButton, «Close» 
+14:22:49.573 its texts: Tysha 0.1.0 is running / I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under the ^ arrow.
+14:22:49.687 3. the same file opened again: window «Tysha 0.1.0 is running» [OK | Remove Tysha…] after 249 ms; pressed «OK»; pid 9912 ended with 0; Tysha pid 8488 → 8488 => yes
+14:22:49.687 case: 4. the autostart
+14:22:49.752 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 9788
+14:22:49.955 4. the autostart: taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 6608.; pid 8488 ended with 0; pid 6608 ended with 0; «Tysha stopped»; the command of Run started the watchdog 9788 and Tysha 10120 => yes
+14:22:49.955 case: 5. a second watchdog
+14:22:49.957 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 2972
+14:22:50.086 5. a second watchdog: pid 2972 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes => yes
+14:22:50.086 case: 6. a crash: taskkill /F of Tysha
+14:22:59.924 6. a crash: taskkill /F of Tysha: taskkill /F: SUCCESS: The process with PID 10120 has been terminated.; pid 10120 ended with 1; started again after 9836 ms, pid 7648; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» => yes
+14:22:59.924 case: 7. the end of the session, cancelled
+14:23:01.168 7. the end of the session, cancelled: pid 7648 ended 
+===== notice Install table 3
+log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 46 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: 2026-12-21T14:23:40.561Z window focus, 2026-12-21T14:23:41.912Z window focus
+
+===== notice Install table 2
+ microphone of the check in D:\a\_temp\install-results\control» | yes |
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 9452 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 41 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; window «Update Tysha?» [Update / Cancel] after 261 ms; pressed «Update»; window «Updated» [OK] after 1246 ms; pressed «OK»; pid 7436 ended with 0; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 46 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: 2026-12-21T14:23:40.561Z window focus, 2026-12-21T14:23:41.912Z window focus | **no** |
+| 13. the older one opened over the newer | Tysha 0.1.0.1 is running → OK changes nothing | window «Tysha 0.1.0.1 is running» [OK / Remove Tysha…] after 259 ms; pressed «OK»; pid 1272 ended with 0; installed 0.1.0.1, Tysha pid 7880 → 7880 | yes |
+| 14. Settings → Apps → Uninstall, then Cancel | Remove? → Cancel changes nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove / Cancel] after 264 ms; pressed «Cancel»; pid 1872 ended with 0; still installed: yes | yes |
+| 15. Settings → Apps → Uninstall | Remove? → Remove → removed; nothing of Tysha left, also not its program | Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove / Cancel] after 264 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 229 ms; pressed «OK»; pid 8392 ended with 0; the program gone after 1023 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 | yes |
+| 16. the removal with the headphones off and Discord closed | asks to turn them on by hand; nothing left | pid 4248 ended with 0; «turn off: done, Discord switched in 49 ms»; Discord closed, mark there; window «Remove Tysha from this computer?» [Remove / Cancel] after 252 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 229 ms; pressed «OK»; pid 5508 ended with 0; the program gone after 1066 ms; nothing left | yes |
+| 17. --install and the quiet uninstall of Settings | installed; QuietUninstallString removes everything | pid 3348 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 6100 ended with 0; the program gone after 1040 ms; nothing left | yes |
+
+**Not as expected:**
+- 12. an update in the middle of a dictation: expected the old one puts them back and stops, the new one turns them off again, back after the dictation, seen pid 9452 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 41 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; window «Update Tysha?» [Update / Cancel] after 261 ms; pressed «Update»; window «Updated» [OK] after 1246 ms; pressed «OK»; pid 7436 ended with 0; in the 
+===== notice Install table 1
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| 1. the downloaded Tysha.exe, opened | Install? → Install → All set, with the arrow ^ | the download is marked: yes; window «Install Tysha?» [Install / Cancel] after 554 ms; pressed «Install»; window «All set» [OK] after 1253 ms; pressed «OK»; pid 8768 ended with 0 | yes |
+| 2. in its place | the program without the mark, Run, Settings → Apps, the shortcut, the watchdog, Tysha and its icon | the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 6608, Tysha pid 8488, icon of pid 8488, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe | yes |
+| 3. the same file opened again | Tysha is running → OK changes nothing | window «Tysha 0.1.0 is running» [OK / Remove Tysha…] after 249 ms; pressed «OK»; pid 9912 ended with 0; Tysha pid 8488 → 8488 | yes |
+| 4. the autostart | taskkill of the watchdog stops both with 0; the command of Run starts both again | taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 6608.; pid 8488 ended with 0; pid 6608 ended with 0; «Tysha stopped»; the command of Run started the watchdog 9788 and Tysha 10120 | yes |
+| 5. a second watchdog | ends at once with 0, the first goes on | pid 2972 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes | yes |
+| 6. a crash: taskkill /F of Tysha | the watchdog starts it again | taskkill /F: SUCCESS: The process with PID 10120 has been terminated.; pid 10120 ended with 1; started again after 9836 ms, pid 7648; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» | yes |
+| 7. the end of the session, cancelled | Tysha ends with 2; WM_ENDSESSION(FALSE) to the watchdog starts it again | pid 7648 ended with 2; waits for the session: yes; started again 204 ms after the cancel; «the session goes on, the watchdog starts Tysha again» | yes |
+| 8. the end of the session told only to Tysha | Tysha ends with 2; the watchdog starts it again after 30 s | pid 1608 ended with 2; started again 30.2 s after the message | yes |
+| 9. the end of the session, real | Tysha ends with 2; WM_ENDSESSION(TRUE) ends the watchdog with 0 | pid 7616 ended with 2; pid 9788 ended with 0; nothing started again: yes; the command of Run started the watchdog 9484 and Tysha 9896 | yes |
+| 10. taskkill of Tysha, as Quit in the menu | Tysha ends with 0, the watchdog ends with 0 and starts nothing | taskkill: SUCCESS: Sent termination signal to the process with PID 9896.; pid 9896 ended with 0; pid 9484 ended with 0; nothing started again: yes; the command of Run started the watchdog 7656 and Tysha 8116 | yes |
+| 11. an update | Update? 0.1.0 → 0.1.0.1 → Updated; the newer one runs in its place | window «Update Tysha?» [Update / Cancel] after 265 ms; pressed «Update»; window «Updated» [OK] after 1236 ms; pressed «OK»; pid 9348 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 8208, Tysha pid 4000, icon of pid 4000, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 0.1.0.1 started, watching the fake
+
+
+Run 50822920245 (46a755c): again 16 of 17. In case 12 Notepad was in front before and after the windows of the update
+("in front after the windows: Notepad"), and one focus event of the fake Discord was left, at 14:34:55.760: the moment
+the check itself closed Notepad, 5 ms before the line "Claude stopped listening" of the next step. Fixed in 722c25e: the
+check closes Notepad only after counting the events. Its row of case 12:
+
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 6072 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 39 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; window «Update Tysha?» [Update / Cancel] after 270 ms; pressed «Update»; window «Updated» [OK] after 1460 ms; pressed «OK»; pid 9112 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 47 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: 2026-12-21T14:34:55.760Z window focus | **no** |
+
+
+Run 50825992077 (722c25e): success, every step. Install, start, update and remove: 17 of 17 cases as expected, the
+fake Discord's window had no event in case 12, Notepad was in front before and after the windows. The menu, the fake
+Discord and the whole run passed as on their own runs. The annotations of the step, as GitHub gives them without signing
+in (the table comes in chunks of 3500 characters, so a row may be split between two notices):
+
+The log of Tysha below is the copies the check saved before each removal, joined: a removal deletes the log with the
+folder, so log-summary.py sees "NO stop before it" where the stop was in a deleted log, and "off, NOT back" at 14:50:48 is
+case 16, where the check closed Discord on purpose.
+
+===== notice Install log of Tysha 1
+2026-12-21 14:47:43.495 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:47:45.784 Tysha stopped
+2026-12-21 14:48:58.312 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:49:01.351 Claude started listening (event)
+2026-12-21 14:49:01.484 turn off: done, Discord switched in 49 ms
+2026-12-21 14:49:04.004 Claude stopped listening (event)
+2026-12-21 14:49:05.620 turn on: done, Discord switched in 46 ms
+2026-12-21 14:49:05.643 Claude started listening (event)
+2026-12-21 14:49:05.748 turn off: done, Discord switched in 36 ms
+2026-12-21 14:49:05.751 Claude stopped listening (event)
+2026-12-21 14:49:06.473 Claude started listening (event)
+2026-12-21 14:49:09.474 Claude stopped listening (event)
+2026-12-21 14:49:11.090 turn on: done, Discord switched in 35 ms
+2026-12-21 14:49:11.307 Claude started listening (event)
+2026-12-21 14:49:11.384 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+2026-12-21 14:49:13.414 Claude stopped listening (event)
+2026-12-21 14:49:16.618 Claude started listening (event)
+2026-12-21 14:49:16.731 turn off: done, Discord switched in 35 ms
+2026-12-21 14:49:17.804 look: headphones on. The owner's choice, so hands off until the end of the dictation
+2026-12-21 14:49:19.836 Claude stopped listening (event)
+2026-12-21 14:49:22.858 paused by the owner, will turn nothing off
+2026-12-21 14:49:22.874 Claude started listening (event)
+2026-12-21 14:49:25.893 Claude stopped listening (event)
+2026-12-21 14:49:27.907 resumed by the owner
+2026-12-21 14:49:28.245 Claude started listening (event)
+2026-12-21 14:49:28.356 turn off: done, Discord switched in 47 ms
+2026-12-21 14:49:28.375 paused by the owner, will turn nothing off
+2026-12-21 14:49:28.482 turn on: done, Discord switched in 36 ms
+2026-12-21 14:49:28.504 resumed by the owner
+2026-12-21 14:49:28.636 turn off: done, Discord switched in 48 ms
+2026-12-21 14:49:28.648 Claude stopped listening (event)
+2026-12-21 14:49:30.260 turn on: done, Discord switched in 47 ms
+2026-12-21 14:49:30.290 paused by the owner, will turn nothing off
+2026-12-21 14:49:30.336 Tysha stopped
+2026-12-21 14:49:30.375 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:49:30.384 still paused by the owner since an earlier run
+2026-12-21 14:49:30.473 Claude started listening (launch)
+2026-12-21 14:49:33.434 Claude stopped listening (event)
+2026-12-21 14:49:35.438 resumed by the owner
+2026-12-21 14:49:35.470 Claude started listening (event)
+2026-12-21 14:49:35.593 turn off: done, Discord switched in 48 ms
+2026-12-21 14:49:35.764 turn on: done, Discord switched in 48 ms
+2026-12-21 14:49:35.764 Tysha stopped
+2026-12-21 14:49:35.803 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:49:35.899 Claude started listening (launch)
+2026-12-21 14:49:36.138 turn off: done, Discord switched in 37 ms
+2026-12-21 14:49:36.243 turn on: done, Discord switched in 36 ms
+2026-12-21 14:49:36.244 Tysha stopped
+2026-12-21 14:49:36.281 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:49:36.376 Claude started listening (launch)
+2026-12-21 14:49:36.608 turn off: don
+===== notice Install log of Tysha 2
+e, Discord switched in 38 ms
+2026-12-21 14:49:36.711 turn on: done, Discord switched in 37 ms
+2026-12-21 14:49:36.712 Tysha stopped
+2026-12-21 14:49:36.749 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 14:49:36.845 Claude started listening (launch)
+2026-12-21 14:49:37.094 turn off: done, Discord switched in 50 ms
+2026-12-21 14:49:39.175 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:49:39.180 the last run turned the headphones off, seen so 2 s ago: will put them back
+2026-12-21 14:49:39.531 turn on: done, Discord switched in 49 ms
+2026-12-21 14:49:39.667 another Tysha is already running, this one stops
+2026-12-21 14:49:39.715 Tysha stopped
+2026-12-21 14:49:39.960 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:49:39.964 the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+2026-12-21 14:49:43.044 Tysha stopped
+2026-12-21 14:49:48.530 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:49:50.173 Tysha stopped
+2026-12-21 14:49:50.263 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:49:50.536 another Tysha is already running, this watchdog stops
+2026-12-21 14:49:50.624 problem: Tysha ended with 1, the watchdog starts it again in 10 s
+2026-12-21 14:50:00.259 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:50:00.441 Tysha stopped
+2026-12-21 14:50:01.456 the session goes on, the watchdog starts Tysha again
+2026-12-21 14:50:01.482 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:50:01.662 Tysha stopped
+2026-12-21 14:50:31.673 the session goes on, the watchdog starts Tysha again
+2026-12-21 14:50:31.699 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:50:31.844 Tysha stopped
+2026-12-21 14:50:34.925 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:50:35.111 Tysha stopped
+2026-12-21 14:50:37.189 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 14:50:37.613 Tysha stopped
+2026-12-21 14:50:37.838 Tysha 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:50:39.289 Tysha stopped
+2026-12-21 14:50:39.505 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:50:40.466 Claude started listening (event)
+2026-12-21 14:50:40.586 turn off: done, Discord switched in 37 ms
+2026-12-21 14:50:41.791 turn on: done, Discord switched in 47 ms
+2026-12-21 14:50:41.792 Tysha stopped
+2026-12-21 14:50:41.924 Tysha
+===== notice Install log of Tysha 3
+ 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:50:42.028 Claude started listening (launch)
+2026-12-21 14:50:42.244 turn off: done, Discord switched in 36 ms
+2026-12-21 14:50:43.162 Claude stopped listening (event)
+2026-12-21 14:50:44.776 turn on: done, Discord switched in 47 ms
+2026-12-21 14:50:47.435 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\install-results\control
+2026-12-21 14:50:48.395 Claude started listening (event)
+2026-12-21 14:50:48.530 turn off: done, Discord switched in 48 ms
+2026-12-21 14:50:50.565 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+===== notice Install log summary 1
+from 2026-12-21 14:47:43 to 2026-12-21 14:50:50, 97 lines
+
+dictations: 10
+     5  off and back
+     2  Tysha was paused
+     1  already off, left alone
+     1  the owner turned them on
+     1  off, NOT back
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-21  10
+
+delays, s:                        min  median     max
+  from the start to off        0.105   0.123   0.135   (4 measured)
+  from the end to back on      1.616   1.616   1.616   (2 measured)
+
+problems: 9
+  2026-12-21 14:49:39  started again without a stop
+  2026-12-21 14:49:39  the headphones stayed off: the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+  2026-12-21 14:49:50  problem: Tysha ended with 1, the watchdog starts it again in 10 s
+  2026-12-21 14:50:00  started again without a stop
+  2026-12-21 14:50:01  the session goes on, the watchdog starts Tysha again
+  2026-12-21 14:50:31  the session goes on, the watchdog starts Tysha again
+  2026-12-21 14:50:47  started again without a stop
+  2026-12-21 14:50:48  off, NOT back
+  2026-12-21 14:50:50  started again without a stop
+
+switched by hand, ask the owner why: 1
+  2026-12-21 14:49:17  the owner turned them on while Tysha kept them off
+
+paused by the owner: 3
+  2026-12-21 14:49:22  for 5.05 s
+  2026-12-21 14:49:28  for 0.13 s
+  2026-12-21 14:49:30  for 5.15 s
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 20
+  2026-12-21 14:47:43  nothing before it in the log
+  2026-12-21 14:48:58  stopped 1 min 12 s earlier
+  2026-12-21 14:49:30  stopped 0.04 s earlier
+  2026-12-21 14:49:35  stopped 0.04 s earlier
+  2026-12-21 14:49:36  stopped 0.04 s earlier
+  2026-12-21 14:49:36  stopped 0.04 s earlier
+  2026-12-21 14:49:39  NO stop before it: a crash, kill or power off
+  2026-12-21 14:49:39  stopped 0.24 s earlier
+  2026-12-21 14:49:48  stopped 5.49 s earlier
+  2026-12-21 14:49:50  stopped 0.09 s earlier
+  2026-12-21 14:50:00  NO stop before it: a crash, kill or power off
+  2026-12-21 14:50:01  stopped 1.04 s earlier
+  2026-12-21 14:50:31  stopped 30.04 s earlier
+  2026-12-21 14:50:34  stopped 3.08 s earlier
+  2026-12-21 14:50:37  stopped 2.08 s earlier
+  2026-12-21 14:50:37  stopped 0.23 s earlier
+  2026-12-21 14:50:39  stopped 0.22 s earlier
+  2026-12-21 14:50:41  stopped 0.13 s earlier
+  2026-12-21 14:50:47  NO stop before it: a crash, kill or power off
+  2026-12-21 14:50:50  NO stop before it: a crash, kill or power off
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-21 14:49:01    2.65 s  0.13 s  1.62 s  off and back
+  2026-12-21 14:49:05    3.83 s  0.10 s  1.62 s  off and back
+  2026-12-21 14:49:11    2.11 s       -       -  already off, left alone
+  2026-12-21 14:49:16    3.22 s  0.11 s       -  the owner turned them on
+  2026-12-21 14:49:22    3.02 s       -       -  Tysha was paused
+  2026-12-21 14:49:28    0.40 s       -       -  off and back
+  2026-12-21 14:49:30    2.96 s       -       -  Tysha was paused
+  2026-12-21 14:49:35         -       -       -  off and back
+  2026-12-21 14:50:40    2.70 s       -       -  off and back
+  2026-12-21 14:50:48         -  0.14 s       -  off, NOT back
+===== notice Install steps 1
+14:49:47.610 the check of DM-APP-006, installation, autostart and removal, 2026-12-21 14:49:47
+14:49:47.623 case: 1. the downloaded Tysha.exe, opened
+14:49:47.633 started D:\a\_temp\install-results\Downloads\Tysha.exe , pid 8632
+14:49:48.331 its buttons: «Install» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:49:48.353 its texts: Install Tysha? / While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends don’t hear the dictation, and you don’t hear them.
+
+I’ll live on the taskbar near the clock and start with Windows. I don’t need any permission.
+14:49:49.517 its buttons: «OK» CCPushButton, «Close» 
+14:49:49.535 its texts: All set / I’m on the taskbar near the clock, look for the headphones. If I’m not there, click the ^ arrow next to it: Windows hides new icons there, and you can drag me from there to the clock. Join a voice channel in Discord and start dictating to Claude: the sound will go off by itself.
+
+You don’t need the downloaded file any more. To remove me, open Settings → Apps.
+14:49:49.652 1. the downloaded Tysha.exe, opened: the download is marked: yes; window «Install Tysha?» [Install | Cancel] after 525 ms; pressed «Install»; window «All set» [OK] after 1053 ms; pressed «OK»; pid 8632 ended with 0 => yes
+14:49:49.652 case: 2. in its place
+14:49:49.757 2. in its place: the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 7404, Tysha pid 7988, icon of pid 7988, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe => yes
+14:49:49.758 case: 3. the same file opened again
+14:49:49.760 started D:\a\_temp\install-results\Downloads\Tysha.exe , pid 5752
+14:49:49.994 its buttons: «OK» CCPushButton, «Remove Tysha…» CCPushButton, «Close» 
+14:49:50.013 its texts: Tysha 0.1.0 is running / I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under the ^ arrow.
+14:49:50.124 3. the same file opened again: window «Tysha 0.1.0 is running» [OK | Remove Tysha…] after 252 ms; pressed «OK»; pid 5752 ended with 0; Tysha pid 7988 → 7988 => yes
+14:49:50.124 case: 4. the autostart
+14:49:50.195 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 7736
+14:49:50.407 4. the autostart: taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 7404.; pid 7988 ended with 0; pid 7404 ended with 0; «Tysha stopped»; the command of Run started the watchdog 7736 and Tysha 3752 => yes
+14:49:50.407 case: 5. a second watchdog
+14:49:50.409 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 7444
+14:49:50.543 5. a second watchdog: pid 7444 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes => yes
+14:49:50.543 case: 6. a crash: taskkill /F of Tysha
+14:50:00.439 6. a crash: taskkill /F of Tysha: taskkill /F: SUCCESS: The process with PID 3752 has been terminated.; pid 3752 ended with 1; started again after 9893 ms, pid 9500; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» => yes
+14:50:00.439 case: 7. the end of the session, cancelled
+14:50:01.661 7. the end of the session, cancelled: pid 9500 ended wit
+===== notice Install steps 2
+h 2; waits for the session: yes; started again 204 ms after the cancel; «the session goes on, the watchdog starts Tysha again» => yes
+14:50:01.661 case: 8. the end of the session told only to Tysha
+14:50:31.842 8. the end of the session told only to Tysha: pid 8616 ended with 2; started again 30.2 s after the message => yes
+14:50:31.842 case: 9. the end of the session, real
+14:50:34.865 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 5732
+14:50:35.069 9. the end of the session, real: pid 6876 ended with 2; pid 7736 ended with 0; nothing started again: yes; the command of Run started the watchdog 5732 and Tysha 9172 => yes
+14:50:35.069 case: 10. taskkill of Tysha, as Quit in the menu
+14:50:37.132 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --watchdog, pid 8500
+14:50:37.336 10. taskkill of Tysha, as Quit in the menu: taskkill: SUCCESS: Sent termination signal to the process with PID 9172.; pid 9172 ended with 0; pid 5732 ended with 0; nothing started again: yes; the command of Run started the watchdog 8500 and Tysha 1408 => yes
+14:50:37.336 case: 11. an update
+14:50:37.342 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\CheckNewer\net48\TyshaWithFakeMicrophone.exe , pid 8076
+14:50:37.572 its buttons: «Update» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:50:37.590 its texts: Update Tysha? / You have version 0.1.0, and this is 0.1.0.1. The settings will stay.
+14:50:38.928 its buttons: «OK» CCPushButton, «Close» 
+14:50:38.939 its texts: Updated / Version 0.1.0.1 is running now. You don’t need the downloaded file any more.
+14:50:39.065 11. an update: window «Update Tysha?» [Update | Cancel] after 248 ms; pressed «Update»; window «Updated» [OK] after 1243 ms; pressed «OK»; pid 8076 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 9828, Tysha pid 9548, icon of pid 9548, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 0.1.0.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control» => yes
+14:50:39.065 case: 12. an update in the middle of a dictation
+14:50:39.263 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe --install, pid 9328
+14:50:40.462 Claude starts listening
+14:50:41.319 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\CheckNewer\net48\TyshaWithFakeMicrophone.exe , pid 7076
+14:50:41.553 its buttons: «Update» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:50:41.571 its texts: Update Tysha? / You have version 0.1.0, and this is 0.1.0.1. The settings will stay.
+14:50:43.035 its buttons: «OK» CCPushButton, «Close» 
+14:50:43.044 its texts: Updated / Version 0.1.0.1 is running now. You don’t need the downloaded file any more.
+14:50:43.154 Claude stops listening
+14:50:44.805 12. an update in the middle of a dictation: pid 9328 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 37 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; window «Update Tysha?» [Update | Cancel] after 253 ms; pressed «Update»; window «Updated» [OK] after 1444 ms; pressed «OK»; pid 7076 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 sta
+===== notice Install steps 3
+rted, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 47 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: no event => yes
+14:50:44.805 case: 13. the older one opened over the newer
+14:50:44.813 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe , pid 9004
+14:50:45.046 its buttons: «OK» CCPushButton, «Remove Tysha…» CCPushButton, «Close» 
+14:50:45.064 its texts: Tysha 0.1.0.1 is running / I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under the ^ arrow.
+14:50:45.191 13. the older one opened over the newer: window «Tysha 0.1.0.1 is running» [OK | Remove Tysha…] after 251 ms; pressed «OK»; pid 9004 ended with 0; installed 0.1.0.1, Tysha pid 2156 → 2156 => yes
+14:50:45.191 case: 14. Settings → Apps → Uninstall, then Cancel
+14:50:45.193 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 7320
+14:50:45.424 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:50:45.442 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:50:45.549 14. Settings → Apps → Uninstall, then Cancel: UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove | Cancel] after 248 ms; pressed «Cancel»; pid 7320 ended with 0; still installed: yes => yes
+14:50:45.549 case: 15. Settings → Apps → Uninstall
+14:50:45.555 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 7460
+14:50:45.797 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:50:45.815 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:50:46.142 its buttons: «OK» CCPushButton, «Close» 
+14:50:46.154 its texts: Tysha has been removed / Bye! To get me back, download Tysha again.
+14:50:47.292 15. Settings → Apps → Uninstall: Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove | Cancel] after 260 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 227 ms; pressed «OK»; pid 7460 ended with 0; the program gone after 1019 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 => yes
+14:50:47.292 case: 16. the removal with the headphones off and Discord closed
+14:50:47.294 started D:\a\tysha-app\tysha-app\windows\FakeMicrophone\bin\Release\net48\TyshaWithFakeMicrophone.exe --install, pid 4164
+14:50:48.385 Claude starts listening
+14:50:48.676 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --remove, pid 4536
+14:50:48.909 its buttons: «Remove» CCPushButton, «Cancel» CCPushButton, «Close» 
+14:50:48.927 its texts: Remove Tysha from this computer? / If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with Windows, the settings and the log will be gone.
+14:50:49.271 its buttons: «OK» CCPushButton, «Close» 
+14:50:49.283 its
+===== notice Install steps 4
+ texts: Tysha has been removed / I couldn’t put the headphones in Discord back. Please turn them on by hand.
+14:50:49.395 Claude stops listening
+14:50:50.433 16. the removal with the headphones off and Discord closed: pid 4164 ended with 0; «turn off: done, Discord switched in 48 ms»; Discord closed, mark there; window «Remove Tysha from this computer?» [Remove | Cancel] after 251 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 235 ms; pressed «OK»; pid 4536 ended with 0; the program gone after 1037 ms; nothing left => yes
+14:50:50.433 case: 17. --install and the quiet uninstall of Settings
+14:50:50.435 started D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe --install, pid 5560
+14:50:51.528 started C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe --uninstall, pid 3808
+14:50:52.696 17. --install and the quiet uninstall of Settings: pid 5560 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 3808 ended with 0; the program gone after 1026 ms; nothing left => yes
+===== notice Install table 1
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| 1. the downloaded Tysha.exe, opened | Install? → Install → All set, with the arrow ^ | the download is marked: yes; window «Install Tysha?» [Install / Cancel] after 525 ms; pressed «Install»; window «All set» [OK] after 1053 ms; pressed «OK»; pid 8632 ended with 0 | yes |
+| 2. in its place | the program without the mark, Run, Settings → Apps, the shortcut, the watchdog, Tysha and its icon | the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 7404, Tysha pid 7988, icon of pid 7988, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe | yes |
+| 3. the same file opened again | Tysha is running → OK changes nothing | window «Tysha 0.1.0 is running» [OK / Remove Tysha…] after 252 ms; pressed «OK»; pid 5752 ended with 0; Tysha pid 7988 → 7988 | yes |
+| 4. the autostart | taskkill of the watchdog stops both with 0; the command of Run starts both again | taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 7404.; pid 7988 ended with 0; pid 7404 ended with 0; «Tysha stopped»; the command of Run started the watchdog 7736 and Tysha 3752 | yes |
+| 5. a second watchdog | ends at once with 0, the first goes on | pid 7444 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes | yes |
+| 6. a crash: taskkill /F of Tysha | the watchdog starts it again | taskkill /F: SUCCESS: The process with PID 3752 has been terminated.; pid 3752 ended with 1; started again after 9893 ms, pid 9500; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» | yes |
+| 7. the end of the session, cancelled | Tysha ends with 2; WM_ENDSESSION(FALSE) to the watchdog starts it again | pid 9500 ended with 2; waits for the session: yes; started again 204 ms after the cancel; «the session goes on, the watchdog starts Tysha again» | yes |
+| 8. the end of the session told only to Tysha | Tysha ends with 2; the watchdog starts it again after 30 s | pid 8616 ended with 2; started again 30.2 s after the message | yes |
+| 9. the end of the session, real | Tysha ends with 2; WM_ENDSESSION(TRUE) ends the watchdog with 0 | pid 6876 ended with 2; pid 7736 ended with 0; nothing started again: yes; the command of Run started the watchdog 5732 and Tysha 9172 | yes |
+| 10. taskkill of Tysha, as Quit in the menu | Tysha ends with 0, the watchdog ends with 0 and starts nothing | taskkill: SUCCESS: Sent termination signal to the process with PID 9172.; pid 9172 ended with 0; pid 5732 ended with 0; nothing started again: yes; the command of Run started the watchdog 8500 and Tysha 1408 | yes |
+| 11. an update | Update? 0.1.0 → 0.1.0.1 → Updated; the newer one runs in its place | window «Update Tysha?» [Update / Cancel] after 248 ms; pressed «Update»; window «Updated» [OK] after 1243 ms; pressed «OK»; pid 8076 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; watchdog pid 9828, Tysha pid 9548, icon of pid 9548, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 0.1.0.1 started, watching the fake mi
+===== notice Install table 2
+crophone of the check in D:\a\_temp\install-results\control» | yes |
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 9328 ended with 0; installed 0.1.0; «turn off: done, Discord switched in 37 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; window «Update Tysha?» [Update / Cancel] after 253 ms; pressed «Update»; window «Updated» [OK] after 1444 ms; pressed «OK»; pid 7076 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 0\.1\.0\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 47 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: no event | yes |
+| 13. the older one opened over the newer | Tysha 0.1.0.1 is running → OK changes nothing | window «Tysha 0.1.0.1 is running» [OK / Remove Tysha…] after 251 ms; pressed «OK»; pid 9004 ended with 0; installed 0.1.0.1, Tysha pid 2156 → 2156 | yes |
+| 14. Settings → Apps → Uninstall, then Cancel | Remove? → Cancel changes nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove / Cancel] after 248 ms; pressed «Cancel»; pid 7320 ended with 0; still installed: yes | yes |
+| 15. Settings → Apps → Uninstall | Remove? → Remove → removed; nothing of Tysha left, also not its program | Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; window «Remove Tysha from this computer?» [Remove / Cancel] after 260 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 227 ms; pressed «OK»; pid 7460 ended with 0; the program gone after 1019 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 | yes |
+| 16. the removal with the headphones off and Discord closed | asks to turn them on by hand; nothing left | pid 4164 ended with 0; «turn off: done, Discord switched in 48 ms»; Discord closed, mark there; window «Remove Tysha from this computer?» [Remove / Cancel] after 251 ms; pressed «Remove»; window «Tysha has been removed» [OK] after 235 ms; pressed «OK»; pid 4536 ended with 0; the program gone after 1037 ms; nothing left | yes |
+| 17. --install and the quiet uninstall of Settings | installed; QuietUninstallString removes everything | pid 5560 ended with 0; the program: yes; without the mark of a download: yes; version 0.1.0 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 3808 ended with 0; the program gone after 1026 ms; nothing left | yes |
+
+**Everything as expected.**
+
