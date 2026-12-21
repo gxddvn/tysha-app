@@ -22,7 +22,13 @@ You are in a voice channel with friends, and you want to dictate something to Cl
 
 **Tysha does that for you.** It is a small app for Mac and Windows that turns off your headphones in Discord while you dictate to Claude, and puts them back when you finish. Your microphone in Discord goes off together with the headphones, so friends do not hear the dictation, and you do not hear them while you think. *Tysha* (тиша) is Ukrainian for *silence*.
 
-**⬇️ Download:** [Mac](https://github.com/gxddvn/tysha-app/releases/latest) · [Windows](#on-windows) &nbsp;|&nbsp; [How it works](#how-it-works) · [The menu](#the-menu) · [Install](#install) · [Privacy](#privacy) · [Good to know](#good-to-know) · [Build it yourself](#build-it-yourself)
+<p align="center">
+  <a href="https://github.com/gxddvn/tysha-app/releases/latest/download/Tysha.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-Tysha.dmg-2FB8A8?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac: Tysha.dmg"></a>
+  &nbsp;
+  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.0/Tysha.exe"><img src="https://img.shields.io/badge/Download_for_Windows-Tysha.exe-0078D4?style=for-the-badge" alt="Download for Windows: Tysha.exe"></a>
+</p>
+
+[How it works](#how-it-works) · [The menu](#the-menu) · [Install](#install) · [Privacy](#privacy) · [Good to know](#good-to-know) · [Build it yourself](#build-it-yourself)
 
 ## How it works
 
@@ -116,7 +122,7 @@ That is all. Join a voice channel and start dictating to Claude. From now on Tys
 
 You need Windows 10 or 11 and the [Claude](https://claude.com/download) and [Discord](https://discord.com/download) apps for Windows. You need no administrator password and no terminal.
 
-1. Download **Tysha.exe** from the release for Windows on [the Releases page](https://github.com/gxddvn/tysha-app/releases). If the browser asks whether to keep the file, choose **Keep**.
+1. Download **Tysha.exe** with the button at the top of this page, or from the release for Windows on [the Releases page](https://github.com/gxddvn/tysha-app/releases). If the browser asks whether to keep the file, choose **Keep**.
 2. Double-click it. Windows shows a blue window, "Windows protected your PC", because Tysha has no signature of a known publisher. Click **More info** under the text, then **Run anyway** at the bottom.
 3. Click **Install**. Tysha appears near the clock as headphones. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
 
@@ -186,7 +192,13 @@ Everything else, from the tests and the log to making a release, is in [docs/dev
 
 **Tysha робить це за тебе.** Це маленька програма для Mac і Windows: вона вимикає твої навушники в Discord, поки ти диктуєш Claude, і повертає їх, коли закінчиш. Разом із навушниками Discord вимикає й мікрофон, тож друзі не чують диктовки, а ти не чуєш друзів, поки думаєш. *Tysha* — це просто *тиша*.
 
-**⬇️ Завантажити:** [Mac](https://github.com/gxddvn/tysha-app/releases/latest) · [Windows](#на-windows) &nbsp;|&nbsp; [Як це працює](#як-це-працює) · [Меню](#меню) · [Встановлення](#встановлення) · [Приватність](#приватність) · [Що варто знати](#що-варто-знати) · [Зібрати самому](#зібрати-самому)
+<p align="center">
+  <a href="https://github.com/gxddvn/tysha-app/releases/latest/download/Tysha.dmg"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%B4%D0%BB%D1%8F_Mac-Tysha.dmg-2FB8A8?style=for-the-badge&logo=apple&logoColor=white" alt="Завантажити для Mac: Tysha.dmg"></a>
+  &nbsp;
+  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.0/Tysha.exe"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%B4%D0%BB%D1%8F_Windows-Tysha.exe-0078D4?style=for-the-badge" alt="Завантажити для Windows: Tysha.exe"></a>
+</p>
+
+[Як це працює](#як-це-працює) · [Меню](#меню) · [Встановлення](#встановлення) · [Приватність](#приватність) · [Що варто знати](#що-варто-знати) · [Зібрати самому](#зібрати-самому)
 
 ## Як це працює
 
@@ -280,7 +292,7 @@ Tysha живе у верхньому рядку біля годинника. Н�
 
 Потрібні Windows 10 або 11 і програми [Claude](https://claude.com/download) і [Discord](https://discord.com/download) для Windows. Ні пароля адміністратора, ні термінала не треба.
 
-1. Завантаж **Tysha.exe** з релізу для Windows на [сторінці релізів](https://github.com/gxddvn/tysha-app/releases). Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
+1. Завантаж **Tysha.exe** кнопкою вгорі цієї сторінки або з релізу для Windows на [сторінці релізів](https://github.com/gxddvn/tysha-app/releases). Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
 2. Двічі клікни його. Windows покаже синє вікно «Windows захистила ваш ПК» (Windows protected your PC), бо Tysha не має підпису відомого видавця. Натисни посилання **Докладніше** (More info) під текстом, потім кнопку **Усе одно запустити** (Run anyway) внизу.
 3. Натисни **Встановити**. Tysha з'явиться біля годинника як навушники. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
 

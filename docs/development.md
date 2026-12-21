@@ -135,7 +135,15 @@ It draws them into `docs/images` in both languages, for a light and for a dark p
 
 1. Raise the version in `Sources/TyshaCore/Version.swift`: a copy with the same version does not offer to update. Write `docs/release/<version>.md`, the text for the release page. Commit.
 2. `scripts/make-release.sh` makes `build/Tysha.dmg` for Apple silicon and Intel, looks into it and prints the commit it was built from. Do it on the Mac with the certificate of the earlier releases: with another one everybody has to give the permission again.
-3. Push that commit. On GitHub make a release with the tag `v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.dmg`.
+3. Push that commit. On GitHub make a release with the tag `v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.dmg`. Leave **Set as the latest release** ticked: `releases/latest` and the Mac button of the README lead to it.
+
+### Make a release for Windows
+
+The Windows version has releases of its own, with the tag `windows-v<version>`, so that the release for Mac stays the latest one.
+
+1. Raise the version in `windows/TyshaCore/Version.cs`: a copy with the same version does not offer to update. Write `docs/release/windows-<version>.md`, the text for the release page, and change the version in the link of the Windows button in both halves of the README. Commit, and bring it to `main` through a pull request.
+2. From that commit, with nothing changed outside git, run `dotnet test -c Release` in `windows/`. It builds `windows/Tysha/bin/Release/net48/Tysha.exe`. The build is deterministic: the same commit gives the same file, with the same SHA-256, on any system.
+3. On GitHub make a release with the tag `windows-v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.exe`, which the Windows button of the README downloads. Untick **Set as the latest release**, or `releases/latest` leads to Windows and the Mac button finds no `Tysha.dmg`.
 
 ### Try the Discord part
 

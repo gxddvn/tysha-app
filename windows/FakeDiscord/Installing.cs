@@ -22,10 +22,10 @@ namespace FakeDiscordCheck
     /// the autostart is the command that Windows reads from the key Run, started as Windows starts it, and the end of the
     /// session is the messages that Windows sends. Ends with 1 only when something is not as the spec says.
     ///
-    /// A newer version to update with is TyshaWithFakeMicrophone.exe of the configuration CheckNewer: 0.1.0.1. What needs a
-    /// dictation installs TyshaWithFakeMicrophone.exe of 0.1.0, whose microphone is a file in the folder named by
-    /// TYSHA_CHECK_CONTROL. This check sets that variable for itself, and every program it starts inherits it, also through
-    /// the installation and the watchdog.
+    /// A newer version to update with is TyshaWithFakeMicrophone.exe of the configuration CheckNewer: the version with .1 at
+    /// the end. What needs a dictation installs TyshaWithFakeMicrophone.exe of the version itself, whose microphone is a
+    /// file in the folder named by TYSHA_CHECK_CONTROL. This check sets that variable for itself, and every program it
+    /// starts inherits it, also through the installation and the watchdog.
     /// </summary>
     internal sealed class Installing : IDisposable
     {

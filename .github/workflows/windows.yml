@@ -235,7 +235,7 @@ jobs:
       # crash, the end of the session, an update, also in the middle of a dictation, and the removal through Settings → Apps.
       # GitHub cannot log in or off, so the autostart is the command of the key Run, started as Windows starts it, and the
       # end of the session is the messages Windows sends. A newer version to update with is TyshaWithFakeMicrophone.exe of
-      # the configuration CheckNewer, 0.1.0.1. FakeDiscordCheck presses the buttons of the windows through UI Automation and
+      # the configuration CheckNewer, the version with .1 at the end. FakeDiscordCheck presses the buttons of the windows through UI Automation and
       # ends with 1 only if something is not as docs/specs/DM-APP-006.md says. Nothing of it gets into Tysha.exe.
       - name: Install, start, update and remove
         if: ${{ !cancelled() }}
