@@ -164,7 +164,7 @@ It sends nothing to the internet and does not read Discord messages.
 
 ## The Windows version
 
-It waits for its first try on a real Windows (DM-QA-002). `Tysha.exe` installs itself, starts with Windows, turns the headphones in Discord off at a dictation and puts them back as the Mac does, and has its icon and menu next to the clock. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
+It has been tried on a real Windows laptop with the real Claude and Discord (DM-QA-002). `Tysha.exe` installs itself, starts with Windows, turns the headphones in Discord off at a dictation and puts them back as the Mac does, and has its icon and menu next to the clock. It is written in C# for .NET Framework 4.8, which every Windows 10 and 11 has, and takes nothing from outside Windows and .NET Framework into the program.
 
 You need the .NET SDK 10 on any system. Run the commands in `windows/`, where `global.json` chooses SDK 10:
 
@@ -243,7 +243,7 @@ With `--check` it ends with status 1 if anything is not explained.
 
 Then Tysha meets a fake Discord, since the real one needs a login. `windows/FakeDiscord/app` is a page with Discord's panel and its two switches, run by Electron 44.13.2, the runtime of Discord itself. The workflow downloads Electron from its official release on the runner only, checks its SHA-256 and renames it `Discord.exe`; nothing of it gets into `Tysha.exe`, and nothing is downloaded on your computer. `FakeDiscordCheck.exe` puts the window in front, behind Notepad, minimized, in the tray and on another desktop, and in each runs `discord state`, `off`, `off`, `on`, `on` while it watches the window every 5 ms. Its table is in the summary and the notices. The run fails if Tysha pressed where it must not, pressed twice, moved or raised the window, or could not even read and switch a Discord in front. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
 
-The step Install, start, update and remove does what the friend does (DM-APP-006): it opens a downloaded copy of `Tysha.exe`, presses the buttons of its windows through UI Automation, starts the command of the key Run as Windows does at login, kills Tysha to see the watchdog start it again, sends the messages of a cancelled and of a real end of the session, updates to `TyshaWithFakeMicrophone.exe` of the configuration `CheckNewer`, also in the middle of a dictation with the fake Discord, and removes Tysha through what Settings → Apps runs. GitHub cannot log off or in, so the start at login itself and Settings → Apps are left for the try on a real Windows.
+The step Install, start, update and remove does what the friend does (DM-APP-006): it opens a downloaded copy of `Tysha.exe`, presses the buttons of its windows through UI Automation, starts the command of the key Run as Windows does at login, kills Tysha to see the watchdog start it again, sends the messages of a cancelled and of a real end of the session, updates to `TyshaWithFakeMicrophone.exe` of the configuration `CheckNewer`, also in the middle of a dictation with the fake Discord, and removes Tysha through what Settings → Apps runs. GitHub cannot log off or in, so the start at login itself and Settings → Apps are left for a real Windows: the start after a restart worked in DM-QA-002, Settings → Apps has not been tried yet.
 
 ## Layout
 
@@ -254,7 +254,7 @@ The step Install, start, update and remove does what the friend does (DM-APP-006
 | `Tests/TyshaCoreTests/` | tests of the logic |
 | `Resources/` | the icon and the cats of the menu, as SVG; the help inside the disk image |
 | `scripts/` | install and uninstall, the certificate, packing the program into an app and a release, comparing the tests of the Mac and Windows |
-| `windows/` | the Windows version, not ready yet |
+| `windows/` | the Windows version |
 | `.github/workflows/` | the build and the tests of the Windows version on GitHub |
 | `docs/release/` | the texts of the releases |
 | `docs/images/` | the pictures of the README, drawn by `scripts/readme-images.sh` |
