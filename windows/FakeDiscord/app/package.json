@@ -1,0 +1,7 @@
+{
+  "name": "fake-discord",
+  "version": "1.0.0",
+  "description": "A page with what Tysha looks for in Discord, for the check on GitHub (DM-CORE-006). Never part of Tysha.exe.",
+  "private": true,
+  "main": "main.js"
+}

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The checks of DM-CORE-007 and DM-APP-006 on GitHub, whose Windows has no microphone: Tysha with a fake one. It compiles
+    every file of Tysha.exe but Program.cs, and Program.cs of its own sees the microphone in a folder instead of the audio
+    sessions of Windows. Only for the workflow: Tysha.exe has no way to be given a fake microphone, and nothing of this goes
+    into it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Tysha</RootNamespace>
+    <AssemblyName>TyshaWithFakeMicrophone</AssemblyName>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <Configurations>Debug;Release;CheckNewer</Configurations>
+  </PropertyGroup>
+  <!--
+    A newer version to update with, for the check of DM-APP-006 only: TyshaVersion adds ".1". Tysha.csproj has no such
+    configuration, and ProgramBoundaryTests checks that.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'CheckNewer'">
+    <Optimize>true</Optimize>
+    <DefineConstants>$(DefineConstants);NEWER_FOR_CHECK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
+    <Compile Include="../Tysha/**/*.cs" Exclude="../Tysha/obj/**;../Tysha/bin/**;../Tysha/Program.cs" LinkBase="Tysha" />
+  </ItemGroup>
+  <PropertyGroup>
+    <ApplicationManifest>../Tysha/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The same pictures as Tysha.exe, under the same names. -->
+    <EmbeddedResource Include="../../Resources/cat-*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
+    <EmbeddedResource Include="../Tysha/Images/*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lets this Mac build for .NET Framework, as for Tysha.exe. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

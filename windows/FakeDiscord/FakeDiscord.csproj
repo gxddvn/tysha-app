@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The check of DM-CORE-006 on GitHub: puts a fake Discord where the owner might have it and asks Tysha.exe to read and
+    press it. Only for the workflow; nothing of it goes into Tysha.exe. The fake itself is app/, run by Electron.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>FakeDiscordCheck</RootNamespace>
+    <AssemblyName>FakeDiscordCheck</AssemblyName>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Part of .NET Framework: reads the answers of the fake Discord, which are JSON. -->
+    <Reference Include="System.Web.Extensions" />
+    <!-- Part of .NET Framework: the check of DM-APP-006 reads and presses the windows of the installation. -->
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The words, the places and the version of Tysha.exe, so that the check of DM-APP-006 expects exactly them. -->
+    <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lets this Mac build for .NET Framework, as for Tysha.exe. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

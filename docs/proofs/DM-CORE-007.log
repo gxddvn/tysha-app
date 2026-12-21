@@ -1,0 +1,224 @@
+DM-CORE-007: the gates on this Mac, the raw output of each command, trimmed to its result lines.
+Section 2 is what GitHub showed.
+
+## 1. This Mac
+
+== 2026-12-21 10:47:06 +0100, macOS 15.5 arm64, git 68a3a47 on dev-windows with the changes of DM-CORE-007
+== dotnet 10.0.403, swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+
+== cd windows && dotnet restore --source ~/.nuget/packages
+  Determining projects to restore...
+  Restored ~/GithubPersonal/tysha-app/windows/FakeDiscord/FakeDiscord.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/TyshaCore/TyshaCore.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/Tysha/Tysha.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/TyshaCore.Tests/TyshaCore.Tests.csproj (in 50 ms).
+  Restored ~/GithubPersonal/tysha-app/windows/FakeMicrophone/FakeMicrophone.csproj (in 50 ms).
+
+== cd windows && dotnet test
+Passed!  - Failed:     0, Passed:  1137, Skipped:     0, Total:  1137, Duration: 268 ms - TyshaCore.Tests.dll (net10.0)
+
+== cd windows && dotnet build -c Release
+  TyshaCore -> TyshaCore/bin/Release/netstandard2.0/TyshaCore.dll
+  Tysha -> Tysha/bin/Release/net48/Tysha.exe
+  FakeMicrophone -> FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Release/net10.0/TyshaCore.Tests.dll
+  FakeDiscord -> FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+    0 Warning(s)
+    0 Error(s)
+
+== the random stories of 10 000 seeds each, as on the Mac
+Passed TyshaCore.Tests.OtherCasesTests.WhateverHappensWithPausesTheOwnerGetsWhatTheyLeft [108 ms]
+Passed TyshaCore.Tests.OtherCasesTests.WhateverHappensTheOwnerGetsWhatTheyLeft [101 ms]
+
+== swift build
+Build complete! (0.15s)
+
+== swift test
+✔ Test run with 162 tests passed after 0.445 seconds.
+
+== python3 scripts/compare-tests.py --check
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 185 tests in windows/TyshaCore.Tests
+
+Twins: 127
+
+Missing on Windows: 0
+
+Missing on the Mac: 0
+
+Only on the Mac, as windows/tests-on-one-system.md explains: 35
+Only on Windows, as windows/tests-on-one-system.md explains: 58
+Problems in the names or the table: 0
+exit 0
+
+== git status of the Mac code
+(empty: the Mac code is unchanged)
+
+## 2. GitHub, windows-latest
+
+Read without signing in, through the public API: /actions/runs/50773843414, its jobs and
+/check-runs/<job>/annotations. The notices are what the workflow wrote; long ones come in parts.
+
+== run 50773843414, commit 9cc03c9483754a6996f25f9733293916f7243d7b on dev-windows: completed, success, 2026-12-21T09:49:50Z to 2026-12-21T09:52:53Z
+== job build-and-test: success
+   1 success  09:49:53-09:49:54  Set up job
+   2 success  09:49:54-09:49:59  Run actions/checkout@v7
+   3 success  09:49:59-09:50:16  .NET SDK chosen by windows/global.json
+   4 success  09:50:16-09:50:43  Build everything and run the tests
+   5 success  09:50:43-09:50:46  The program starts on .NET Framework 4.8
+   6 success  09:50:46-09:50:57  What Tysha sees of the microphone
+   7 success  09:50:57-09:51:59  Tysha and a fake Discord
+   8 success  09:51:59-09:52:49  The whole run with a fake Discord
+  16 success  09:52:49-09:52:51  Post Run actions/checkout@v7
+  17 success  09:52:51-09:52:51  Complete job
+
+== the runner, from the check of DM-CORE-006
+09:51:03.643 runner: windows Windows Server 2025 Datacenter build 26100.34034
+09:51:03.643 runner: session 2, screen 1024x768
+09:51:03.643 runner: explorer runs
+09:51:03.643 runner: UAC EnableLUA 1
+09:51:03.643 runner: foreground at the start: 0x801D0 CASCADIA_HOSTING_WINDOW_CLASS
+
+== the check of DM-CORE-006 after this task: 16 rows yes, 0 rows no, last line: **No rule broken.**
+
+== notice: Whole run table
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| Tysha starts and waits | started, nothing pressed, no mark | Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control; Tysha pressed 0 | yes |
+| a dictation | off at once, the mark is there | turn off: done, Discord switched in 40 ms, 146 ms after; page: headphones off, microphone on, in voice, presses 1; mark there | yes |
+| the dictation goes on | nothing pressed, the mark renewed | page: headphones off, microphone on, in voice, presses 1; mark renewed: yes | yes |
+| the dictation ends | back after the pause of 1.5 s, the mark gone | turn on: done, Discord switched in 36 ms, 1626 ms after; page: headphones on, microphone on, in voice, presses 2; mark gone | yes |
+| two dictations 0.7 s apart | one press at the start and one at the end | presses during: 1, after: 2; turned on between: no; page: headphones on, microphone on, in voice, presses 4 | yes |
+| the owner has turned them off | nothing pressed, they stay off | turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation; page: headphones off, microphone on, in voice, presses 5; Tysha pressed 0 | yes |
+| the owner turns them on in a dictation | Tysha does not argue | look: headphones on. The owner's choice, so hands off until the end of the dictation; page: headphones on, microphone on, in voice, presses 8; Tysha pressed 1 | yes |
+| a pause | nothing pressed while paused, the pause on the disk | paused by the owner, will turn nothing off; on the disk: yes; resumed by the owner; Tysha pressed 0; pause on the disk after: no | yes |
+| a pause in the middle of a dictation | back at once; resumed, off again | paused: turn on: done, Discord switched in 47 ms, page on; resumed: turn off: done, Discord switched in 47 ms, page off; end: turn on: done, Discord switched in 49 ms | yes |
+| a restart in a pause | still paused, nothing pressed | stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 6248.); still paused by the owner since an earlier run; Tysha pressed 0; resumed by the owner | yes |
+| taskkill in the middle of a dictation | back before the end, exit 0, no mark | exit 0 (SUCCESS: Sent termination signal to the process with PID 5264.); last lines: turn on: done, Discord switched in 48 ms / Tysha stopped; page: headphones on, microphone on, in voice, presses 14 | yes |
+| the end of the session in the middle of a dictation, WM_QUERYENDSESSION | back before the end, exit 0, no mark | window 0x50214; ended in 128 ms, exit 0; page: headphones on, microphone on, in voice, presses 16 | yes |
+| the end of the session told only by WM_ENDSESSION | back before the end, exit 0, no mark | window 0x60214; ended in 134 ms, exit 0; page: headphones on, microphone on, in voice, presses 18 | yes |
+| a crash in the middle of a dictation | they stay off, the mark stays | turn off: done, Discord switched in 51 ms; killed with taskkill /F; page: headphones off, microphone on, in voice, presses 19; mark there | yes |
+| the real Tysha.exe after the crash | puts them back, removes the mark | the last run turned the headphones off, seen so 2 s ago: will put them back; turn on: done, Discord switched in 40 ms; page: headphones on, microphone on, in voice, presses 20; mark gone | yes |
+| a second Tysha.exe | ends at once with 0, the first goes on | exit 0; another Tysha is already running, this one stops; the first runs: yes | yes |
+| taskkill of the real Tysha.exe | exit 0, nothing pressed | exit 0 (SUCCESS: Sent termination signal to the process with PID 1340.); last line: Tysha stopped | yes |
+| a mark older than 10 minutes | the owner's choice now: nothing pressed, the mark removed | the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are; page: headphones off, microphone on, in voice, presses 21; stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 6108.) | yes |
+| the window of the fake Discord all along | never moved, shown or activated | the same every 5 ms, no window event | yes |
+
+**Everything as expected.**
+
+== notice: Whole run log of Tysha
+2026-12-21 09:52:03.228 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 09:52:06.284 Claude started listening (event)
+2026-12-21 09:52:06.421 turn off: done, Discord switched in 40 ms
+2026-12-21 09:52:08.964 Claude stopped listening (event)
+2026-12-21 09:52:10.577 turn on: done, Discord switched in 36 ms
+2026-12-21 09:52:10.592 Claude started listening (event)
+2026-12-21 09:52:10.700 turn off: done, Discord switched in 38 ms
+2026-12-21 09:52:10.716 Claude stopped listening (event)
+2026-12-21 09:52:11.434 Claude started listening (event)
+2026-12-21 09:52:14.449 Claude stopped listening (event)
+2026-12-21 09:52:16.076 turn on: done, Discord switched in 49 ms
+2026-12-21 09:52:16.294 Claude started listening (event)
+2026-12-21 09:52:16.363 turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation
+2026-12-21 09:52:18.405 Claude stopped listening (event)
+2026-12-21 09:52:21.616 Claude started listening (event)
+2026-12-21 09:52:21.733 turn off: done, Discord switched in 47 ms
+2026-12-21 09:52:22.802 look: headphones on. The owner's choice, so hands off until the end of the dictation
+2026-12-21 09:52:24.828 Claude stopped listening (event)
+2026-12-21 09:52:27.836 paused by the owner, will turn nothing off
+2026-12-21 09:52:27.856 Claude started listening (event)
+2026-12-21 09:52:30.859 Claude stopped listening (event)
+2026-12-21 09:52:32.888 resumed by the owner
+2026-12-21 09:52:33.215 Claude started listening (event)
+2026-12-21 09:52:33.321 turn off: done, Discord switched in 36 ms
+2026-12-21 09:52:33.347 paused by the owner, will turn nothing off
+2026-12-21 09:52:33.465 turn on: done, Discord switched in 47 ms
+2026-12-21 09:52:33.494 resumed by the owner
+2026-12-21 09:52:33.611 turn off: done, Discord switched in 47 ms
+2026-12-21 09:52:33.627 Claude stopped listening (event)
+2026-12-21 09:52:35.264 turn on: done, Discord switched in 49 ms
+2026-12-21 09:52:35.281 paused by the owner, will turn nothing off
+2026-12-21 09:52:35.350 Tysha stopped
+2026-12-21 09:52:35.400 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 09:52:35.414 still paused by the owner since an earlier run
+2026-12-21 09:52:35.430 Claude started listening (launch)
+2026-12-21 09:52:38.446 Claude stopped listening (event)
+2026-12-21 09:52:40.455 resumed by the owner
+2026-12-21 09:52:40.486 Claude started listening (event)
+2026-12-21 09:52:40.621 turn off: done, Discord switched in 40 ms
+2026-12-21 09:52:40.809 turn on: done, Discord switched in 48 ms
+2026-12-21 09:52:40.810 Tysha stopped
+2026-12-21 09:52:40.862 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 09:52:40.914 Claude started listening (event)
+2026-12-21 09:52:41.155 turn off: done, Discord switched in 41 ms
+2026-12-21 09:52:41.278 turn on: done, Discord switched in 47 ms
+2026-12-21 09:52:41.278 Tysha stopped
+2026-12-21 09:52:41.327 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 09:52:41.353 Claude started listening (launch)
+2026-12-21 09:52:41.549 turn off: done, Discord switched in 51 ms
+2026-12-21 09:52:41.686 turn on: done, Discord switched in 48 ms
+2026-12-21 09:52:41.686 Tysha stopped
+2026-12-21 09:52:41.735 Tysha 0.1.0 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control
+2026-12-21 09:52:41.762 Claude started listening (launch)
+2026-12-21 09:52:41.958 turn off: done, Discord switched in 51 ms
+2026-12-21 09:52:44.088 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 09:52:44.093 the last run turned the headphones off, seen so 2 s ago: will put them back
+2026-12-21 09:52:44.387 turn on: done, Discord switched in 40 ms
+2026-12-21 09:52:44.539 another Tysha is already running, this one stops
+2026-12-21 09:52:44.600 Tysha stopped
+2026-12-21 09:52:44.860 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 09:52:44.867 the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+2026-12-21 09:52:47.927 Tysha stopped
+
+== notice: Whole run log summary, scripts/log-summary.py <that log> --all
+from 2026-12-21 09:52:03 to 2026-12-21 09:52:47, 62 lines
+
+dictations: 9
+     5  off and back
+     2  Tysha was paused
+     1  already off, left alone
+     1  the owner turned them on
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-21  9
+
+delays, s:                        min  median     max
+  from the start to off        0.108   0.126   0.137   (4 measured)
+  from the end to back on      1.613   1.620   1.627   (2 measured)
+
+problems: 2
+  2026-12-21 09:52:44  started again without a stop
+  2026-12-21 09:52:44  the headphones stayed off: the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+
+switched by hand, ask the owner why: 1
+  2026-12-21 09:52:22  the owner turned them on while Tysha kept them off
+
+paused by the owner: 3
+  2026-12-21 09:52:27  for 5.05 s
+  2026-12-21 09:52:33  for 0.15 s
+  2026-12-21 09:52:35  for 5.17 s
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 7
+  2026-12-21 09:52:03  nothing before it in the log
+  2026-12-21 09:52:35  stopped 0.05 s earlier
+  2026-12-21 09:52:40  stopped 0.05 s earlier
+  2026-12-21 09:52:41  stopped 0.05 s earlier
+  2026-12-21 09:52:41  stopped 0.05 s earlier
+  2026-12-21 09:52:44  NO stop before it: a crash, kill or power off
+  2026-12-21 09:52:44  stopped 0.26 s earlier
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-21 09:52:06    2.68 s  0.14 s  1.61 s  off and back
+  2026-12-21 09:52:10    3.86 s  0.11 s  1.63 s  off and back
+  2026-12-21 09:52:16    2.11 s       -       -  already off, left alone
+  2026-12-21 09:52:21    3.21 s  0.12 s       -  the owner turned them on
+  2026-12-21 09:52:27    3.00 s       -       -  Tysha was paused
+  2026-12-21 09:52:33    0.41 s       -       -  off and back
+  2026-12-21 09:52:35    3.02 s       -       -  Tysha was paused
+  2026-12-21 09:52:40         -  0.14 s       -  off and back
+  2026-12-21 09:52:40         -       -       -  off and back

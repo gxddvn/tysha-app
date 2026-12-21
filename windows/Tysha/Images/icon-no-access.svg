@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Next to the clock: Tysha cannot reach Discord. Its colours are the same on a light and a dark taskbar. -->
+  <path d="M8 1.6 L15 14.2 L1 14.2 Z" fill="#F5AE32" stroke="#F5AE32" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="7.1" y="5.4" width="1.8" height="5" rx="0.9" fill="#1B2340"/>
+  <circle cx="8" cy="12.2" r="1" fill="#1B2340"/>
+</svg>

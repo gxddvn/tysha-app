@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The program. .NET Framework 4.8 is part of every Windows 10 and 11, so the friend installs nothing (ADR-006).
+    It compiles the files of TyshaCore itself instead of using TyshaCore.dll: then the friend gets one file.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <!--
+      A program without a console (DM-APP-006): a double click and the login show no black window. The diagnosis still
+      prints where its output is redirected, for example ".\Tysha.exe microphone state | Out-Host".
+    -->
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Tysha</RootNamespace>
+    <AssemblyName>Tysha</AssemblyName>
+    <!-- A 64-bit process on a 64-bit Windows: no redirected registry and files, and other 64-bit processes can be read. -->
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- The title and the version of the file come from Properties/AssemblyInfo.cs, that is from TyshaVersion. -->
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- Aware of the scale of Windows, so that the menu is sharp at 125 % and 150 %. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Part of .NET Framework: WMI tells the diagnosis the parent and the command line of a process. -->
+    <Reference Include="System.Management" />
+    <!-- Part of .NET Framework: WPF draws the menu next to the clock (DM-APP-005). -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      The pictures, inside Tysha.exe so that the friend still gets one file. The cats are the SVG files of the Mac,
+      taken from Resources as they are: one source for both systems. The rest is drawn for Windows only.
+    -->
+    <EmbeddedResource Include="../../Resources/cat-*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
+    <EmbeddedResource Include="Images/*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lets this Mac build for .NET Framework. Only reference assemblies: nothing of it goes into Tysha.exe. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

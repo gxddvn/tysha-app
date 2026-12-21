@@ -1,6 +1,6 @@
 # Tysha: notes for Claude sessions
 
-A small background program for macOS in Swift. When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
+A small background program for macOS in Swift, and its version for Windows in C#, which is being built in `windows/` (phase F3, branch `dev-windows`). When the owner starts dictating to Claude, it turns off the headphones in Discord, and when the dictation ends it puts everything back. What it is: [README.md](README.md). How to build it and work on it: [docs/development.md](docs/development.md).
 
 Two rules decide every argument about behaviour:
 
@@ -18,9 +18,9 @@ Two rules decide every argument about behaviour:
 
 The source of truth is the owner's Obsidian vault, project codename `dictation-mute`: `/Users/gxddvn/GithubPersonal/obsidian-vault/20-projects/personal/dictation-mute/`.
 
-- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind `dev`: check `git log dev` and `docs/specs/`.
+- `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind the work: check `git log dev`, `git log dev-windows` and `docs/specs/`.
 - `design.md` — behaviour table and architecture.
-- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005.
+- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005, the Windows version in C# on .NET Framework 4.8 ADR-006.
 
 From this repo the vault is read-only, unless the owner allows a specific edit. Do not settle in code anything that contradicts an ADR: stop and ask.
 
@@ -41,6 +41,12 @@ From this repo the vault is read-only, unless the owner allows a specific edit. 
 | Draw the pictures of the README again, after a change in the menu or its words | `scripts/readme-images.sh`, shows nothing on the screen |
 | Create the certificate that signs it, once per Mac | `scripts/certificate.sh create`, only with the owner's consent |
 | One action with Discord by hand | `open -n -g -W --stdout out.log --stderr out.log build/Tysha.app --args discord state`, the other words are in `LaunchCommand.swift` |
+| Windows: build `Tysha.exe` and run the tests of its logic | `cd windows && dotnet test`. This Mac builds it but cannot start it |
+| Windows: what Tysha sees of the microphone, on a real Windows | `.\Tysha.exe microphone state \| Out-Host` in PowerShell, or `microphone watch` until Ctrl+C. `Tysha.exe` has no console since DM-APP-006, so it prints only where its output is redirected. Only looks; GitHub runs it too |
+| Windows: what Tysha sees of Discord, on a real Windows | `.\Tysha.exe discord state \| Out-Host`, or `discord watch` until Ctrl+C. Only looks. `discord off` and `discord on` press, like on the Mac; GitHub runs all four with a fake Discord |
+| Windows: install, update, remove, on a real Windows | Open `Tysha.exe` without arguments: the windows of the installation, as an opened `Tysha.app` on the Mac. `Tysha.exe --install` and `--uninstall` do the same without windows and end with a code. It goes to `%LOCALAPPDATA%\Programs\Tysha`, the key Run starts `--watchdog` at login, Settings → Apps → Uninstall runs `--remove`. From then on it **presses in Discord at every dictation**. GitHub runs all of it with a fake Discord |
+| Windows: the normal run, on a real Windows | `Tysha.exe --run` works in the background and **presses in Discord at every dictation**, until `taskkill /PID <id>` or the end of the session. The watchdog, `Tysha.exe --watchdog`, starts it and starts it again after a crash. Its log and marks are in `%LOCALAPPDATA%\Tysha`. GitHub runs it with a fake Discord |
+| Compare the tests of the Mac and Windows | `scripts/compare-tests.py`, only reads. `--check` ends with 1 if anything is not explained |
 
 The owner uses the installed Tysha every day, and `launchd` keeps it running. Ask the owner before you stop or remove it, and leave it installed and running. A change in the code does nothing for the owner until `scripts/tysha.sh install`, which needs no new permission. Only one Tysha runs at a time: while the installed one does, one started by hand stops at once.
 
@@ -49,6 +55,8 @@ macOS gives the Accessibility permission to the program that starts Tysha, so st
 The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 
 This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
+
+For Windows this Mac has the .NET SDK 10.0.403 in `~/.dotnet`, installed by another project of the owner: use it, but install and change nothing in it, neither workloads nor tools nor the global NuGet settings. Run `dotnet` from `windows/`, where `global.json` pins SDK 10. The packages in the `.csproj` files are the versions that were already in the NuGet cache of this Mac; before a new package or version, ask the owner, with its name and size. A real Windows is only on GitHub, after a push to `dev-windows`, and every push needs the owner's consent. The owner's laptop with Windows is for the last task, DM-QA-002: ask for no checks on it before.
 
 ## Structure
 
@@ -71,8 +79,11 @@ This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import
 - `scripts/certificate.sh` — creates and finds the local certificate for that.
 - `build/` — not in git. Holds `Tysha.dmg` after a release and `Tysha.app`, which has the owner's Accessibility permission. Rebuilding it with `make-app.sh` is safe, changing its bundle ID or certificate is not. `Tysha Spike.app` from phase F0 may still be there with a permission of its own; nothing needs it any more, but ask before deleting it.
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
+- `windows/` — the Windows version (ADR-006). `TyshaCore/` is the logic as `netstandard2.0`: no Windows API, and `LogicBoundaryTests` fails if it references anything but `netstandard` or declares a function of Windows. `Tysha/` is the program on .NET Framework 4.8; it compiles the files of `TyshaCore` itself, so that the friend gets one file. The microphone: `AudioSessions.cs` sees it through the audio sessions of Windows, behind `IMicrophoneSource`, so another way would replace one class; `MicrophoneThread.cs` looks at launch, after each event and once a second; COM and P/Invoke are declared by hand in `CoreAudio.cs`, `UIAutomation.cs` and `NativeMethods.cs`. Discord: `UiaDiscord.cs` reaches it through UI Automation behind `IDiscordWay`, `DiscordHeadphones.cs` runs one command at a time on a thread of its own, and pressing and confirming are in `TyshaCore/HeadphonesSwitch.cs`; `ProgramBoundaryTests` fails if `Tysha.exe` declares a function that could raise a window or press a key. `FakeDiscord/` is the check with a fake Discord on GitHub, never part of `Tysha.exe`. `Launch.cs` says what each word starts, `Program.cs` only calls it. The normal run, `--run`: `Background.cs` starts it, `DictationDriver.cs` joins the microphone, `TyshaCore/DictationLogic.cs` and Discord as on the Mac, on a thread of its own, and `StopRequests.cs` is a hidden window that hears `taskkill` and the end of the session, and the stop event of `Running.cs`. It ends with the codes of `TyshaCore/Watchdog.cs`: 0 a stop, 1 its folder, 2 the end of the session. The installation (DM-APP-006): `Tysha.exe` installs itself, no installer of others. `Installation.cs` puts it in its place, `OpenedByHand.cs` are the windows of a copy a person opened, the only place that may show them (`Dialogs.cs`, a TaskDialog of Windows; `ProgramBoundaryTests` checks who calls it), `Shortcut.cs` the Start menu, `TyshaCore/Opening.cs` and `TyshaCore/Places.cs` the twins of the Mac. `Watchdog.cs` is the second process, `--watchdog`, which the key Run starts at login: it runs `--run` and decides by `TyshaCore/Watchdog.cs` whether to start it again, also after a cancelled end of the session. `FakeMicrophone/` is Tysha with a microphone that is a file, only for the checks on GitHub: it knows the words of `Tysha.exe` and takes its folder from the variable `TYSHA_CHECK_CONTROL`, and its configuration `CheckNewer` is a newer version to update with. `Tysha.exe` itself has no way to be given a fake microphone or that version, and `ProgramBoundaryTests` checks that. `FakeDiscord/Installing.cs` installs, updates and removes Tysha on GitHub as the friend would, pressing the buttons of the windows through UI Automation. The icon next to the clock and its menu are `Tysha/Menu/` (DM-APP-005): `TrayIcon.cs` is `Shell_NotifyIcon` with a hidden window, `MenuPanel.cs` a popup of WPF that Windows never activates, `MenuView.cs` the twin of `MenuView.swift`, all on a thread of their own (`MenuThread.cs`). Its buttons cannot take the focus, and `ProgramBoundaryTests` fails if `Tysha.exe` uses a window, a message box or the keyboard focus of WPF, or Windows Forms at all. The words are in `TyshaCore/Texts.cs`, and `TextsTests.TheWordsAreTheSameAsOnTheMac` fails when they drift from `Texts.swift`; the colours in `TyshaCore/MenuColors.cs`, checked against `MenuLook.swift`. The cats are `Resources/cat-*.svg`, embedded in `Tysha.exe` as they are, never copied; the other pictures are `Tysha/Images/*.svg`, read by the small reader in `TyshaCore/Svg.cs`. The language and theme the owner chose are in `%LOCALAPPDATA%\Tysha\preferences.ini`. `MenuCheck/` draws the menu next to `docs/images` and clicks it next to a stand-in for Claude on GitHub, never part of `Tysha.exe`. `TyshaCore.Tests/` — xUnit tests of the logic on .NET 10, `Simulation.cs` is the twin of `Simulation.swift`; `dotnet test` builds `Tysha.exe` too.
+- `windows/tests-on-one-system.md` and `scripts/compare-tests.py` — a test of the Mac and its twin on Windows have the same suite and name, only with a capital first letter in C#. What exists on one system only, or under another name, that table explains. A change of behaviour on one system needs the same change and test on the other.
+- `.github/workflows/windows.yml` — build and tests on `windows-latest`, only for pushes to `dev-windows` that change `windows/` or the workflow: a change of the Mac version needs no Windows. The repository is public, so the runs cost nothing, but each push still needs the owner's consent. For the fake Discord of DM-CORE-006 it downloads Electron 44.13.2 on the runner, by its pinned SHA-256: the owner allowed exactly that, another version or download needs consent again. The pictures of the menu and the screens of its check are the artifact `menu-pictures` of each run.
 
-No third-party dependencies (ADR-003).
+No third-party code in the program: on the Mac only what macOS and Swift have (ADR-003), on Windows only what Windows and .NET Framework 4.8 have (ADR-006). The build and tests of the Windows version use packages of Microsoft and xUnit, which never get into `Tysha.exe`.
 
 ## How a task goes
 
@@ -80,11 +91,14 @@ No third-party dependencies (ADR-003).
 2. Write the spec `docs/specs/<task ID>.md`: goal, approach, out of scope, done when.
 3. Implement. New logic comes with tests.
 4. Prove it: fill in the spec's Result section with real output and an honest list of what was not tested. Raw data goes to `docs/proofs/<task ID>.*`.
-5. Make one commit in `dev`. The owner starts the next task in a new session.
+5. Make one commit in the branch of the task, see Git. The owner starts the next task in a new session.
 
 Ask the owner before any check that presses buttons in Discord or needs a dictation: they have to be in an empty voice channel. The normal run presses at every dictation, also at one that is not meant for the check.
 
 ## Git
 
-- `main` is the main branch, all work goes to `dev`. Never push unless the owner asks.
+- `main` is the main branch: what is released. It changes only through a pull request that the owner merges.
+- `dev` is for the Mac, `dev-windows` for Windows, phase F3 of the plan. Both start from `main`. Check which one is checked out before you change anything: there is one working folder for both.
+- A fix of the Mac version goes to `dev` even if you find it while working on Windows. `dev-windows` gets it through `main`.
+- Never push unless the owner asks.
 - Commit message: `<type>(<task ID>): <past-tense description>`, one line in English, no body, **no `Co-Authored-By`** and no Claude signature. Types: `fix`, `feat`, `ref`, `chore`, `docs`, `test`. Example: `chore(DM-TECH-001): added the Swift package, tests and CLAUDE.md`.

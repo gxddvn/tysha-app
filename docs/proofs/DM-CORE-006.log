@@ -1,0 +1,190 @@
+# DM-CORE-006 · raw data
+
+## 1. Build and tests on this Mac, 2026-12-21 10:05
+macOS 15.5, arm64, .NET SDK 10.0.403, swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+branch dev-windows, on top of c153d42 docs(DM-CORE-005): recorded what the microphone diagnosis saw on windows-latest
+
+### cd windows && dotnet test
+  Tysha -> Tysha/bin/Debug/net48/Tysha.exe
+  TyshaCore -> TyshaCore/bin/Debug/netstandard2.0/TyshaCore.dll
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Debug/net10.0/TyshaCore.Tests.dll
+Passed!  - Failed:     0, Passed:   186, Skipped:     0, Total:   186, Duration: 19 ms - TyshaCore.Tests.dll (net10.0)
+
+### cd windows && dotnet build -c Release
+  Tysha -> Tysha/bin/Release/net48/Tysha.exe
+  TyshaCore -> TyshaCore/bin/Release/netstandard2.0/TyshaCore.dll
+  FakeDiscord -> FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+  TyshaCore.Tests -> TyshaCore.Tests/bin/Release/net10.0/TyshaCore.Tests.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+### Tysha.exe and FakeDiscordCheck.exe, Release
+45568 windows/FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe
+121856 windows/Tysha/bin/Release/net48/Tysha.exe
+
+### swift build && swift test
+Build complete! (0.15s)
+✔ Test run with 162 tests passed after 0.432 seconds.
+
+### scripts/compare-tests.py
+Mac:     162 tests in Tests/TyshaCoreTests
+Windows: 92 tests in windows/TyshaCore.Tests
+Twins: 35
+Missing on Windows: 115
+Missing on the Mac: 0
+Only on the Mac, as windows/tests-on-one-system.md explains: 12
+Only on Windows, as windows/tests-on-one-system.md explains: 57
+Problems in the names or the table: 0
+--check: exit 1
+
+### Electron 44.13.2: the checksum in the official SHASUMS256.txt and the size, read on 2026-12-21
+82eaf19f727e003616dd43143426a02dbd92a9263a9a0a3b6739bc4b79a0b9be *electron-v44.13.2-win32-x64.zip
+content-length: 158836875
+
+## 2. GitHub Actions, windows-latest, read through the public API on 2026-12-21 10:11
+commit a79fc8f, run https://github.com/gxddvn/tysha-app/actions/runs/50766598620
+
+### Steps
+build-and-test: success, 121 s
+   1 Set up job: success, 1 s
+   2 Run actions/checkout@v7: success, 7 s
+   3 .NET SDK chosen by windows/global.json: success, 3 s
+   4 Build everything and run the tests: success, 29 s
+   5 The program starts on .NET Framework 4.8: success, 1 s
+   6 What Tysha sees of the microphone: success, 12 s
+   7 Tysha and a fake Discord: success, 62 s
+  14 Post Run actions/checkout@v7: success, 2 s
+  15 Complete job: success, 0 s
+
+### Notice "Fake Discord table"
+Runner: windows Windows Server 2025 Datacenter build 26100.34034; session 2, screen 1024x768; explorer runs; UAC EnableLUA 1; foreground at the start: 0x701D0 CASCADIA_HOSTING_WINDOW_CLASS.
+
+Tysha.exe saw: tysha: integrity high; screen: session flags 1.
+
+| Window of Discord | Achieved as | Found | Read | Pressed off, on | Repeat pressed nothing | Window not raised |
+|---|---|---|---|---|---|---|
+| in front | foreground the fake Discord; fake visible, 12,10 1000x700 | yes | yes | yes in 41 ms, yes in 41 ms | yes | yes |
+| behind another window | foreground the cover; fake visible, 12,10 1000x700, under the cover | yes | yes | yes in 40 ms, yes in 40 ms | yes | yes |
+| minimized | foreground 0x701D0 CASCADIA_HOSTING_WINDOW_CLASS; fake visible, minimized, -32000,-32000 160x28 | yes | yes | yes in 41 ms, yes in 40 ms | yes | yes |
+| closed to the tray | closed to the tray: foreground the fake Discord; fake hidden, 12,10 1000x700 | yes | yes | yes in 41 ms, yes in 52 ms | yes | yes |
+| on another desktop | another desktop: foreground 0x100C0 Progman; fake visible, cloaked 2, 12,10 1000x700 | yes | yes | yes in 40 ms, yes in 40 ms | yes | yes |
+
+| Case | Expected | Tysha said | The page | Result |
+|---|---|---|---|---|
+| Discord is not running | unknown, not running | headphones unknown: Discord is not running | - | yes |
+| started to the tray, never shown | unknown, the buttons are not visible, nothing pressed | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | read anyway |
+| the same, then opened | headphones on | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | yes |
+| not in a voice channel: state | headphones on, not in voice | headphones on, microphone on, not in voice | headphones on, microphone on, not in voice, presses 10 | yes |
+| not in a voice channel: off, on | nothing pressed: not in voice; already so | nothing pressed, not in voice; nothing pressed, already so | headphones on, microphone on, not in voice, presses 10 | yes |
+| microphone muted by hand: state, off, on | headphones on; done; done, the microphone stays muted | headphones on, microphone off, in voice; done, Discord switched in 50 ms; done, Discord switched in 41 ms | headphones on, microphone muted by hand, in voice, presses 12 | yes |
+| no red look: off, on | done; done | done, Discord switched in 1084 ms; done, Discord switched in 17 ms | headphones on, microphone on, in voice, no red look, presses 14 | yes |
+| Tysha with less rights than Discord: off | nothing pressed: Discord runs as administrator | done, Discord switched in 41 ms | headphones off, microphone on, in voice, presses 15 | pressed (integrity high) |
+
+`discord watch 24`: 3 s: closed to the tray, 7 s: opened again, 10 s: crashed, 14 s: started again. Tysha saw it not running: yes; found the buttons by itself 2 times: the buttons were seen 0.00 s after this Discord was first seen; the buttons were seen 0.00 s after this Discord was first seen.
+
+```text
+2026-12-21 09:09:32.783 Tysha 0.1.0 discord watch: only looks and writes, presses nothing
+2026-12-21 09:09:33.023 watch: headphones on, microphone on, in voice
+2026-12-21 09:09:33.023 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-21 09:09:43.710 watch: headphones unknown: Discord is not running
+2026-12-21 09:09:47.806 watch: headphones on, microphone on, in voice
+2026-12-21 09:09:47.806 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-21 09:09:56.907 summary: watched 24.1 s; looks 24; changes of the state 2
+2026-12-21 09:09:56.914 summary: time by state: headphones on 19.8 s; headphones unknown: Discord is not running 4.1 s
+```
+
+**No rule broken.**
+
+### Notice "Fake Discord steps"
+09:09:02.177 runner: windows Windows Server 2025 Datacenter build 26100.34034
+09:09:02.177 runner: session 2, screen 1024x768
+09:09:02.177 runner: explorer runs
+09:09:02.177 runner: UAC EnableLUA 1
+09:09:02.177 runner: foreground at the start: 0x701D0 CASCADIA_HOSTING_WINDOW_CLASS
+09:09:04.350 the fake Discord started hidden, process 2648, window 0x10214
+09:09:06.026 achieved as: foreground the fake Discord; fake visible, 12,10 1000x700
+09:09:07.081 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 0, the window stayed where it was
+09:09:07.536 off: Tysha said "done, Discord switched in 41 ms", presses 1, page headphones off, microphone on, in voice, presses 1, the window stayed where it was
+09:09:07.957 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 1, the window stayed where it was
+09:09:08.410 on: Tysha said "done, Discord switched in 41 ms", presses 1, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+09:09:08.825 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+09:09:09.885 achieved as: foreground the cover; fake visible, 12,10 1000x700, under the cover
+09:09:10.925 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+09:09:11.379 off: Tysha said "done, Discord switched in 40 ms", presses 1, page headphones off, microphone on, in voice, presses 3, the window stayed where it was
+09:09:11.792 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 3, the window stayed where it was
+09:09:12.238 on: Tysha said "done, Discord switched in 40 ms", presses 1, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+09:09:12.638 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+09:09:13.488 achieved as: foreground 0x701D0 CASCADIA_HOSTING_WINDOW_CLASS; fake visible, minimized, -32000,-32000 160x28
+09:09:14.518 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+09:09:14.988 off: Tysha said "done, Discord switched in 41 ms", presses 1, page headphones off, microphone on, in voice, presses 5, the window stayed where it was
+09:09:15.408 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 5, the window stayed where it was
+09:09:15.859 on: Tysha said "done, Discord switched in 40 ms", presses 1, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+09:09:16.268 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+09:09:17.296 achieved as: closed to the tray: foreground the fake Discord; fake hidden, 12,10 1000x700
+09:09:18.332 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+09:09:18.795 off: Tysha said "done, Discord switched in 41 ms", presses 1, page headphones off, microphone on, in voice, presses 7, the window stayed where it was
+09:09:19.205 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 7, the window stayed where it was
+09:09:19.660 on: Tysha said "done, Discord switched in 52 ms", presses 1, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+09:09:20.064 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+09:09:22.187 achieved as: another desktop: foreground 0x100C0 Progman; fake visible, cloaked 2, 12,10 1000x700
+09:09:23.215 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+09:09:23.658 off: Tysha said "done, Discord switched in 40 ms", presses 1, page headphones off, microphone on, in voice, presses 9, the window stayed where it was
+09:09:24.065 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 9, the window stayed where it was
+09:09:24.520 on: Tysha said "done, Discord switched in 40 ms", presses 1, page headphones on, microphone on, in voice, presses 10, the window stayed where it was
+09:09:24.933 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 10, the window stayed where it was
+09:09:27.059 state: Tysha said "headphones on, microphone on, not in voice", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+09:09:27.465 off: Tysha said "nothing pressed, not in voice", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+09:09:27.861 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+09:09:28.519 state: Tysha said "headphones on, microphone off, in voice", presses 0, page headphones on, microphone muted by hand, in voice, presses 10, the window stayed where it was
+09:09:28.975 off: Tysha said "done, Discord switched in 50 ms", presses 1, page headphones off, microphone muted by hand, in voice, presses 11, the window stayed where it was
+09:09:29.426 on: Tysha said "done, Discord switched in 41 ms", presses 1, page headphones on, microphone muted by hand, in voice, presses 12, the window stayed where it was
+09:09:31.230 off: Tysha said "done, Discord switched in 1084 ms", presses 1, page headphones off, microphone on, in voice, no red look, presses 13, the window stayed where it was
+09:09:31.664 on: Tysha said "done, Discord switched in 17 ms", presses 1, page headphones on, microphone on, in voice, no red look, presses 14, the window stayed where it was
+09:09:32.735 --- discord watch 24 while Discord goes to the tray, comes back, crashes and starts again
+09:09:35.743 watch, 3 s: closed to the tray
+09:09:39.747 watch, 7 s: opened again
+09:09:42.863 watch, 10 s: crashed
+09:09:47.003 watch, 14 s: started again
+
+### Notice "Fake Discord as Tysha sees it" (the first 40 such lines of the check's log)
+09:09:02.367   2026-12-21 09:09:02.248 tysha: integrity high
+09:09:02.367   2026-12-21 09:09:02.252 screen: session flags 1
+09:09:02.367   2026-12-21 09:09:02.256 discord processes: none
+09:09:02.367   2026-12-21 09:09:02.294 windows of discord: 0
+09:09:02.367   2026-12-21 09:09:02.343 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+09:09:02.367   2026-12-21 09:09:02.344 look: headphones unknown: Discord is not running, 0 questions, 0 elements, 10 ms
+09:09:04.936   2026-12-21 09:09:04.402 tysha: integrity high
+09:09:04.936   2026-12-21 09:09:04.406 screen: session flags 1
+09:09:04.936   2026-12-21 09:09:04.440 discord process 2648: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:04.936   2026-12-21 09:09:04.440 discord process 3312: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+09:09:04.936   2026-12-21 09:09:04.442 discord process 5264: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+09:09:04.936   2026-12-21 09:09:04.442 discord process 5500: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:04.936   2026-12-21 09:09:04.447 windows of discord: 16
+09:09:04.936   2026-12-21 09:09:04.539 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+09:09:04.936   2026-12-21 09:09:04.540 look: headphones unknown: the buttons are not visible, processes 2648 3312 5264 5500, session flags 1, Tysha high, Discord 2648 high, pages: 0x1021E: no panel in 2 elements, 3 questions, 2 elements, 81 ms
+09:09:04.936   2026-12-21 09:09:04.890 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+09:09:04.936   2026-12-21 09:09:04.890   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0
+09:09:04.936   2026-12-21 09:09:04.890   switch 2: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Deafen", toggle state 0
+09:09:04.936   2026-12-21 09:09:04.926 look: headphones on, microphone on, in voice, processes 2648 3312 5264 5500, session flags 1, Tysha high, Discord 2648 high, pages: 0x1021E: the panel, 22 elements, 35 questions, 22 elements, 124 ms
+09:09:05.502   2026-12-21 09:09:05.327 tysha: integrity high
+09:09:05.502   2026-12-21 09:09:05.331 screen: session flags 1
+09:09:05.502   2026-12-21 09:09:05.347 discord process 2648: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:05.502   2026-12-21 09:09:05.347 discord process 3312: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+09:09:05.502   2026-12-21 09:09:05.349 discord process 5264: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+09:09:05.502   2026-12-21 09:09:05.349 discord process 5500: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:05.502   2026-12-21 09:09:05.355 windows of discord: 18
+09:09:05.502   2026-12-21 09:09:05.480 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+09:09:05.502   2026-12-21 09:09:05.480   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0
+09:09:05.502   2026-12-21 09:09:05.480   switch 2: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Deafen", toggle state 0
+09:09:05.502   2026-12-21 09:09:05.490 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+09:09:05.502   2026-12-21 09:09:05.492 look: headphones on, microphone on, in voice, processes 2648 3312 5264 5500, session flags 1, Tysha high, Discord 2648 high, pages: 0x1021E: the panel, 22 elements, 35 questions, 22 elements, 124 ms
+09:09:06.972   2026-12-21 09:09:06.787 tysha: integrity high
+09:09:06.972   2026-12-21 09:09:06.790 screen: session flags 1
+09:09:06.972   2026-12-21 09:09:06.828 discord process 2648: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:06.972   2026-12-21 09:09:06.828 discord process 3312: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+09:09:06.972   2026-12-21 09:09:06.829 discord process 5264: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+09:09:06.972   2026-12-21 09:09:06.830 discord process 5500: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+09:09:06.972   2026-12-21 09:09:06.835 windows of discord: 18
+09:09:06.972   2026-12-21 09:09:06.953 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+09:09:06.972   2026-12-21 09:09:06.953   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0

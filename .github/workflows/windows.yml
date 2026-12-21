@@ -1,0 +1,327 @@
+# Builds the Windows version and runs its tests on a real Windows (DM-TECH-003), checks the icon next to the clock and its
+# menu (DM-APP-005), then lets Tysha.exe see the microphone (DM-CORE-005) and a fake Discord (DM-CORE-006), runs the
+# whole of Tysha with that Discord (DM-CORE-007), and installs, updates and removes it as the friend would (DM-APP-006).
+# It runs only for dev-windows, and only when something in windows/ or this file has changed:
+# a change of the Mac version needs no Windows. The repository is public, so these minutes cost nothing.
+name: Windows
+
+on:
+  push:
+    branches: [dev-windows]
+    paths:
+      - "windows/**"
+      - ".github/workflows/windows.yml"
+
+permissions:
+  contents: read
+
+# A newer push stops the run of an older one.
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    # The fake Discord of DM-CORE-006 takes a few minutes: Tysha.exe runs about 40 times there. The whole run of
+    # DM-CORE-007 takes about two more, the installation of DM-APP-006 about four.
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: windows
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: .NET SDK chosen by windows/global.json
+        run: |
+          dotnet --version
+          dotnet --list-sdks
+
+      - name: Build everything and run the tests
+        run: dotnet test -c Release --logger "console;verbosity=normal"
+
+      - name: The program starts on .NET Framework 4.8
+        run: |
+          # Exit codes are checked by hand below, 64 is the expected answer to an unknown argument.
+          $PSNativeCommandUseErrorActionPreference = $false
+          $exe = "./Tysha/bin/Release/net48/Tysha.exe"
+          Get-ChildItem Tysha/bin/Release/net48 | Format-Table Name, Length
+
+          # Tysha.exe has no console since DM-APP-006: PowerShell waits for it and takes its output only through a pipe.
+          $version = (& $exe --version | Out-String).Trim()
+          "--version: $version, exit $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^Tysha \d+\.\d+\.\d+$') { throw "--version does not work" }
+
+          # With --run Tysha works in the background until it is asked to stop (DM-CORE-007, DM-APP-006): taskkill without
+          # /F asks its hidden window to close, and it must end with 0 and write so to its log.
+          $log = Join-Path $env:LOCALAPPDATA 'Tysha\Tysha.log'
+          $process = Start-Process $exe -ArgumentList '--run' -PassThru -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP/run-out.txt" -RedirectStandardError "$env:RUNNER_TEMP/run-err.txt"
+          $null = $process.Handle
+          $clock = [Diagnostics.Stopwatch]::StartNew()
+          while (-not ((Test-Path $log) -and (Select-String -Path $log -Pattern ' Tysha \S+ started, ' -Quiet)) -and $clock.Elapsed.TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
+          Start-Sleep -Seconds 2
+          if ($process.HasExited) { throw "the normal run ended by itself with $($process.ExitCode)" }
+          taskkill /PID $process.Id
+          if (-not $process.WaitForExit(15000)) { $process.Kill(); throw "the normal run did not stop within 15 s" }
+          "--run: ran in the background, stopped by taskkill with exit $($process.ExitCode)"
+          Get-Content $log
+          if ($process.ExitCode -ne 0) { throw "the normal run must stop with 0" }
+          if ((Get-Content $log -Tail 1) -notmatch ' Tysha stopped$') { throw "the normal run did not write that it stopped" }
+
+          $answer = (& $exe --no-such-argument 2>&1 | ForEach-Object { "$_" }) -join ' '
+          $code = $LASTEXITCODE
+          "an unknown argument: $answer, exit $code"
+          if ($code -ne 64) { throw "an unknown argument must end with 64, not $code" }
+          exit 0
+
+      # DM-APP-005: the icon next to the clock and its menu. MenuCheck draws the real menu of Tysha.exe in every state, both
+      # languages and both themes, each picture next to its twin of the Mac in docs/images. Then it starts Tysha.exe next to
+      # a window that stands in for Claude, opens the menu, clicks every button and checks after each click that Claude is
+      # still the active window with the keyboard; it ends with 1 only if Tysha broke that. The pictures and the screens go
+      # to the artifact menu-pictures of the run, the table to the summary and to the notices.
+      # The first real calls of the audio sessions of Windows (DM-CORE-005). The runner most likely has no microphone and
+      # keeps the audio service off, so the diagnosis must say what it sees and end with 0, not fall. The output goes to the
+      # run summary and to one notice per run: the log of a step is shown only to a signed-in user, those two to anyone.
+      - name: What Tysha sees of the microphone
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $exe = "./Tysha/bin/Release/net48/Tysha.exe"
+
+          function Show($title, $lines) {
+            $text = ($lines | Out-String).TrimEnd()
+            Add-Content $env:GITHUB_STEP_SUMMARY "### $title`n`n``````text`n$text`n```````n"
+            # Titles have no comma or colon: in a workflow command those separate its properties.
+            $message = $text.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output "::notice title=$title::$message"
+          }
+
+          function Diagnose($title, [string[]] $arguments) {
+            # Through a pipe: Tysha.exe has no console, and PowerShell would neither wait for it nor take its output.
+            $lines = @(& $exe @arguments 2>&1 | ForEach-Object { "$_" })
+            $code = $LASTEXITCODE
+            $lines
+            Show $title (@($lines) + "exit $code")
+            if ($code -ne 0) { throw "$title ended with $code" }
+            if ($arguments[1] -eq 'watch' -and -not ($lines | Select-String 'summary: watched')) { throw "$title wrote no summary" }
+          }
+
+          $services = Get-Service Audiosrv, AudioEndpointBuilder -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name): $($_.Status), $($_.StartType)" }
+          Show "Audio services as the runner has them" $services
+          Diagnose "microphone state" @('microphone', 'state')
+          Diagnose "microphone watch 5" @('microphone', 'watch', '5')
+
+          # Only this throwaway runner: nothing is downloaded or installed.
+          try {
+            Set-Service Audiosrv -StartupType Manual
+            Start-Service Audiosrv
+          } catch {
+            "the audio service did not start: $_"
+          }
+          $services = Get-Service Audiosrv, AudioEndpointBuilder -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name): $($_.Status), $($_.StartType)" }
+          Show "Audio services after starting Audiosrv" $services
+          Diagnose "microphone watch 5 after starting Audiosrv" @('microphone', 'watch', '5')
+
+          $copies = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Tysha') -Filter 'microphone-*.log'
+          Show "Copies of the log" ($copies | ForEach-Object { "$($_.Name): $($_.Length) bytes" })
+          if ($copies.Count -lt 2) { throw "microphone watch must keep a copy of its lines" }
+          exit 0
+
+      # DM-CORE-006: Tysha with a fake Discord, as the real one needs a login. The fake is windows/FakeDiscord/app, run by
+      # Electron, the runtime of Discord itself: its official release, checked by SHA-256, on this throwaway runner only.
+      # Nothing of it gets into Tysha.exe. FakeDiscordCheck puts the window in front, behind, minimized, in the tray and on
+      # another desktop and ends with 1 only if Tysha broke a rule. The table goes to the summary and to the notices.
+      - name: Tysha and a fake Discord
+        env:
+          ELECTRON_VERSION: "44.13.2"
+          ELECTRON_SHA256: "82eaf19f727e003616dd43143426a02dbd92a9263a9a0a3b6739bc4b79a0b9be"
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $ProgressPreference = 'SilentlyContinue'
+          # dotnet test builds only the tests and what they reference.
+          dotnet build FakeDiscord/FakeDiscord.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "FakeDiscordCheck does not build" }
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $electron = Join-Path $env:RUNNER_TEMP 'fake-discord'
+          $results = Join-Path $env:RUNNER_TEMP 'fake-discord-results'
+          New-Item -ItemType Directory -Force $electron, $results | Out-Null
+
+          $name = "electron-v$env:ELECTRON_VERSION-win32-x64.zip"
+          $zip = Join-Path $env:RUNNER_TEMP $name
+          Invoke-WebRequest "https://github.com/electron/electron/releases/download/v$env:ELECTRON_VERSION/$name" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$name`: $((Get-Item $zip).Length) bytes, SHA-256 $hash"
+          if ($hash -ne $env:ELECTRON_SHA256) { throw "Electron has another SHA-256 than the pinned one" }
+          Expand-Archive $zip -DestinationPath $electron
+          Rename-Item (Join-Path $electron 'electron.exe') 'Discord.exe'
+          Copy-Item ./FakeDiscord/app (Join-Path $electron 'resources/app') -Recurse
+
+          & $check $tysha (Join-Path $electron 'Discord.exe') $results
+          $code = $LASTEXITCODE
+
+          # The summary has all of it; the notices, which anyone can read through the API, have it in parts: at most 10 a step.
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $results 'fake-discord.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Tysha and a fake Discord`n`n$table`n"
+          Notices "Fake Discord table" $table 4
+          $steps = Get-Content (Join-Path $results 'fake-discord.log') |
+            Select-String -Pattern 'runner: |achieved as: |: Tysha said |the fake Discord started|watch, \d+ s: |discord watch 24 while' |
+            ForEach-Object { $_.Line }
+          Notices "Fake Discord steps" (($steps | Out-String).TrimEnd()) 3
+          $first = Get-Content (Join-Path $results 'fake-discord.log') |
+            Select-String -Pattern ' (windows of discord|discord process|panel: |  switch \d|look: |UI Automation: |tysha: |screen: )' |
+            Select-Object -First 40 | ForEach-Object { $_.Line }
+          Notices "Fake Discord as Tysha sees it" (($first | Out-String).TrimEnd()) 2
+          exit $code
+
+      # DM-CORE-007: the whole of Tysha with the fake Discord of the step above: a dictation, its end, a pause, a stop, the end
+      # of the session, a crash and the next run. GitHub has no microphone, and Tysha.exe has no way to be given a fake one:
+      # what needs a dictation runs TyshaWithFakeMicrophone.exe, every file of Tysha.exe but Program.cs, with a microphone
+      # that is a file (windows/FakeMicrophone). What needs none, the headphones that a crash left off included, runs the
+      # real Tysha.exe. The log of Tysha is summed up by scripts/log-summary.py, as on the Mac.
+      - name: The whole run with a fake Discord
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          dotnet build FakeDiscord/FakeDiscord.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "FakeDiscordCheck does not build" }
+          dotnet build FakeMicrophone/FakeMicrophone.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "TyshaWithFakeMicrophone does not build" }
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $withFake = (Resolve-Path ./FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe).Path
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $discord = Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe'
+          if (-not (Test-Path $discord)) { throw "the fake Discord of the step above is not there" }
+          $results = Join-Path $env:RUNNER_TEMP 'whole-run-results'
+          New-Item -ItemType Directory -Force $results | Out-Null
+
+          & $check whole-run $tysha $withFake $discord $results
+          $code = $LASTEXITCODE
+
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $results 'whole-run.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The whole run with a fake Discord`n`n$table`n"
+          Notices "Whole run table" $table 4
+          $log = (Get-Content (Join-Path $results 'Tysha.log') | Out-String).TrimEnd()
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The log of Tysha in the whole run`n`n``````text`n$log`n```````n"
+          Notices "Whole run log of Tysha" $log 3
+          $summary = (python ../scripts/log-summary.py (Join-Path $results 'Tysha.log') --all 2>&1 | Out-String).TrimEnd()
+          "log-summary: exit $LASTEXITCODE"
+          Add-Content $env:GITHUB_STEP_SUMMARY "### scripts/log-summary.py on that log`n`n``````text`n$summary`n```````n"
+          Notices "Whole run log summary" $summary 2
+          exit $code
+
+      # DM-APP-006: what the friend does with the downloaded Tysha.exe: its window of the installation, the autostart, a
+      # crash, the end of the session, an update, also in the middle of a dictation, and the removal through Settings → Apps.
+      # GitHub cannot log in or off, so the autostart is the command of the key Run, started as Windows starts it, and the
+      # end of the session is the messages Windows sends. A newer version to update with is TyshaWithFakeMicrophone.exe of
+      # the configuration CheckNewer, the version with .1 at the end. FakeDiscordCheck presses the buttons of the windows through UI Automation and
+      # ends with 1 only if something is not as docs/specs/DM-APP-006.md says. Nothing of it gets into Tysha.exe.
+      - name: Install, start, update and remove
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          dotnet build FakeDiscord/FakeDiscord.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "FakeDiscordCheck does not build" }
+          dotnet build FakeMicrophone/FakeMicrophone.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "TyshaWithFakeMicrophone does not build" }
+          dotnet build FakeMicrophone/FakeMicrophone.csproj -c CheckNewer
+          if ($LASTEXITCODE -ne 0) { throw "the newer TyshaWithFakeMicrophone does not build" }
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $older = (Resolve-Path ./FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe).Path
+          $newer = (Resolve-Path ./FakeMicrophone/bin/CheckNewer/net48/TyshaWithFakeMicrophone.exe).Path
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $discord = Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe'
+          if (-not (Test-Path $discord)) { throw "the fake Discord of the step above is not there" }
+          $results = Join-Path $env:RUNNER_TEMP 'install-results'
+          New-Item -ItemType Directory -Force $results | Out-Null
+
+          & $check install $tysha $older $newer $discord $results
+          $code = $LASTEXITCODE
+
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $results 'install.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Install, start, update and remove`n`n$table`n"
+          Notices "Install table" $table 6
+          $steps = (Get-Content (Join-Path $results 'install.log') | Out-String).TrimEnd()
+          Notices "Install steps" $steps 4
+          $logFile = Join-Path $results 'Tysha.log'
+          if (Test-Path $logFile) {
+            $log = (Get-Content $logFile | Out-String).TrimEnd()
+            Add-Content $env:GITHUB_STEP_SUMMARY "### The log of Tysha in the installation`n`n``````text`n$log`n```````n"
+            Notices "Install log of Tysha" $log 3
+            $summary = (python ../scripts/log-summary.py $logFile --all 2>&1 | Out-String).TrimEnd()
+            Add-Content $env:GITHUB_STEP_SUMMARY "### scripts/log-summary.py on that log`n`n``````text`n$summary`n```````n"
+            Notices "Install log summary" $summary 2
+          }
+          exit $code
+
+      # DM-APP-005: the icon next to the clock and its menu, last, so that a broken menu hides none of the checks above. It
+      # draws the menu next to docs/images and clicks it next to a stand-in for Claude, which must never lose the keyboard.
+      - name: The menu next to the clock
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          dotnet build MenuCheck/MenuCheck.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "MenuCheck does not build" }
+          $check = (Resolve-Path ./MenuCheck/bin/Release/net48/MenuCheck.exe).Path
+          $tysha = (Resolve-Path ./Tysha/bin/Release/net48/Tysha.exe).Path
+          $pictures = Join-Path $env:RUNNER_TEMP 'menu-pictures'
+
+          & $check pictures (Join-Path $pictures 'drawn') (Resolve-Path ../docs/images).Path
+          $drawn = $LASTEXITCODE
+          & $check live $tysha (Join-Path $pictures 'live')
+          $live = $LASTEXITCODE
+
+          function Notices($title, $text, $most) {
+            $part = 1
+            for ($start = 0; $start -lt $text.Length -and $part -le $most; $start += 3500) {
+              $chunk = $text.Substring($start, [Math]::Min(3500, $text.Length - $start))
+              $message = $chunk.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::notice title=${title} ${part}::${message}"
+              $part++
+            }
+          }
+          $table = Get-Content (Join-Path $pictures 'live/menu.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The menu next to the clock`n`n$table`n"
+          Notices "Menu table" $table 3
+          $steps = (Get-Content (Join-Path $pictures 'live/menu.log') | Out-String).TrimEnd()
+          Notices "Menu steps" $steps 3
+          if ($drawn -ne 0) { throw "MenuCheck could not draw the menu" }
+          exit $live
+
+      - name: Pictures of the menu
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: menu-pictures
+          path: ${{ runner.temp }}/menu-pictures
+          retention-days: 30

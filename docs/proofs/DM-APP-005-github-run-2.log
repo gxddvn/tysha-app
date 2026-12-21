@@ -1,0 +1,176 @@
+# DM-APP-005: GitHub run 2, https://github.com/gxddvn/tysha-app/actions/runs/50802588687 (commit 9fbd88d), success
+# Every step succeeded: build and tests, .NET Framework 4.8, microphone, fake Discord, whole run, menu, pictures.
+# Notices of the menu step, read through the public API of check-run annotations; each is cut at 3500 characters by the workflow.
+
+## notice: Menu steps 1
+   0.00 fact: Windows: Windows Server 2025 Datacenter build 26100.34034
+   0.00 fact: screen: 1024x768, 96 dpi
+   0.00 fact: taskbar: 0,720 1024x48
+   0.00 fact: theme: AppsUseLightTheme 1, SystemUsesLightTheme 1
+   0.00 fact: languages: en-US; UI en-US
+   0.17 fact: the stand-in for Claude is active with the keyboard in its field: yes
+   0.21 Tysha.exe: 2026-12-21 12:42:17.688 Tysha 0.1.0 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+   0.38 ok: Tysha.exe starts with its icon next to the clock: window 0x70090 after 204 ms
+   2.40 ok: Tysha starts and leaves Claude active with the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+   2.83 fact: the icon, as Windows put it: 790,720 32x48, the place of the arrow ^: the icon is under it
+   4.12 fact: the window of hidden icons: TopLevelWindowForOverflowXamlIsland: «Active. Waiting for you to start dictating» 746,663 40x40; «Service Fabric Local Cluster Manager» 786,663 40x40; «Safely Remove Hardware and Eject Media» 826,663 40x40
+   4.13 fact: the icon in it: arrow «Show Hidden Icons Hide» 790,720 32x48; Windows says 746,663 40x40, not on the taskbar; the window shows 746,663 40x40
+   4.22 picture: 01-hidden-icons.png
+   5.64 fact: the active window after the click under the arrow: 0x40212 TopLevelWindowForOverflowXamlIsland of explorer
+   5.64 ok: a click on the icon under the arrow opens the menu, and it stays open: menu 568,349 348x309
+   5.67 picture: 02-click-under-the-arrow.png
+   5.70 ok: a click in Claude closes the menu: closed
+   5.70 fact: the icon is promoted to the taskbar in the registry: 9170666059959080484: D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe, IsPromoted none → 1
+   5.75 fact: the icon after that: 790,720 32x48, on the taskbar
+   5.78 picture: 03-taskbar.png
+   6.14 fact: the active window after the click: 0x600BE Shell_TrayWnd of explorer
+   6.14 ok: the active window after the click is not Tysha's: 0x600BE Shell_TrayWnd of explorer
+   7.14 ok: a real click on the icon opens the menu, and it stays open: menu 608,406 348x309
+   7.20 picture: 04-click-on-the-icon.png
+   8.03 ok: a second click on the icon closes the menu: closed
+   9.27 ok: a third click opens it again: open
+   9.29 ok: a click in Claude closes the menu: closed
+   9.29 fact: the active window after that: 0x50216 the stand-in for Claude
+   9.41 ok: the menu opens in front of Claude: menu 608,406 348x309
+   9.41 ok: the window of the menu cannot be activated (WS_EX_NOACTIVATE): 0x08080088
+   9.41 fact: the window of the menu: HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f], tool window True, topmost True, layered True
+   9.41 ok: Claude keeps the keyboard when the menu opens: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+   9.59 fact: buttons: Dark theme 894,430 38x38; Language 652,578 74x79; Pause 726,578 112x79; Quit 838,578 74x79
+   9.60 fact: words: Active | Waiting for you to start dictating | Language | Pause | Quit | Pause: until you choose Resume
+   9.60 ok: no button of the menu can take the keyboard: none of 4
+   9.64 picture: 05-open-in-front-of-claude.png
+  10.05 ok: typing after the menu opened goes to Claude: «ty»
+  10.28 fact: pause: under the pointer at 782,617: window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e118
+
+## notice: Menu steps 2
+5f1f] of Tysha (the menu); element «» Image 770,595 24x24
+  10.32 Tysha.exe: 2026-12-21 12:42:27.794 paused by the owner, will turn nothing off
+  11.03 fact: pause: the menu after it: 608,406 348x309; Dark theme; Language; Resume; Quit
+  11.03 ok: click pause (Pause): the menu stays open: open
+  11.03 ok: click pause (Pause): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  11.07 picture: 06-pause.png
+  11.07 ok: the log says so: 2026-12-21 12:42:27.794 paused by the owner, will turn nothing off
+  11.29 fact: resume: under the pointer at 782,617: window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «» Image 772,595 24x24
+  11.31 Tysha.exe: 2026-12-21 12:42:28.785 resumed by the owner
+  12.02 fact: resume: the menu after it: 608,406 348x309; Dark theme; Language; Pause; Quit
+  12.02 ok: click resume (Resume): the menu stays open: open
+  12.02 ok: click resume (Resume): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  12.06 picture: 07-resume.png
+  12.06 ok: the log says so: 2026-12-21 12:42:28.785 resumed by the owner
+  12.07 fact: details: this status has none
+  12.30 fact: theme: under the pointer at 913,449: window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «» Image 907,443 13x13
+  13.04 fact: theme: the menu after it: 608,406 348x309; Light theme, like Windows; Language; Pause; Quit
+  13.04 ok: click theme (Dark theme): the menu stays open: open
+  13.04 ok: click theme (Dark theme): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  13.08 picture: 08-theme.png
+  13.09 ok: the menu changes its theme: «Dark theme» → «Light theme, like Windows»
+  13.09 ok: the theme is saved: theme=dark
+  13.31 fact: language: under the pointer at 689,617: window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «Language» Button 652,578 74x79
+  14.04 fact: language: the menu after it: 608,406 348x309; Light theme, like Windows; Language; Pause; Quit; Українська; English
+  14.04 ok: click language (Language): the menu stays open: open
+  14.04 ok: click language (Language): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  14.08 picture: 09-language.png
+  14.11 ok: the list of languages is open: 
+  14.33 fact: choose uk: under the pointer at 747,640: window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «Українська» Text 719,632 64x17
+  15.07 fact: choose uk: the menu after it: 608,406 348x309; Світла тема, як у Windows; Мова; Пауза; Вийти
+  15.07 ok: click choose uk (Українська): the menu stays open: open
+  15.07 ok: click choose uk (Українська): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  15.11 picture: 10-choose-uk.png
+  15.13 ok: the menu speaks the chosen language: Пауза
+  15.13 ok: the language is saved: language=uk theme=dark
+  15.53 ok: typing after the clicks in the menu goes to Claude: «ty»
+  15.65 ok: a click in Claude closes the menu: closed
+  15.65 ok: Claude has the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lo
+
+## notice: Menu steps 3
+st since: 0
+  15.98 fact: quit: under the pointer at 875,617: window 0xC021A HwndWrapper[Tysha.exe;menu;355005c1-84b8-4c2f-92f9-ae8ad3ac96ce] of Tysha (the menu); element «» Image 866,598 19x19
+  16.00 Tysha.exe: 2026-12-21 12:42:33.479 the owner quits Tysha from the menu
+  16.00 Tysha.exe: 2026-12-21 12:42:33.481 Tysha stopped
+  16.69 ok: click quit (Вийти): Claude keeps the keyboard: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  16.69 ok: Quit ends Tysha with 0: exit 0
+  16.69 ok: the log says the owner quit: 2026-12-21 12:42:33.481 Tysha stopped
+  16.69 ok: the icon is gone: gone
+  16.69 ok: Claude keeps the keyboard after Quit: active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  16.71 picture: 11-after-quit.png
+
+## notice: Menu table 1
+| What | Seen | Kept |
+|---|---|---|
+| Windows | Windows Server 2025 Datacenter build 26100.34034 | a fact of Windows |
+| screen | 1024x768, 96 dpi | a fact of Windows |
+| taskbar | 0,720 1024x48 | a fact of Windows |
+| theme | AppsUseLightTheme 1, SystemUsesLightTheme 1 | a fact of Windows |
+| languages | en-US; UI en-US | a fact of Windows |
+| the stand-in for Claude is active with the keyboard in its field | yes | a fact of Windows |
+| Tysha.exe starts with its icon next to the clock | window 0x70090 after 204 ms | yes |
+| Tysha starts and leaves Claude active with the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the icon, as Windows put it | 790,720 32x48, the place of the arrow ^: the icon is under it | a fact of Windows |
+| the window of hidden icons | TopLevelWindowForOverflowXamlIsland: «Active. Waiting for you to start dictating» 746,663 40x40; «Service Fabric Local Cluster Manager» 786,663 40x40; «Safely Remove Hardware and Eject Media» 826,663 40x40 | a fact of Windows |
+| the icon in it | arrow «Show Hidden Icons Hide» 790,720 32x48; Windows says 746,663 40x40, not on the taskbar; the window shows 746,663 40x40 | a fact of Windows |
+| the active window after the click under the arrow | 0x40212 TopLevelWindowForOverflowXamlIsland of explorer | a fact of Windows |
+| a click on the icon under the arrow opens the menu, and it stays open | menu 568,349 348x309 | yes |
+| a click in Claude closes the menu | closed | yes |
+| the icon is promoted to the taskbar in the registry | 9170666059959080484: D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe, IsPromoted none → 1 | a fact of Windows |
+| the icon after that | 790,720 32x48, on the taskbar | a fact of Windows |
+| the active window after the click | 0x600BE Shell_TrayWnd of explorer | a fact of Windows |
+| the active window after the click is not Tysha's | 0x600BE Shell_TrayWnd of explorer | yes |
+| a real click on the icon opens the menu, and it stays open | menu 608,406 348x309 | yes |
+| a second click on the icon closes the menu | closed | yes |
+| a third click opens it again | open | yes |
+| a click in Claude closes the menu | closed | yes |
+| the active window after that | 0x50216 the stand-in for Claude | a fact of Windows |
+| the menu opens in front of Claude | menu 608,406 348x309 | yes |
+| the window of the menu cannot be activated (WS_EX_NOACTIVATE) | 0x08080088 | yes |
+| the window of the menu | HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f], tool window True, topmost True, layered True | a fact of Windows |
+| Claude keeps the keyboard when the menu opens | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| buttons | Dark theme 894,430 38x38; Language 652,578 74x79; Pause 726,578 112x79; Quit 838,578 74x79 | a fact of Windows |
+| words | Active \| Waiting for you to start dictating \| Language \| Pause \| Quit \| Pause: until you choose Resume | a fact of Windows |
+| no button of the menu can take the keyboard | none of 4 | yes |
+| typing after the menu opened goes to Claude | «ty» | yes |
+| pause: under the pointer at 782,617 | window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «» Image 770,595 24x24 | a fact of Windows |
+| pause: the menu after it | 608,406 348x309; Dark theme; Language; Resume; Quit | a fact of Windows |
+| click pau
+
+## notice: Menu table 2
+se (Pause): the menu stays open | open | yes |
+| click pause (Pause): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-21 12:42:27.794 paused by the owner, will turn nothing off | yes |
+| resume: under the pointer at 782,617 | window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «» Image 772,595 24x24 | a fact of Windows |
+| resume: the menu after it | 608,406 348x309; Dark theme; Language; Pause; Quit | a fact of Windows |
+| click resume (Resume): the menu stays open | open | yes |
+| click resume (Resume): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-21 12:42:28.785 resumed by the owner | yes |
+| details | this status has none | a fact of Windows |
+| theme: under the pointer at 913,449 | window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «» Image 907,443 13x13 | a fact of Windows |
+| theme: the menu after it | 608,406 348x309; Light theme, like Windows; Language; Pause; Quit | a fact of Windows |
+| click theme (Dark theme): the menu stays open | open | yes |
+| click theme (Dark theme): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu changes its theme | «Dark theme» → «Light theme, like Windows» | yes |
+| the theme is saved | theme=dark | yes |
+| language: under the pointer at 689,617 | window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «Language» Button 652,578 74x79 | a fact of Windows |
+| language: the menu after it | 608,406 348x309; Light theme, like Windows; Language; Pause; Quit; Українська; English | a fact of Windows |
+| click language (Language): the menu stays open | open | yes |
+| click language (Language): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the list of languages is open |  | yes |
+| choose uk: under the pointer at 747,640 | window 0xB021A HwndWrapper[Tysha.exe;menu;be7c0b88-e025-4863-9b4a-9b06e1185f1f] of Tysha (the menu); element «Українська» Text 719,632 64x17 | a fact of Windows |
+| choose uk: the menu after it | 608,406 348x309; Світла тема, як у Windows; Мова; Пауза; Вийти | a fact of Windows |
+| click choose uk (Українська): the menu stays open | open | yes |
+| click choose uk (Українська): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu speaks the chosen language | Пауза | yes |
+| the language is saved | language=uk theme=dark | yes |
+| typing after the clicks in the menu goes to Claude | «ty» | yes |
+| a click in Claude closes the menu | closed | yes |
+| Claude has the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| quit: under the pointer at 875,617 | window 0xC021A HwndWrapper[Tysha.exe;menu;355005c1-84b8-4c2f-92f9-ae8ad3ac96ce] of Tysha (the menu); element «» Image 866,598 19x19 | a fact of Windows |
+| click quit (Вийти): Claude keeps the keyboard | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| Quit ends Tysha with 0 | exit 0 | yes |
+| 
+
+## notice: Menu table 3
+the log says the owner quit | 2026-12-21 12:42:33.481 Tysha stopped | yes |
+| the icon is gone | gone | yes |
+| Claude keeps the keyboard after Quit | active: 0x50216 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+
+Every rule kept.
+
