@@ -284,6 +284,7 @@ namespace MenuCheck
             Thread.Sleep(1000);
             Rule("a real click on the icon opens the menu, and it stays open", menu != IntPtr.Zero && Menu() != IntPtr.Zero ? $"menu {Rect(menu)}" : "no menu after 1 s",
                 menu != IntPtr.Zero && Menu() != IntPtr.Zero);
+            if (Menu() is var shown && shown != IntPtr.Zero) Placement(shown, place.Value);
             Screen("click-on-the-icon", null);
             Win.Tap(place.Value.CenterX, place.Value.CenterY);
             var closed = WaitForMenu(false) == IntPtr.Zero;
@@ -295,6 +296,24 @@ namespace MenuCheck
             Win.Click(claude!.FieldPlace.CenterX, claude.FieldPlace.CenterY);
             Rule("a click in Claude closes the menu", WaitForMenu(false) == IntPtr.Zero ? "closed" : "still open", WaitForMenu(false) == IntPtr.Zero);
             Fact("the active window after that", Describe(Win.GetForegroundWindow()));
+        }
+
+        /// <summary>The menu itself, without the room of its shadow, where <see cref="TyshaCore.MenuPlacement"/> puts it: as on
+        /// the Mac under the menu bar, 5 points from the taskbar and in the middle above the icon.</summary>
+        private void Placement(IntPtr window, Win.Rect icon)
+        {
+            if (!Win.GetWindowRect(window, out var whole)) return;
+            var scale = Win.GetDpiForSystem() / 96.0;
+            var room = Tysha.MenuView.ShadowRoom * scale;
+            var menu = new TyshaCore.Box(whole.Left + room, whole.Top + room, whole.Right - room, whole.Bottom - room);
+            var screen = new TyshaCore.Box(0, 0, Win.GetSystemMetrics(0), Win.GetSystemMetrics(1));
+            var work = Forms.Screen.PrimaryScreen.WorkingArea;
+            var expected = TyshaCore.MenuPlacement.Place(new TyshaCore.Box(icon.Left, icon.Top, icon.Right, icon.Bottom), screen,
+                new TyshaCore.Box(work.Left, work.Top, work.Right, work.Bottom), menu.Width, menu.Height, scale, Tysha.MenuView.ShadowRoom);
+            string Show(TyshaCore.Box box) => $"{box.Left},{box.Top} {box.Width}x{box.Height}";
+            Rule("the menu is where it belongs: 5 points above the taskbar, in the middle above the icon",
+                $"menu {Show(menu)}, expected {Show(expected)}, {work.Bottom - menu.Bottom} pixels above the taskbar",
+                Math.Abs(menu.Left - expected.Left) <= 1 && Math.Abs(menu.Top - expected.Top) <= 1);
         }
 
         /// <summary>The menu opened while Claude stays active: as if the owner had clicked the icon, without the taskbar.</summary>

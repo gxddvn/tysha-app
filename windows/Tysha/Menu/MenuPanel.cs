@@ -99,7 +99,6 @@ namespace Tysha
         {
             var content = view.Build();
             var scale = Screens.Scale();
-            var room = MenuView.ShadowRoom * scale;
             var size = content.DesiredSize;
             var width = (size.Width - 2 * MenuView.ShadowRoom) * scale;
             var height = (size.Height - 2 * MenuView.ShadowRoom) * scale;
@@ -107,8 +106,10 @@ namespace Tysha
             // WPF keeps the whole window on the screen, its shadow too, so the placement does the same.
             menu = MenuPlacement.Place(icon, screen, workArea, width, height, scale, MenuView.ShadowRoom);
             popup.Child = content;
-            popup.HorizontalOffset = (menu.Left - room) / scale;
-            popup.VerticalOffset = (menu.Top - room) / scale;
+            // WPF puts the window so that the menu itself, inside the room of its shadow, starts at the offsets: on GitHub,
+            // offsets minus that room left the menu 24 pixels too far left and too high, 29 pixels above the taskbar.
+            popup.HorizontalOffset = menu.Left / scale;
+            popup.VerticalOffset = menu.Top / scale;
         }
 
         // A click anywhere else, another program or another desktop.
