@@ -186,3 +186,83 @@ $ swift build
 Build complete! (0.15s)
 $ swift test
 ✔ Test run with 162 tests passed after 0.459 seconds.
+
+## 7. windows-latest: run 50757533129 for commit 9cc781e, read through the public API without signing in
+https://github.com/gxddvn/tysha-app/actions/runs/50757533129
+job build-and-test: success, 2026-12-21T08:10:26Z .. 2026-12-21T08:11:13Z
+  step 1 success: Set up job, 08:10:27 .. 08:10:27
+  step 2 success: Run actions/checkout@v7, 08:10:27 .. 08:10:32
+  step 3 success: .NET SDK chosen by windows/global.json, 08:10:32 .. 08:10:35
+  step 4 success: Build everything and run the tests, 08:10:35 .. 08:10:57
+  step 5 success: The program starts on .NET Framework 4.8, 08:10:57 .. 08:10:57
+  step 6 success: What Tysha sees of the microphone, 08:10:57 .. 08:11:09
+  step 12 success: Post Run actions/checkout@v7, 08:11:09 .. 08:11:11
+  step 13 success: Complete job, 08:11:11 .. 08:11:11
+The notices of the step "What Tysha sees of the microphone", in the order they were written:
+### Audio services as the runner has them
+AudioEndpointBuilder: Running, Automatic
+Audiosrv: Running, Automatic
+### microphone state
+2026-12-21 08:10:58.801 Tysha 0.1.0 microphone state: only looks and writes, presses nothing
+2026-12-21 08:10:58.806 windows: Windows Server 2025 Datacenter ServerDatacenter 24H2, build 26100.34034
+2026-12-21 08:10:58.806 processor AMD64, 64-bit process on 64-bit Windows, .NET Framework release 533509
+2026-12-21 08:10:58.918 tysha: process 9076, not claude, path D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe, package none, started 2026-12-21 08:10:58.765, parent 5148, kind main, elevated
+2026-12-21 08:10:58.924 claude is known by its package Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, by the folder of such a package, or by %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 08:10:58.940 claude.exe now: none
+2026-12-21 08:10:58.943 registry: no HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+2026-12-21 08:10:58.984 no default capture device for Console, HRESULT 0x80070490
+2026-12-21 08:10:58.984 no default capture device for Communications, HRESULT 0x80070490
+2026-12-21 08:10:58.984 no capture devices at all, in any state
+2026-12-21 08:10:58.984 active capture devices: none; no sessions
+2026-12-21 08:10:58.986 Claude is listening: no
+exit 0
+### microphone watch 5
+2026-12-21 08:10:59.049 Tysha 0.1.0 microphone watch: only looks and writes, presses nothing
+2026-12-21 08:10:59.049 a copy of these lines: C:\Users\runneradmin\AppData\Local\Tysha\microphone-2026-12-21-081059.log
+2026-12-21 08:10:59.049 watching for 5 s
+2026-12-21 08:10:59.051 windows: Windows Server 2025 Datacenter ServerDatacenter 24H2, build 26100.34034
+2026-12-21 08:10:59.051 processor AMD64, 64-bit process on 64-bit Windows, .NET Framework release 533509
+2026-12-21 08:10:59.111 tysha: process 1220, not claude, path D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe, package none, started 2026-12-21 08:10:59.010, parent 5148, kind main, elevated
+2026-12-21 08:10:59.115 claude is known by its package Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, by the folder of such a package, or by %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 08:10:59.131 claude.exe now: none
+2026-12-21 08:10:59.133 registry: no HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+2026-12-21 08:10:59.175 no default capture device for Console, HRESULT 0x80070490
+2026-12-21 08:10:59.175 no default capture device for Communications, HRESULT 0x80070490
+2026-12-21 08:10:59.175 no capture devices at all, in any state
+2026-12-21 08:10:59.175 active capture devices: none; no sessions
+2026-12-21 08:11:04.139 summary: watched 5.0 s; looks 5: launch 1, event 0, poll 4
+2026-12-21 08:11:04.139 summary: events from Windows 0
+2026-12-21 08:11:04.139 summary: changes 0: after an event 0, at launch 0, found only by the poll 0
+2026-12-21 08:11:04.139 summary: devices with sessions 0; sessions seen 0, Claude's 0, shared 0
+2026-12-21 08:11:04.139 summary: Claude's processes that held a microphone: none
+2026-12-21 08:11:04.139 summary: problems 0
+2026-12-21 08:11:04.139 summary: the registry was not watched
+exit 0
+### Audio services after starting Audiosrv
+AudioEndpointBuilder: Running, Automatic
+Audiosrv: Running, Manual
+### microphone watch 5 after starting Audiosrv
+2026-12-21 08:11:04.219 Tysha 0.1.0 microphone watch: only looks and writes, presses nothing
+2026-12-21 08:11:04.219 a copy of these lines: C:\Users\runneradmin\AppData\Local\Tysha\microphone-2026-12-21-081104.log
+2026-12-21 08:11:04.219 watching for 5 s
+2026-12-21 08:11:04.221 windows: Windows Server 2025 Datacenter ServerDatacenter 24H2, build 26100.34034
+2026-12-21 08:11:04.221 processor AMD64, 64-bit process on 64-bit Windows, .NET Framework release 533509
+2026-12-21 08:11:04.276 tysha: process 776, not claude, path D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe, package none, started 2026-12-21 08:11:04.181, parent 5148, kind main, elevated
+2026-12-21 08:11:04.278 claude is known by its package Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, by the folder of such a package, or by %LOCALAPPDATA%\AnthropicClaude
+2026-12-21 08:11:04.296 claude.exe now: none
+2026-12-21 08:11:04.299 registry: no HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+2026-12-21 08:11:04.331 no default capture device for Console, HRESULT 0x80070490
+2026-12-21 08:11:04.331 no default capture device for Communications, HRESULT 0x80070490
+2026-12-21 08:11:04.331 no capture devices at all, in any state
+2026-12-21 08:11:04.334 active capture devices: none; no sessions
+2026-12-21 08:11:09.306 summary: watched 5.0 s; looks 5: launch 1, event 0, poll 4
+2026-12-21 08:11:09.306 summary: events from Windows 0
+2026-12-21 08:11:09.306 summary: changes 0: after an event 0, at launch 0, found only by the poll 0
+2026-12-21 08:11:09.306 summary: devices with sessions 0; sessions seen 0, Claude's 0, shared 0
+2026-12-21 08:11:09.306 summary: Claude's processes that held a microphone: none
+2026-12-21 08:11:09.306 summary: problems 0
+2026-12-21 08:11:09.306 summary: the registry was not watched
+exit 0
+### Copies of the log
+microphone-2026-12-21-081059.log: 1906 bytes
+microphone-2026-12-21-081104.log: 1905 bytes
