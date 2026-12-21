@@ -1,6 +1,6 @@
 # Builds the Windows version and runs its tests on a real Windows (DM-TECH-003).
-# The repository is private and its Windows minutes are limited: it runs only for dev-windows,
-# and only when something in windows/ or this file has changed.
+# It runs only for dev-windows, and only when something in windows/ or this file has changed:
+# a change of the Mac version needs no Windows. The repository is public, so these minutes cost nothing.
 name: Windows
 
 on:

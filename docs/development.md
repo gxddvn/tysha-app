@@ -196,7 +196,7 @@ With `--check` it ends with status 1 if anything is not explained.
 
 ### On GitHub
 
-`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself, because the minutes of Windows are limited.
+`.github/workflows/windows.yml` builds and tests the Windows version on `windows-latest` and starts `Tysha.exe` there. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
 
 ## Layout
 

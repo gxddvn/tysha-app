@@ -77,7 +77,7 @@ For Windows this Mac has the .NET SDK 10.0.403 in `~/.dotnet`, installed by anot
 - `docs/specs/`, `docs/proofs/` — task specs and raw data from checks.
 - `windows/` — the Windows version (ADR-006). `TyshaCore/` is the logic as `netstandard2.0`: no Windows API, and `LogicBoundaryTests` fails if it references anything but `netstandard` or declares a function of Windows. `Tysha/` is the program on .NET Framework 4.8; it compiles the files of `TyshaCore` itself, so that the friend gets one file. `TyshaCore.Tests/` — xUnit tests of the logic on .NET 10; `dotnet test` builds `Tysha.exe` too.
 - `windows/tests-on-one-system.md` and `scripts/compare-tests.py` — a test of the Mac and its twin on Windows have the same suite and name, only with a capital first letter in C#. What exists on one system only, or under another name, that table explains. A change of behaviour on one system needs the same change and test on the other.
-- `.github/workflows/windows.yml` — build and tests on `windows-latest`, only for pushes to `dev-windows` that change `windows/`: the repository is private and its minutes are limited.
+- `.github/workflows/windows.yml` — build and tests on `windows-latest`, only for pushes to `dev-windows` that change `windows/` or the workflow: a change of the Mac version needs no Windows. The repository is public, so the runs cost nothing, but each push still needs the owner's consent.
 
 No third-party code in the program: on the Mac only what macOS and Swift have (ADR-003), on Windows only what Windows and .NET Framework 4.8 have (ADR-006). The build and tests of the Windows version use packages of Microsoft and xUnit, which never get into `Tysha.exe`.
 

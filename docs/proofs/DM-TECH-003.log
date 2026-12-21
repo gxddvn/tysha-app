@@ -334,4 +334,27 @@ DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 only.
 
 == 8. GitHub Actions, windows-latest
 
-  Not run yet: it needs the first push of dev-windows, which needs the owner's consent.
+  The owner allowed the push. `git push origin dev-windows`:
+    * [new branch]      dev-windows -> dev-windows
+  Four commits: a6ee10e DM-TECH-002, 5120adb DM-RES-003, e3756fd DM-DOC-004, 390183f DM-TECH-003.
+
+  The public API, without signing in, on 2026-12-21:
+    GET /repos/gxddvn/tysha-app                        "private": false, "visibility": "public"
+    GET /repos/gxddvn/tysha-app/actions/runs/50708000544
+      Windows  push  390183f  completed  success
+    GET .../runs/50708000544/jobs
+      job 156471838728 build-and-test completed success 01:31:06Z → 01:32:02Z, labels ['windows-latest']
+         1 Set up job                                   success  01:31:07 → 01:31:08
+         2 Run actions/checkout@v7                      success  01:31:08 → 01:31:18
+         3 .NET SDK chosen by windows/global.json       success  01:31:18 → 01:31:26
+         4 Build everything and run the tests           success  01:31:26 → 01:31:57
+         5 The program starts on .NET Framework 4.8     success  01:31:57 → 01:31:58
+        10 Post Run actions/checkout@v7                 success  01:31:58 → 01:32:01
+        11 Complete job                                 success  01:32:01 → 01:32:01
+    GET .../runs/50708000544/timing
+      "billable": {"WINDOWS": {"total_ms": 0, "jobs": 1}}, "run_duration_ms": 60000
+    GET .../runs/50708000544/logs                      HTTP 403: the log needs a signed-in user
+
+  The run page in the built-in browser, not signed in to GitHub: "Sign in to view logs".
+  So the lines of the log are not here; step 5 throws on any other answer than `Tysha x.y.z` with 0,
+  0 without arguments and 64 for an unknown argument, and step 4 fails on any failed test.
