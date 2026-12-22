@@ -1,72 +1,147 @@
 using System;
+using System.IO;
 using TyshaCore;
 
 namespace Tysha
 {
     /// <summary>
-    /// What a person gets who opens Tysha.exe: the downloaded file, or the installed one from the Start menu. The same as
-    /// OpenedByHand.swift (DM-APP-006). Settings → Apps → Uninstall comes here too, with "--remove".
+    /// What a person gets who opens Tysha.exe: the downloaded file, or the installed one from the Start menu. It decides the
+    /// same as OpenedByHand.swift (DM-APP-006), but shows it in a window of its own look, SetupWindow. Settings → Apps →
+    /// Uninstall comes here too, with "--remove".
     ///
     /// Such a process writes no log and is started by nobody again after a crash, so the watchdog has to run Tysha and not
-    /// this one. The windows are only here: while one is open, the Tysha that turns off the headphones must go on.
+    /// this one. The window is only here: while one is open, the Tysha that turns off the headphones must go on.
     /// </summary>
-    internal static class OpenedByHand
+    internal sealed class OpenedByHand
     {
+        private readonly Installation installation;
+        private SetupWindow? window;
+        /// <summary>Chosen in the window. Null: Tysha goes on with the language of its menu, or of Windows.</summary>
+        private Language? chosen;
+        /// <summary>Whether Tysha is in its place, so that the choice belongs to it. Otherwise a person who only looks would
+        /// leave a file behind, and one who removes Tysha would get its folder back.</summary>
+        private bool keepsChoice;
+
+        private OpenedByHand(Settings settings)
+        {
+            installation = new Installation(settings);
+        }
+
         /// <summary>Installs, updates or starts Tysha, or tells that it is running.</summary>
-        public static int Handle(Settings settings) => Safely(settings, Handle);
+        public static int Handle(Settings settings) => new OpenedByHand(settings).Safely(each => each.Handle());
 
         /// <summary>Settings → Apps → Uninstall: Windows itself asks nothing in its Control Panel, so this asks.</summary>
-        public static int Remove(Settings settings) => Safely(settings, Remove);
+        public static int Remove(Settings settings) => new OpenedByHand(settings).Safely(each => each.Remove());
 
-        private static void Handle(Installation installation, Texts texts)
+        private void Handle()
         {
             var opening = Opening.Decide(TyshaVersion.Value, installation.InstalledVersion, installation.StartsAtLogin, installation.IsRunning);
             switch (opening.Kind)
             {
                 case OpeningKind.Install:
-                    if (!Ask(texts.InstallTitle, texts.InstallText, texts.Install, texts.Cancel, window: texts.SetupWindow)) break;
-                    TellProblems(texts, () =>
-                    {
-                        installation.Install();
-                        Tell(texts, texts.InstalledTitle, texts.InstalledText, DialogIcon.Tysha, texts.SetupWindow);
-                    });
+                    if (Window.Ask(SetupPage.Install) != SetupAnswer.Main) break;
+                    if (Works(SetupPage.Installing, Install)) Window.Ask(SetupPage.Installed);
                     break;
                 case OpeningKind.Update:
-                    if (!Ask(texts.UpdateTitle, texts.UpdateText(opening.Version!, TyshaVersion.Value), texts.Update, texts.Cancel, window: texts.SetupWindow)) break;
-                    TellProblems(texts, () =>
-                    {
-                        installation.Install();
-                        Tell(texts, texts.UpdatedTitle, texts.UpdatedText(TyshaVersion.Value), DialogIcon.Tysha, texts.SetupWindow);
-                    });
+                    keepsChoice = true;
+                    if (Window.Ask(texts => SetupPage.Update(texts, opening.Version!, TyshaVersion.Value)) != SetupAnswer.Main) break;
+                    if (Works(SetupPage.Updating, Install)) Window.Ask(texts => SetupPage.Updated(texts, TyshaVersion.Value));
                     break;
                 case OpeningKind.StartInstalled:
-                    if (!installation.Start()) Tell(texts, texts.ProblemTitle, texts.Text(new InstallationProblem(InstallationProblemKind.DoesNotStart)), DialogIcon.Error);
+                    if (!installation.Start()) Tell(new InstallationProblem(InstallationProblemKind.DoesNotStart));
                     break;
                 case OpeningKind.TellItRuns:
-                    var pressed = Dialogs.Show(texts.RunningTitle(opening.Version!), texts.RunningText, new[] { texts.Fine, texts.Remove });
-                    if (pressed == 1) Remove(installation, texts);
+                    keepsChoice = true;
+                    if (Window.Ask(texts => SetupPage.Running(texts, opening.Version!)) == SetupAnswer.Other) Remove();
                     break;
             }
         }
 
-        /// <summary>A person sees only this process: whatever fails, it ends in a window of Tysha with the reason, not in the
-        /// one of Windows for a program that has crashed.</summary>
-        private static int Safely(Settings settings, Action<Installation, Texts> work)
+        private void Install() => installation.Install(beforeStart: () => Window.Between(() =>
         {
-            Texts? texts = null;
+            // Tysha reads it when it starts.
+            keepsChoice = true;
+            SaveChoice();
+        }));
+
+        private void Remove()
+        {
+            keepsChoice = false;
+            if (Window.Ask(SetupPage.Remove) != SetupAnswer.Main) return;
+            Installation.Removed? removed = null;
+            if (!Works(SetupPage.Removing, () => removed = installation.Remove())) return;
+            Window.Ask(texts => SetupPage.Removed(texts, removed!.LeavesHeadphonesOff));
+            // Last: this process ends right after.
+            if (removed!.IsRemovedLater) installation.RemoveProgramAfterThisProcess();
+        }
+
+        // The window
+
+        /// <summary>Made only when there is something to show: an installed Tysha that just has to start needs none.</summary>
+        private SetupWindow Window
+        {
+            get
+            {
+                if (window != null) return window;
+                var saved = new Preferences(installation.Places.Folder).Read();
+                saved.TryGetValue(Preferences.LanguageKey, out var language);
+                saved.TryGetValue(Preferences.ThemeKey, out var theme);
+                // As the menu: what was chosen in it, otherwise what Windows has.
+                window = new SetupWindow(Languages.Choose(language, SystemLook.Languages()), new ThemeChoice(theme).For(SystemLook.AppsTheme()));
+                window.LanguageChosen += each =>
+                {
+                    chosen = each;
+                    SaveChoice();
+                };
+                return window;
+            }
+        }
+
+        /// <summary>The language chosen here is the one of Tysha too. A Tysha that runs reads it when its menu opens.</summary>
+        private void SaveChoice()
+        {
+            if (!keepsChoice || chosen == null) return;
             try
             {
-                var installation = new Installation(settings);
-                texts = TextsFor(installation);
-                work(installation, texts);
+                new Preferences(installation.Places.Folder).Save(Preferences.LanguageKey, chosen.Value.Code());
+            }
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException)
+            {
+                // Then Tysha speaks as before, and its menu has the same choice.
+            }
+        }
+
+        /// <returns>Whether it worked. Otherwise the person has been told why not.</returns>
+        private bool Works(Func<Texts, SetupPage> page, Action work)
+        {
+            try
+            {
+                Window.Work(page, work);
+                return true;
+            }
+            catch (Exception failure)
+            {
+                Tell(InstallationProblem.Of(failure));
+                return false;
+            }
+        }
+
+        private void Tell(InstallationProblem problem) => Window.Ask(texts => SetupPage.Problem(texts, problem));
+
+        /// <summary>A person sees only this process: whatever fails, it ends in a window of Tysha with the reason, not in the
+        /// one of Windows for a program that has crashed.</summary>
+        private int Safely(Action<OpenedByHand> work)
+        {
+            try
+            {
+                work(this);
                 return ExitCodes.Stopped;
             }
             catch (Exception failure)
             {
-                texts ??= new Texts(Language.English);
                 try
                 {
-                    Tell(texts, texts.ProblemTitle, texts.Text(InstallationProblem.Of(failure)), DialogIcon.Error);
+                    Tell(InstallationProblem.Of(failure));
                 }
                 catch (Exception)
                 {
@@ -74,57 +149,10 @@ namespace Tysha
                 }
                 return ExitCodes.Failed;
             }
-        }
-
-        private static void Remove(Installation installation, Texts texts)
-        {
-            if (!Ask(texts.RemoveTitle, texts.RemoveText, texts.RemoveNow, texts.Cancel, isDestructive: true)) return;
-            Installation.Removed? removed = null;
-            TellProblems(texts, () =>
+            finally
             {
-                removed = installation.Remove();
-                Tell(texts, texts.RemovedTitle, texts.RemovedText(removed.LeavesHeadphonesOff),
-                    removed.LeavesHeadphonesOff ? DialogIcon.Warning : DialogIcon.Tysha);
-            });
-            // Last: this process ends right after.
-            if (removed?.IsRemovedLater == true) installation.RemoveProgramAfterThisProcess();
-        }
-
-        /// <summary>In the language chosen in the menu, otherwise in the first of Windows that Tysha speaks.</summary>
-        private static Texts TextsFor(Installation installation)
-        {
-            string? saved = null;
-            try
-            {
-                new Preferences(installation.Places.Folder).Read().TryGetValue(Preferences.LanguageKey, out saved);
-            }
-            catch (Exception failure) when (failure is System.IO.IOException || failure is UnauthorizedAccessException)
-            {
-                // The language of Windows then.
-            }
-            return new Texts(Languages.Choose(saved, SystemLook.Languages()));
-        }
-
-        // The windows
-
-        private static void TellProblems(Texts texts, Action work)
-        {
-            try
-            {
-                work();
-            }
-            catch (Exception failure)
-            {
-                Tell(texts, texts.ProblemTitle, texts.Text(InstallationProblem.Of(failure)), DialogIcon.Error);
+                window?.End();
             }
         }
-
-        private static void Tell(Texts texts, string title, string text, DialogIcon icon, string window = "Tysha") =>
-            Dialogs.Show(title, text, new[] { texts.Fine }, icon: icon, window: window);
-
-        /// <param name="isDestructive">Then Enter does not mean "yes".</param>
-        private static bool Ask(string title, string text, string yes, string no, bool isDestructive = false, string window = "Tysha") =>
-            Dialogs.Show(title, text, new[] { yes, no }, defaultButton: isDestructive ? 1 : 0, icon: isDestructive ? DialogIcon.Warning : DialogIcon.Tysha,
-                window: window) == 0;
     }
 }

@@ -235,7 +235,7 @@ jobs:
       # crash, the end of the session, an update, also in the middle of a dictation, and the removal through Settings → Apps.
       # GitHub cannot log in or off, so the autostart is the command of the key Run, started as Windows starts it, and the
       # end of the session is the messages Windows sends. A newer version to update with is TyshaWithFakeMicrophone.exe of
-      # the configuration CheckNewer, the version with .1 at the end. FakeDiscordCheck presses the buttons of the windows through UI Automation and
+      # the configuration CheckNewer, the version with .1 at the end. FakeDiscordCheck presses the buttons of the window through UI Automation and
       # ends with 1 only if something is not as docs/specs/DM-APP-006.md says. Nothing of it gets into Tysha.exe.
       - name: Install, start, update and remove
         if: ${{ !cancelled() }}
@@ -315,8 +315,24 @@ jobs:
           Notices "Menu table" $table 3
           $steps = (Get-Content (Join-Path $pictures 'live/menu.log') | Out-String).TrimEnd()
           Notices "Menu steps" $steps 3
-          if ($drawn -ne 0) { throw "MenuCheck could not draw the menu" }
+          if ($drawn -ne 0) { throw "MenuCheck could not draw the menu, or a page of the installation does not fit" }
           exit $live
+
+      # DM-APP-006: how the window of the installation looks. All its pages and the screens of the check above go to the
+      # artifact, which only a signed-in user can open; the measures and four small pages go to the notices for anyone.
+      - name: The window of the installation
+        if: ${{ !cancelled() }}
+        run: |
+          $pictures = Join-Path $env:RUNNER_TEMP 'menu-pictures'
+          $screens = Join-Path $env:RUNNER_TEMP 'install-results/screens'
+          if (Test-Path $screens) { Copy-Item $screens (Join-Path $pictures 'setup') -Recurse }
+          $measures = (Get-Content (Join-Path $pictures 'drawn/setup.txt') -Raw).Replace("`r", '%0D').Replace("`n", '%0A')
+          Write-Output "::notice title=Setup measures::$measures"
+          $picture = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $pictures 'drawn/setup-preview.jpg')))
+          for ($part = 1; ($part - 1) * 3900 -lt $picture.Length; $part++) {
+            $start = ($part - 1) * 3900
+            Write-Output "::notice title=Setup picture ${part}::$($picture.Substring($start, [Math]::Min(3900, $picture.Length - $start)))"
+          }
 
       - name: Pictures of the menu
         if: ${{ !cancelled() }}

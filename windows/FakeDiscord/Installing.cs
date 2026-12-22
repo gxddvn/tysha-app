@@ -31,12 +31,16 @@ namespace FakeDiscordCheck
     {
         private const string Yes = "yes";
         private const string ControlVariable = "TYSHA_CHECK_CONTROL";
-        private const string DialogClass = "#32770";
+        /// <summary>The windows of WPF: the one of the installation, and the menu next to the clock.</summary>
+        private const string PageClass = "HwndWrapper";
         private const string WatchdogClass = "Tysha.Watchdog";
         private const string TyshaClass = "Tysha.StopRequests";
         private const string TrayClass = "Tysha.Tray";
         private const uint WmQueryEndSession = 0x0011;
         private const uint WmEndSession = 0x0016;
+        private const uint TrayMessage = 0x8001;
+        /// <summary>The icon 1 was clicked, NIN_SELECT.</summary>
+        private static readonly IntPtr IconSelected = new IntPtr((1 << 16) | 0x0400);
         private static readonly IntPtr EndSessionLogoff = new IntPtr(unchecked((int)0x80000000));
         private static readonly Texts Ukrainian = new Texts(Language.Ukrainian);
         private static readonly Texts English = new Texts(Language.English);
@@ -59,6 +63,9 @@ namespace FakeDiscordCheck
         private readonly List<string> violations = new List<string>();
         private readonly List<Spawned> spawned = new List<Spawned>();
         private long savedLog;
+        private int screens;
+        /// <summary>What the first window speaks, before anybody has chosen, and what the check then chooses.</summary>
+        private Language windowsLanguage = Language.English;
 
         /// <param name="tysha">Tysha.exe as the friend downloads it.</param>
         /// <param name="older">TyshaWithFakeMicrophone.exe of the same version as Tysha.exe.</param>
@@ -85,7 +92,7 @@ namespace FakeDiscordCheck
             Directory.CreateDirectory(control);
             if (File.Exists(listening)) File.Delete(listening);
             StopLeftovers();
-            foreach (var file in new[] { mark, new PauseMark(places.Folder).File })
+            foreach (var file in new[] { mark, new PauseMark(places.Folder).File, PreferencesFile })
             {
                 if (!File.Exists(file)) continue;
                 Write($"removed what an earlier step left: {file}");
@@ -111,30 +118,46 @@ namespace FakeDiscordCheck
 
         private void Cases()
         {
-            Case("1. the downloaded Tysha-Setup.exe, opened", "Install? → Install → All set, with the arrow ^", () =>
+            Case("1. the downloaded Tysha-Setup.exe, opened", "Install? → the other language, nothing saved yet → Install → All set in that language, with the arrow ^", () =>
             {
                 var seen = new List<string> { $"the download is marked: {(Zone.Has(downloaded) ? Yes : "no")}" };
                 var opened = Spawn(downloaded, "");
-                var ok = Zone.Has(downloaded)
-                    & Ask(opened, seen, t => t.InstallTitle, t => new[] { t.Install, t.Cancel }, press: 0)
-                    & Ask(opened, seen, t => t.InstalledTitle, t => new[] { t.Fine }, press: 0, alsoText: _ => "^")
-                    & Ended(opened, seen, 0);
+                var ok = Zone.Has(downloaded);
+                var first = See(opened, seen, t => t.InstallTitle, t => new[] { t.Install, t.Cancel });
+                if (first == null) return (string.Join("; ", seen), false);
+                windowsLanguage = first.Texts.Language;
+                var other = Other(windowsLanguage);
+                Press(first, other.Name(), seen);
+                var second = See(opened, seen, t => t.InstallTitle, t => new[] { t.Install, t.Cancel }, language: other);
+                if (second == null) return (string.Join("; ", seen), false);
+                var noTrace = !File.Exists(PreferencesFile);
+                seen.Add($"nothing saved before the installation: {(noTrace ? Yes : "NO")}");
+                Press(second, second.Texts.Install, seen);
+                ok &= first.IsAsExpected & second.IsAsExpected & noTrace
+                    & Ask(opened, seen, t => t.InstalledTitle, t => new[] { t.Fine }, press: 0, alsoText: _ => "^", language: other)
+                    & Ended(opened, seen, 0) & IsSaved(other, seen);
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("2. in its place", "the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon", () =>
+            Case("2. in its place", "the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon; its menu speaks the chosen language", () =>
             {
                 var seen = new List<string>();
-                var ok = InItsPlace(seen, tysha, Released) && Runs(seen);
+                var ok = InItsPlace(seen, tysha, Released) && Runs(seen) && MenuSpeaks(Other(windowsLanguage), seen);
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("3. the same file opened again", "Tysha is running → OK changes nothing", () =>
+            Case("3. the same file opened again", "Tysha is running → the first language again → Enter presses OK and changes nothing else; the running menu speaks it", () =>
             {
                 var seen = new List<string>();
                 var before = Pid(TyshaClass);
                 var opened = Spawn(downloaded, "");
-                var ok = Ask(opened, seen, t => t.RunningTitle(Released), t => new[] { t.Fine, t.Remove }, press: 0) & Ended(opened, seen, 0);
+                var first = See(opened, seen, t => t.RunningTitle(Released), t => new[] { t.Fine, t.Remove }, language: Other(windowsLanguage));
+                if (first == null) return (string.Join("; ", seen), false);
+                Press(first, windowsLanguage.Name(), seen);
+                var second = See(opened, seen, t => t.RunningTitle(Released), t => new[] { t.Fine, t.Remove }, language: windowsLanguage);
+                if (second == null) return (string.Join("; ", seen), false);
+                var ok = first.IsAsExpected & second.IsAsExpected & PressKey(second, "Enter", seen, Native.VkReturn) & Ended(opened, seen, 0)
+                    & IsSaved(windowsLanguage, seen) & MenuSpeaks(windowsLanguage, seen);
                 var after = Pid(TyshaClass);
                 seen.Add($"Tysha pid {before} → {after}");
                 return (string.Join("; ", seen), ok && before != 0 && before == after);
@@ -247,12 +270,18 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("11. an update", $"Update? {Released} → {Newer} → Updated; the newer one runs in its place", () =>
+            Case("11. an update", $"Update? {Released} → {Newer} → Updated, also when something tries to close the window meanwhile; the newer one runs in its place", () =>
             {
                 var seen = new List<string>();
                 var offset = LogLength;
                 var opened = Spawn(newer, "");
-                var ok = Ask(opened, seen, t => t.UpdateTitle, t => new[] { t.Update, t.Cancel }, press: 0, alsoText: _ => Newer)
+                var page = See(opened, seen, t => t.UpdateTitle, t => new[] { t.Update, t.Cancel }, alsoText: _ => Newer);
+                if (page == null) return (string.Join("; ", seen), false);
+                Press(page, page.Texts.Update, seen);
+                Thread.Sleep(300);
+                Native.PostMessageW(page.Window, Native.WmClose, IntPtr.Zero, IntPtr.Zero);
+                seen.Add("asked the window to close while it works");
+                var ok = page.IsAsExpected
                     & Ask(opened, seen, t => t.UpdatedTitle, t => new[] { t.Fine }, press: 0)
                     & Ended(opened, seen, 0);
                 ok &= InItsPlace(seen, newer, Newer) & Runs(seen) & LogHas(offset, $@"^Tysha {Regex.Escape(Newer)} started, watching the fake microphone", seen);
@@ -328,7 +357,28 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("15. Settings → Apps → Uninstall", "Remove? → Remove → removed; nothing of Tysha left, also not its program", () =>
+            Case("15. Settings → Apps → Uninstall, then a key", "Remove? → Enter, Escape and Alt+F4 all change nothing", () =>
+            {
+                var seen = new List<string>();
+                var before = Pid(TyshaClass);
+                var ok = before != 0;
+                foreach (var (name, keys) in new[]
+                {
+                    ("Enter", new[] { Native.VkReturn }), ("Escape", new[] { Native.VkEscape }), ("Alt+F4", new[] { Native.VkMenu, Native.VkF4 }),
+                })
+                {
+                    var opened = Uninstall(seen, "UninstallString");
+                    if (opened == null) return (string.Join("; ", seen), false);
+                    var page = See(opened, seen, t => t.RemoveTitle, t => new[] { t.RemoveNow, t.Cancel });
+                    if (page == null) return (string.Join("; ", seen), false);
+                    ok &= page.IsAsExpected & PressKey(page, name, seen, keys) & Ended(opened, seen, 0);
+                }
+                var still = File.Exists(places.Program) && Pid(TyshaClass) == before;
+                seen.Add($"still installed and running: {(still ? Yes : "NO")}");
+                return (string.Join("; ", seen), ok && still);
+            });
+
+            Case("16. Settings → Apps → Uninstall", "Remove? → Remove → removed, and another language there saves nothing; nothing of Tysha left, also not its program", () =>
             {
                 var seen = new List<string>();
                 // As if the friend had switched the autostart in Settings → Apps → Startup: then Windows keeps a value of its own.
@@ -338,8 +388,13 @@ namespace FakeDiscordCheck
                 SaveLog();
                 var opened = Uninstall(seen, "UninstallString");
                 if (opened == null) return (string.Join("; ", seen), false);
-                var ok = Ask(opened, seen, t => t.RemoveTitle, t => new[] { t.RemoveNow, t.Cancel }, press: 0)
-                    & Ask(opened, seen, t => t.RemovedTitle, t => new[] { t.Fine }, press: 0, alsoText: t => t.RemovedText(false))
+                var ok = Ask(opened, seen, t => t.RemoveTitle, t => new[] { t.RemoveNow, t.Cancel }, press: 0);
+                var removed = See(opened, seen, t => t.RemovedTitle, t => new[] { t.Fine }, alsoText: t => t.RemovedText(false));
+                if (removed == null) return (string.Join("; ", seen), false);
+                var other = Other(removed.Texts.Language);
+                Press(removed, other.Name(), seen);
+                ok &= removed.IsAsExpected
+                    & Ask(opened, seen, t => t.RemovedTitle, t => new[] { t.Fine }, press: 0, alsoText: t => t.RemovedText(false), language: other)
                     & Ended(opened, seen, 0);
                 ok &= Gone(seen);
                 var page = fake.Page();
@@ -347,7 +402,7 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok && !page.Deafened);
             });
 
-            Case("16. the removal with the headphones off and Discord closed", "asks to turn them on by hand; nothing left", () =>
+            Case("17. the removal with the headphones off and Discord closed", "asks to turn them on by hand; nothing left", () =>
             {
                 var seen = new List<string>();
                 var install = Spawn(older, LaunchCommand.InstallWord);
@@ -368,7 +423,7 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("17. --install and the quiet uninstall of Settings", "installed; QuietUninstallString removes everything", () =>
+            Case("18. --install and the quiet uninstall of Settings", "installed; QuietUninstallString removes everything", () =>
             {
                 var seen = new List<string>();
                 var install = Spawn(tysha, LaunchCommand.InstallWord);
@@ -692,74 +747,190 @@ namespace FakeDiscordCheck
             return found;
         }
 
+        /// <summary>A page of the window of the installation, as UI Automation sees it.</summary>
+        private sealed class Page
+        {
+            public Page(IntPtr window, Texts texts, List<AutomationElement> buttons, bool isAsExpected)
+            {
+                Window = window;
+                Texts = texts;
+                Buttons = buttons;
+                IsAsExpected = isAsExpected;
+            }
+
+            public IntPtr Window { get; }
+            /// <summary>In the language of the page.</summary>
+            public Texts Texts { get; }
+            public List<AutomationElement> Buttons { get; }
+            /// <summary>The title and the text; the buttons are, or there would be no page.</summary>
+            public bool IsAsExpected { get; }
+        }
+
+        private static bool IsAlwaysThere(string button) =>
+            button == Ukrainian.Close || button == English.Close || Languages.All.Any(language => language.Name() == button);
+
         /// <summary>
-        /// Waits for the next window of the process, checks its title and buttons in either language, and presses one. The
-        /// buttons are certain to be seen by UI Automation; the texts are checked only if it sees any text at all.
+        /// Waits until the window of the process shows a page with these buttons, in either language or in the given one, and
+        /// checks its title. The languages and the cross are on every page and are not counted.
         /// </summary>
-        private bool Ask(Spawned process, List<string> seen, Func<Texts, string> title, Func<Texts, string[]> buttons, int press, Func<Texts, string>? alsoText = null)
+        private Page? See(Spawned process, List<string> seen, Func<Texts, string> title, Func<Texts, string[]> buttons, Func<Texts, string>? alsoText = null,
+            Language? language = null)
         {
             var clock = Stopwatch.StartNew();
-            AutomationElement? dialog = null;
-            List<AutomationElement> found = new List<AutomationElement>();
+            var last = "no window";
             while (clock.Elapsed.TotalSeconds < 60 && !process.HasExited)
             {
-                var window = Windows(DialogClass).FirstOrDefault(each => each.Pid == process.Id && Native.IsWindowVisible(each.Window)).Window;
+                var window = PageWindow(process.Id);
                 if (window != IntPtr.Zero)
                 {
                     try
                     {
-                        dialog = AutomationElement.FromHandle(window);
-                        // The buttons of the dialog, not the cross of its title bar: windows of the class Button, or else whatever
-                        // is not in the title bar.
-                        var all = dialog.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
-                            .Cast<AutomationElement>().Where(button => button.Current.Name.Length > 0).ToList();
-                        found = all.Where(button => button.Current.ClassName == "Button").ToList();
-                        if (found.Count == 0) found = all.Where(button => TreeWalker.ControlViewWalker.GetParent(button)?.Current.ControlType != ControlType.TitleBar).ToList();
-                        if (found.Count > 0) Write("its buttons: " + string.Join(", ", all.Select(button => $"«{button.Current.Name}» {button.Current.ClassName}")));
-                        if (found.Count > 0) break;
+                        var root = AutomationElement.FromHandle(window);
+                        var all = root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                            .Cast<AutomationElement>().ToList();
+                        var names = all.Select(button => button.Current.Name).Where(name => !IsAlwaysThere(name)).ToList();
+                        var texts = root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                            .Cast<AutomationElement>().Select(text => text.Current.Name.Replace('\u00A0', ' ')).Where(text => text.Length > 0).ToList();
+                        var now = $"[{string.Join(" | ", names)}] {string.Join(" / ", texts)}";
+                        if (now != last) Write($"the window: {now}");
+                        last = now;
+                        var spoken = new[] { Ukrainian, English }.Where(each => language == null || each.Language == language)
+                            .FirstOrDefault(each => names.OrderBy(name => name, StringComparer.Ordinal).SequenceEqual(buttons(each).OrderBy(name => name, StringComparer.Ordinal)));
+                        if (spoken != null)
+                        {
+                            var expected = title(spoken);
+                            var also = alsoText?.Invoke(spoken);
+                            var titleSeen = texts.Contains(expected);
+                            var alsoSeen = also == null || texts.Any(text => text.Contains(also));
+                            seen.Add($"page «{expected}» [{string.Join(" | ", names)}] after {clock.ElapsedMilliseconds} ms");
+                            if (!titleSeen) seen.Add($"but its title is not there: {now}");
+                            if (!alsoSeen) seen.Add($"but «{also}» is not there: {now}");
+                            Thread.Sleep(200);
+                            Screen(window);
+                            return new Page(window, spoken, all, titleSeen && alsoSeen);
+                        }
                     }
                     catch (ElementNotAvailableException)
                     {
-                        // The last window is just closing.
+                        // The page is just changing.
                     }
                 }
-                Thread.Sleep(200);
+                Thread.Sleep(100);
             }
-            if (dialog == null || found.Count == 0)
+            seen.Add(process.HasExited ? $"no such page, the process ended with {process.ExitCode}" : $"no page with [{string.Join(" | ", buttons(English))}] within 60 s");
+            seen.Add($"last seen: {last}");
+            return null;
+        }
+
+        private static IntPtr PageWindow(int process)
+        {
+            var found = IntPtr.Zero;
+            Native.EnumWindows((each, _) =>
             {
-                seen.Add(process.HasExited ? $"no window, the process ended with {process.ExitCode}" : "no window within 60 s");
+                Native.GetWindowThreadProcessId(each, out var owner);
+                if (owner != process || !Native.IsWindowVisible(each) || !Native.ClassOf(each).StartsWith(PageClass, StringComparison.Ordinal)) return true;
+                found = each;
                 return false;
-            }
-            var names = found.Select(button => button.Current.Name).ToArray();
-            var texts = dialog.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-                .Cast<AutomationElement>().Select(text => text.Current.Name).Where(text => text.Length > 0).ToList();
-            var language = names.SequenceEqual(buttons(Ukrainian)) ? Ukrainian : names.SequenceEqual(buttons(English)) ? English : null;
-            var expectedTitle = title(language ?? English);
-            var titleSeen = texts.Count == 0 || texts.Any(text => text.Contains(expectedTitle));
-            var expectedAlso = alsoText?.Invoke(language ?? English);
-            var alsoSeen = expectedAlso == null || texts.Count == 0 || texts.Any(text => text.Contains(expectedAlso));
-            seen.Add($"window «{(texts.Count > 0 ? texts[0] : "no text seen")}» [{string.Join(" | ", names)}] after {clock.ElapsedMilliseconds} ms");
-            if (texts.Count > 1) Write($"its texts: {string.Join(" / ", texts)}");
-            if (language == null) seen.Add($"expected the buttons [{string.Join(" | ", buttons(English))}]");
-            if (!titleSeen) seen.Add($"expected «{expectedTitle}»");
-            if (!alsoSeen) seen.Add($"expected a text with «{expectedAlso}»");
-            if (language == null) return false;
-            var pressed = found.First(button => button.Current.Name == buttons(language)[press]);
-            var shown = new IntPtr(dialog.Current.NativeWindowHandle);
-            var invoking = System.Threading.Tasks.Task.Run(() => ((InvokePattern)pressed.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
+            }, IntPtr.Zero);
+            return found;
+        }
+
+        /// <summary>Presses a button of the page as a screen reader does.</summary>
+        private void Press(Page page, string name, List<string> seen)
+        {
+            var button = page.Buttons.First(each => each.Current.Name == name);
+            var invoking = System.Threading.Tasks.Task.Run(() => ((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
             try
             {
-                // UI Automation answers once the dialog has handled the press; that must not hold the check for good.
                 if (!invoking.Wait(TimeSpan.FromSeconds(10))) Write("the press has not come back within 10 s, the check goes on");
             }
             catch (AggregateException failure) when (failure.InnerException is ElementNotAvailableException)
             {
-                // The window went away while the press was answered.
+                // The page went away while the press was answered.
             }
-            seen.Add($"pressed «{buttons(language)[press]}»");
-            // Until this window has gone, so that the next Ask finds the next one.
-            WaitUntil(() => Windows(DialogClass).All(each => each.Window != shown), 10);
-            return titleSeen && alsoSeen;
+            seen.Add($"pressed «{name}»");
+        }
+
+        /// <summary>Presses a key while the window of the page has the keyboard.</summary>
+        private bool PressKey(Page page, string name, List<string> seen, params ushort[] keys)
+        {
+            if (Native.GetForegroundWindow() != page.Window)
+            {
+                Write("the window is not in front, the check brings it there");
+                Native.Keys(Native.VkMenu);
+                Native.SetForegroundWindow(page.Window);
+                Thread.Sleep(500);
+            }
+            var isInFront = Native.GetForegroundWindow() == page.Window;
+            Native.Keys(keys);
+            seen.Add($"pressed the key {name}{(isInFront ? "" : ", but the window was not in front")}");
+            return isInFront;
+        }
+
+        /// <summary>Waits for a page, checks it, and presses one of its buttons.</summary>
+        private bool Ask(Spawned process, List<string> seen, Func<Texts, string> title, Func<Texts, string[]> buttons, int press, Func<Texts, string>? alsoText = null,
+            Language? language = null)
+        {
+            var page = See(process, seen, title, buttons, alsoText, language);
+            if (page == null) return false;
+            Press(page, buttons(page.Texts)[press], seen);
+            return page.IsAsExpected;
+        }
+
+        /// <summary>What the window really looks like, for the artifact of the run.</summary>
+        private void Screen(IntPtr window)
+        {
+            if (!Native.GetWindowRect(window, out var place) || place.Right <= place.Left || place.Bottom <= place.Top) return;
+            var folder = Path.Combine(outputs, "screens");
+            Directory.CreateDirectory(folder);
+            using var picture = new System.Drawing.Bitmap(place.Right - place.Left, place.Bottom - place.Top);
+            using (var graphics = System.Drawing.Graphics.FromImage(picture)) graphics.CopyFromScreen(place.Left, place.Top, 0, 0, picture.Size);
+            picture.Save(Path.Combine(folder, $"{++screens:D2}.png"), System.Drawing.Imaging.ImageFormat.Png);
+        }
+
+        // The language
+
+        private static Language Other(Language language) => language == Language.Ukrainian ? Language.English : Language.Ukrainian;
+
+        private string PreferencesFile => new Preferences(places.Folder).File;
+
+        private bool IsSaved(Language language, List<string> seen)
+        {
+            new Preferences(places.Folder).Read().TryGetValue(Preferences.LanguageKey, out var saved);
+            seen.Add($"saved language: {saved ?? "none"}");
+            return saved == language.Code();
+        }
+
+        /// <summary>Opens the menu of the installed Tysha, as a click on its icon does, reads its words and closes it.</summary>
+        private bool MenuSpeaks(Language language, List<string> seen)
+        {
+            var tray = Window(TrayClass);
+            var pid = Pid(TyshaClass);
+            var where = new IntPtr(((Native.GetSystemMetrics(1) - 20) << 16) | (Native.GetSystemMetrics(0) - 40));
+            void Click() => Native.PostMessageW(tray, TrayMessage, where, IconSelected);
+            Click();
+            var quit = new Texts(language).Quit;
+            List<string> names = new List<string>();
+            WaitUntil(() =>
+            {
+                var menu = PageWindow(pid);
+                if (menu == IntPtr.Zero) return false;
+                try
+                {
+                    names = AutomationElement.FromHandle(menu).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button))
+                        .Cast<AutomationElement>().Select(button => button.Current.Name).ToList();
+                }
+                catch (ElementNotAvailableException)
+                {
+                    return false;
+                }
+                return names.Count > 0;
+            }, 10);
+            seen.Add($"the menu: [{string.Join(" | ", names)}]");
+            Click();
+            var closed = WaitUntil(() => PageWindow(pid) == IntPtr.Zero, 5);
+            if (!closed) seen.Add("the menu did not close");
+            return names.Contains(quit) && closed;
         }
 
         // The microphone

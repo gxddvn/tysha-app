@@ -31,6 +31,8 @@ namespace TyshaCore.Tests
             var names = Moods.SelectMany(mood => new[] { MoodPictures.Cat(mood), MoodPictures.Sign(mood), MoodPictures.Icon(mood) })
                 .Concat(Languages.All.Select(language => language.Flag()))
                 .Concat(new[] { "theme-light", "theme-dark", "button-pause", "button-play", "button-power", "chevron-down", "chevron-up", "checkmark" })
+                // The window of the installation (DM-APP-006).
+                .Concat(new[] { SetupPage.HappyCat, "close" })
                 .ToList();
             foreach (var name in names)
             {
@@ -47,7 +49,7 @@ namespace TyshaCore.Tests
         public void TheCatsAreTheFilesOfTheMac()
         {
             var cats = Directory.GetFiles(Path.Combine(Repository.Root, "Resources"), "cat-*.svg").Select(Path.GetFileNameWithoutExtension);
-            Assert.Equal(cats.OrderBy(name => name), Moods.Select(MoodPictures.Cat).OrderBy(name => name));
+            Assert.Equal(cats.OrderBy(name => name), Moods.Select(MoodPictures.Cat).Append(SetupPage.HappyCat).OrderBy(name => name));
             // One source for both systems: no copy of a cat anywhere under windows/.
             var copies = Directory.GetFiles(Repository.Windows, "cat-*.svg", SearchOption.AllDirectories)
                 .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")

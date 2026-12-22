@@ -50,9 +50,10 @@ namespace MenuCheck
                 }
             }
             written.Add(Save(Icons(macImages), folder, "icons.png"));
+            var isWhole = SetupDrawings.Draw(folder, written);
             foreach (var file in written) Console.WriteLine($"{file}: {new FileInfo(file).Length} bytes");
             Console.WriteLine($"drawn: {written.Count} pictures");
-            return 0;
+            return isWhole ? 0 : 1;
         }
 
         /// <summary>The real menu, as Tysha.exe builds it, with its shadow.</summary>
@@ -79,7 +80,7 @@ namespace MenuCheck
             return Render(row, 2);
         }
 
-        private static BitmapSource Render(FrameworkElement element, double scale)
+        public static BitmapSource Render(FrameworkElement element, double scale)
         {
             element.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             element.Arrange(new Rect(element.DesiredSize));
@@ -205,7 +206,7 @@ namespace MenuCheck
             return decoder.Frames[0];
         }
 
-        private static string Save(BitmapSource picture, string folder, string name)
+        public static string Save(BitmapSource picture, string folder, string name)
         {
             var file = Path.Combine(folder, name);
             var encoder = new PngBitmapEncoder();

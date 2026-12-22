@@ -29,6 +29,7 @@ This table explains the tests that have no twin with the same name. The script r
 | | `LaunchCommandTests.SettingsRemoveItWithTheWindows` | only Windows has Settings → Apps → Uninstall, which runs `--remove`; on the Mac the removal is a button of the window (DM-APP-006) |
 | | `PlacesTests.SettingsShowTysha` | the same: what Settings → Apps shows and runs exists only on Windows |
 | | `PlacesTests.TheIconOfTyshaIsKnownByItsProgram` | Windows 11 remembers each icon next to the clock by the path of its program, and the removal takes that away too; macOS keeps no such list (DM-APP-006) |
+| | `SetupPageTests.*` | on the Mac the windows of an opened copy are alerts of macOS; Windows has a window of its own with pages, cats and points, the owner's choice of 2026-12-22 (DM-APP-006) |
 | | `WatchdogTests.*` | on the Mac `launchd` starts Tysha again after a crash, and the end of the session cannot be cancelled once Tysha has stopped; on Windows the watchdog does the first and starts Tysha again after a cancelled end of the session (DM-APP-006) |
 | | `LogicBoundaryTests.*` | on the Mac the rule that the logic does not touch the system lives only in `CLAUDE.md` |
 | | `MicrophoneUseTests.*` | macOS tells for each process whether it uses the microphone; Windows tells it for each session on each microphone, and Tysha joins them (DM-CORE-005) |

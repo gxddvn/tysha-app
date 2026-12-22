@@ -14,14 +14,16 @@ namespace Tysha
         private readonly MenuPanel menu;
         private readonly TrayIcon icon;
         private Theme taskbar;
+        /// <summary>The language in the file when it was last read, null when there is none.</summary>
+        private string? savedLanguage;
 
         public TrayMenu(string folder, Status status, Action onPause, Action onResume, Action onQuit)
         {
             preferences = new Preferences(folder);
             var saved = preferences.Read();
-            saved.TryGetValue(Preferences.LanguageKey, out var language);
+            saved.TryGetValue(Preferences.LanguageKey, out savedLanguage);
             saved.TryGetValue(Preferences.ThemeKey, out var theme);
-            model = new MenuModel(status, Languages.Choose(language, SystemLook.Languages()), SystemLook.AppsTheme(), new ThemeChoice(theme))
+            model = new MenuModel(status, Languages.Choose(savedLanguage, SystemLook.Languages()), SystemLook.AppsTheme(), new ThemeChoice(theme))
             {
                 OnPause = onPause,
                 OnResume = onResume,
@@ -68,7 +70,28 @@ namespace Tysha
         {
             model.Language = language;
             Save(Preferences.LanguageKey, language.Code());
+            savedLanguage = SavedLanguage();
             ShowIcon();
+        }
+
+        private string? SavedLanguage()
+        {
+            preferences.Read().TryGetValue(Preferences.LanguageKey, out var language);
+            return language;
+        }
+
+        /// <summary>A copy of Tysha that a person has opened has a choice of the language too, and writes it into the same
+        /// file (OpenedByHand). Only a change counts: a choice made here that could not be saved must stay.</summary>
+        private void HearLanguage()
+        {
+            var language = SavedLanguage();
+            if (language == savedLanguage) return;
+            savedLanguage = language;
+            if (Languages.FromCode(language) is Language chosen && chosen != model.Language)
+            {
+                model.Language = chosen;
+                ShowIcon();
+            }
         }
 
         /// <summary>The menu only: the icon is as light or dark as the taskbar.</summary>
@@ -101,6 +124,7 @@ namespace Tysha
             }
             // Windows may have changed it while the menu was closed and nobody listened.
             model.SystemTheme = SystemLook.AppsTheme();
+            HearLanguage();
             // Windows tells where the icon is; while it is hidden under the arrow, where it was clicked. Then a square as large as
             // an icon around that point, so that the next click on the icon is still taken for one and closes the menu.
             var where = icon.Where() ?? new Box(x, y, x, y).Inflate(12 * Screens.Scale());

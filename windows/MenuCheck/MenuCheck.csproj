@@ -18,6 +18,8 @@
     <!-- The menu exactly as Tysha.exe draws it: its own files, not a copy. -->
     <Compile Include="../TyshaCore/**/*.cs" Exclude="../TyshaCore/obj/**;../TyshaCore/bin/**" LinkBase="TyshaCore" />
     <Compile Include="../Tysha/Menu/Pictures.cs;../Tysha/Menu/MenuLook.cs;../Tysha/Menu/MenuModel.cs;../Tysha/Menu/MenuView.cs" LinkBase="Menu" />
+    <!-- The window of the installation too (DM-APP-006): only what draws it. -->
+    <Compile Include="../Tysha/Setup/SetupView.cs" LinkBase="Setup" />
     <EmbeddedResource Include="../../Resources/cat-*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
     <EmbeddedResource Include="../Tysha/Images/*.svg" LogicalName="Tysha.Pictures.%(Filename).svg" Link="Pictures/%(Filename).svg" />
   </ItemGroup>

@@ -6,7 +6,8 @@
 
 ### Що нового в 1.0.1
 
-- У Tysha з'явилася іконка: у завантаженому файлі, у вікнах встановлення, у меню «Пуск» і в **Параметри → Програми**.
+- Встановлення, оновлення й видалення мають власне вікно в стилі Tysha. Мову, українську чи англійську, можна вибрати одразу в ньому.
+- У Tysha з'явилася іконка: у завантаженому файлі, у меню «Пуск» і в **Параметри → Програми**.
 - Файл для встановлення тепер називається Tysha-Setup.exe.
 
 Маєш 1.0.0? Відкрий новий файл і натисни **Оновити**. Налаштування залишаться.
@@ -53,7 +54,8 @@ While you dictate to Claude, Tysha turns off your headphones in Discord and puts
 
 ### What's new in 1.0.1
 
-- Tysha has its icon now: on the downloaded file, in the windows of the installation, in the Start menu and in **Settings → Apps**.
+- Installing, updating and removing have a window of their own in the look of Tysha. You can choose the language, Ukrainian or English, right in it.
+- Tysha has its icon now: on the downloaded file, in the Start menu and in **Settings → Apps**.
 - The file to install is now called Tysha-Setup.exe.
 
 Have 1.0.0? Open the new file and click **Update**. The settings will stay.
