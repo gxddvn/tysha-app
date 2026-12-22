@@ -24,19 +24,19 @@ namespace Tysha
             switch (opening.Kind)
             {
                 case OpeningKind.Install:
-                    if (!Ask(texts.InstallTitle, texts.InstallText, texts.Install, texts.Cancel)) break;
+                    if (!Ask(texts.InstallTitle, texts.InstallText, texts.Install, texts.Cancel, window: texts.SetupWindow)) break;
                     TellProblems(texts, () =>
                     {
                         installation.Install();
-                        Tell(texts, texts.InstalledTitle, texts.InstalledText, DialogIcon.Information);
+                        Tell(texts, texts.InstalledTitle, texts.InstalledText, DialogIcon.Tysha, texts.SetupWindow);
                     });
                     break;
                 case OpeningKind.Update:
-                    if (!Ask(texts.UpdateTitle, texts.UpdateText(opening.Version!, TyshaVersion.Value), texts.Update, texts.Cancel)) break;
+                    if (!Ask(texts.UpdateTitle, texts.UpdateText(opening.Version!, TyshaVersion.Value), texts.Update, texts.Cancel, window: texts.SetupWindow)) break;
                     TellProblems(texts, () =>
                     {
                         installation.Install();
-                        Tell(texts, texts.UpdatedTitle, texts.UpdatedText(TyshaVersion.Value), DialogIcon.Information);
+                        Tell(texts, texts.UpdatedTitle, texts.UpdatedText(TyshaVersion.Value), DialogIcon.Tysha, texts.SetupWindow);
                     });
                     break;
                 case OpeningKind.StartInstalled:
@@ -84,7 +84,7 @@ namespace Tysha
             {
                 removed = installation.Remove();
                 Tell(texts, texts.RemovedTitle, texts.RemovedText(removed.LeavesHeadphonesOff),
-                    removed.LeavesHeadphonesOff ? DialogIcon.Warning : DialogIcon.Information);
+                    removed.LeavesHeadphonesOff ? DialogIcon.Warning : DialogIcon.Tysha);
             });
             // Last: this process ends right after.
             if (removed?.IsRemovedLater == true) installation.RemoveProgramAfterThisProcess();
@@ -119,10 +119,12 @@ namespace Tysha
             }
         }
 
-        private static void Tell(Texts texts, string title, string text, DialogIcon icon) => Dialogs.Show(title, text, new[] { texts.Fine }, icon: icon);
+        private static void Tell(Texts texts, string title, string text, DialogIcon icon, string window = "Tysha") =>
+            Dialogs.Show(title, text, new[] { texts.Fine }, icon: icon, window: window);
 
         /// <param name="isDestructive">Then Enter does not mean "yes".</param>
-        private static bool Ask(string title, string text, string yes, string no, bool isDestructive = false) =>
-            Dialogs.Show(title, text, new[] { yes, no }, defaultButton: isDestructive ? 1 : 0, icon: isDestructive ? DialogIcon.Warning : DialogIcon.None) == 0;
+        private static bool Ask(string title, string text, string yes, string no, bool isDestructive = false, string window = "Tysha") =>
+            Dialogs.Show(title, text, new[] { yes, no }, defaultButton: isDestructive ? 1 : 0, icon: isDestructive ? DialogIcon.Warning : DialogIcon.Tysha,
+                window: window) == 0;
     }
 }

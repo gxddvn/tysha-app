@@ -142,8 +142,8 @@ It draws them into `docs/images` in both languages, for a light and for a dark p
 The Windows version has releases of its own, with the tag `windows-v<version>`, so that the release for Mac stays the latest one.
 
 1. Raise the version in `windows/TyshaCore/Version.cs`: a copy with the same version does not offer to update. Write `docs/release/windows-<version>.md`, the text for the release page, and change the version in the link of the Windows button in both halves of the README. Commit, and bring it to `main` through a pull request.
-2. From that commit, with nothing changed outside git, run `dotnet test -c Release` in `windows/`. It builds `windows/Tysha/bin/Release/net48/Tysha.exe`. The build is deterministic: the same commit gives the same file, with the same SHA-256, on any system.
-3. On GitHub make a release with the tag `windows-v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.exe`, which the Windows button of the README downloads. Untick **Set as the latest release**, or `releases/latest` leads to Windows and the Mac button finds no `Tysha.dmg`.
+2. From that commit, `scripts/make-windows-release.sh` runs the tests, makes `build/Tysha-Setup.exe` and prints the commit and the SHA-256. It is `Tysha.exe` under the name of an installer: opened, it puts itself in its place as `Tysha.exe`. The build is deterministic: the same commit gives the same file, with the same SHA-256, on any system.
+3. On GitHub make a release with the tag `windows-v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha-Setup.exe`, which the Windows button of the README downloads. Untick **Set as the latest release**, or `releases/latest` leads to Windows and the Mac button finds no `Tysha.dmg`.
 
 ### Try the Discord part
 
@@ -208,6 +208,8 @@ It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .
 | the log, the marks, the language and the theme | `%LOCALAPPDATA%\Tysha`, as before |
 
 `--install` and `--uninstall` do the same as the windows without them, print what they did and end with 0, or with 1 and the reason. The watchdog, `--watchdog`, runs the normal run, `--run`, and starts it again by its exit code, as `launchd` does on the Mac: 0 is an ordinary stop and ends the watchdog too, 2 is the end of the session, after which it waits whether Windows really ends it, anything else is a crash and starts Tysha again, not more often than once in 10 s. The installation stops the running Tysha the ordinary way, through the event `Local\Tysha.Stop`, so it puts the headphones back first, also in the middle of a dictation. See `docs/specs/DM-APP-006.md`.
+
+The icon that Windows shows for it everywhere is `windows/Tysha/Tysha.ico`, inside `Tysha.exe`. `scripts/windows-icon.sh` draws it from `Resources/icon.svg`: run it again when the icon changes, and commit the result.
 
 `Tysha.exe` has no console: a double click and the login show no black window. So the diagnosis below prints only where its output is redirected. In PowerShell add `| Out-Host`.
 

@@ -26,6 +26,9 @@
   <PropertyGroup>
     <!-- Aware of the scale of Windows, so that the menu is sharp at 125 % and 150 %. -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The cat, drawn from Resources/icon.svg by scripts/windows-icon.sh. The shortcut, Settings → Apps and the windows of the
+         installation all take it from here. -->
+    <ApplicationIcon>Tysha.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <!-- Part of .NET Framework: WMI tells the diagnosis the parent and the command line of a process. -->

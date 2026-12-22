@@ -211,6 +211,12 @@ namespace Tysha
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool Shell_NotifyIcon(uint message, ref NotifyIconData data);
 
+        public const int IconsChanged = 0x08000000; // SHCNE_ASSOCCHANGED: Windows reads the icons of all files again
+
+        /// <summary>Tells Explorer what has changed. Only the installation does.</summary>
+        [DllImport("shell32.dll")]
+        public static extern void SHChangeNotify(int what, uint flags, IntPtr first, IntPtr second);
+
         /// <summary>Returns an HRESULT, 0 when the icon is found.</summary>
         [DllImport("shell32.dll")]
         public static extern int Shell_NotifyIconGetRect(ref NotifyIconIdentifier identifier, out Rect place);

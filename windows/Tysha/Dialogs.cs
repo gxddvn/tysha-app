@@ -6,8 +6,8 @@ namespace Tysha
 {
     public enum DialogIcon
     {
-        None,
-        Information,
+        /// <summary>The cat, the icon of Tysha.exe, as an alert of the Mac shows the icon of its app.</summary>
+        Tysha,
         Warning,
         Error,
     }
@@ -30,9 +30,11 @@ namespace Tysha
         private const int CancelButton = 2; // IDCANCEL
 
         /// <summary>Shows a window and waits until a button is pressed.</summary>
+        /// <param name="window">In the title bar.</param>
         /// <param name="defaultButton">Pressed by Enter. For a removal not the first one, so that Enter does not remove.</param>
         /// <returns>The index of the button, or <see cref="Cancelled"/>.</returns>
-        public static int Show(string title, string text, IReadOnlyList<string> buttons, int defaultButton = 0, DialogIcon icon = DialogIcon.None)
+        public static int Show(string title, string text, IReadOnlyList<string> buttons, int defaultButton = 0, DialogIcon icon = DialogIcon.Tysha,
+            string window = "Tysha")
         {
             var allocated = new List<IntPtr>();
             IntPtr Text(string value)
@@ -57,7 +59,9 @@ namespace Tysha
                 {
                     Size = (uint)Marshal.SizeOf(typeof(TaskDialogConfig)),
                     Flags = AllowCancellation,
-                    WindowTitle = Text("Tysha"),
+                    // Where the icon of Tysha is. The icons of Windows are not in a file of ours.
+                    Instance = icon == DialogIcon.Tysha ? NativeMethods.GetModuleHandle(null) : IntPtr.Zero,
+                    WindowTitle = Text(window),
                     MainIcon = Icon(icon),
                     MainInstruction = Text(title),
                     Content = Text(text),
@@ -77,13 +81,13 @@ namespace Tysha
             }
         }
 
-        /// <summary>The icons of TaskDialog, MAKEINTRESOURCE of TD_INFORMATION_ICON, TD_WARNING_ICON and TD_ERROR_ICON.</summary>
+        /// <summary>The icons of TaskDialog, MAKEINTRESOURCE of TD_WARNING_ICON and TD_ERROR_ICON, and our own, which the
+        /// compiler puts into Tysha.exe under the number of IDI_APPLICATION.</summary>
         private static IntPtr Icon(DialogIcon icon) => icon switch
         {
-            DialogIcon.Information => new IntPtr(0xFFFD),
             DialogIcon.Warning => new IntPtr(0xFFFF),
             DialogIcon.Error => new IntPtr(0xFFFE),
-            _ => IntPtr.Zero,
+            _ => new IntPtr(32512),
         };
     }
 }

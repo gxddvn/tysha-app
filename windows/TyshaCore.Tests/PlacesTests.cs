@@ -58,7 +58,7 @@ namespace TyshaCore.Tests
             var values = places.UninstallValues("0.1.0", 1500000, new DateTime(2026, 12, 21)).ToDictionary(value => value.Name, value => value.Value);
             Assert.Equal("Tysha", values["DisplayName"]);
             Assert.Equal("0.1.0", values["DisplayVersion"]);
-            Assert.Equal("\"" + places.Program + "\",0", values["DisplayIcon"]);
+            Assert.Equal(places.Program, values["DisplayIcon"]);
             Assert.Equal(places.ProgramFolder, values["InstallLocation"]);
             Assert.Equal("20261221", values["InstallDate"]);
             // The windows for a person, nothing for a script: both are the program in its place, never the downloaded copy.

@@ -7,9 +7,9 @@ namespace TyshaCore
     /// </summary>
     public static class TyshaVersion
     {
-        /// <summary>1.0.0 since the try on a real Windows laptop, docs/specs/DM-QA-002.md. Its release on GitHub has the tag
-        /// windows-v1.0.0, see "Make a release for Windows" in docs/development.md.</summary>
-        private const string Released = "1.0.0";
+        /// <summary>1.0.0 since the try on a real Windows laptop, docs/specs/DM-QA-002.md, 1.0.1 with the icon. A release on
+        /// GitHub has the tag windows-v and this, see "Make a release for Windows" in docs/development.md.</summary>
+        private const string Released = "1.0.1";
 
 #if NEWER_FOR_CHECK
         // Only the configuration CheckNewer of windows/FakeMicrophone, for the check on GitHub: a newer one to update with.

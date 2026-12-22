@@ -165,6 +165,9 @@ namespace TyshaCore
         // "One step left" is not here, and the windows tell about the arrow ^ next to the clock, the owner's choice in
         // DM-APP-005. TheWordsAreTheSameAsOnTheMac knows each difference.
 
+        /// <summary>In the title bar while Tysha is not in its place yet: the downloaded file is called Tysha-Setup.exe. On the
+        /// Mac an alert has no title bar.</summary>
+        public string SetupWindow => Say("Встановлення Tysha", "Tysha Setup");
         public string InstallTitle => Say("Встановити Tysha?", "Install Tysha?");
         public string InstallText =>
             Say("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "

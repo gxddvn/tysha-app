@@ -48,7 +48,7 @@ namespace TyshaCore.Tests
             };
             return problems.Select(texts.Text).Concat(new[]
             {
-                texts.InstallTitle, texts.InstallText, texts.Install, texts.UpdateTitle, texts.UpdateText("1", "2"), texts.Update,
+                texts.SetupWindow, texts.InstallTitle, texts.InstallText, texts.Install, texts.UpdateTitle, texts.UpdateText("1", "2"), texts.Update,
                 texts.Cancel, texts.InstalledTitle, texts.InstalledText, texts.UpdatedTitle, texts.UpdatedText("2"), texts.Fine,
                 texts.RunningTitle("1"), texts.RunningText, texts.Remove, texts.RemoveTitle, texts.RemoveText, texts.RemoveNow,
                 texts.RemovedTitle, texts.RemovedText(leavesHeadphonesOff: true), texts.RemovedText(leavesHeadphonesOff: false),
@@ -208,9 +208,11 @@ namespace TyshaCore.Tests
             ("Це не програма Tysha.app, тому встановлювати нічого.", "This is not Tysha.app, so there is nothing to install."),
         };
 
-        /// <summary>What only Windows says: how to reach a Discord run as administrator.</summary>
+        /// <summary>What only Windows says: how to reach a Discord run as administrator, and the title bar of the installer,
+        /// which an alert of the Mac does not have.</summary>
         private static readonly (string, string)[] WindowsOnly =
         {
+            ("Встановлення Tysha", "Tysha Setup"),
             ("Windows не пускає звичайні програми до тих, що запущені від адміністратора. Закрий Discord повністю: клацни "
                 + "правою кнопкою на його значку біля годинника й вибери вихід. Потім відкрий його як завжди. Якщо він знову "
                 + "запускається від адміністратора, зніми позначку «від імені адміністратора» в ярлику Discord: Властивості → "

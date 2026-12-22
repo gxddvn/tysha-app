@@ -69,7 +69,7 @@ namespace FakeDiscordCheck
             this.older = older;
             this.newer = newer;
             this.outputs = outputs;
-            downloaded = Path.Combine(outputs, "Downloads", "Tysha.exe");
+            downloaded = Path.Combine(outputs, "Downloads", "Tysha-Setup.exe");
             control = Path.Combine(outputs, "control");
             listening = Path.Combine(control, "claude-listening");
             places = new Places(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -111,7 +111,7 @@ namespace FakeDiscordCheck
 
         private void Cases()
         {
-            Case("1. the downloaded Tysha.exe, opened", "Install? → Install → All set, with the arrow ^", () =>
+            Case("1. the downloaded Tysha-Setup.exe, opened", "Install? → Install → All set, with the arrow ^", () =>
             {
                 var seen = new List<string> { $"the download is marked: {(Zone.Has(downloaded) ? Yes : "no")}" };
                 var opened = Spawn(downloaded, "");
@@ -122,7 +122,7 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("2. in its place", "the program without the mark, Run, Settings → Apps, the shortcut, the watchdog, Tysha and its icon", () =>
+            Case("2. in its place", "the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon", () =>
             {
                 var seen = new List<string>();
                 var ok = InItsPlace(seen, tysha, Released) && Runs(seen);
@@ -405,6 +405,10 @@ namespace FakeDiscordCheck
                 if (wrong.Count > 0) seen.Add("wrong: " + string.Join(", ", wrong));
             }
             Rule("the shortcut to the program", ShortcutTarget(places.Shortcut) is string target && string.Equals(target, places.Program, StringComparison.OrdinalIgnoreCase));
+            Rule("the shortcut with the cat", IsTheCat(places.Shortcut));
+            Rule("the program with the cat", IsTheCat(places.Program));
+            using (var key = Registry.CurrentUser.OpenSubKey(places.UninstallKey))
+                Rule("Settings → Apps with the cat", key?.GetValue("DisplayIcon") is string file && IsTheCat(file));
             return ok;
         }
 
@@ -464,6 +468,61 @@ namespace FakeDiscordCheck
                 return null;
             }
         }
+
+        /// <summary>Whether Windows shows the cat for a file: its icon, drawn by the shell as in Explorer, has the green of the
+        /// tile near its left edge and the dark fur in the middle. The empty icon of a program has neither.</summary>
+        private bool IsTheCat(string file)
+        {
+            var isIt = false;
+            // The shell objects want a single-threaded apartment.
+            var thread = new Thread(() => isIt = ShowsTheCat(file)) { Name = "icon" };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            return isIt;
+        }
+
+        private bool ShowsTheCat(string file)
+        {
+            var info = new ShellFileInfo();
+            if (SHGetFileInfoW(file, 0, ref info, (uint)Marshal.SizeOf(typeof(ShellFileInfo)), 0x100) == IntPtr.Zero || info.Icon == IntPtr.Zero) // SHGFI_ICON
+            {
+                Write($"no icon for {file}");
+                return false;
+            }
+            try
+            {
+                using var icon = System.Drawing.Icon.FromHandle(info.Icon);
+                using var picture = icon.ToBitmap();
+                var tile = picture.GetPixel(picture.Width / 16, picture.Height / 2);
+                var fur = picture.GetPixel(picture.Width / 2, picture.Height * 2 / 5);
+                Write($"the icon of {file}: {picture.Width} px, tile {tile.Name}, fur {fur.Name}");
+                return tile.A > 200 && tile.G > tile.R + 40 && fur.A > 200 && fur.R < 90 && fur.G < 100 && fur.B > fur.R;
+            }
+            finally
+            {
+                DestroyIcon(info.Icon);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct ShellFileInfo
+        {
+            public IntPtr Icon;
+            public int Index;
+            public uint Attributes;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)]
+            public string DisplayName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)]
+            public string TypeName;
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SHGetFileInfoW(string path, uint attributes, ref ShellFileInfo info, uint size, uint flags);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool DestroyIcon(IntPtr icon);
 
         /// <summary>Through the shell of Windows, as Explorer reads it.</summary>
         private static string? ShortcutTarget(string shortcut)

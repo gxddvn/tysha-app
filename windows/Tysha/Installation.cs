@@ -267,6 +267,9 @@ namespace Tysha
                     key.SetValue(name, value, value is int ? RegistryValueKind.DWord : RegistryValueKind.String);
             }
             Shortcut.Write(Places.Shortcut, Places.Program, settings.Name);
+            // Windows remembers the icon of a file it has shown once. Without this an update from 1.0.0, which had none, would
+            // keep the empty one in the Start menu.
+            NativeMethods.SHChangeNotify(NativeMethods.IconsChanged, 0, IntPtr.Zero, IntPtr.Zero);
         }
 
         /// <summary>The keys in which Windows 11 remembers the icon of the installed program next to the clock.</summary>

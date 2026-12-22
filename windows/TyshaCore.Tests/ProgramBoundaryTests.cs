@@ -130,6 +130,38 @@ namespace TyshaCore.Tests
         }
 
         /// <summary>
+        /// The Start menu, Settings → Apps, Explorer and the windows of the installation take the cat from Tysha.exe itself.
+        /// 1.0.0 had none, and all of them showed the empty icon of Windows.
+        /// </summary>
+        [Fact]
+        public void TheFileHasTheIconInEverySize()
+        {
+            // RT_GROUP_ICON, and in it the number the windows of the installation ask for (Dialogs.Icon).
+            var group = Resource(14, 32512);
+            var sizes = Enumerable.Range(0, BitConverter.ToUInt16(group, 4)).Select(index => group[6 + 14 * index] == 0 ? 256 : group[6 + 14 * index]).ToArray();
+            Assert.Equal(new[] { 16, 20, 24, 32, 40, 48, 64, 256 }, sizes);
+        }
+
+        private static byte[] Resource(int type, int name)
+        {
+            using var file = File.OpenRead(Program());
+            using var pe = new PEReader(file);
+            var root = pe.PEHeaders.PEHeader!.ResourceTableDirectory.RelativeVirtualAddress;
+            var section = pe.GetSectionData(root).GetContent().ToArray();
+            // Three levels: the type, the name and the language. Of the language the first one, -1.
+            var place = 0;
+            foreach (var wanted in new[] { type, name, -1 })
+            {
+                var count = BitConverter.ToUInt16(section, place + 12) + BitConverter.ToUInt16(section, place + 14);
+                var entry = Enumerable.Range(0, count).Select(index => place + 16 + 8 * index)
+                    .FirstOrDefault(at => wanted == -1 || BitConverter.ToInt32(section, at) == wanted);
+                Assert.True(entry != 0, $"no resource {type}/{name}");
+                place = BitConverter.ToInt32(section, entry + 4) & 0x7FFFFFFF;
+            }
+            return section.Skip(BitConverter.ToInt32(section, place) - root).Take(BitConverter.ToInt32(section, place + 4)).ToArray();
+        }
+
+        /// <summary>
         /// The windows of the installation make their thread wait for a person. The Tysha that turns off the headphones must
         /// never wait so (DM-APP-006): only the copy that a person has opened shows them. Reads which types call which in the
         /// code of Tysha.exe; a lambda counts for the type it is written in.
