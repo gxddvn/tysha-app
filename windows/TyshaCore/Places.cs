@@ -73,7 +73,8 @@ namespace TyshaCore
         {
             ("DisplayName", ValueName),
             ("DisplayVersion", version),
-            ("DisplayIcon", $"\"{Program}\",0"),
+            // The path alone, as most programs write it: Windows takes the first icon of the file.
+            ("DisplayIcon", Program),
             ("InstallLocation", ProgramFolder),
             ("InstallDate", today.ToString("yyyyMMdd", CultureInfo.InvariantCulture)),
             // The windows of the removal: Windows itself asks nothing in its Control Panel.

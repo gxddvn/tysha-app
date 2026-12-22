@@ -25,6 +25,7 @@ namespace FakeDiscordCheck
     {
         private const string Yes = "yes";
         private const string StopWindowClass = "Tysha.StopRequests";
+        private const string TrayClass = "Tysha.Tray";
         private const uint WmQueryEndSession = 0x0011;
         private const uint WmEndSession = 0x0016;
         private static readonly IntPtr EndSessionLogoff = new IntPtr(unchecked((int)0x80000000));
@@ -318,9 +319,27 @@ namespace FakeDiscordCheck
             {
                 var before = TyshaPresses;
                 var offset = LogLength;
+                // From the top: taskkill asks only one of them, and Tysha must hear it whichever it is.
+                var windows = string.Join(", ", WindowsOf(running!));
                 var stopped = Close(running!);
                 var last = LogSince(offset).Select(Text).LastOrDefault();
-                return ($"{stopped}; last line: {last}", stopped.StartsWith("exit 0", StringComparison.Ordinal) && last == "Tysha stopped" && TyshaPresses == before);
+                return ($"its windows: {windows}; {stopped}; last line: {last}", stopped.StartsWith("exit 0", StringComparison.Ordinal) && last == "Tysha stopped" && TyshaPresses == before);
+            });
+
+            Case("taskkill while Tysha.exe still starts", "it can hear the request before it draws its icon; exit 0", () =>
+            {
+                var offset = LogLength;
+                var starting = StartTysha(fakeMicrophone: false);
+                var clock = Stopwatch.StartNew();
+                List<string> windows;
+                do windows = WindowsOf(starting);
+                while (!windows.Contains(TrayClass) && !starting.HasExited && clock.Elapsed.TotalSeconds < 30);
+                var after = clock.ElapsedMilliseconds;
+                var hears = windows.Contains(StopWindowClass);
+                var stopped = Close(starting);
+                var last = LogSince(offset).Select(Text).LastOrDefault();
+                return ($"the window of the icon after {after} ms, the one that hears requests is there: {(hears ? Yes : "no")}; {stopped}; last line: {last}",
+                    windows.Contains(TrayClass) && hears && stopped.StartsWith("exit 0", StringComparison.Ordinal) && last == "Tysha stopped");
             });
 
             Case("a mark older than 10 minutes", "the owner's choice now: nothing pressed, the mark removed", () =>
@@ -477,6 +496,19 @@ namespace FakeDiscordCheck
                 kill.WaitForExit(15000);
                 return text.Trim().Replace("\r", " ").Replace("\n", " ");
             }
+        }
+
+        /// <summary>The classes of its top-level windows, the hidden ones too.</summary>
+        private static List<string> WindowsOf(TyshaProcess process)
+        {
+            var classes = new List<string>();
+            Native.EnumWindows((each, _) =>
+            {
+                Native.GetWindowThreadProcessId(each, out var owner);
+                if (owner == (uint)process.Id) classes.Add(Native.ClassOf(each));
+                return true;
+            }, IntPtr.Zero);
+            return classes;
         }
 
         private static IntPtr StopWindow(TyshaProcess process)

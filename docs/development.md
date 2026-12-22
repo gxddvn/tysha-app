@@ -142,8 +142,8 @@ It draws them into `docs/images` in both languages, for a light and for a dark p
 The Windows version has releases of its own, with the tag `windows-v<version>`, so that the release for Mac stays the latest one.
 
 1. Raise the version in `windows/TyshaCore/Version.cs`: a copy with the same version does not offer to update. Write `docs/release/windows-<version>.md`, the text for the release page, and change the version in the link of the Windows button in both halves of the README. Commit, and bring it to `main` through a pull request.
-2. From that commit, with nothing changed outside git, run `dotnet test -c Release` in `windows/`. It builds `windows/Tysha/bin/Release/net48/Tysha.exe`. The build is deterministic: the same commit gives the same file, with the same SHA-256, on any system.
-3. On GitHub make a release with the tag `windows-v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha.exe`, which the Windows button of the README downloads. Untick **Set as the latest release**, or `releases/latest` leads to Windows and the Mac button finds no `Tysha.dmg`.
+2. From that commit, `scripts/make-windows-release.sh` runs the tests, makes `build/Tysha-Setup.exe` and prints the commit and the SHA-256. It is `Tysha.exe` under the name of an installer: opened, it puts itself in its place as `Tysha.exe`. The build is deterministic: the same commit gives the same file, with the same SHA-256, on any system.
+3. On GitHub make a release with the tag `windows-v<version>` on exactly this commit, with that text and that file. Keep the name `Tysha-Setup.exe`, which the Windows button of the README downloads. Untick **Set as the latest release**, or `releases/latest` leads to Windows and the Mac button finds no `Tysha.dmg`.
 
 ### Try the Discord part
 
@@ -193,11 +193,11 @@ It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .
 | `windows/TyshaCore.Tests/` | the tests of the logic, with xUnit |
 | `windows/FakeDiscord/` | the checks with a fake Discord on GitHub, see below. Never part of `Tysha.exe` |
 | `windows/FakeMicrophone/` | Tysha with a microphone that is a file, for the checks on GitHub. Never part of `Tysha.exe` |
-| `windows/MenuCheck/` | draws and clicks the menu on GitHub. Never part of `Tysha.exe` |
+| `windows/MenuCheck/` | draws and clicks the menu on GitHub, and draws and measures the window of the installation. Never part of `Tysha.exe` |
 
 ### Install, update, remove
 
-`Tysha.exe` is one file that installs itself, as an opened `Tysha.app` does on the Mac (DM-APP-006). Opened without arguments, it shows the windows of the installation: Install, Update with both versions, or Tysha is running with Remove Tysha…; with the same or an older version while Tysha is not running, it only starts the installed one. Everything is for the current user only, so it asks for no administrator:
+`Tysha.exe` is one file that installs itself, as an opened `Tysha.app` does on the Mac (DM-APP-006). Opened without arguments, it shows the window of the installation: Install, Update with both versions, or Tysha is running with Remove Tysha…, in Ukrainian or English; with the same or an older version while Tysha is not running, it only starts the installed one. Everything is for the current user only, so it asks for no administrator:
 
 | | |
 |---|---|
@@ -207,7 +207,9 @@ It builds `Tysha/bin/Debug/net48/Tysha.exe` and runs the tests of the logic on .
 | the Start menu | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Tysha.lnk` |
 | the log, the marks, the language and the theme | `%LOCALAPPDATA%\Tysha`, as before |
 
-`--install` and `--uninstall` do the same as the windows without them, print what they did and end with 0, or with 1 and the reason. The watchdog, `--watchdog`, runs the normal run, `--run`, and starts it again by its exit code, as `launchd` does on the Mac: 0 is an ordinary stop and ends the watchdog too, 2 is the end of the session, after which it waits whether Windows really ends it, anything else is a crash and starts Tysha again, not more often than once in 10 s. The installation stops the running Tysha the ordinary way, through the event `Local\Tysha.Stop`, so it puts the headphones back first, also in the middle of a dictation. See `docs/specs/DM-APP-006.md`.
+The window is `windows/Tysha/Setup/`, drawn like the menu; what is on each of its pages is in `windows/TyshaCore/SetupPage.cs`. `--install` and `--uninstall` do the same without it, print what they did and end with 0, or with 1 and the reason. The watchdog, `--watchdog`, runs the normal run, `--run`, and starts it again by its exit code, as `launchd` does on the Mac: 0 is an ordinary stop and ends the watchdog too, 2 is the end of the session, after which it waits whether Windows really ends it, anything else is a crash and starts Tysha again, not more often than once in 10 s. The installation stops the running Tysha the ordinary way, through the event `Local\Tysha.Stop`, so it puts the headphones back first, also in the middle of a dictation. See `docs/specs/DM-APP-006.md`.
+
+The icon that Windows shows for it everywhere is `windows/Tysha/Tysha.ico`, inside `Tysha.exe`. `scripts/windows-icon.sh` draws it from `Resources/icon.svg`: run it again when the icon changes, and commit the result.
 
 `Tysha.exe` has no console: a double click and the login show no black window. So the diagnosis below prints only where its output is redirected. In PowerShell add `| Out-Host`.
 
@@ -251,7 +253,7 @@ With `--check` it ends with status 1 if anything is not explained.
 
 Then Tysha meets a fake Discord, since the real one needs a login. `windows/FakeDiscord/app` is a page with Discord's panel and its two switches, run by Electron 44.13.2, the runtime of Discord itself. The workflow downloads Electron from its official release on the runner only, checks its SHA-256 and renames it `Discord.exe`; nothing of it gets into `Tysha.exe`, and nothing is downloaded on your computer. `FakeDiscordCheck.exe` puts the window in front, behind Notepad, minimized, in the tray and on another desktop, and in each runs `discord state`, `off`, `off`, `on`, `on` while it watches the window every 5 ms. Its table is in the summary and the notices. The run fails if Tysha pressed where it must not, pressed twice, moved or raised the window, or could not even read and switch a Discord in front. It runs only for pushes to `dev-windows` that change `windows/` or the workflow itself: a change of the Mac version needs no run on Windows.
 
-The step Install, start, update and remove does what the friend does (DM-APP-006): it opens a downloaded copy of `Tysha.exe`, presses the buttons of its windows through UI Automation, starts the command of the key Run as Windows does at login, kills Tysha to see the watchdog start it again, sends the messages of a cancelled and of a real end of the session, updates to `TyshaWithFakeMicrophone.exe` of the configuration `CheckNewer`, also in the middle of a dictation with the fake Discord, and removes Tysha through what Settings → Apps runs. GitHub cannot log off or in, so the start at login itself and Settings → Apps are left for a real Windows: the start after a restart worked in DM-QA-002, Settings → Apps has not been tried yet.
+The step Install, start, update and remove does what the friend does (DM-APP-006): it opens a downloaded copy of `Tysha.exe`, chooses the language and presses the buttons of its window through UI Automation, tries Enter, Escape and Alt+F4, starts the command of the key Run as Windows does at login, kills Tysha to see the watchdog start it again, sends the messages of a cancelled and of a real end of the session, updates to `TyshaWithFakeMicrophone.exe` of the configuration `CheckNewer`, also in the middle of a dictation with the fake Discord, and removes Tysha through what Settings → Apps runs. GitHub cannot log off or in, so the start at login itself and Settings → Apps are left for a real Windows: the start after a restart worked in DM-QA-002, Settings → Apps has not been tried yet.
 
 ## Layout
 

@@ -11,6 +11,10 @@ namespace Tysha
     /// Ctrl+C or a closed console if one is there. Windows tells the first two only to a window, so Tysha has one of its own,
     /// on a thread of its own. The window is never shown and cannot be activated: it only hears messages.
     ///
+    /// taskkill asks only one window of a program, and which one is its own business: on GitHub every request was lost
+    /// while the hidden windows of the menu were newer than this one. So a request to close any window of Tysha is one to
+    /// stop: this thread and the thread of the menu (MenuThread) both pass it on.
+    ///
     /// The end of the session ends Tysha with 2 instead of 0: if another program or the owner cancels that end, the watchdog
     /// starts Tysha again (DM-APP-006).
     ///
@@ -97,7 +101,12 @@ namespace Tysha
                 return;
             }
             ready.Set();
-            while (NativeMethods.GetMessage(out var message, IntPtr.Zero, 0, 0) > 0) NativeMethods.DispatchMessage(ref message);
+            while (NativeMethods.GetMessage(out var message, IntPtr.Zero, 0, 0) > 0)
+            {
+                // Also for a window that Windows itself has made on this thread, for example that of the input method.
+                if (message.Message == NativeMethods.WmClose) Stop();
+                else NativeMethods.DispatchMessage(ref message);
+            }
         }
 
         private IntPtr Procedure(IntPtr window, uint message, IntPtr wParam, IntPtr lParam)
@@ -164,7 +173,7 @@ namespace Tysha
 
         /// <summary>The first request starts the one try; later ones only wait for it. The log does not say which request it
         /// was, the same as on the Mac.</summary>
-        private void Stop()
+        public void Stop()
         {
             if (Interlocked.Increment(ref requests) != 1) return;
             driver.Quit();

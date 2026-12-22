@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using TyshaCore;
 
@@ -15,7 +16,8 @@ namespace Tysha
         private static TrayMenu? menu;
 
         /// <summary>Call it before the driver starts: the menu begins with its status and hears every change after it.</summary>
-        public static void Start(string folder, DictationDriver driver)
+        /// <param name="stop">Called when taskkill asks a window of this thread to close (StopRequests).</param>
+        public static void Start(string folder, DictationDriver driver, Action stop)
         {
             var status = driver.Status;
             var ready = new ManualResetEventSlim(false);
@@ -29,6 +31,14 @@ namespace Tysha
                     {
                         Log.Write($"problem: the menu failed, {failure.Exception.Message}");
                         failure.Handled = true;
+                    };
+                    // Every message left for a window of this thread, the hidden ones of WPF too, comes through here first.
+                    // The menu never closes that way itself.
+                    ComponentDispatcher.ThreadFilterMessage += (ref MSG message, ref bool handled) =>
+                    {
+                        if (message.message != (int)NativeMethods.WmClose) return;
+                        handled = true;
+                        stop();
                     };
                     menu = new TrayMenu(folder, status, driver.Pause, driver.Resume, () =>
                     {

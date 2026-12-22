@@ -182,6 +182,9 @@ namespace Tysha
                     }
                     return IntPtr.Zero;
                 }
+                // A request to stop is heard before it comes here (MenuThread). The default would only destroy this window,
+                // and the icon would go while Tysha still puts the headphones back.
+                if (message == NativeMethods.WmClose) return IntPtr.Zero;
                 if (message == taskbarCreated)
                 {
                     Log.Write("the taskbar has started again, adding the icon next to the clock again");

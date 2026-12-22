@@ -38,10 +38,10 @@ namespace TyshaCore.Tests
 
         /// <summary>What WPF and Windows Forms offer to take the focus: a window of their own, a message box, the keyboard
         /// focus. The menu is a popup of WPF, which Windows never activates, with buttons that cannot be focused
-        /// (DM-APP-005). Windows Forms is not used at all: its icon next to the clock activates its window for its menu.</summary>
+        /// (DM-APP-005). The only window is the one of the installation, see TheWindowIsOnlyForACopyOpenedByHand. Windows Forms is not used at all: its icon next to the clock activates its window for its menu.</summary>
         private static readonly string[] FocusTypes =
         {
-            "System.Windows.Window", "System.Windows.MessageBox", "System.Windows.Input.Keyboard", "System.Windows.Input.FocusManager",
+            "System.Windows.MessageBox", "System.Windows.Input.Keyboard", "System.Windows.Input.FocusManager",
             "System.Windows.Controls.ContextMenu", "System.Windows.Controls.ToolTip", "System.Windows.Interop.WindowInteropHelper",
         };
 
@@ -130,29 +130,72 @@ namespace TyshaCore.Tests
         }
 
         /// <summary>
-        /// The windows of the installation make their thread wait for a person. The Tysha that turns off the headphones must
-        /// never wait so (DM-APP-006): only the copy that a person has opened shows them. Reads which types call which in the
-        /// code of Tysha.exe; a lambda counts for the type it is written in.
+        /// The Start menu, Settings → Apps, Explorer and the taskbar take the cat from Tysha.exe itself.
+        /// 1.0.0 had none, and all of them showed the empty icon of Windows.
         /// </summary>
         [Fact]
-        public void TheWindowsAreOnlyForACopyOpenedByHand()
+        public void TheFileHasTheIconInEverySize()
+        {
+            // RT_GROUP_ICON, and in it IDI_APPLICATION, the number the compiler gives it.
+            var group = Resource(14, 32512);
+            var sizes = Enumerable.Range(0, BitConverter.ToUInt16(group, 4)).Select(index => group[6 + 14 * index] == 0 ? 256 : group[6 + 14 * index]).ToArray();
+            Assert.Equal(new[] { 16, 20, 24, 32, 40, 48, 64, 256 }, sizes);
+        }
+
+        private static byte[] Resource(int type, int name)
+        {
+            using var file = File.OpenRead(Program());
+            using var pe = new PEReader(file);
+            var root = pe.PEHeaders.PEHeader!.ResourceTableDirectory.RelativeVirtualAddress;
+            var section = pe.GetSectionData(root).GetContent().ToArray();
+            // Three levels: the type, the name and the language. Of the language the first one, -1.
+            var place = 0;
+            foreach (var wanted in new[] { type, name, -1 })
+            {
+                var count = BitConverter.ToUInt16(section, place + 12) + BitConverter.ToUInt16(section, place + 14);
+                var entry = Enumerable.Range(0, count).Select(index => place + 16 + 8 * index)
+                    .FirstOrDefault(at => wanted == -1 || BitConverter.ToInt32(section, at) == wanted);
+                Assert.True(entry != 0, $"no resource {type}/{name}");
+                place = BitConverter.ToInt32(section, entry + 4) & 0x7FFFFFFF;
+            }
+            return section.Skip(BitConverter.ToInt32(section, place) - root).Take(BitConverter.ToInt32(section, place + 4)).ToArray();
+        }
+
+        /// <summary>
+        /// The window of the installation makes its thread wait for a person and takes the keyboard. The Tysha that turns off
+        /// the headphones must do neither (DM-APP-006): only the copy that a person has opened shows it. Reads which types call
+        /// which in the code of Tysha.exe; a lambda counts for the type it is written in.
+        /// </summary>
+        [Fact]
+        public void TheWindowIsOnlyForACopyOpenedByHand()
         {
             var calls = Calls();
-            Assert.Equal(new[] { "Dialogs" }, CallersOf(calls, "NativeMethods.TaskDialogIndirect"));
-            Assert.Equal(new[] { "OpenedByHand" }, CallersOf(calls, "Dialogs.Show"));
+            // A window of WPF, or anything done with one.
+            Assert.Equal(new[] { "SetupWindow" }, CallersOfType(calls, "System.Windows.Window"));
+            Assert.Equal(new[] { "OpenedByHand" }, CallersOfType(calls, "SetupWindow"));
+            // Buttons that the keyboard may come to are only in it, never in the menu.
+            Assert.Equal(new[] { "SetupView" }, CallersOfType(calls, "SetupButton"));
+            Assert.Equal(new[] { "SetupWindow" }, CallersOfType(calls, "SetupView"));
             Assert.Equal(new[] { "Launch" }, CallersOf(calls, "OpenedByHand.Handle"));
             Assert.Equal(new[] { "Launch" }, CallersOf(calls, "OpenedByHand.Remove"));
             // Nothing else reaches OpenedByHand at all.
-            Assert.Equal(new[] { "Launch", "OpenedByHand" }, calls.Where(call => call.Callee.StartsWith("OpenedByHand.", StringComparison.Ordinal))
-                .Select(call => call.Caller).Distinct().OrderBy(name => name, StringComparer.Ordinal).ToArray());
+            Assert.Equal(new[] { "Launch" }, CallersOfType(calls, "OpenedByHand"));
         }
 
         private static string[] CallersOf(List<(string Caller, string Callee)> calls, string callee) =>
             calls.Where(call => call.Callee == callee && call.Caller != callee.Split('.')[0]).Select(call => call.Caller).Distinct()
                 .OrderBy(name => name, StringComparer.Ordinal).ToArray();
 
-        /// <summary>Every call, newobj and ldftn in Tysha.exe of a method of Tysha.exe, as (the outermost type of the caller,
-        /// the outermost type of the callee and the name of the method).</summary>
+        /// <summary>The types that call any method of a type, without that type itself.</summary>
+        private static string[] CallersOfType(List<(string Caller, string Callee)> calls, string type) =>
+            calls.Where(call => call.Callee.StartsWith(type + ".", StringComparison.Ordinal) && call.Caller != type
+                    // Not a type of a namespace with the same name; a constructor is called .ctor.
+                    && !call.Callee.Substring(type.Length + 1).TrimStart('.').Contains('.'))
+                .Select(call => call.Caller).Distinct().OrderBy(name => name, StringComparer.Ordinal).ToArray();
+
+        /// <summary>Every call, newobj and ldftn in Tysha.exe, as (the outermost type of the caller, the type of the callee and
+        /// the name of the method). A type of Tysha.exe is the outermost one without its namespace, any other is the full
+        /// name.</summary>
         private static List<(string Caller, string Callee)> Calls()
         {
             var operandSizes = typeof(System.Reflection.Emit.OpCodes).GetFields()
@@ -188,6 +231,15 @@ namespace TyshaCore.Tests
                             {
                                 var callee = metadata.GetMethodDefinition((MethodDefinitionHandle)handle);
                                 calls.Add((caller, $"{Outermost(callee.GetDeclaringType())}.{metadata.GetString(callee.Name)}"));
+                            }
+                            else if (handle.Kind == HandleKind.MemberReference)
+                            {
+                                var callee = metadata.GetMemberReference((MemberReferenceHandle)handle);
+                                if (callee.Parent.Kind == HandleKind.TypeReference)
+                                {
+                                    var type = metadata.GetTypeReference((TypeReferenceHandle)callee.Parent);
+                                    calls.Add((caller, $"{metadata.GetString(type.Namespace)}.{metadata.GetString(type.Name)}.{metadata.GetString(callee.Name)}"));
+                                }
                             }
                         }
                         at += operand switch

@@ -13,6 +13,8 @@
   <ItemGroup>
     <!-- Part of .NET Framework: reads the answers of the fake Discord, which are JSON. -->
     <Reference Include="System.Web.Extensions" />
+    <!-- Reads a pixel of the icons that Windows shows for the installed Tysha. -->
+    <Reference Include="System.Drawing" />
     <!-- Part of .NET Framework: the check of DM-APP-006 reads and presses the windows of the installation. -->
     <Reference Include="UIAutomationClient" />
     <Reference Include="UIAutomationTypes" />

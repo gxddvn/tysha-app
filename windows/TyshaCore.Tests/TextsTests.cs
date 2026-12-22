@@ -48,12 +48,12 @@ namespace TyshaCore.Tests
             };
             return problems.Select(texts.Text).Concat(new[]
             {
-                texts.InstallTitle, texts.InstallText, texts.Install, texts.UpdateTitle, texts.UpdateText("1", "2"), texts.Update,
-                texts.Cancel, texts.InstalledTitle, texts.InstalledText, texts.UpdatedTitle, texts.UpdatedText("2"), texts.Fine,
-                texts.RunningTitle("1"), texts.RunningText, texts.Remove, texts.RemoveTitle, texts.RemoveText, texts.RemoveNow,
-                texts.RemovedTitle, texts.RemovedText(leavesHeadphonesOff: true), texts.RemovedText(leavesHeadphonesOff: false),
+                texts.SetupWindow, texts.Setup, texts.Updates, texts.Removal, texts.InstallTitle, texts.Install, texts.Installing, texts.UpdateTitle,
+                texts.Update, texts.Updating, texts.Cancel, texts.Close, texts.NotLong, texts.OneMoment, texts.InstalledTitle, texts.UpdatedTitle, texts.UpdatedText("2"), texts.Fine,
+                texts.RunningTitle("1"), texts.RunningText, texts.Remove, texts.RemoveTitle, texts.RemoveNow,
+                texts.Removing, texts.RemovedTitle, texts.RemovedText(leavesHeadphonesOff: true), texts.RemovedText(leavesHeadphonesOff: false),
                 texts.ProblemTitle,
-            });
+            }).Concat(texts.InstallPoints).Concat(texts.UpdatePoints("1", "2")).Concat(texts.InstalledSteps).Concat(texts.RemoveSteps);
         }
 
         private static bool IsCyrillic(string text) => text.Any(letter => letter >= '\u0400' && letter <= '\u04FF');
@@ -104,9 +104,9 @@ namespace TyshaCore.Tests
                 .Select(pair => Replaced.TryGetValue(pair, out var instead) ? instead : pair)
                 .Concat(WindowsOnly)
                 .Distinct()
-                .OrderBy(pair => pair.Item2, StringComparer.Ordinal)
+                .OrderBy(pair => pair.Item2, StringComparer.Ordinal).ThenBy(pair => pair.Item1, StringComparer.Ordinal)
                 .ToArray();
-            var actual = windows.Distinct().OrderBy(pair => pair.Item2, StringComparer.Ordinal).ToArray();
+            var actual = windows.Distinct().OrderBy(pair => pair.Item2, StringComparer.Ordinal).ThenBy(pair => pair.Item1, StringComparer.Ordinal).ToArray();
             // Compared as lists of words, so that a failure shows the pair that differs.
             Assert.Equal(expected.Select(Show), actual.Select(Show));
             foreach (var pair in Replaced.Keys.Concat(MacOnly)) Assert.True(mac.Contains(pair), $"the Mac no longer says {Show(pair)}");
@@ -137,39 +137,9 @@ namespace TyshaCore.Tests
                 "Windows doesn’t tell me who is using the microphone, so I won’t notice a dictation. Quit and open me again. "
                 + "If that doesn’t help, restart the computer."),
 
-            // The windows of an opened copy (DM-APP-006). Windows asks for no permission, Tysha lives on the taskbar and starts
-            // with Windows, a new icon hides under the arrow ^ (the owner's choice in DM-APP-005), and Tysha is removed in
-            // Settings → Apps.
-            [("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
-                + "не чуєш друзів.\n\nЯ житиму у верхньому рядку біля годинника й запускатимуся разом із Mac. Далі macOS "
-                + "запитає про дозвіл «Доступність» (Accessibility): без нього я не натисну кнопку в Discord.",
-                "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
-                + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live in the menu bar near the clock and start "
-                + "with your Mac. Next macOS will ask about the Accessibility permission: without it I can’t press the "
-                + "button in Discord.")] =
-                ("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
-                + "не чуєш друзів.\n\nЯ житиму на панелі задач біля годинника й запускатимуся разом із Windows. Жодних "
-                + "дозволів мені не треба.",
-                "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
-                + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live on the taskbar near the clock and start "
-                + "with Windows. I don’t need any permission."),
-            [("Зараз стоїть версія {}, а це {}. Дозвіл і налаштування залишаться.",
-                "You have version {}, and this is {}. The permission and the settings will stay.")] =
-                ("Зараз стоїть версія {}, а це {}. Налаштування залишаться.", "You have version {}, and this is {}. The settings will stay."),
-            [("Я у верхньому рядку біля годинника, шукай навушники. Зайди в голосовий канал Discord і почни диктувати "
-                + "Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, відкрий Tysha ще "
-                + "раз.",
-                "I’m in the menu bar near the clock, look for the headphones. Join a voice channel in Discord and start "
-                + "dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded file any more. To "
-                + "remove me, open Tysha again.")] =
-                ("Я на панелі задач біля годинника, шукай навушники. Якщо мене там нема, натисни стрілку ^ поруч: Windows "
-                + "ховає туди нові значки, і звідти мене можна перетягнути до годинника. Зайди в голосовий канал Discord і "
-                + "почни диктувати Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, "
-                + "відкрий Параметри → Програми.",
-                "I’m on the taskbar near the clock, look for the headphones. If I’m not there, click the ^ arrow next to "
-                + "it: Windows hides new icons there, and you can drag me from there to the clock. Join a voice channel in "
-                + "Discord and start dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded "
-                + "file any more. To remove me, open Settings → Apps."),
+            // The window of an opened copy (DM-APP-006). Tysha lives on the taskbar, where a new icon hides under the arrow ^
+            // (the owner's choice in DM-APP-005).
+            [("Готово", "All set")] = ("Готово!", "All set!"),
             [("Я у верхньому рядку біля годинника. Натисни там на мій значок, щоб відкрити меню.",
                 "I’m in the menu bar near the clock. Click my icon there to open the menu.")] =
                 ("Я на панелі задач біля годинника. Натисни там на мій значок, щоб відкрити меню. Якщо його не видно, він "
@@ -178,14 +148,6 @@ namespace TyshaCore.Tests
                 + "the ^ arrow."),
             [("Прибрати Tysha з цього Mac?", "Remove Tysha from this Mac?")] =
                 ("Прибрати Tysha з цього комп’ютера?", "Remove Tysha from this computer?"),
-            [("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
-                + "Mac, дозвіл, налаштування й журнал.",
-                "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
-                + "your Mac, the permission, the settings and the log will be gone.")] =
-                ("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
-                + "Windows, налаштування й журнал.",
-                "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
-                + "Windows, the settings and the log will be gone."),
             [("Я на місці, але не запускаюся. Глянь у System Settings → General → Login Items & Extensions, чи мені "
                 + "дозволено працювати у фоні. Причина може бути й у журналі: ~/Library/Logs/Tysha.log.",
                 "I’m in my place, but I don’t start. Check in System Settings → General → Login Items & Extensions that "
@@ -195,8 +157,8 @@ namespace TyshaCore.Tests
             [("macOS каже: ", "macOS says: ")] = ("Windows каже: ", "Windows says: "),
         };
 
-        /// <summary>What only the Mac says: Windows asks for no permission, and the program that runs is always the file to
-        /// install (DM-APP-006).</summary>
+        /// <summary>What only the Mac says: Windows asks for no permission, the program that runs is always the file to install
+        /// (DM-APP-006), and its window has points in place of these texts.</summary>
         private static readonly (string, string)[] MacOnly =
         {
             ("Лишився один крок", "One step left"),
@@ -205,12 +167,54 @@ namespace TyshaCore.Tests
                 "I’m installed, but I don’t have the permission yet. Open Settings and turn on Tysha in the Accessibility "
                 + "list. I’ll tell you as soon as it works."),
             ("Пізніше", "Later"),
+            // The window of the installation says it in short points, the owner's choice of 2026-12-22: see WindowsOnly.
+            ("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
+                + "не чуєш друзів.\n\nЯ житиму у верхньому рядку біля годинника й запускатимуся разом із Mac. Далі macOS "
+                + "запитає про дозвіл «Доступність» (Accessibility): без нього я не натисну кнопку в Discord.",
+                "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
+                + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live in the menu bar near the clock and start "
+                + "with your Mac. Next macOS will ask about the Accessibility permission: without it I can’t press the "
+                + "button in Discord."),
+            ("Зараз стоїть версія {}, а це {}. Дозвіл і налаштування залишаться.",
+                "You have version {}, and this is {}. The permission and the settings will stay."),
+            ("Я у верхньому рядку біля годинника, шукай навушники. Зайди в голосовий канал Discord і почни диктувати "
+                + "Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, відкрий Tysha ще "
+                + "раз.",
+                "I’m in the menu bar near the clock, look for the headphones. Join a voice channel in Discord and start "
+                + "dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded file any more. To "
+                + "remove me, open Tysha again."),
+            ("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
+                + "Mac, дозвіл, налаштування й журнал.",
+                "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
+                + "your Mac, the permission, the settings and the log will be gone."),
             ("Це не програма Tysha.app, тому встановлювати нічого.", "This is not Tysha.app, so there is nothing to install."),
         };
 
-        /// <summary>What only Windows says: how to reach a Discord run as administrator.</summary>
+        /// <summary>What only Windows says: how to reach a Discord run as administrator, and the window of the installation,
+        /// which an alert of the Mac does not have.</summary>
         private static readonly (string, string)[] WindowsOnly =
         {
+            ("Встановлення Tysha", "Tysha Setup"),
+            ("Встановлення", "Setup"),
+            ("Оновлення", "Update"),
+            ("Видалення", "Removal"),
+            ("Вимикаю навушники в Discord, поки ти диктуєш", "I turn off the headphones while you dictate"),
+            ("Повертаю їх одразу після диктовки", "I put them back right after it"),
+            ("Запускаюся з Windows, дозволів не треба", "I start with Windows, no permission needed"),
+            ("Встановлюю…", "Installing…"),
+            ("Замість версії {} буде {}", "Version {} takes the place of {}"),
+            ("Мова, тема й пауза залишаться, як були", "The language, the theme and the pause will stay"),
+            ("Оновлюю…", "Updating…"),
+            ("Закрити", "Close"),
+            ("Це недовго.", "It won’t take long."),
+            ("Хвилинку", "One moment"),
+            ("Шукай навушники біля годинника", "Look for the headphones near the clock"),
+            ("Не видно? Натисни там стрілку ^", "Not there? Click the ^ arrow next to it"),
+            ("Зайди в голосовий канал і диктуй Claude", "Join a voice channel and dictate to Claude"),
+            ("Спершу поверну навушники, якщо треба", "First I’ll put the headphones back, if needed"),
+            ("Приберу програму й запуск разом із Windows", "I’ll remove the app and its start with Windows"),
+            ("Зітру налаштування й журнал", "I’ll erase the settings and the log"),
+            ("Прибираю…", "Removing…"),
             ("Windows не пускає звичайні програми до тих, що запущені від адміністратора. Закрий Discord повністю: клацни "
                 + "правою кнопкою на його значку біля годинника й вибери вихід. Потім відкрий його як завжди. Якщо він знову "
                 + "запускається від адміністратора, зніми позначку «від імені адміністратора» в ярлику Discord: Властивості → "

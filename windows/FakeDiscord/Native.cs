@@ -15,6 +15,8 @@ namespace FakeDiscordCheck
         public const uint InputKeyboard = 1;
         public const uint KeyUp = 0x0002;
         public const uint ExtendedKey = 0x0001;
+        public const ushort VkReturn = 0x0D;
+        public const ushort VkEscape = 0x1B;
         public const ushort VkControl = 0x11;
         public const ushort VkMenu = 0x12;
         public const ushort VkLeftWindows = 0x5B;

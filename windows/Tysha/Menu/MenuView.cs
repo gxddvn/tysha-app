@@ -406,11 +406,11 @@ namespace Tysha
     }
 
     /// <summary>
-    /// A button of the menu. It is never focusable, so a click moves no keyboard focus and activates nothing: WPF asks for the
+    /// A button of the menu. It is not focusable, so a click moves no keyboard focus and activates nothing: WPF asks for the
     /// focus only of focusable elements. It is still a button for UI Automation, so Narrator, and the check on GitHub, find
-    /// it by its name.
+    /// it by its name. Only the window of the installation, which nobody dictates into, has one that is (SetupButton).
     /// </summary>
-    internal sealed class MenuButton : Button
+    internal class MenuButton : Button
     {
         private static readonly ControlTemplate Plain = MakeTemplate();
         private readonly Func<ButtonState, UIElement> look;

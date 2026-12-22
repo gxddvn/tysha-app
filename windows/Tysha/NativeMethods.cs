@@ -211,6 +211,12 @@ namespace Tysha
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool Shell_NotifyIcon(uint message, ref NotifyIconData data);
 
+        public const int IconsChanged = 0x08000000; // SHCNE_ASSOCCHANGED: Windows reads the icons of all files again
+
+        /// <summary>Tells Explorer what has changed. Only the installation does.</summary>
+        [DllImport("shell32.dll")]
+        public static extern void SHChangeNotify(int what, uint flags, IntPtr first, IntPtr second);
+
         /// <summary>Returns an HRESULT, 0 when the icon is found.</summary>
         [DllImport("shell32.dll")]
         public static extern int Shell_NotifyIconGetRect(ref NotifyIconIdentifier identifier, out Rect place);
@@ -312,11 +318,6 @@ namespace Tysha
         [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "GetExitCodeProcess")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool GetExitCodeOf(SafeWaitHandle process, out int exitCode);
-
-        /// <summary>Only the copy that a person has opened calls this (OpenedByHand), never the Tysha that turns off the
-        /// headphones: ProgramBoundaryTests checks that.</summary>
-        [DllImport("comctl32.dll", SetLastError = true)]
-        public static extern int TaskDialogIndirect(ref TaskDialogConfig config, out int button, IntPtr radioButton, IntPtr verificationChecked);
     }
 
     /// <summary>STARTUPINFOW.</summary>
@@ -351,37 +352,6 @@ namespace Tysha
         public IntPtr Thread;
         public int ProcessId;
         public int ThreadId;
-    }
-
-    /// <summary>TASKDIALOGCONFIG. Packed to one byte in commctrl.h. The strings are pointers that Dialogs allocates and frees
-    /// itself.</summary>
-    [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    internal struct TaskDialogConfig
-    {
-        public uint Size;
-        public IntPtr Owner;
-        public IntPtr Instance;
-        public uint Flags;
-        public uint CommonButtons;
-        public IntPtr WindowTitle;
-        public IntPtr MainIcon;
-        public IntPtr MainInstruction;
-        public IntPtr Content;
-        public uint ButtonCount;
-        public IntPtr Buttons;
-        public int DefaultButton;
-        public uint RadioButtonCount;
-        public IntPtr RadioButtons;
-        public int DefaultRadioButton;
-        public IntPtr VerificationText;
-        public IntPtr ExpandedInformation;
-        public IntPtr ExpandedControlText;
-        public IntPtr CollapsedControlText;
-        public IntPtr FooterIcon;
-        public IntPtr Footer;
-        public IntPtr Callback;
-        public IntPtr CallbackData;
-        public uint Width;
     }
 
     /// <summary>WNDCLASSEXW.</summary>

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace TyshaCore
 {
     /// <summary>
@@ -165,32 +167,49 @@ namespace TyshaCore
         // "One step left" is not here, and the windows tell about the arrow ^ next to the clock, the owner's choice in
         // DM-APP-005. TheWordsAreTheSameAsOnTheMac knows each difference.
 
-        public string InstallTitle => Say("Встановити Tysha?", "Install Tysha?");
-        public string InstallText =>
-            Say("Поки ти диктуєш Claude, я вимикаю навушники в Discord, а потім повертаю їх. Друзі не чують диктовки, а ти "
-                + "не чуєш друзів.\n\nЯ житиму на панелі задач біля годинника й запускатимуся разом із Windows. Жодних "
-                + "дозволів мені не треба.",
-                "While you dictate to Claude, I turn off your headphones in Discord and put them back afterwards. Friends "
-                + "don’t hear the dictation, and you don’t hear them.\n\nI’ll live on the taskbar near the clock and start "
-                + "with Windows. I don’t need any permission.");
-        public string Install => Say("Встановити", "Install");
-        public string UpdateTitle => Say("Оновити Tysha?", "Update Tysha?");
-        public string UpdateText(string old, string next) =>
-            Say($"Зараз стоїть версія {old}, а це {next}. Налаштування залишаться.",
-                $"You have version {old}, and this is {next}. The settings will stay.");
-        public string Update => Say("Оновити", "Update");
-        public string Cancel => Say("Скасувати", "Cancel");
+        /// <summary>The name of the window on the taskbar while Tysha is not in its place yet: the downloaded file is called
+        /// Tysha-Setup.exe. Otherwise it is just Tysha.</summary>
+        public string SetupWindow => Say("Встановлення Tysha", "Tysha Setup");
 
-        public string InstalledTitle => Say("Готово", "All set");
-        public string InstalledText =>
-            Say("Я на панелі задач біля годинника, шукай навушники. Якщо мене там нема, натисни стрілку ^ поруч: Windows "
-                + "ховає туди нові значки, і звідти мене можна перетягнути до годинника. Зайди в голосовий канал Discord і "
-                + "почни диктувати Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, "
-                + "відкрий Параметри → Програми.",
-                "I’m on the taskbar near the clock, look for the headphones. If I’m not there, click the ^ arrow next to "
-                + "it: Windows hides new icons there, and you can drag me from there to the clock. Join a voice channel in "
-                + "Discord and start dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded "
-                + "file any more. To remove me, open Settings → Apps.");
+        /// <summary>Under the name of Tysha, above the cat.</summary>
+        public string Setup => Say("Встановлення", "Setup");
+        public string Updates => Say("Оновлення", "Update");
+        public string Removal => Say("Видалення", "Removal");
+
+        public string InstallTitle => Say("Встановити Tysha?", "Install Tysha?");
+        public IReadOnlyList<string> InstallPoints => new[]
+        {
+            Say("Вимикаю навушники в Discord, поки ти диктуєш", "I turn off the headphones while you dictate"),
+            Say("Повертаю їх одразу після диктовки", "I put them back right after it"),
+            Say("Запускаюся з Windows, дозволів не треба", "I start with Windows, no permission needed"),
+        };
+        public string Install => Say("Встановити", "Install");
+        public string Installing => Say("Встановлюю…", "Installing…");
+
+        public string UpdateTitle => Say("Оновити Tysha?", "Update Tysha?");
+        public IReadOnlyList<string> UpdatePoints(string old, string next) => new[]
+        {
+            Say($"Замість версії {old} буде {next}", $"Version {next} takes the place of {old}"),
+            Say("Мова, тема й пауза залишаться, як були", "The language, the theme and the pause will stay"),
+        };
+        public string Update => Say("Оновити", "Update");
+        public string Updating => Say("Оновлюю…", "Updating…");
+
+        public string Cancel => Say("Скасувати", "Cancel");
+        public string Close => Say("Закрити", "Close");
+
+        /// <summary>While Tysha is being installed or removed. Usually a second or two, but Discord may be slow to
+        /// answer.</summary>
+        public string NotLong => Say("Це недовго.", "It won’t take long.");
+        public string OneMoment => Say("Хвилинку", "One moment");
+
+        public string InstalledTitle => Say("Готово!", "All set!");
+        public IReadOnlyList<string> InstalledSteps => new[]
+        {
+            Say("Шукай навушники біля годинника", "Look for the headphones near the clock"),
+            Say("Не видно? Натисни там стрілку ^", "Not there? Click the ^ arrow next to it"),
+            Say("Зайди в голосовий канал і диктуй Claude", "Join a voice channel and dictate to Claude"),
+        };
         public string UpdatedTitle => Say("Оновлено", "Updated");
         public string UpdatedText(string version) =>
             Say($"Тепер працює версія {version}. Завантажений файл уже не потрібен.",
@@ -204,13 +223,16 @@ namespace TyshaCore
                 "I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under "
                 + "the ^ arrow.");
         public string Remove => Say("Прибрати Tysha…", "Remove Tysha…");
+
         public string RemoveTitle => Say("Прибрати Tysha з цього комп’ютера?", "Remove Tysha from this computer?");
-        public string RemoveText =>
-            Say("Якщо навушники в Discord зараз вимкнула я, то спершу поверну їх. Потім зникнуть програма, запуск разом із "
-                + "Windows, налаштування й журнал.",
-                "If the headphones in Discord are off because of me, I’ll put them back first. Then the app, the start with "
-                + "Windows, the settings and the log will be gone.");
+        public IReadOnlyList<string> RemoveSteps => new[]
+        {
+            Say("Спершу поверну навушники, якщо треба", "First I’ll put the headphones back, if needed"),
+            Say("Приберу програму й запуск разом із Windows", "I’ll remove the app and its start with Windows"),
+            Say("Зітру налаштування й журнал", "I’ll erase the settings and the log"),
+        };
         public string RemoveNow => Say("Прибрати", "Remove");
+        public string Removing => Say("Прибираю…", "Removing…");
         public string RemovedTitle => Say("Tysha прибрано", "Tysha has been removed");
 
         /// <param name="leavesHeadphonesOff">Tysha has turned them off and could not put them back.</param>

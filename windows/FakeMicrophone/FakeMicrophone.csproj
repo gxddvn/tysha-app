@@ -31,6 +31,8 @@
   </ItemGroup>
   <PropertyGroup>
     <ApplicationManifest>../Tysha/app.manifest</ApplicationManifest>
+    <!-- Its windows of the installation show the icon of the program too. -->
+    <ApplicationIcon>../Tysha/Tysha.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System.Management" />
