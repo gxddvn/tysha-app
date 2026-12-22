@@ -21,7 +21,7 @@
 
 1. Завантаж **Tysha-Setup.exe** нижче, у розділі Assets. «Source code» не потрібен. Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
 2. Двічі клікни його. Windows покаже синє вікно «Windows захистила ваш ПК» (Windows protected your PC), бо Tysha не має підпису відомого видавця. Натисни посилання **Докладніше** (More info) під текстом, потім кнопку **Усе одно запустити** (Run anyway) внизу.
-3. Натисни **Встановити**.
+3. Угорі вікна вибери мову й натисни **Встановити**.
 
 Біля годинника з'явиться значок із навушниками. Якщо його там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника. Зайди в голосовий канал і почни диктувати Claude. Tysha сама запускатиметься разом із Windows і знову, якщо раптом впаде. Завантажений файл можна видалити.
 
@@ -69,7 +69,7 @@ Have 1.0.0? Open the new file and click **Update**. The settings will stay.
 
 1. Download **Tysha-Setup.exe** below, under Assets. You don't need "Source code". If the browser asks whether to keep the file, choose **Keep**.
 2. Double-click it. Windows shows a blue window, "Windows protected your PC", because Tysha has no signature of a known publisher. Click **More info** under the text, then **Run anyway** at the bottom.
-3. Click **Install**.
+3. Choose the language at the top of the window and click **Install**.
 
 An icon with headphones appears near the clock. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock. Join a voice channel and start dictating to Claude. From now on Tysha starts with Windows, and again by itself if it ever crashes. You can delete the downloaded file.
 

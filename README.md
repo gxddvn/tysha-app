@@ -124,11 +124,11 @@ You need Windows 10 or 11 and the [Claude](https://claude.com/download) and [Dis
 
 1. Download **Tysha-Setup.exe** with the button at the top of this page, or from the release for Windows on [the Releases page](https://github.com/gxddvn/tysha-app/releases). If the browser asks whether to keep the file, choose **Keep**.
 2. Double-click it. Windows shows a blue window, "Windows protected your PC", because Tysha has no signature of a known publisher. Click **More info** under the text, then **Run anyway** at the bottom.
-3. Click **Install**. Tysha appears near the clock as headphones. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
+3. Choose Ukrainian or English at the top of the window and click **Install**. Tysha appears near the clock as headphones. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
 
 That is all. From now on Tysha starts with Windows, and again by itself if it ever crashes. You can delete the downloaded file.
 
-- **Update:** download the new Tysha-Setup.exe and open it the same way. Windows will most likely show the blue window of step 2 again.
+- **Update:** download the new Tysha-Setup.exe, open it the same way and click **Update**. Windows will most likely show the blue window of step 2 again.
 - **Remove:** open **Settings → Apps**, find Tysha among the installed apps and choose **Uninstall**. Tysha puts the headphones back first and leaves nothing behind.
 - **Smart App Control** of Windows 11, if it is on, blocks apps without a signature and offers no button to run them anyway. Then Tysha opens only if you turn it off in **Windows Security → App & browser control**. That is your choice, and it has not been tried with Tysha.
 
@@ -294,11 +294,11 @@ Tysha живе у верхньому рядку біля годинника. Н�
 
 1. Завантаж **Tysha-Setup.exe** кнопкою вгорі цієї сторінки або з релізу для Windows на [сторінці релізів](https://github.com/gxddvn/tysha-app/releases). Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
 2. Двічі клікни його. Windows покаже синє вікно «Windows захистила ваш ПК» (Windows protected your PC), бо Tysha не має підпису відомого видавця. Натисни посилання **Докладніше** (More info) під текстом, потім кнопку **Усе одно запустити** (Run anyway) внизу.
-3. Натисни **Встановити**. Tysha з'явиться біля годинника як навушники. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
+3. Угорі вікна вибери українську чи англійську й натисни **Встановити**. Tysha з'явиться біля годинника як навушники. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
 
 Це все. Далі Tysha сама запускатиметься разом із Windows і знову, якщо раптом впаде. Завантажений файл можна видалити.
 
-- **Оновити:** завантаж новий Tysha-Setup.exe і відкрий його так само. Синє вікно з кроку 2 Windows, найімовірніше, покаже знову.
+- **Оновити:** завантаж новий Tysha-Setup.exe, відкрий його так само й натисни **Оновити**. Синє вікно з кроку 2 Windows, найімовірніше, покаже знову.
 - **Прибрати:** відкрий **Параметри → Програми**, знайди Tysha серед установлених програм і обери **Видалити**. Tysha спершу поверне навушники й нічого по собі не лишить.
 - **Smart App Control** (Інтелектуальне керування програмами) у Windows 11, якщо він увімкнений, блокує програми без підпису й не дає кнопки, щоб усе одно запустити. Тоді Tysha відкриється, лише якщо вимкнути його в **Безпека Windows → Керування програмами й браузером**. Це твій вибір, і з Tysha це ще не пробували.
 
