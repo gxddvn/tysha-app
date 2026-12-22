@@ -927,6 +927,8 @@ namespace FakeDiscordCheck
                 return names.Count > 0;
             }, 10);
             seen.Add($"the menu: [{string.Join(" | ", names)}]");
+            // Tysha takes two clicks within 150 ms for one.
+            Thread.Sleep(300);
             Click();
             var closed = WaitUntil(() => PageWindow(pid) == IntPtr.Zero, 5);
             if (!closed) seen.Add("the menu did not close");

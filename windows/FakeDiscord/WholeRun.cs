@@ -319,9 +319,11 @@ namespace FakeDiscordCheck
             {
                 var before = TyshaPresses;
                 var offset = LogLength;
+                // From the top: taskkill asks only one of them, and Tysha must hear it whichever it is.
+                var windows = string.Join(", ", WindowsOf(running!));
                 var stopped = Close(running!);
                 var last = LogSince(offset).Select(Text).LastOrDefault();
-                return ($"{stopped}; last line: {last}", stopped.StartsWith("exit 0", StringComparison.Ordinal) && last == "Tysha stopped" && TyshaPresses == before);
+                return ($"its windows: {windows}; {stopped}; last line: {last}", stopped.StartsWith("exit 0", StringComparison.Ordinal) && last == "Tysha stopped" && TyshaPresses == before);
             });
 
             Case("taskkill while Tysha.exe still starts", "it can hear the request before it draws its icon; exit 0", () =>

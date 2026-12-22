@@ -61,9 +61,9 @@ jobs:
           # this machine, the slowest one: Windows has read nothing of WPF yet. When something is wrong, a notice that anyone
           # can read tells what Tysha wrote and which of its windows were there.
           $log = Join-Path $env:LOCALAPPDATA 'Tysha\Tysha.log'
-          Add-Type -Namespace Check -Name Windows -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string type, string title);'
+          Add-Type -Namespace Check -Name Windows -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string type, IntPtr title);'
           $seen = [ordered]@{ 'Tysha.StopRequests' = $null; 'Tysha.Tray' = $null }
-          function Look { foreach ($type in @($seen.Keys)) { if ($null -eq $seen[$type] -and [Check.Windows]::FindWindowW($type, $null) -ne [IntPtr]::Zero) { $seen[$type] = "after $($clock.ElapsedMilliseconds) ms" } } }
+          function Look { foreach ($type in @($seen.Keys)) { if ($null -eq $seen[$type] -and [Check.Windows]::FindWindowW($type, [IntPtr]::Zero) -ne [IntPtr]::Zero) { $seen[$type] = "after $($clock.ElapsedMilliseconds) ms" } } }
           function Fail($problem) {
             Look
             $lines = @($problem) + @($seen.Keys | ForEach-Object { "window ${_}: $($seen[$_] ?? 'not there')" }) + @(Get-Content $log -Tail 20 -ErrorAction SilentlyContinue)
