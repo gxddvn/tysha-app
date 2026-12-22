@@ -68,6 +68,9 @@ namespace Tysha
                 return ExitCodes.Failed;
             }
             started = driver;
+            // Before anything slow: a request to stop that comes while Tysha still starts must not be lost. The first menu
+            // after Windows has started may take seconds to draw, and taskkill asks only the windows that are there.
+            StopRequests.Start(settings, driver);
             // The icon next to the clock and its menu, on a thread of their own. Before the driver starts, so that they hear
             // its first status.
             MenuThread.Start(folder, driver);
@@ -84,7 +87,6 @@ namespace Tysha
                 onProblem: problem => Log.Write($"problem: {problem}"),
                 onFirstLook: looked.Set,
                 open: open);
-            StopRequests.Start(settings, driver);
             microphone.Start();
             // The first look tells whether a dictation is going on, before the logic puts back what the last run left off.
             // A microphone that does not answer must not keep the headphones off, so not longer than this.

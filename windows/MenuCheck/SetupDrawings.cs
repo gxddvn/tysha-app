@@ -120,12 +120,13 @@ namespace MenuCheck
             sheet.Children.Add(Page(texts => SetupPage.Running(texts, "1.0.1"), Language.Ukrainian, Theme.Light));
             var picture = Drawings.Render(sheet, 0.6);
             var file = Path.Combine(folder, "setup-preview.jpg");
-            for (var quality = 80; ; quality -= 10)
+            // GitHub shows ten notices of a step: one is the measures, nine carry 3900 letters of base64 each.
+            for (var quality = 80; ; quality -= 5)
             {
                 var encoder = new JpegBitmapEncoder { QualityLevel = quality };
                 encoder.Frames.Add(BitmapFrame.Create(picture));
                 using (var stream = File.Create(file)) encoder.Save(stream);
-                if (new FileInfo(file).Length <= 23000 || quality <= 20) return file;
+                if (new FileInfo(file).Length <= 26000 || quality <= 5) return file;
             }
         }
     }

@@ -57,20 +57,35 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $version -notmatch '^Tysha \d+\.\d+\.\d+$') { throw "--version does not work" }
 
           # With --run Tysha works in the background until it is asked to stop (DM-CORE-007, DM-APP-006): taskkill without
-          # /F asks its hidden window to close, and it must end with 0 and write so to its log.
+          # /F asks its hidden window to close, and it must end with 0 and write so to its log. This is the first start on
+          # this machine, the slowest one: Windows has read nothing of WPF yet. When something is wrong, a notice that anyone
+          # can read tells what Tysha wrote and which of its windows were there.
           $log = Join-Path $env:LOCALAPPDATA 'Tysha\Tysha.log'
+          Add-Type -Namespace Check -Name Windows -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string type, string title);'
+          $seen = [ordered]@{ 'Tysha.StopRequests' = $null; 'Tysha.Tray' = $null }
+          function Look { foreach ($type in @($seen.Keys)) { if ($null -eq $seen[$type] -and [Check.Windows]::FindWindowW($type, $null) -ne [IntPtr]::Zero) { $seen[$type] = "after $($clock.ElapsedMilliseconds) ms" } } }
+          function Fail($problem) {
+            Look
+            $lines = @($problem) + @($seen.Keys | ForEach-Object { "window ${_}: $($seen[$_] ?? 'not there')" }) + @(Get-Content $log -Tail 20 -ErrorAction SilentlyContinue)
+            Write-Output "::error title=The normal run::$((($lines | Out-String).TrimEnd()).Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A'))"
+            # Or the next steps would find another Tysha running.
+            if (-not $process.HasExited) { $process.Kill() }
+            throw $problem
+          }
           $process = Start-Process $exe -ArgumentList '--run' -PassThru -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP/run-out.txt" -RedirectStandardError "$env:RUNNER_TEMP/run-err.txt"
           $null = $process.Handle
           $clock = [Diagnostics.Stopwatch]::StartNew()
-          while (-not ((Test-Path $log) -and (Select-String -Path $log -Pattern ' Tysha \S+ started, ' -Quiet)) -and $clock.Elapsed.TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
-          Start-Sleep -Seconds 2
-          if ($process.HasExited) { throw "the normal run ended by itself with $($process.ExitCode)" }
+          while (-not ((Test-Path $log) -and (Select-String -Path $log -Pattern ' Tysha \S+ started, ' -Quiet)) -and $clock.Elapsed.TotalSeconds -lt 30) { Look; Start-Sleep -Milliseconds 20 }
+          $until = $clock.ElapsedMilliseconds + 2000
+          while ($clock.ElapsedMilliseconds -lt $until) { Look; Start-Sleep -Milliseconds 20 }
+          if ($process.HasExited) { Fail "the normal run ended by itself with $($process.ExitCode)" }
+          $seen
           taskkill /PID $process.Id
-          if (-not $process.WaitForExit(15000)) { $process.Kill(); throw "the normal run did not stop within 15 s" }
+          if (-not $process.WaitForExit(15000)) { Fail "the normal run did not stop within 15 s" }
           "--run: ran in the background, stopped by taskkill with exit $($process.ExitCode)"
           Get-Content $log
-          if ($process.ExitCode -ne 0) { throw "the normal run must stop with 0" }
-          if ((Get-Content $log -Tail 1) -notmatch ' Tysha stopped$') { throw "the normal run did not write that it stopped" }
+          if ($process.ExitCode -ne 0) { Fail "the normal run must stop with 0" }
+          if ((Get-Content $log -Tail 1) -notmatch ' Tysha stopped$') { Fail "the normal run did not write that it stopped" }
 
           $answer = (& $exe --no-such-argument 2>&1 | ForEach-Object { "$_" }) -join ' '
           $code = $LASTEXITCODE
@@ -87,6 +102,7 @@ jobs:
       # keeps the audio service off, so the diagnosis must say what it sees and end with 0, not fall. The output goes to the
       # run summary and to one notice per run: the log of a step is shown only to a signed-in user, those two to anyone.
       - name: What Tysha sees of the microphone
+        if: ${{ !cancelled() }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $exe = "./Tysha/bin/Release/net48/Tysha.exe"
@@ -135,6 +151,7 @@ jobs:
       # Nothing of it gets into Tysha.exe. FakeDiscordCheck puts the window in front, behind, minimized, in the tray and on
       # another desktop and ends with 1 only if Tysha broke a rule. The table goes to the summary and to the notices.
       - name: Tysha and a fake Discord
+        if: ${{ !cancelled() }}
         env:
           ELECTRON_VERSION: "44.13.2"
           ELECTRON_SHA256: "82eaf19f727e003616dd43143426a02dbd92a9263a9a0a3b6739bc4b79a0b9be"
