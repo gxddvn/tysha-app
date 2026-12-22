@@ -584,3 +584,88 @@ crophone of the check in D:\a\_temp\install-results\control» | yes |
 
 **Everything as expected.**
 
+== 3. The window of the installation, run 51117265227 on 29c5c60, windows-latest, 2026-12-22 ==
+
+Two runs before it failed: 51113498469 on e05d229 and 51114987504 on 5851778. taskkill asked a hidden window of Tysha to
+close that did not listen, see docs/specs/DM-APP-006.md. This one is green, every step.
+
+-- Install table --
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| 1. the downloaded Tysha-Setup.exe, opened | Install? → the other language, nothing saved yet → Install → All set in that language, with the arrow ^ | the download is marked: yes; page «Install Tysha?» [Cancel / Install] after 1369 ms; pressed «Українська»; page «Встановити Tysha?» [Скасувати / Встановити] after 164 ms; nothing saved before the installation: yes; pressed «Встановити»; page «Готово!» [Гаразд] after 1308 ms; pressed «Гаразд»; pid 8064 ended with 0; saved language: uk | yes |
+| 2. in its place | the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon; its menu speaks the chosen language | the program: yes; without the mark of a download: yes; version 1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 5812, Tysha pid 2308, icon of pid 2308, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; the menu: [Темна тема / Мова / Пауза / Вийти] | yes |
+| 3. the same file opened again | Tysha is running → the first language again → Enter presses OK and changes nothing else; the running menu speaks it | page «Tysha 1.0.1 працює» [Прибрати Tysha… / Гаразд] after 387 ms; pressed «English»; page «Tysha 1.0.1 is running» [Remove Tysha… / OK] after 74 ms; pressed the key Enter; pid 7024 ended with 0; saved language: en; the menu: [Dark theme / Language / Pause / Quit]; Tysha pid 2308 → 2308 | yes |
+| 4. the autostart | taskkill of the watchdog stops both with 0; the command of Run starts both again | taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 5812.; pid 2308 ended with 0; pid 5812 ended with 0; «Tysha stopped»; the command of Run started the watchdog 1452 and Tysha 4136 | yes |
+| 5. a second watchdog | ends at once with 0, the first goes on | pid 1860 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes | yes |
+| 6. a crash: taskkill /F of Tysha | the watchdog starts it again | taskkill /F: SUCCESS: The process with PID 4136 has been terminated.; pid 4136 ended with 1; started again after 9871 ms, pid 5836; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 1.0.1 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» | yes |
+| 7. the end of the session, cancelled | Tysha ends with 2; WM_ENDSESSION(FALSE) to the watchdog starts it again | pid 5836 ended with 2; waits for the session: yes; started again 103 ms after the cancel; «the session goes on, the watchdog starts Tysha again» | yes |
+| 8. the end of the session told only to Tysha | Tysha ends with 2; the watchdog starts it again after 30 s | pid 3120 ended with 2; started again 30.2 s after the message | yes |
+| 9. the end of the session, real | Tysha ends with 2; WM_ENDSESSION(TRUE) ends the watchdog with 0 | pid 6656 ended with 2; pid 1452 ended with 0; nothing started again: yes; the command of Run started the watchdog 9064 and Tysha 900 | yes |
+| 10. taskkill of Tysha, as Quit in the menu | Tysha ends with 0, the watchdog ends with 0 and starts nothing | taskkill: SUCCESS: Sent termination signal to the process with PID 900.; pid 900 ended with 0; pid 9064 ended with 0; nothing started again: yes; the command of Run started the watchdog 5568 and Tysha 1084 | yes |
+| 11. an update | Update? 1.0.1 → 1.0.1.1 → Updated, also when something tries to close the window meanwhile; the newer one runs in its place | page «Update Tysha?» [Cancel / Update] after 403 ms; pressed «Update»; asked the window to close while it works; page «Updated» [OK] after 968 ms; pressed «OK»; pid 3608 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.1.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 3212, Tysha pid 2692, icon of pid 2692, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 1.0.1.1 started, watching the fake microphone of the check in D:\a\_temp\install-results\control» | yes |
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 5928 ended with 0; installed 1.0.1; «turn off: done, Discord switched in 44 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; page «Update Tysha?» [Cancel / Update] after 389 ms; pressed «Update»; page «Updated» [OK] after 1511 ms; pressed «OK»; pid 4392 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 1\.0\.1\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 50 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: no event | yes |
+| 13. the older one opened over the newer | Tysha 1.0.1.1 is running → OK changes nothing | page «Tysha 1.0.1.1 is running» [Remove Tysha… / OK] after 401 ms; pressed «OK»; pid 1664 ended with 0; installed 1.0.1.1, Tysha pid 3084 → 3084 | yes |
+| 14. Settings → Apps → Uninstall, then Cancel | Remove? → Cancel changes nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 411 ms; pressed «Cancel»; pid 3120 ended with 0; still installed: yes | yes |
+| 15. Settings → Apps → Uninstall, then a key | Remove? → Enter, Escape and Alt+F4 all change nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 408 ms; pressed the key Enter; pid 6004 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 405 ms; pressed the key Escape; pid 1752 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 415 ms; pressed the key Alt+F4; pid 7272 ended with 0; still installed and running: yes | yes |
+| 16. Settings → Apps → Uninstall | Remove? → Remove → removed, and another language there saves nothing; nothing of Tysha left, also not its program | Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 415 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 810 ms; pressed «Українська»; page «Tysha прибрано» [Гаразд] after 71 ms; pressed «Гаразд»; pid 6920 ended with 0; the program gone after 1029 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 | yes |
+| 17. the removal with the headphones off and Discord closed | asks to turn them on by hand; nothing left | pid 7208 ended with 0; «turn off: done, Discord switched in 41 ms»; Discord closed, mark there; page «Remove Tysha from this computer?» [Cancel / Remove] after 399 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 826 ms; pressed «OK»; pid 6176 ended with 0; the program gone after 1036 ms; nothing left | yes |
+| 18. --install and the quiet uninstall of Settings | installed; QuietUninstallString removes everything | pid 6320 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 3460 ended with 0; the program gone after 1049 ms; nothing left | yes |
+
+**Everything as expected.**
+
+-- Whole run table --
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| Tysha starts and waits | started, nothing pressed, no mark | Tysha 1.0.1 started, watching the fake microphone of the check in D:\a\_temp\whole-run-results\control; Tysha pressed 0 | yes |
+| a dictation | off at once, the mark is there | turn off: done, Discord switched in 41 ms, 146 ms after; page: headphones off, microphone on, in voice, presses 1; mark there | yes |
+| the dictation goes on | nothing pressed, the mark renewed | page: headphones off, microphone on, in voice, presses 1; mark renewed: yes | yes |
+| the dictation ends | back after the pause of 1.5 s, the mark gone | turn on: done, Discord switched in 49 ms, 1639 ms after; page: headphones on, microphone on, in voice, presses 2; mark gone | yes |
+| two dictations 0.7 s apart | one press at the start and one at the end | presses during: 1, after: 2; turned on between: no; page: headphones on, microphone on, in voice, presses 4 | yes |
+| the owner has turned them off | nothing pressed, they stay off | turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation; page: headphones off, microphone on, in voice, presses 5; Tysha pressed 0 | yes |
+| the owner turns them on in a dictation | Tysha does not argue | look: headphones on. The owner's choice, so hands off until the end of the dictation; page: headphones on, microphone on, in voice, presses 8; Tysha pressed 1 | yes |
+| a pause | nothing pressed while paused, the pause on the disk | paused by the owner, will turn nothing off; on the disk: yes; resumed by the owner; Tysha pressed 0; pause on the disk after: no | yes |
+| a pause in the middle of a dictation | back at once; resumed, off again | paused: turn on: done, Discord switched in 48 ms, page on; resumed: turn off: done, Discord switched in 37 ms, page off; end: turn on: done, Discord switched in 47 ms | yes |
+| a restart in a pause | still paused, nothing pressed | stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 9008.); still paused by the owner since an earlier run; Tysha pressed 0; resumed by the owner | yes |
+| taskkill in the middle of a dictation | back before the end, exit 0, no mark | exit 0 (SUCCESS: Sent termination signal to the process with PID 4388.); last lines: turn on: done, Discord switched in 51 ms / Tysha stopped; page: headphones on, microphone on, in voice, presses 14 | yes |
+| the end of the session in the middle of a dictation, WM_QUERYENDSESSION | back before the end, exit 2, no mark | window 0x4022A; ended in 137 ms, exit 2; page: headphones on, microphone on, in voice, presses 16 | yes |
+| the end of the session told only by WM_ENDSESSION | back before the end, exit 2, no mark | window 0x5022A; ended in 128 ms, exit 2; page: headphones on, microphone on, in voice, presses 18 | yes |
+| a crash in the middle of a dictation | they stay off, the mark stays | turn off: done, Discord switched in 41 ms; killed with taskkill /F; page: headphones off, microphone on, in voice, presses 19; mark there | yes |
+| the real Tysha.exe after the crash | puts them back, removes the mark | the last run turned the headphones off, seen so 2 s ago: will put them back; turn on: done, Discord switched in 41 ms; page: headphones on, microphone on, in voice, presses 20; mark gone | yes |
+| a second Tysha.exe | ends at once with 0, the first goes on | exit 0; another Tysha is already running, this one stops; the first runs: yes | yes |
+| taskkill of the real Tysha.exe | exit 0, nothing pressed | its windows: HwndWrapper[Tysha.exe;menu;184cf0e2-83b7-4659-b0f8-06303e3c63c4], Tysha.Tray, Tysha.StopRequests, IME, IME; exit 0 (SUCCESS: Sent termination signal to the process with PID 7740.); last line: Tysha stopped | yes |
+| taskkill while Tysha.exe still starts | it can hear the request before it draws its icon; exit 0 | the window of the icon after 96 ms, the one that hears requests is there: yes; exit 0 (SUCCESS: Sent termination signal to the process with PID 2820.); last line: Tysha stopped | yes |
+| a mark older than 10 minutes | the owner's choice now: nothing pressed, the mark removed | the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are; page: headphones off, microphone on, in voice, presses 21; stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 5860.) | yes |
+| the window of the fake Discord all along | never moved, shown or activated | the same every 5 ms, no window event | yes |
+
+**Everything as expected.**
+
+-- Setup measures --
+uk light install: 680 x 384, lines 1+1+1+1+1
+uk light installing: 680 x 384, lines 1+1+1
+uk light installed: 680 x 384, lines 1+1+1+1+1
+uk light update: 680 x 384, lines 1+1+1+1
+uk light updating: 680 x 384, lines 1+1+1
+uk light updated: 680 x 384, lines 1+1+2
+uk light running: 680 x 384, lines 1+1+3
+uk light remove: 680 x 384, lines 1+2+1+1+1
+uk light removing: 680 x 384, lines 1+1+1
+uk light removed: 680 x 384, lines 1+1+1
+uk light removed-by-hand: 680 x 384, lines 1+1+2
+uk light does-not-stop: 680 x 384, lines 1+1+2
+uk light does-not-start: 680 x 384, lines 1+1+2
+uk light long-reason: 680 x 514, lines 1+1+14
+en light install: 680 x 384, lines 1+1+1+1+1
+en light installing: 680 x 384, lines 1+1+1
+en light installed: 680 x 384, lines 1+1+1+1+1
+en light update: 680 x 384, lines 1+1+1+1
+en light updating: 680 x 384, lines 1+1+1
+en light updated: 680 x 384, lines 1+1+2
+en light running: 680 x 384, lines 1+1+2
+en light remove: 680 x 384, lines 1+2+1+1+1
+en light removing: 680 x 384, lines 1+1+1
+en light removed: 680 x 384, lines 1+1+1
+en light removed-by-hand: 680 x 384, lines 1+1+2
+en light does-not-stop: 680 x 384, lines 1+1+2
+en light does-not-start: 680 x 384, lines 1+1+2
+en light long-reason: 680 x 514, lines 1+1+14
+every page fits
