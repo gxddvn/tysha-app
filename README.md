@@ -124,7 +124,7 @@ You need Windows 10 or 11 and the [Claude](https://claude.com/download) and [Dis
 
 1. Download **Tysha-Setup.exe** with the button at the top of this page, or from the release for Windows on [the Releases page](https://github.com/gxddvn/tysha-app/releases). If the browser asks whether to keep the file, choose **Keep**.
 2. Double-click it. Windows shows a blue window, "Windows protected your PC", because Tysha has no signature of a known publisher. Click **More info** under the text, then **Run anyway** at the bottom.
-3. Choose Ukrainian or English at the top of the window and click **Install**. Tysha appears near the clock as headphones. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
+3. Choose Ukrainian or English at the top of the window and click **Install**. Tysha appears near the clock as a cat. If it is not there, click the **^** arrow next to the clock: Windows hides new icons there, and you can drag Tysha from there to the clock.
 
 That is all. From now on Tysha starts with Windows, and again by itself if it ever crashes. You can delete the downloaded file.
 
@@ -294,7 +294,7 @@ Tysha живе у верхньому рядку біля годинника. Н�
 
 1. Завантаж **Tysha-Setup.exe** кнопкою вгорі цієї сторінки або з релізу для Windows на [сторінці релізів](https://github.com/gxddvn/tysha-app/releases). Якщо браузер питає, чи зберегти файл, обери **Зберегти** (Keep).
 2. Двічі клікни його. Windows покаже синє вікно «Windows захистила ваш ПК» (Windows protected your PC), бо Tysha не має підпису відомого видавця. Натисни посилання **Докладніше** (More info) під текстом, потім кнопку **Усе одно запустити** (Run anyway) внизу.
-3. Угорі вікна вибери українську чи англійську й натисни **Встановити**. Tysha з'явиться біля годинника як навушники. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
+3. Угорі вікна вибери українську чи англійську й натисни **Встановити**. Tysha з'явиться біля годинника як киця. Якщо її там нема, натисни стрілку **^** поруч із годинником: Windows ховає туди нові значки, і звідти Tysha можна перетягнути до годинника.
 
 Це все. Далі Tysha сама запускатиметься разом із Windows і знову, якщо раптом впаде. Завантажений файл можна видалити.
 

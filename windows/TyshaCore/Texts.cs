@@ -206,7 +206,7 @@ namespace TyshaCore
         public string InstalledTitle => Say("Готово!", "All set!");
         public IReadOnlyList<string> InstalledSteps => new[]
         {
-            Say("Шукай навушники біля годинника", "Look for the headphones near the clock"),
+            Say("Шукай кицю біля годинника", "Look for the cat near the clock"),
             Say("Не видно? Натисни там стрілку ^", "Not there? Click the ^ arrow next to it"),
             Say("Зайди в голосовий канал і диктуй Claude", "Join a voice channel and dictate to Claude"),
         };

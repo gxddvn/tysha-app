@@ -103,7 +103,8 @@ namespace TyshaCore
             _ => "sign-error",
         };
 
-        /// <summary>Next to the clock. The first three are drawn in the colour of the taskbar's own icons; the last two have
+        /// <summary>Next to the clock: the cat as a silhouette, in windows/Tysha/Images and not from Resources, because it has
+        /// only 16 pixels here and 36 on the Mac. The first three are drawn in the colour of the taskbar's own icons; the last two have
         /// colours of their own, because then the owner has to do something.</summary>
         public static string Icon(Mood mood) => mood switch
         {
