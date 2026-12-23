@@ -60,7 +60,7 @@ namespace TyshaCore.Tests
             Assert.Contains("Include=\"Images/*.svg\" LogicalName=\"Tysha.Pictures.%(Filename).svg\"", project);
         }
 
-        /// <summary>Only the yellow triangle and the red octagon have colours of their own, as on the Mac. The rest takes the
+        /// <summary>Only the yellow cat and the red one have colours of their own, as on the Mac. The rest takes the
         /// colour of the taskbar's own icons.</summary>
         [Fact]
         public void OnlyTheTroublesHaveColouredIcons()

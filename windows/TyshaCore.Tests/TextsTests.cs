@@ -208,7 +208,7 @@ namespace TyshaCore.Tests
             ("Закрити", "Close"),
             ("Це недовго.", "It won’t take long."),
             ("Хвилинку", "One moment"),
-            ("Шукай навушники біля годинника", "Look for the headphones near the clock"),
+            ("Шукай кицю біля годинника", "Look for the cat near the clock"),
             ("Не видно? Натисни там стрілку ^", "Not there? Click the ^ arrow next to it"),
             ("Зайди в голосовий канал і диктуй Claude", "Join a voice channel and dictate to Claude"),
             ("Спершу поверну навушники, якщо треба", "First I’ll put the headphones back, if needed"),

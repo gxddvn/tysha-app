@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <!-- Next to the clock: an error. Its colours are the same on a light and a dark taskbar. -->
-  <path d="M14.65 10.76 L10.76 14.65 L5.24 14.65 L1.35 10.76 L1.35 5.24 L5.24 1.35 L10.76 1.35 L14.65 5.24 Z" fill="#F0483E" stroke="#F0483E" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M5.5 5.5 L10.5 10.5 M10.5 5.5 L5.5 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- Next to the clock: an error, the ears are down. Its colours are the same on a light and a dark taskbar. -->
+  <path d="M2 9 C2 7.8 1.5 6.3 0.8 5 C0.4 4.2 0.8 3.6 1.7 3.6 C3.4 3.7 5 4.1 6.4 4.7 C7.4 4.4 8.6 4.4 9.6 4.7 C11 4.1 12.6 3.7 14.3 3.6 C15.2 3.6 15.6 4.2 15.2 5 C14.5 6.3 14 7.8 14 9 C14 12.8 11.5 15 8 15 C4.5 15 2 12.8 2 9 Z" fill="#F0483E"/>
+  <path d="M4 7.4 L6.5 9 L4 10.6 M12 7.4 L9.5 9 L12 10.6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

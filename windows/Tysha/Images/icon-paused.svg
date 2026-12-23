@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <!-- Next to the clock: paused by the owner. Filled, because friends hear a dictation then. Like pause.circle.fill on the Mac. -->
-  <path d="M1 8 A7 7 0 1 1 15 8 A7 7 0 1 1 1 8 Z M5.6 4.6 H7.3 V11.4 H5.6 Z M8.7 4.6 H10.4 V11.4 H8.7 Z" fill="currentColor" fill-rule="evenodd"/>
+  <!-- Next to the clock: paused by the owner, the cat sleeps. -->
+  <path d="M0 9.9 C0 7.7 0.1 5.9 0.5 4.5 C0.7 3.8 1.4 3.6 2 4.1 L4 5.9 C4.9 5.6 6.1 5.6 7 5.9 L9 4.1 C9.6 3.6 10.3 3.8 10.5 4.5 C10.9 5.9 11 7.7 11 9.9 C11 13.2 8.8 15 5.5 15 C2.2 15 0 13.2 0 9.9 Z M2 10 L4.5 10 L4.5 11 L2 11 Z M6.5 10 L9 10 L9 11 L6.5 11 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M11.7 0.6 H15.2 L11.9 4.4 H15.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
