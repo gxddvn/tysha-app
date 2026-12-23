@@ -262,7 +262,7 @@ The step Install, start, update and remove does what the friend does (DM-APP-006
 | `Sources/Tysha/` | the program: startup, Core Audio, Discord, the icon |
 | `Sources/TyshaCore/` | the logic, free of system APIs |
 | `Tests/TyshaCoreTests/` | tests of the logic |
-| `Resources/` | the icon and the cats of the menu, as SVG; the help inside the disk image |
+| `Resources/` | the icon, the cats of the menu and the small ones of the menu bar, as SVG; the help inside the disk image |
 | `scripts/` | install and uninstall, the certificate, packing the program into an app and a release, comparing the tests of the Mac and Windows |
 | `windows/` | the Windows version |
 | `.github/workflows/` | the build and the tests of the Windows version on GitHub |

@@ -58,11 +58,11 @@ Tysha lives in the menu bar near the clock. Click its icon, and the cat tells yo
 
 | Icon | In the menu | What it means |
 |:---:|---|---|
-| <img src="docs/images/icon-active.png" width="44" alt="headphones"> | **Active** | Waits for a dictation |
-| <img src="docs/images/icon-sound-off.png" width="44" alt="crossed out headphones"> | **Sound&nbsp;is&nbsp;off** | The headphones in Discord are off because of Tysha |
-| <img src="docs/images/icon-paused.png" width="44" alt="a pause sign in a circle"> | **Paused** | You have paused it, friends will hear a dictation |
-| <img src="docs/images/icon-no-permission.png" width="44" alt="a yellow triangle"> | **No&nbsp;permission** | macOS does not let Tysha press the button. *Open Settings* leads to the right place. On Windows it is **No&nbsp;access**: Discord runs as administrator, and *How to fix* says what to do |
-| <img src="docs/images/icon-error.png" width="44" alt="a red octagon"> | **Error** | It had to switch the headphones and could not. *Details* says why and what to do |
+| <img src="docs/images/icon-active.png" width="44" alt="a cat"> | **Active** | Waits for a dictation |
+| <img src="docs/images/icon-sound-off.png" width="44" alt="the cat in headphones, its eyes closed"> | **Sound&nbsp;is&nbsp;off** | The headphones in Discord are off because of Tysha |
+| <img src="docs/images/icon-paused.png" width="44" alt="the cat asleep"> | **Paused** | You have paused it, friends will hear a dictation |
+| <img src="docs/images/icon-no-permission.png" width="44" alt="a yellow cat with an exclamation mark"> | **No&nbsp;permission** | macOS does not let Tysha press the button. *Open Settings* leads to the right place. On Windows it is **No&nbsp;access**: Discord runs as administrator, and *How to fix* says what to do |
+| <img src="docs/images/icon-error.png" width="44" alt="a red cat with its ears down"> | **Error** | It had to switch the headphones and could not. *Details* says why and what to do |
 
 When something is wrong, the menu says so in plain words:
 
@@ -228,11 +228,11 @@ Tysha живе у верхньому рядку біля годинника. Н�
 
 | Значок | У меню | Що це означає |
 |:---:|---|---|
-| <img src="docs/images/icon-active.png" width="44" alt="навушники"> | **Активна** | Чекає на диктовку |
-| <img src="docs/images/icon-sound-off.png" width="44" alt="перекреслені навушники"> | **Звук&nbsp;вимкнено** | Навушники в Discord вимкнула Tysha |
-| <img src="docs/images/icon-paused.png" width="44" alt="знак паузи в колі"> | **Пауза** | Ти поставив її на паузу, друзі почують диктовку |
-| <img src="docs/images/icon-no-permission.png" width="44" alt="жовтий трикутник"> | **Немає&nbsp;дозволу** | macOS не дає Tysha натискати кнопку. *Відкрити налаштування* веде одразу куди треба. На Windows це **Немає&nbsp;доступу**: Discord запущено від адміністратора, і *Як виправити* пояснює, що робити |
-| <img src="docs/images/icon-error.png" width="44" alt="червоний восьмикутник"> | **Помилка** | Треба було перемкнути навушники, а не вийшло. *Докладніше* пояснює, чому і що робити |
+| <img src="docs/images/icon-active.png" width="44" alt="киця"> | **Активна** | Чекає на диктовку |
+| <img src="docs/images/icon-sound-off.png" width="44" alt="киця в навушниках із заплющеними очима"> | **Звук&nbsp;вимкнено** | Навушники в Discord вимкнула Tysha |
+| <img src="docs/images/icon-paused.png" width="44" alt="киця спить"> | **Пауза** | Ти поставив її на паузу, друзі почують диктовку |
+| <img src="docs/images/icon-no-permission.png" width="44" alt="жовта киця зі знаком оклику"> | **Немає&nbsp;дозволу** | macOS не дає Tysha натискати кнопку. *Відкрити налаштування* веде одразу куди треба. На Windows це **Немає&nbsp;доступу**: Discord запущено від адміністратора, і *Як виправити* пояснює, що робити |
+| <img src="docs/images/icon-error.png" width="44" alt="червона киця з притиснутими вухами"> | **Помилка** | Треба було перемкнути навушники, а не вийшло. *Докладніше* пояснює, чому і що робити |
 
 Якщо щось не так, меню каже про це простими словами:
 

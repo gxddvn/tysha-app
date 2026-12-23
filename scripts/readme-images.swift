@@ -259,7 +259,6 @@ private struct MenuBarSign: View {
 
     var body: some View {
         sign(mood)
-            .font(.system(size: 17, weight: .medium))
             .foregroundStyle(.white)
             .frame(width: 44, height: 30)
             .background(Color(.sRGB, red: 0.2, green: 0.2, blue: 0.34), in: .rect(cornerRadius: 8, style: .continuous))

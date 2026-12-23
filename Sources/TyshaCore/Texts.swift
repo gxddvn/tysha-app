@@ -178,10 +178,10 @@ public struct Texts: Sendable {
 
     public var installedTitle: String { say("Готово", "All set") }
     public var installedText: String {
-        say("Я у верхньому рядку біля годинника, шукай навушники. Зайди в голосовий канал Discord і почни диктувати "
+        say("Я у верхньому рядку біля годинника, шукай кицю. Зайди в голосовий канал Discord і почни диктувати "
             + "Claude: звук вимкнеться сам.\n\nЗавантажений файл уже не потрібен. Щоб прибрати мене, відкрий Tysha ще "
             + "раз.",
-            "I’m in the menu bar near the clock, look for the headphones. Join a voice channel in Discord and start "
+            "I’m in the menu bar near the clock, look for the cat. Join a voice channel in Discord and start "
             + "dictating to Claude: the sound will go off by itself.\n\nYou don’t need the downloaded file any more. To "
             + "remove me, open Tysha again.")
     }

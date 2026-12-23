@@ -8,6 +8,9 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+# Always with Command Line Tools, also when Xcode is chosen on this Mac: its Swift puts what it builds into other folders, and
+# its SDK is newer than the one Tysha was tried with.
+export DEVELOPER_DIR=/Library/Developer/CommandLineTools
 certificate=$(scripts/certificate.sh find)
 
 case "${1:-}" in
@@ -37,8 +40,8 @@ new="$work/Tysha.app"
 mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
 lipo -create $programs -output "$new/Contents/MacOS/Tysha"
 version=$("$new/Contents/MacOS/Tysha" --version | cut -d ' ' -f 2)
-# The pictures of the menu, and the icon in all its sizes.
-cp Resources/cat-*.svg "$new/Contents/Resources/"
+# The pictures of the menu and of the menu bar, and the icon in all its sizes.
+cp Resources/cat-*.svg Resources/icon-*.svg "$new/Contents/Resources/"
 swift scripts/make-icon.swift Resources/icon.svg "$work/Tysha.iconset"
 iconutil --convert icns --output "$new/Contents/Resources/Tysha.icns" "$work/Tysha.iconset"
 cat > "$new/Contents/Info.plist" <<PLIST
