@@ -4,6 +4,9 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+# Always with Command Line Tools, also when Xcode is chosen on this Mac: its Swift puts what it builds into other folders, and
+# its SDK is newer than the one Tysha was tried with.
+export DEVELOPER_DIR=/Library/Developer/CommandLineTools
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM

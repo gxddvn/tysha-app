@@ -7,6 +7,9 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+# Always with Command Line Tools, also when Xcode is chosen on this Mac: its Swift puts what it builds into other folders, and
+# its SDK is newer than the one Tysha was tried with.
+export DEVELOPER_DIR=/Library/Developer/CommandLineTools
 
 name=Tysha
 bundle_id=dev.tysha.app

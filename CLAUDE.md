@@ -56,7 +56,7 @@ macOS gives the Accessibility permission to the program that starts Tysha, so st
 
 The owner has chosen Always Allow for the key, so a build shows no window. If one appears again, stop building and find out why instead of making the owner type the password each time. Do not ask the owner to switch the permission for a test: replace the new process with a script instead, as in `docs/proofs/DM-APP-001.log`.
 
-This Mac has only Command Line Tools, no Xcode. Tests use Swift Testing (`import Testing`); `import XCTest` does not compile here.
+This Mac has Command Line Tools and, since 2026-12-23, also Xcode, whose newer Swift is what plain `swift` starts. It builds into `.build/out` and not where the scripts look, so the scripts choose Command Line Tools with `DEVELOPER_DIR`; keep that. Tests use Swift Testing (`import Testing`), not XCTest, which Command Line Tools do not have.
 
 For Windows this Mac has the .NET SDK 10.0.403 in `~/.dotnet`, installed by another project of the owner: use it, but install and change nothing in it, neither workloads nor tools nor the global NuGet settings. Run `dotnet` from `windows/`, where `global.json` pins SDK 10. The packages in the `.csproj` files are the versions that were already in the NuGet cache of this Mac; before a new package or version, ask the owner, with its name and size. A real Windows is only on GitHub, after a push to `dev-windows`, and every push needs the owner's consent. The owner's laptop with Windows is for the last task, DM-QA-002: ask for no checks on it before.
 
