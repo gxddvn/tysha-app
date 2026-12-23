@@ -5,6 +5,8 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+# As in make-app.sh. The lipo of a newer Xcode also reads its arguments in another way.
+export DEVELOPER_DIR=/Library/Developer/CommandLineTools
 
 # The fingerprint of that certificate. It is in every signed Tysha, so it is no secret.
 released_with=9002AD45776B83DCBB18CAE9534A9DC23D079D84
