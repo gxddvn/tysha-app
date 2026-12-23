@@ -25,7 +25,7 @@ You are in a voice channel with friends, and you want to dictate something to Cl
 <p align="center">
   <a href="https://github.com/gxddvn/tysha-app/releases/latest/download/Tysha.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-Tysha.dmg-2FB8A8?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac: Tysha.dmg"></a>
   &nbsp;
-  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.1/Tysha-Setup.exe"><img src="https://img.shields.io/badge/Download_for_Windows-Tysha--Setup.exe-0078D4?style=for-the-badge" alt="Download for Windows: Tysha-Setup.exe"></a>
+  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.2/Tysha-Setup.exe"><img src="https://img.shields.io/badge/Download_for_Windows-Tysha--Setup.exe-0078D4?style=for-the-badge" alt="Download for Windows: Tysha-Setup.exe"></a>
 </p>
 
 [How it works](#how-it-works) · [The menu](#the-menu) · [Install](#install) · [Privacy](#privacy) · [Good to know](#good-to-know) · [Build it yourself](#build-it-yourself)
@@ -195,7 +195,7 @@ Everything else, from the tests and the log to making a release, is in [docs/dev
 <p align="center">
   <a href="https://github.com/gxddvn/tysha-app/releases/latest/download/Tysha.dmg"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%B4%D0%BB%D1%8F_Mac-Tysha.dmg-2FB8A8?style=for-the-badge&logo=apple&logoColor=white" alt="Завантажити для Mac: Tysha.dmg"></a>
   &nbsp;
-  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.1/Tysha-Setup.exe"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%B4%D0%BB%D1%8F_Windows-Tysha--Setup.exe-0078D4?style=for-the-badge" alt="Завантажити для Windows: Tysha-Setup.exe"></a>
+  <a href="https://github.com/gxddvn/tysha-app/releases/download/windows-v1.0.2/Tysha-Setup.exe"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%B4%D0%BB%D1%8F_Windows-Tysha--Setup.exe-0078D4?style=for-the-badge" alt="Завантажити для Windows: Tysha-Setup.exe"></a>
 </p>
 
 [Як це працює](#як-це-працює) · [Меню](#меню) · [Встановлення](#встановлення) · [Приватність](#приватність) · [Що варто знати](#що-варто-знати) · [Зібрати самому](#зібрати-самому)
