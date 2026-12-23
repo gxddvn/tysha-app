@@ -70,29 +70,29 @@ extension Status.Mood {
         }
     }
 
-    /// In the menu bar. Filled are those with which friends hear a dictation.
+    /// In the menu bar: the cat as a silhouette, from the folder Resources too. Every mood has a shape of its own here as well.
     private var iconName: String {
         switch self {
-        case .active: "headphones"
-        case .soundOff: "headphones.slash"
-        case .paused: "pause.circle.fill"
-        case .noPermission, .error: signName
+        case .active: "icon-active"
+        case .soundOff: "icon-sound-off"
+        case .paused: "icon-paused"
+        case .noPermission: "icon-no-permission"
+        case .error: "icon-error"
         }
     }
 
     /// Black or white like all the others in the menu bar. A colour means that the owner has to do something, and it is
     /// in the picture itself: macOS draws a tint of the button black there.
+    /// None when Tysha runs outside its app. Then the menu bar has its name instead.
     var icon: NSImage? {
-        let icon = NSImage(systemSymbolName: iconName, accessibilityDescription: "Tysha")
-        let colors: [Color]
-        switch self {
-        case .active, .soundOff, .paused: return icon
-        case .noPermission: colors = [MenuLook.ink, Color(hex: 0xF5AE32)]
-        case .error: colors = [.white, Color(hex: 0xF0483E)]
-        }
-        let colored = icon?.withSymbolConfiguration(.init(paletteColors: colors.map { NSColor($0) }))
-        colored?.isTemplate = false
-        return colored
+        let icon = Bundle.main.image(forResource: iconName)
+        icon?.accessibilityDescription = "Tysha"
+        icon?.isTemplate =
+            switch self {
+            case .active, .soundOff, .paused: true
+            case .noPermission, .error: false
+            }
+        return icon
     }
 }
 
