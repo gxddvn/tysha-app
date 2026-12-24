@@ -47,3 +47,9 @@ impl Drop for TemporaryFolder {
 pub fn repository() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(3).unwrap().to_path_buf()
 }
+
+/// A file of the repository. Git on Windows writes it with other ends of lines.
+pub fn source(path: &str) -> String {
+    let file = repository().join(path);
+    fs::read_to_string(&file).unwrap_or_else(|failure| panic!("{}: {failure}", file.display())).replace("\r\n", "\n")
+}

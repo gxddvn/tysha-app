@@ -27,6 +27,9 @@ function Must([string] $title, [scriptblock] $command) {
   $code = $LASTEXITCODE
   $lines
   if ($code -ne 0) {
+    # Without what says nothing, and without the ends of very long lines.
+    $lines = $lines | Where-Object { $_ -notmatch '^\s*$|^test .* ok$|^\s+(Running|Compiling|Downloaded|Doc-tests) ' } |
+      ForEach-Object { if ($_.Length -gt 400) { $_.Substring(0, 400) + ' …' } else { $_ } }
     $text = ($lines | Select-Object -Last 80 | Out-String).TrimEnd()
     $text = $text.Substring([Math]::Max(0, $text.Length - 3500))
     Write-Output "::error title=${title}::$(Escape $text)"

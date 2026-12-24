@@ -3,9 +3,8 @@
 mod common;
 
 use std::collections::BTreeSet;
-use std::fs;
 
-use common::repository;
+use common::source;
 use tysha_core::language::Language;
 use tysha_core::status::{Message, Mood};
 use tysha_core::texts::Texts;
@@ -81,9 +80,9 @@ fn the_cat_has_room_for_its_words() {
 /// installation is not in the Rust version yet, so its words are left out.
 #[test]
 fn the_words_are_the_same_as_in_the_c_sharp_version() {
-    let c_sharp = fs::read_to_string(repository().join("windows/TyshaCore/Texts.cs")).unwrap();
+    let c_sharp = source("windows/TyshaCore/Texts.cs");
     let (menu, _) = c_sharp.split_once("// The windows of an opened copy").unwrap();
-    let rust = fs::read_to_string(repository().join("windows/rust/core/src/texts.rs")).unwrap();
+    let rust = source("windows/rust/core/src/texts.rs");
     let expected = pairs(menu, "Say(");
     assert!(expected.len() > 40, "only {} pairs found in Texts.cs", expected.len());
     assert_eq!(expected, pairs(&rust, "say("));

@@ -36,13 +36,20 @@ jobs:
 
       # Rust and the linker of Microsoft are on the runner already. Cargo downloads only what Cargo.lock names: the packages
       # of Microsoft, checked by their SHA-256.
-      - name: Build Tysha in Rust and run the tests of its logic
+      - name: Build Tysha in Rust
         run: |
           . ./rust/report.ps1
           Set-Location rust
           Must "Rust on the runner" { rustc --version; cargo --version }
-          Must "The tests in Rust" { cargo test --locked -p tysha-core }
           Must "The build in Rust" { cargo build --locked --release -p tysha --target x86_64-pc-windows-msvc }
+
+      # After the build, so that a broken test does not hide what the program does.
+      - name: The tests of the logic in Rust
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          Set-Location rust
+          Must "The tests in Rust" { cargo test --locked --no-fail-fast -p tysha-core }
 
       - name: Build Tysha in C# and the checks
         if: ${{ !cancelled() }}
