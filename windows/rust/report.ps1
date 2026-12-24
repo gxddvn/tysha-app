@@ -37,8 +37,8 @@ function Must([string] $title, [scriptblock] $command) {
   }
 }
 
-# Parts of screens next to each other as one JPEG in the notices, small enough for them.
-function Picture([string] $title, [string[]] $files, [int] $width, [int] $height) {
+# The same part of several screens next to each other as one JPEG in the notices, small enough for them.
+function Picture([string] $title, [string[]] $files, [int] $left, [int] $top, [int] $width, [int] $height) {
   Add-Type -AssemblyName System.Drawing
   $files = @($files | Where-Object { $_ -and (Test-Path $_) })
   if ($files.Count -eq 0) { "no screens for $title"; return }
@@ -46,8 +46,7 @@ function Picture([string] $title, [string[]] $files, [int] $width, [int] $height
   $graphics = [Drawing.Graphics]::FromImage($sheet)
   for ($index = 0; $index -lt $files.Count; $index++) {
     $screen = [Drawing.Bitmap]::new($files[$index])
-    # The corner of the clock.
-    $from = [Drawing.Rectangle]::new($screen.Width - $width, $screen.Height - $height, $width, $height)
+    $from = [Drawing.Rectangle]::new($left, $top, $width, $height)
     $graphics.DrawImage($screen, [Drawing.Rectangle]::new($width * $index, 0, $width, $height), $from, [Drawing.GraphicsUnit]::Pixel)
     $screen.Dispose()
   }

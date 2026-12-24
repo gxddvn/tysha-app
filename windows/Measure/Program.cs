@@ -71,9 +71,26 @@ namespace Measure
                 Backdrop.Start();
                 var cyclesPerMillisecond = CyclesPerMillisecond();
                 Write($"{Environment.ProcessorCount} processors, {cyclesPerMillisecond:0} cycles in 1 ms");
+                // What goes wrong with one version does not hide the numbers of the other.
+                bool Works(Version version, Action measure)
+                {
+                    try
+                    {
+                        measure();
+                        return true;
+                    }
+                    catch (Exception failure)
+                    {
+                        Write($"{version.Name}: cannot measure, the backdrop is {Backdrop.OfTheScreen:0.00} of the screen: {failure}");
+                        StopWhatIsLeft(version);
+                        failed = true;
+                        return false;
+                    }
+                }
+                var working = versions.ToList();
                 for (var round = 1; round <= starts; round++)
-                    foreach (var version in versions) Start(version, round);
-                foreach (var version in versions) Idle(version, idle, cyclesPerMillisecond);
+                    working.RemoveAll(version => !Works(version, () => Start(version, round)));
+                foreach (var version in versions) Works(version, () => Idle(version, idle, cyclesPerMillisecond));
             }
             catch (Exception failure)
             {
@@ -167,6 +184,27 @@ namespace Measure
             }
         }
 
+        /// <summary>After a failure: only what runs from the file of this version, or the next one could not start.</summary>
+        private static void StopWhatIsLeft(Version version)
+        {
+            foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(version.File)))
+            {
+                using (process)
+                {
+                    try
+                    {
+                        if (!string.Equals(process.MainModule?.FileName, version.File, StringComparison.OrdinalIgnoreCase)) continue;
+                        process.Kill();
+                        process.WaitForExit(5000);
+                    }
+                    catch (Exception failure)
+                    {
+                        Write($"cannot stop process {process.Id}: {failure.Message}");
+                    }
+                }
+            }
+        }
+
         private static IntPtr Tray(int process)
         {
             var window = Win.FindWindowW(TrayClass, null);
@@ -202,6 +240,7 @@ namespace Measure
         /// <returns>Milliseconds from the click until the menu is drawn on the screen.</returns>
         private static double OpenMenu(Process process, IntPtr tray)
         {
+            Until(() => Backdrop.IsClear, 5, "the empty screen before the menu", process);
             var clock = Stopwatch.StartNew();
             Click(tray);
             var menu = IntPtr.Zero;

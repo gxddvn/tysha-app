@@ -217,8 +217,16 @@ jobs:
         run: |
           . ./rust/report.ps1
           $results = Join-Path $env:RUNNER_TEMP 'results/menu'
-          $screens = foreach ($name in 'open-in-front-of-claude', 'theme', 'language') { Get-ChildItem $results -Filter "*-$name.png" | Select-Object -First 1 -ExpandProperty FullName }
-          Picture "Menu picture" $screens 380 360
+          function Screens([string[]] $names) { foreach ($name in $names) { Get-ChildItem $results -Filter "*-$name.png" | Select-Object -First 1 -ExpandProperty FullName } }
+          # Where the runner has the menu and the hidden icons, on its screen of 1024x768.
+          Picture "Menu picture" (Screens 'open-in-front-of-claude', 'choose-uk', 'language') 654 452 304 265
+
+      - name: How the icon looks
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $icons = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/menu') -Filter '*-hidden-icons.png' | Select-Object -First 1 -ExpandProperty FullName
+          Picture "Icon picture" $icons 738 655 140 56
 
       # Last: nothing else runs on the machine then. Both versions in turn, see docs/specs/DM-TECH-004.md.
       - name: Measure both versions
