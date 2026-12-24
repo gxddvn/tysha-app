@@ -71,8 +71,8 @@ fn the_colours_are_those_of_the_mac() {
     let expected: BTreeSet<String> = colours_of("windows/TyshaCore/MenuColors.cs").into_iter().collect();
     let actual: BTreeSet<String> = colours_of("windows/rust/core/src/menu_colors.rs").into_iter().collect();
     assert!(expected.len() > 20, "only {} colours found in MenuColors.cs", expected.len());
-    // Black, white and the mask of the arithmetic need no source. The red of the icon next to the clock is in its SVG,
-    // which the Rust version does not have yet.
+    // Black, white and the mask of the arithmetic need no source. The red of the icon next to the clock is in its SVG, and
+    // nothing in Rust asks for it by itself.
     let compared = |hex: &&String| !["FF000000", "00FFFFFF", "FFFFFFFF", "FFF0483E"].contains(&hex.as_str());
     assert_eq!(expected.iter().filter(compared).collect::<Vec<_>>(), actual.iter().filter(compared).collect::<Vec<_>>());
     assert_eq!((colors::DARK.small_button, colors::DARK.edge), (0x14FFFFFF, 0x29FFFFFF));

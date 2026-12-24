@@ -1,0 +1,3 @@
+# Tysha.exe carries the library of C with it: the friend gets one file, and it needs nothing installed.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

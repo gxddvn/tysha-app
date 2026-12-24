@@ -4,7 +4,8 @@
 
 use crate::audio_sessions::{AudioSessions, Com, SessionView, describe};
 use crate::claude_processes::ClaudeProcesses;
-use crate::consent_store::{ConsentStore, Event};
+use crate::consent_store::ConsentStore;
+use crate::event::Event;
 use crate::launch::{FAILED, STOPPED};
 use crate::log;
 use crate::microphone_thread::{Callbacks, MicrophoneThread, OnProblem, audio_sessions};

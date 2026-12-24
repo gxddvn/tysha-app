@@ -430,11 +430,12 @@ namespace MenuCheck
             return WaitForMenu(true);
         }
 
-        /// <summary>The visible window of WPF in Tysha's process, or zero.</summary>
+        /// <summary>The visible window of the menu in Tysha's process, or zero: of WPF in C#, of its own class in Rust
+        /// (DM-TECH-004).</summary>
         private IntPtr Menu() => process == null || process.HasExited
             ? IntPtr.Zero
             : Win.WindowsOf((uint)process.Id).FirstOrDefault(window => Win.IsWindowVisible(window)
-                && Win.ClassOf(window).StartsWith("HwndWrapper", StringComparison.Ordinal));
+                && (Win.ClassOf(window).StartsWith("HwndWrapper", StringComparison.Ordinal) || Win.ClassOf(window) == "Tysha.Menu"));
 
         private IntPtr WaitForMenu(bool open)
         {

@@ -4,42 +4,19 @@
 //! Windows shows whether this way would be needed and fast enough. The same as ConsentStore.cs, see docs/specs/DM-CORE-005.md.
 
 use crate::claude_processes::local_time;
+use crate::event::Event;
 use crate::log;
 use crate::own_folder;
 use tysha_core::settings::{ClaudeMatch, Settings};
-use windows::Win32::Foundation::{CloseHandle, ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HANDLE};
+use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HANDLE};
 use windows::Win32::System::Registry::{
     HKEY, HKEY_CURRENT_USER, KEY_READ, REG_NOTIFY_CHANGE_LAST_SET, REG_NOTIFY_CHANGE_NAME, REG_QWORD, REG_VALUE_TYPE,
     RegCloseKey, RegEnumKeyExW, RegNotifyChangeKeyValue, RegOpenKeyExW, RegQueryValueExW,
 };
-use windows::Win32::System::Threading::CreateEventW;
 use windows::core::{HSTRING, PWSTR, w};
 
 const KEY_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone";
 const NON_PACKAGED: &str = "NonPackaged";
-
-/// An event of Windows, closed when dropped.
-pub struct Event(HANDLE);
-
-// A handle of an event may be used from any thread.
-unsafe impl Send for Event {}
-unsafe impl Sync for Event {}
-
-impl Event {
-    pub fn new(stays_set: bool) -> windows::core::Result<Self> {
-        unsafe { CreateEventW(None, stays_set, false, None) }.map(Self)
-    }
-
-    pub fn handle(&self) -> HANDLE {
-        self.0
-    }
-}
-
-impl Drop for Event {
-    fn drop(&mut self) {
-        let _ = unsafe { CloseHandle(self.0) };
-    }
-}
 
 /// A key of the registry, closed when dropped.
 struct Key(HKEY);

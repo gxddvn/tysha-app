@@ -1,6 +1,6 @@
 //! What each word Tysha.exe is started with starts. The same as Launch.cs.
 
-use crate::{discord_diagnosis, microphone_diagnosis};
+use crate::{background, discord_diagnosis, microphone_diagnosis, watchdog};
 use std::io::{self, Write};
 use tysha_core::launch_command::LaunchCommand;
 use windows::Win32::System::Console::{ATTACH_PARENT_PROCESS, AttachConsole};
@@ -37,12 +37,9 @@ pub fn run() -> u8 {
         | LaunchCommand::DiscordOff
         | LaunchCommand::DiscordOn
         | LaunchCommand::DiscordWatch(_)) => discord_diagnosis::run(&command),
-        LaunchCommand::OpenedByHand
-        | LaunchCommand::Run
-        | LaunchCommand::Watchdog
-        | LaunchCommand::Install
-        | LaunchCommand::Uninstall
-        | LaunchCommand::Remove => {
+        LaunchCommand::Run => background::run(),
+        LaunchCommand::Watchdog => watchdog::run(),
+        LaunchCommand::OpenedByHand | LaunchCommand::Install | LaunchCommand::Uninstall | LaunchCommand::Remove => {
             let _ = writeln!(io::stderr(), "Tysha: not in the Rust try yet (DM-TECH-004)");
             FAILED
         }

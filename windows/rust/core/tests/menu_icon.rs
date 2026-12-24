@@ -4,6 +4,7 @@ use std::collections::BTreeSet;
 
 use tysha_core::menu_colors as colors;
 use tysha_core::menu_icon;
+use tysha_core::raster::Pixels;
 use tysha_core::status::Mood;
 use tysha_core::theme::Theme;
 
@@ -28,4 +29,18 @@ fn the_icon_follows_the_taskbar() {
         let covered = on(Theme::Dark).argb.iter().filter(|argb| *argb >> 24 > 128).count();
         assert!((60..200).contains(&covered), "{mood:?}: {covered} of 256 pixels");
     }
+}
+
+#[test]
+fn the_icon_is_the_data_that_windows_reads() {
+    // Half transparent red and opaque blue, multiplied by the opacity as in a bitmap, above an empty row.
+    let pixels = Pixels { width: 2, height: 2, argb: vec![0x80800000, 0xFF0000FF, 0, 0] };
+    let data = menu_icon::resource(&pixels);
+    assert_eq!(data.len(), 40 + 2 * 2 * 4 + 2 * 4);
+    let number = |at: usize| u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]]);
+    assert_eq!((number(0), number(4), number(8), number(12)), (40, 2, 4, 1 | 32 << 16));
+    // Blue, green, red and the opacity, the lower row first and the red whole again.
+    assert_eq!(&data[40..48], [0; 8]);
+    assert_eq!(&data[48..56], [0, 0, 255, 0x80, 255, 0, 0, 255]);
+    assert_eq!(&data[56..], [0; 8]);
 }
