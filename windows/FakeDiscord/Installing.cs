@@ -44,8 +44,9 @@ namespace FakeDiscordCheck
         private static readonly IntPtr EndSessionLogoff = new IntPtr(unchecked((int)0x80000000));
         private static readonly Texts Ukrainian = new Texts(Language.Ukrainian);
         private static readonly Texts English = new Texts(Language.English);
-        private static readonly string Released = TyshaVersion.Value;
-        private static readonly string Newer = TyshaVersion.Value + ".1";
+        /// <summary>As the files say: the C# version and the Rust one have numbers of their own.</summary>
+        private readonly string released;
+        private readonly string newerVersion;
 
         private readonly string tysha;
         private readonly string older;
@@ -76,6 +77,8 @@ namespace FakeDiscordCheck
             this.older = older;
             this.newer = newer;
             this.outputs = outputs;
+            released = VersionOf(tysha);
+            newerVersion = VersionOf(newer);
             downloaded = Path.Combine(outputs, "Downloads", "Tysha-Setup.exe");
             control = Path.Combine(outputs, "control");
             listening = Path.Combine(control, "claude-listening");
@@ -142,7 +145,7 @@ namespace FakeDiscordCheck
             Case("2. in its place", "the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon; its menu speaks the chosen language", () =>
             {
                 var seen = new List<string>();
-                var ok = InItsPlace(seen, tysha, Released) && Runs(seen) && MenuSpeaks(Other(windowsLanguage), seen);
+                var ok = InItsPlace(seen, tysha, released) && Runs(seen) && MenuSpeaks(Other(windowsLanguage), seen);
                 return (string.Join("; ", seen), ok);
             });
 
@@ -151,10 +154,10 @@ namespace FakeDiscordCheck
                 var seen = new List<string>();
                 var before = Pid(TyshaClass);
                 var opened = Spawn(downloaded, "");
-                var first = See(opened, seen, t => t.RunningTitle(Released), t => new[] { t.Fine, t.Remove }, language: Other(windowsLanguage));
+                var first = See(opened, seen, t => t.RunningTitle(released), t => new[] { t.Fine, t.Remove }, language: Other(windowsLanguage));
                 if (first == null) return (string.Join("; ", seen), false);
                 Press(first, windowsLanguage.Name(), seen);
-                var second = See(opened, seen, t => t.RunningTitle(Released), t => new[] { t.Fine, t.Remove }, language: windowsLanguage);
+                var second = See(opened, seen, t => t.RunningTitle(released), t => new[] { t.Fine, t.Remove }, language: windowsLanguage);
                 if (second == null) return (string.Join("; ", seen), false);
                 var ok = first.IsAsExpected & second.IsAsExpected & PressKey(second, "Enter", seen, Native.VkReturn) & Ended(opened, seen, 0)
                     & IsSaved(windowsLanguage, seen) & MenuSpeaks(windowsLanguage, seen);
@@ -270,12 +273,12 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("11. an update", $"Update? {Released} → {Newer} → Updated, also when something tries to close the window meanwhile; the newer one runs in its place", () =>
+            Case("11. an update", $"Update? {released} → {newerVersion} → Updated, also when something tries to close the window meanwhile; the newer one runs in its place", () =>
             {
                 var seen = new List<string>();
                 var offset = LogLength;
                 var opened = Spawn(newer, "");
-                var page = See(opened, seen, t => t.UpdateTitle, t => new[] { t.Update, t.Cancel }, alsoText: _ => Newer);
+                var page = See(opened, seen, t => t.UpdateTitle, t => new[] { t.Update, t.Cancel }, alsoText: _ => newerVersion);
                 if (page == null) return (string.Join("; ", seen), false);
                 Press(page, page.Texts.Update, seen);
                 Thread.Sleep(300);
@@ -284,7 +287,7 @@ namespace FakeDiscordCheck
                 var ok = page.IsAsExpected
                     & Ask(opened, seen, t => t.UpdatedTitle, t => new[] { t.Fine }, press: 0)
                     & Ended(opened, seen, 0);
-                ok &= InItsPlace(seen, newer, Newer) & Runs(seen) & LogHas(offset, $@"^Tysha {Regex.Escape(Newer)} started, watching the fake microphone", seen);
+                ok &= InItsPlace(seen, newer, newerVersion) & Runs(seen) & LogHas(offset, $@"^Tysha {Regex.Escape(newerVersion)} started, watching the fake microphone", seen);
                 return (string.Join("; ", seen), ok);
             });
 
@@ -297,7 +300,7 @@ namespace FakeDiscordCheck
                 var install = Spawn(older, LaunchCommand.InstallWord);
                 var ok = Ended(install, seen, 0, seconds: 60);
                 seen.Add($"installed {Version()}");
-                ok &= Version() == Released;
+                ok &= Version() == released;
                 var offset = LogLength;
                 Listen(true);
                 ok &= LogHas(offset, "^turn off: done", seen, 15);
@@ -315,7 +318,7 @@ namespace FakeDiscordCheck
                     & Ended(opened, seen, 0);
                 var front = Native.GetForegroundWindow();
                 seen.Add($"in front after the windows: {(front == cover ? "Notepad" : front == fake.Window ? "the fake Discord" : Native.ClassOf(front))}");
-                ok &= InOrder(offset, seen, "^turn on: done", "^Tysha stopped$", $@"^Tysha {Regex.Escape(Newer)} started, ", "^turn off: done");
+                ok &= InOrder(offset, seen, "^turn on: done", "^Tysha stopped$", $@"^Tysha {Regex.Escape(newerVersion)} started, ", "^turn off: done");
                 var during = fake.Page();
                 seen.Add($"after the update: {during}, mark {(File.Exists(mark) ? "there" : "missing")}");
                 ok &= during.Deafened && File.Exists(mark);
@@ -335,14 +338,14 @@ namespace FakeDiscordCheck
                 return (string.Join("; ", seen), ok);
             });
 
-            Case("13. the older one opened over the newer", $"Tysha {Newer} is running → OK changes nothing", () =>
+            Case("13. the older one opened over the newer", $"Tysha {newerVersion} is running → OK changes nothing", () =>
             {
                 var seen = new List<string>();
                 var before = Pid(TyshaClass);
                 var opened = Spawn(older, "");
-                var ok = Ask(opened, seen, t => t.RunningTitle(Newer), t => new[] { t.Fine, t.Remove }, press: 0) & Ended(opened, seen, 0);
+                var ok = Ask(opened, seen, t => t.RunningTitle(newerVersion), t => new[] { t.Fine, t.Remove }, press: 0) & Ended(opened, seen, 0);
                 seen.Add($"installed {Version()}, Tysha pid {before} → {Pid(TyshaClass)}");
-                return (string.Join("; ", seen), ok && Version() == Newer && before != 0 && Pid(TyshaClass) == before);
+                return (string.Join("; ", seen), ok && Version() == newerVersion && before != 0 && Pid(TyshaClass) == before);
             });
 
             Case("14. Settings → Apps → Uninstall, then Cancel", "Remove? → Cancel changes nothing", () =>
@@ -427,7 +430,7 @@ namespace FakeDiscordCheck
             {
                 var seen = new List<string>();
                 var install = Spawn(tysha, LaunchCommand.InstallWord);
-                var ok = Ended(install, seen, 0, seconds: 60) & InItsPlace(seen, tysha, Released);
+                var ok = Ended(install, seen, 0, seconds: 60) & InItsPlace(seen, tysha, released);
                 SaveLog();
                 var quiet = Uninstall(seen, "QuietUninstallString");
                 if (quiet == null) return (string.Join("; ", seen), false);
@@ -511,6 +514,9 @@ namespace FakeDiscordCheck
             }
             return found;
         }
+
+        private static string VersionOf(string program) =>
+            FileVersionInfo.GetVersionInfo(program).ProductVersion ?? throw new InvalidOperationException($"{program} has no version");
 
         private string? Version()
         {

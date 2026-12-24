@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "tysha"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "tysha-core",
  "windows",
@@ -12,11 +12,11 @@ dependencies = [
 
 [[package]]
 name = "tysha-core"
-version = "1.0.2"
+version = "1.1.0"
 
 [[package]]
 name = "tysha-with-fake-microphone"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "tysha",
  "tysha-core",

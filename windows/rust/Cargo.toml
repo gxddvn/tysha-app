@@ -5,7 +5,8 @@ members = ["core", "tysha", "fake-microphone"]
 default-members = ["core"]
 
 [workspace.package]
-version = "1.0.2"
+# Higher than every version in C#, so that it is an update of them.
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.100"
 publish = false

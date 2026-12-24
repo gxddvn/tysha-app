@@ -263,7 +263,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $false
           $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
           $older = (Resolve-Path ./FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe).Path
-          $newer = (Resolve-Path "./rust/target/newer/$env:FAKE").Path
+          $newer = (Resolve-Path "./rust/target/fake/$env:FAKE").Path
           $results = Join-Path $env:RUNNER_TEMP 'results/from-csharp'
           New-Item -ItemType Directory -Force $results | Out-Null
           & $check install (Resolve-Path $env:CSHARP).Path $older $newer (Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe') $results
@@ -315,6 +315,23 @@ jobs:
           . ./rust/report.ps1
           $icons = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/menu') -Filter '*-hidden-icons.png' | Select-Object -First 1 -ExpandProperty FullName
           Picture "Icon picture" $icons 738 655 140 56
+
+      # The program for a person, under the name of an installer as in the releases of the C# version, and not in a zip. Only
+      # when every check above has passed.
+      - name: Tysha-Setup.exe
+        run: |
+          . ./rust/report.ps1
+          $setup = Join-Path $env:RUNNER_TEMP 'Tysha-Setup.exe'
+          Copy-Item (Resolve-Path $env:RUST).Path $setup
+          Show "Tysha-Setup.exe" "$((Get-Item $setup).VersionInfo.ProductVersion), $((Get-Item $setup).Length) bytes, SHA-256 $((Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant())"
+
+      - name: Keep Tysha-Setup.exe
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/Tysha-Setup.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
 
       # Last: nothing else runs on the machine then. Both versions in turn, see docs/specs/DM-TECH-004.md.
       - name: Measure both versions
