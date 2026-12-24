@@ -407,3 +407,389 @@ Rust: Processor while idle, % of one core: 0.175 (0.175 + 0.000)
 | Processor while idle, % of one core | 0.113 (0.113 + 0.000) | 0.175 (0.175 + 0.000) |
 
 Times: the middle of 10 starts (the least–the most). Memory and processor: both processes (--run + --watchdog), over 120 s with no dictation, no Claude and no Discord.
+
+
+==========================================================================================================================
+DM-TECH-004: the whole Rust version and the C# version 1.0.2 on windows-latest, 2026-12-24, commit 01808b4.
+https://github.com/gxddvn/tysha-app/actions/runs/51656974331, every step ended with success. The run before it, 51654080259 on
+9ebf783, had one case of the installation not as expected: after a change of the language Enter chose the same language again
+instead of pressing OK ("3. the same file opened again"). Fixed in the first commit after it, see docs/specs/DM-TECH-004.md.
+
+
+===== The file
+1003008 bytes, Tysha 1.0.2, file 1.0.2.0: D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe
+406016 bytes, Tysha 1.0.2, file 1.0.2.0: D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe
+--version: Tysha 1.0.2, exit 0
+an unknown argument: Tysha: unknown arguments: --no-such-argument, exit 64
+the icon of the file: 32x32
+functions that could raise a window or press a key: none
+names of libraries in the program: advapi32.dll, api-ms-win-core-synch-l1-2-0.dll, bcryptprimitives.dll, combase.dll, dbghelp.dll, dwmapi.dll, dwrite.dll, gdi32.dll, kernel32.dll, ntdll.dll, ole32.dll, oleaut32.dll, shell32.dll, uiautomationcore.dll, user32.dll, version.dll, wtsapi32.dll
+
+
+===== The background run
+SUCCESS: Sent termination signal to the process with PID 7048.
+stopped by taskkill with exit 0
+2026-12-24 20:00:12.299 Tysha 1.0.2 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-24 20:00:17.410 Tysha stopped
+
+
+===== Whole run table
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| Tysha starts and waits | started, nothing pressed, no mark | Tysha 1.0.2 started, watching the fake microphone of the check in D:\a\_temp\results\whole-run\control; Tysha pressed 0 | yes |
+| a dictation | off at once, the mark is there | turn off: done, Discord switched in 35 ms, 103 ms after; page: headphones off, microphone on, in voice, presses 1; mark there | yes |
+| the dictation goes on | nothing pressed, the mark renewed | page: headphones off, microphone on, in voice, presses 1; mark renewed: yes | yes |
+| the dictation ends | back after the pause of 1.5 s, the mark gone | turn on: done, Discord switched in 46 ms, 1627 ms after; page: headphones on, microphone on, in voice, presses 2; mark gone | yes |
+| two dictations 0.7 s apart | one press at the start and one at the end | presses during: 1, after: 2; turned on between: no; page: headphones on, microphone on, in voice, presses 4 | yes |
+| the owner has turned them off | nothing pressed, they stay off | turn off: nothing pressed, already so. The owner's choice, so hands off until the end of the dictation; page: headphones off, microphone on, in voice, presses 5; Tysha pressed 0 | yes |
+| the owner turns them on in a dictation | Tysha does not argue | look: headphones on. The owner's choice, so hands off until the end of the dictation; page: headphones on, microphone on, in voice, presses 8; Tysha pressed 1 | yes |
+| a pause | nothing pressed while paused, the pause on the disk | paused by the owner, will turn nothing off; on the disk: yes; resumed by the owner; Tysha pressed 0; pause on the disk after: no | yes |
+| a pause in the middle of a dictation | back at once; resumed, off again | paused: turn on: done, Discord switched in 46 ms, page on; resumed: turn off: done, Discord switched in 46 ms, page off; end: turn on: done, Discord switched in 46 ms | yes |
+| a restart in a pause | still paused, nothing pressed | stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 8656.); still paused by the owner since an earlier run; Tysha pressed 0; resumed by the owner | yes |
+| taskkill in the middle of a dictation | back before the end, exit 0, no mark | exit 0 (SUCCESS: Sent termination signal to the process with PID 4568.); last lines: turn on: done, Discord switched in 46 ms / Tysha stopped; page: headphones on, microphone on, in voice, presses 14 | yes |
+| the end of the session in the middle of a dictation, WM_QUERYENDSESSION | back before the end, exit 2, no mark | window 0x70228; ended in 108 ms, exit 2; page: headphones on, microphone on, in voice, presses 16 | yes |
+| the end of the session told only by WM_ENDSESSION | back before the end, exit 2, no mark | window 0x220210; ended in 119 ms, exit 2; page: headphones on, microphone on, in voice, presses 18 | yes |
+| a crash in the middle of a dictation | they stay off, the mark stays | turn off: done, Discord switched in 46 ms; killed with taskkill /F; page: headphones off, microphone on, in voice, presses 19; mark there | yes |
+| the real Tysha.exe after the crash | puts them back, removes the mark | the last run turned the headphones off, seen so 2 s ago: will put them back; turn on: done, Discord switched in 46 ms; page: headphones on, microphone on, in voice, presses 20; mark gone | yes |
+| a second Tysha.exe | ends at once with 0, the first goes on | exit 0; another Tysha is already running, this one stops; the first runs: yes | yes |
+| taskkill of the real Tysha.exe | exit 0, nothing pressed | its windows: Tysha.Tray, Tysha.StopRequests, IME, IME; exit 0 (SUCCESS: Sent termination signal to the process with PID 2804.); last line: Tysha stopped | yes |
+| taskkill while Tysha.exe still starts | it can hear the request before it draws its icon; exit 0 | the window of the icon after 14 ms, the one that hears requests is there: yes; exit 0 (SUCCESS: Sent termination signal to the process with PID 8424.); last line: Tysha stopped | yes |
+| a mark older than 10 minutes | the owner's choice now: nothing pressed, the mark removed | the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are; page: headphones off, microphone on, in voice, presses 21; stop: exit 0 (SUCCESS: Sent termination signal to the process with PID 636.) | yes |
+| the window of the fake Discord all along | never moved, shown or activated | the same every 5 ms, no window event | yes |
+
+**Everything as expected.**
+
+
+===== Whole run log summary
+from 2026-12-24 20:01:19 to 2026-12-24 20:02:02, 64 lines
+
+dictations: 10
+     6  off and back
+     2  Tysha was paused
+     1  already off, left alone
+     1  the owner turned them on
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-24  10
+
+delays, s:                        min  median     max
+  from the start to off        0.103   0.114   0.182   (5 measured)
+  from the end to back on      1.622   1.623   1.625   (2 measured)
+
+problems: 2
+  2026-12-24 20:01:59  started again without a stop
+  2026-12-24 20:01:59  the headphones stayed off: the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+
+switched by hand, ask the owner why: 1
+  2026-12-24 20:01:38  the owner turned them on while Tysha kept them off
+
+paused by the owner: 3
+  2026-12-24 20:01:43  for 5.02 s
+  2026-12-24 20:01:48  for 0.14 s
+  2026-12-24 20:01:50  for 5.11 s
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 8
+  2026-12-24 20:01:19  nothing before it in the log
+  2026-12-24 20:01:50  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:59  NO stop before it: a crash, kill or power off
+  2026-12-24 20:01:59  stopped 0.02 s earlier
+  2026-12-24 20:01:59  stopped 0.22 s earlier
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-24 20:01:22    2.62 s  0.10 s  1.62 s  off and back
+  2026-12-24 20:01:26    3.84 s  0.11 s  1.62 s  off and back
+  2026-12-24 20:01:31    2.09 s       -       -  already off, left alone
+  2026-12-24 20:01:37    3.19 s  0.10 s       -  the owner turned them on
+  2026-12-24 20:01:43    3.01 s       -       -  Tysha was paused
+  2026-12-24 20:01:48    0.41 s       -       -  off and back
+  2026-12-24 20:01:51    3.00 s       -       -  Tysha was paused
+  2026-12-24 20:01:56         -       -       -  off and back
+  2026-12-24 20:01:56         -  0.18 s       -  off and back
+  2026-12-24 20:01:56         -  0.18 s       -  off and back
+
+
+===== Install table
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| 1. the downloaded Tysha-Setup.exe, opened | Install? → the other language, nothing saved yet → Install → All set in that language, with the arrow ^ | the download is marked: yes; page «Install Tysha?» [Cancel / Install] after 1132 ms; pressed «Українська»; page «Встановити Tysha?» [Скасувати / Встановити] after 79 ms; nothing saved before the installation: yes; pressed «Встановити»; page «Готово!» [Гаразд] after 1235 ms; pressed «Гаразд»; pid 1768 ended with 0; saved language: uk | yes |
+| 2. in its place | the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon; its menu speaks the chosen language | the program: yes; without the mark of a download: yes; version 1.0.2 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 2340, Tysha pid 6924, icon of pid 6924, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; the menu: [Темна тема / Мова / Пауза / Вийти] | yes |
+| 3. the same file opened again | Tysha is running → the first language again → Enter presses OK and changes nothing else; the running menu speaks it | page «Tysha 1.0.2 працює» [Прибрати Tysha… / Гаразд] after 109 ms; pressed «English»; page «Tysha 1.0.2 is running» [Remove Tysha… / OK] after 66 ms; pressed the key Enter; pid 7368 ended with 0; saved language: en; the menu: [Dark theme / Language / Pause / Quit]; Tysha pid 6924 → 6924 | yes |
+| 4. the autostart | taskkill of the watchdog stops both with 0; the command of Run starts both again | taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 2340.; pid 6924 ended with 0; pid 2340 ended with 0; «Tysha stopped»; the command of Run started the watchdog 6408 and Tysha 5432 | yes |
+| 5. a second watchdog | ends at once with 0, the first goes on | pid 10176 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes | yes |
+| 6. a crash: taskkill /F of Tysha | the watchdog starts it again | taskkill /F: SUCCESS: The process with PID 5432 has been terminated.; pid 5432 ended with 1; started again after 9815 ms, pid 2944; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 1.0.2 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» | yes |
+| 7. the end of the session, cancelled | Tysha ends with 2; WM_ENDSESSION(FALSE) to the watchdog starts it again | pid 2944 ended with 2; waits for the session: yes; started again 110 ms after the cancel; «the session goes on, the watchdog starts Tysha again» | yes |
+| 8. the end of the session told only to Tysha | Tysha ends with 2; the watchdog starts it again after 30 s | pid 5720 ended with 2; started again 30.0 s after the message | yes |
+| 9. the end of the session, real | Tysha ends with 2; WM_ENDSESSION(TRUE) ends the watchdog with 0 | pid 3208 ended with 2; pid 6408 ended with 0; nothing started again: yes; the command of Run started the watchdog 4712 and Tysha 8580 | yes |
+| 10. taskkill of Tysha, as Quit in the menu | Tysha ends with 0, the watchdog ends with 0 and starts nothing | taskkill: SUCCESS: Sent termination signal to the process with PID 8580.; pid 8580 ended with 0; pid 4712 ended with 0; nothing started again: yes; the command of Run started the watchdog 2600 and Tysha 9276 | yes |
+| 11. an update | Update? 1.0.2 → 1.0.2.1 → Updated, also when something tries to close the window meanwhile; the newer one runs in its place | page «Update Tysha?» [Cancel / Update] after 110 ms; pressed «Update»; asked the window to close while it works; page «Updated» [OK] after 982 ms; pressed «OK»; pid 5868 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.2.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 9444, Tysha pid 7228, icon of pid 7228, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 1.0.2.1 started, watching the fake microphone of the check in D:\a\_temp\results\install\control» | yes |
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 4052 ended with 0; installed 1.0.2; «turn off: done, Discord switched in 46 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; page «Update Tysha?» [Cancel / Update] after 111 ms; pressed «Update»; page «Updated» [OK] after 1385 ms; pressed «OK»; pid 7076 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 1\.0\.2\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 48 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: no event | yes |
+| 13. the older one opened over the newer | Tysha 1.0.2.1 is running → OK changes nothing | page «Tysha 1.0.2.1 is running» [Remove Tysha… / OK] after 109 ms; pressed «OK»; pid 1740 ended with 0; installed 1.0.2.1, Tysha pid 7532 → 7532 | yes |
+| 14. Settings → Apps → Uninstall, then Cancel | Remove? → Cancel changes nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 110 ms; pressed «Cancel»; pid 9040 ended with 0; still installed: yes | yes |
+| 15. Settings → Apps → Uninstall, then a key | Remove? → Enter, Escape and Alt+F4 all change nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 110 ms; pressed the key Enter; pid 9308 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 109 ms; pressed the key Escape; pid 8496 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 114 ms; pressed the key Alt+F4; pid 9284 ended with 0; still installed and running: yes | yes |
+| 16. Settings → Apps → Uninstall | Remove? → Remove → removed, and another language there saves nothing; nothing of Tysha left, also not its program | Windows remembers the icon in 1 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 109 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 810 ms; pressed «Українська»; page «Tysha прибрано» [Гаразд] after 58 ms; pressed «Гаразд»; pid 5484 ended with 0; the program gone after 1039 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 | yes |
+| 17. the removal with the headphones off and Discord closed | asks to turn them on by hand; nothing left | pid 7028 ended with 0; «turn off: done, Discord switched in 46 ms»; Discord closed, mark there; page «Remove Tysha from this computer?» [Cancel / Remove] after 110 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 846 ms; pressed «OK»; pid 10140 ended with 0; the program gone after 1029 ms; nothing left | yes |
+| 18. --install and the quiet uninstall of Settings | installed; QuietUninstallString removes everything | pid 6588 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.2 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 4260 ended with 0; the program gone after 1059 ms; nothing left | yes |
+
+**Everything as expected.**
+
+
+===== Install log summary
+from 2026-12-24 20:00:12 to 2026-12-24 20:03:14, 99 lines
+
+dictations: 12
+     7  off and back
+     2  Tysha was paused
+     1  already off, left alone
+     1  the owner turned them on
+     1  off, NOT back
+pauses shorter than 1.50 s, which do not end a dictation: 1
+
+by day:
+  2026-12-24  12
+
+delays, s:                        min  median     max
+  from the start to off        0.103   0.114   0.182   (6 measured)
+  from the end to back on      1.622   1.623   1.625   (2 measured)
+
+problems: 9
+  2026-12-24 20:01:59  started again without a stop
+  2026-12-24 20:01:59  the headphones stayed off: the last run turned the headphones off, seen so 660 s ago: too long ago, leaving them as they are
+  2026-12-24 20:02:11  problem: Tysha ended with 1, the watchdog starts it again in 10 s
+  2026-12-24 20:02:21  started again without a stop
+  2026-12-24 20:02:22  the session goes on, the watchdog starts Tysha again
+  2026-12-24 20:02:52  the session goes on, the watchdog starts Tysha again
+  2026-12-24 20:03:10  started again without a stop
+  2026-12-24 20:03:11  off, NOT back
+  2026-12-24 20:03:14  started again without a stop
+
+switched by hand, ask the owner why: 1
+  2026-12-24 20:01:38  the owner turned them on while Tysha kept them off
+
+paused by the owner: 3
+  2026-12-24 20:01:43  for 5.02 s
+  2026-12-24 20:01:48  for 0.14 s
+  2026-12-24 20:01:50  for 5.11 s
+
+long, perhaps a conversation: 0
+
+starts of Tysha: 21
+  2026-12-24 20:00:12  nothing before it in the log
+  2026-12-24 20:01:19  stopped 1 min 1 s earlier
+  2026-12-24 20:01:50  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:56  stopped 0.02 s earlier
+  2026-12-24 20:01:59  NO stop before it: a crash, kill or power off
+  2026-12-24 20:01:59  stopped 0.02 s earlier
+  2026-12-24 20:01:59  stopped 0.22 s earlier
+  2026-12-24 20:02:07  stopped 4.94 s earlier
+  2026-12-24 20:02:11  stopped 0.04 s earlier
+  2026-12-24 20:02:21  NO stop before it: a crash, kill or power off
+  2026-12-24 20:02:22  stopped 1.02 s earlier
+  2026-12-24 20:02:52  stopped 30.03 s earlier
+  2026-12-24 20:02:55  stopped 3.03 s earlier
+  2026-12-24 20:02:57  stopped 2.03 s earlier
+  2026-12-24 20:02:58  stopped 0.20 s earlier
+  2026-12-24 20:03:00  stopped 0.18 s earlier
+  2026-12-24 20:03:02  stopped 0.16 s earlier
+  2026-12-24 20:03:10  NO stop before it: a crash, kill or power off
+  2026-12-24 20:03:14  NO stop before it: a crash, kill or power off
+
+no event from macOS, found by the check once a second: 0
+
+every dictation:             length     off    back
+  2026-12-24 20:01:22    2.62 s  0.10 s  1.62 s  off and back
+  2026-12-24 20:01:26    3.84 s  0.11 s  1.62 s  off and back
+  2026-12-24 20:01:31    2.09 s       -       -  already off, left alone
+  2026-12-24 20:01:37    3.19 s  0.10 s       -  the owner turned them on
+  2026-12-24 20:01:43    3.01 s       -       -  Tysha was paused
+  2026-12-24 20:01:48    0.41 s       -       -  off and back
+  2026-12-24 20:01:51    3.00 s       -       -  Tysha was paused
+  2026-12-24 20:01:56         -       -       -  off and back
+  2026-12-24 20:01:56         -  0.18 s       -  off and back
+  2026-12-24 20:01:56         -  0.18 s       -  off and back
+  2026-12-24 20:03:01    2.86 s       -       -  off and back
+  2026-12-24 20:03:11         -  0.11 s       -  off, NOT back
+
+
+===== Fake Discord table
+Runner: windows Windows Server 2025 Datacenter build 26100.34034; session 2, screen 1024x768; explorer runs; UAC EnableLUA 1; foreground at the start: 0x40076 CASCADIA_HOSTING_WINDOW_CLASS.
+
+Tysha.exe saw: tysha: integrity high; screen: session flags 1.
+
+| Window of Discord | Achieved as | Found | Read | Pressed off, on | Repeat pressed nothing | Window not raised |
+|---|---|---|---|---|---|---|
+| in front | foreground the fake Discord; fake visible, 12,10 1000x700 | yes | yes | yes in 46 ms, yes in 35 ms | yes | yes |
+| behind another window | foreground the cover; fake visible, 12,10 1000x700, under the cover | yes | yes | yes in 35 ms, yes in 35 ms | yes | yes |
+| minimized | foreground 0x40076 CASCADIA_HOSTING_WINDOW_CLASS; fake visible, minimized, -32000,-32000 160x28 | yes | yes | yes in 45 ms, yes in 35 ms | yes | yes |
+| closed to the tray | closed to the tray: foreground the fake Discord; fake hidden, 12,10 1000x700 | yes | yes | yes in 36 ms, yes in 35 ms | yes | yes |
+| on another desktop | another desktop: foreground 0x100D8 Progman; fake visible, cloaked 2, 12,10 1000x700 | yes | yes | yes in 35 ms, yes in 35 ms | yes | yes |
+
+| Case | Expected | Tysha said | The page | Result |
+|---|---|---|---|---|
+| Discord is not running | unknown, not running | headphones unknown: Discord is not running | - | yes |
+| started to the tray, never shown | unknown, the buttons are not visible, nothing pressed | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | read anyway |
+| the same, then opened | headphones on | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | yes |
+| not in a voice channel: state | headphones on, not in voice | headphones on, microphone on, not in voice | headphones on, microphone on, not in voice, presses 10 | yes |
+| not in a voice channel: off, on | nothing pressed: not in voice; already so | nothing pressed, not in voice; nothing pressed, already so | headphones on, microphone on, not in voice, presses 10 | yes |
+| microphone muted by hand: state, off, on | headphones on; done; done, the microphone stays muted | headphones on, microphone off, in voice; done, Discord switched in 45 ms; done, Discord switched in 46 ms | headphones on, microphone muted by hand, in voice, presses 12 | yes |
+| no red look: off, on | done; done | done, Discord switched in 1073 ms; done, Discord switched in 13 ms | headphones on, microphone on, in voice, no red look, presses 14 | yes |
+| Tysha with less rights than Discord: off | nothing pressed: Discord runs as administrator | done, Discord switched in 46 ms | headphones off, microphone on, in voice, presses 15 | pressed (integrity high) |
+
+`discord watch 24`: 3 s: closed to the tray, 7 s: opened again, 10 s: crashed, 14 s: started again. Tysha saw it not running: yes; found the buttons by itself 2 times: the buttons were seen 0.00 s after this Discord was first seen; the buttons were seen 0.00 s after this Discord was first seen.
+
+```text
+2026-12-24 20:00:53.619 Tysha 1.0.2 discord watch: only looks and writes, presses nothing
+2026-12-24 20:00:53.709 watch: headphones on, microphone on, in voice
+2026-12-24 20:00:53.709 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-24 20:01:04.344 watch: headphones unknown: Discord is not running
+2026-12-24 20:01:08.435 watch: headphones on, microphone on, in voice
+2026-12-24 20:01:08.435 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-24 20:01:17.698 summary: watched 24.1 s; looks 24; changes of the state 2
+2026-12-24 20:01:17.698 summary: time by state: headphones on 19.9 s; headphones unknown: Discord is not running 4.1 s
+```
+
+**No rule broken.**
+
+
+===== Menu table
+| What | Seen | Kept |
+|---|---|---|
+| Windows | Windows Server 2025 Datacenter build 26100.34034 | a fact of Windows |
+| screen | 1024x768, 96 dpi | a fact of Windows |
+| taskbar | 0,720 1024x48 | a fact of Windows |
+| theme | AppsUseLightTheme 1, SystemUsesLightTheme 1 | a fact of Windows |
+| languages | en-US; UI en-US | a fact of Windows |
+| the stand-in for Claude is active with the keyboard in its field | yes | a fact of Windows |
+| Tysha.exe starts with its icon next to the clock | window 0x80268 after 205 ms | yes |
+| Tysha starts and leaves Claude active with the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the icon, as Windows put it | 790,720 32x48, the place of the arrow ^: the icon is under it | a fact of Windows |
+| the window of hidden icons | TopLevelWindowForOverflowXamlIsland: «Active. Waiting for you to start dictating» 746,663 40x40; «Service Fabric Local Cluster Manager» 786,663 40x40; «Safely Remove Hardware and Eject Media» 826,663 40x40 | a fact of Windows |
+| the icon in it | arrow «Show Hidden Icons Hide» 790,720 32x48; Windows says 746,663 40x40, not on the taskbar; the window shows 746,663 40x40 | a fact of Windows |
+| the active window after the click under the arrow | 0x110238 TopLevelWindowForOverflowXamlIsland of explorer | a fact of Windows |
+| a click on the icon under the arrow opens the menu, and it stays open | menu 592,373 348x309 | yes |
+| a click in Claude closes the menu | closed | yes |
+| the icon is promoted to the taskbar in the registry | 9277561944092668659: D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe, IsPromoted none → 1 | a fact of Windows |
+| the icon after that | 790,720 32x48, on the taskbar | a fact of Windows |
+| a real click on the icon | not tried: the icon is not on the taskbar | a fact of Windows |
+| the menu opens in front of Claude | menu 632,430 348x309 | yes |
+| the window of the menu cannot be activated (WS_EX_NOACTIVATE) | 0x08080088 | yes |
+| the window of the menu | Tysha.Menu, tool window True, topmost True, layered True | a fact of Windows |
+| Claude keeps the keyboard when the menu opens | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| buttons | Dark theme 918,454 38x38; Language 676,602 74x78; Pause 750,602 112x78; Quit 862,602 74x78 | a fact of Windows |
+| words | Active \| Waiting for you to start dictating \| Pause: until you choose Resume | a fact of Windows |
+| no button of the menu can take the keyboard | none of 4 | yes |
+| typing after the menu opened goes to Claude | «ty» | yes |
+| pause: under the pointer at 806,641 | window 0x6023C Tysha.Menu of Tysha (the menu); element «Pause» Button 750,602 112x78 | a fact of Windows |
+| pause: the menu after it | 632,430 348x309; Dark theme; Language; Resume; Quit | a fact of Windows |
+| click pause (Pause): the menu stays open | open | yes |
+| click pause (Pause): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-24 20:03:24.978 paused by the owner, will turn nothing off | yes |
+| resume: under the pointer at 806,641 | window 0x6023C Tysha.Menu of Tysha (the menu); element «Resume» Button 750,602 112x78 | a fact of Windows |
+| resume: the menu after it | 632,430 348x309; Dark theme; Language; Pause; Quit | a fact of Windows |
+| click resume (Resume): the menu stays open | open | yes |
+| click resume (Resume): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-24 20:03:25.974 resumed by the owner | yes |
+| details | this status has none | a fact of Windows |
+| theme: under the pointer at 937,473 | window 0x6023C Tysha.Menu of Tysha (the menu); element «Dark theme» Button 918,454 38x38 | a fact of Windows |
+| theme: the menu after it | 632,430 348x309; Light theme, like Windows; Language; Pause; Quit | a fact of Windows |
+| click theme (Dark theme): the menu stays open | open | yes |
+| click theme (Dark theme): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu changes its theme | «Dark theme» → «Light theme, like Windows» | yes |
+| the theme is saved | theme=dark | yes |
+| language: under the pointer at 713,641 | window 0x6023C Tysha.Menu of Tysha (the menu); element «Language» Button 676,602 74x78 | a fact of Windows |
+| language: the menu after it | 632,430 348x309; Light theme, like Windows; Language; Pause; Quit; Українська; English | a fact of Windows |
+| click language (Language): the menu stays open | open | yes |
+| click language (Language): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the list of languages is open |  | yes |
+| choose uk: under the pointer at 770,664 | window 0x6023C Tysha.Menu of Tysha (the menu); element «Українська» Button 697,652 146x24 | a fact of Windows |
+| choose uk: the menu after it | 632,430 348x309; Світла тема, як у Windows; Мова; Пауза; Вийти | a fact of Windows |
+| click choose uk (Українська): the menu stays open | open | yes |
+| click choose uk (Українська): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu speaks the chosen language | Пауза | yes |
+| the language is saved | language=uk theme=dark | yes |
+| typing after the clicks in the menu goes to Claude | «ty» | yes |
+| a click in Claude closes the menu | closed | yes |
+| Claude has the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| quit: under the pointer at 899,641 | window 0x7023C Tysha.Menu of Tysha (the menu); element «Вийти» Button 862,602 74x78 | a fact of Windows |
+| click quit (Вийти): Claude keeps the keyboard | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| Quit ends Tysha with 0 | exit 0 | yes |
+| the log says the owner quit | 2026-12-24 20:03:30.449 Tysha stopped | yes |
+| the icon is gone | gone | yes |
+| Claude keeps the keyboard after Quit | active: 0x70214 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+
+Every rule kept.
+
+
+===== Measured
+| What | C# 1.0.2 | Rust |
+| --- | --- | --- |
+| Size of the file, bytes | 406016 | 1003008 |
+| From the start to the icon, ms | 126 (121–1455) | 21 (20–23) |
+| The menu for the first time, ms | 138 (137–857) | 49 (39–58) |
+| The menu again, ms | 81 (73–154) | 42 (42–59) |
+| Private working set, MB, menu never opened | 16.3 (13.7 + 2.6) | 3.1 (1.7 + 1.3) |
+| Private bytes, MB, menu never opened | 48.4 (36.1 + 12.2) | 4.3 (2.5 + 1.9) |
+| Working set with what is shared, MB, menu never opened | 62.8 (44.8 + 18.0) | 23.8 (13.3 + 10.5) |
+| Private working set, MB, after the menu | 28.2 (25.6 + 2.6) | 3.7 (2.4 + 1.3) |
+| Private bytes, MB, after the menu | 64.0 (51.8 + 12.3) | 5.3 (3.4 + 1.9) |
+| Working set with what is shared, MB, after the menu | 83.6 (65.9 + 17.7) | 27.3 (16.8 + 10.5) |
+| Processor while idle, % of one core | 0.105 (0.105–0.113) | 0.145 (0.136–0.149) |
+
+Times: the middle of 10 starts (the least–the most). Memory and processor: both processes (--run + --watchdog) with no dictation, no Claude and no Discord; memory as in the last of 3 rounds, the processor as the middle of them, 45 s each.
+
+
+===== Measured in lines
+4 processors, 2597203 cycles in 1 ms
+C# 1.0.2, start 1: window of the icon 783 ms, icon 1455 ms, menu first 857 ms, again 154 ms
+Rust, start 1: window of the icon 17 ms, icon 21 ms, menu first 42 ms, again 42 ms
+C# 1.0.2, start 2: window of the icon 80 ms, icon 124 ms, menu first 138 ms, again 74 ms
+Rust, start 2: window of the icon 15 ms, icon 21 ms, menu first 42 ms, again 59 ms
+C# 1.0.2, start 3: window of the icon 80 ms, icon 124 ms, menu first 155 ms, again 74 ms
+Rust, start 3: window of the icon 16 ms, icon 21 ms, menu first 42 ms, again 42 ms
+C# 1.0.2, start 4: window of the icon 81 ms, icon 124 ms, menu first 138 ms, again 74 ms
+Rust, start 4: window of the icon 16 ms, icon 21 ms, menu first 58 ms, again 42 ms
+C# 1.0.2, start 5: window of the icon 77 ms, icon 121 ms, menu first 138 ms, again 90 ms
+Rust, start 5: window of the icon 15 ms, icon 21 ms, menu first 58 ms, again 43 ms
+C# 1.0.2, start 6: window of the icon 80 ms, icon 123 ms, menu first 138 ms, again 90 ms
+Rust, start 6: window of the icon 16 ms, icon 22 ms, menu first 42 ms, again 58 ms
+C# 1.0.2, start 7: window of the icon 83 ms, icon 127 ms, menu first 138 ms, again 90 ms
+Rust, start 7: window of the icon 17 ms, icon 21 ms, menu first 39 ms, again 42 ms
+C# 1.0.2, start 8: window of the icon 161 ms, icon 207 ms, menu first 137 ms, again 74 ms
+Rust, start 8: window of the icon 16 ms, icon 20 ms, menu first 56 ms, again 42 ms
+C# 1.0.2, start 9: window of the icon 89 ms, icon 140 ms, menu first 152 ms, again 88 ms
+Rust, start 9: window of the icon 18 ms, icon 23 ms, menu first 58 ms, again 55 ms
+C# 1.0.2, start 10: window of the icon 83 ms, icon 128 ms, menu first 138 ms, again 73 ms
+Rust, start 10: window of the icon 15 ms, icon 21 ms, menu first 58 ms, again 42 ms
+C# 1.0.2, round 1: processor while idle 0.113 % (0.113 + 0.000)
+  the busiest threads: without a name 0.084 %, without a name 0.019 %, without a name 0.005 %, without a name 0.000 %
+Rust, round 1: processor while idle 0.145 % (0.145 + 0.000)
+  the busiest threads: discord 0.131 %, microphone 0.013 %, logic 0.001 %, main 0.000 %
+C# 1.0.2, round 2: processor while idle 0.105 % (0.105 + 0.000)
+  the busiest threads: without a name 0.079 %, without a name 0.019 %, without a name 0.005 %, without a name 0.000 %
+Rust, round 2: processor while idle 0.149 % (0.149 + 0.000)
+  the busiest threads: discord 0.136 %, microphone 0.013 %, logic 0.001 %, main 0.000 %
+C# 1.0.2, round 3: processor while idle 0.105 % (0.105 + 0.000)
+  the busiest threads: without a name 0.080 %, without a name 0.019 %, without a name 0.005 %, without a name 0.000 %
+C# 1.0.2: Private working set, MB, menu never opened: 16.3 (13.7 + 2.6)
+C# 1.0.2: Private bytes, MB, menu never opened: 48.4 (36.1 + 12.2)
+C# 1.0.2: Working set with what is shared, MB, menu never opened: 62.8 (44.8 + 18.0)
+C# 1.0.2: Private working set, MB, after the menu: 28.2 (25.6 + 2.6)
+C# 1.0.2: Private bytes, MB, after the menu: 64.0 (51.8 + 12.3)
+C# 1.0.2: Working set with what is shared, MB, after the menu: 83.6 (65.9 + 17.7)
+Rust, round 3: processor while idle 0.136 % (0.136 + 0.000)
+  the busiest threads: discord 0.122 %, microphone 0.013 %, logic 0.001 %, main 0.000 %
+Rust: Private working set, MB, menu never opened: 3.1 (1.7 + 1.3)
+Rust: Private bytes, MB, menu never opened: 4.3 (2.5 + 1.9)
+Rust: Working set with what is shared, MB, menu never opened: 23.8 (13.3 + 10.5)
+Rust: Private working set, MB, after the menu: 3.7 (2.4 + 1.3)
+Rust: Private bytes, MB, after the menu: 5.3 (3.4 + 1.9)
+Rust: Working set with what is shared, MB, after the menu: 27.3 (16.8 + 10.5)
