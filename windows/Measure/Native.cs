@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 namespace Measure
@@ -64,6 +66,48 @@ namespace Measure
 
         public static ulong Cycles(IntPtr process) =>
             QueryProcessCycleTime(process, out var cycles) ? cycles : throw new Win32Exception();
+
+        private const uint ThreadQueryLimitedInformation = 0x0800;
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern IntPtr OpenThread(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, uint thread);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool QueryThreadCycleTime(IntPtr thread, out ulong cycles);
+
+        [DllImport("kernel32.dll")]
+        private static extern int GetThreadDescription(IntPtr thread, out IntPtr description);
+
+        [DllImport("kernel32.dll")]
+        private static extern IntPtr LocalFree(IntPtr memory);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CloseHandle(IntPtr handle);
+
+        /// <summary>The cycles of each thread that is there now, with the name the program gave it: threads of Rust have one,
+        /// those of .NET Framework do not.</summary>
+        public static Dictionary<int, (string Name, ulong Cycles)> Threads(Process process)
+        {
+            var threads = new Dictionary<int, (string, ulong)>();
+            process.Refresh();
+            foreach (ProcessThread each in process.Threads)
+            {
+                var thread = OpenThread(ThreadQueryLimitedInformation, false, (uint)each.Id);
+                // Ended meanwhile.
+                if (thread == IntPtr.Zero) continue;
+                var name = "";
+                if (GetThreadDescription(thread, out var description) >= 0)
+                {
+                    name = Marshal.PtrToStringUni(description) ?? "";
+                    LocalFree(description);
+                }
+                if (QueryThreadCycleTime(thread, out var cycles)) threads[each.Id] = (name.Length == 0 ? "without a name" : name, cycles);
+                CloseHandle(thread);
+            }
+            return threads;
+        }
 
         public static Cost CostOf(IntPtr process)
         {

@@ -310,7 +310,7 @@ jobs:
           Get-Process Discord -ErrorAction SilentlyContinue | Where-Object Path -like "$env:RUNNER_TEMP*" | Stop-Process -Force
           $results = Join-Path $env:RUNNER_TEMP 'results/measure'
           $arguments = @("C# 1.0.2=$((Resolve-Path $env:CSHARP).Path)", "Rust=$((Resolve-Path $env:RUST).Path)")
-          & (Resolve-Path ./Measure/bin/Release/net48/Measure.exe).Path $results 10 120 @arguments
+          & (Resolve-Path ./Measure/bin/Release/net48/Measure.exe).Path $results 10 45 @arguments
           $code = $LASTEXITCODE
           $table = Get-Content (Join-Path $results 'measure.md') -Raw
           Add-Content $env:GITHUB_STEP_SUMMARY "### Both versions, measured`n`n$table`n"

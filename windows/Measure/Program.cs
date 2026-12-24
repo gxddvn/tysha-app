@@ -32,6 +32,8 @@ namespace Measure
         /// <summary>After the start, before the first memory: whatever Tysha still does then has settled.</summary>
         private static readonly TimeSpan Settling = TimeSpan.FromSeconds(30);
 
+        private const int IdleRounds = 3;
+
         private static readonly List<string> Lines = new List<string>();
 
         private sealed class Version
@@ -50,6 +52,8 @@ namespace Measure
             public List<double> SecondMenu { get; } = new List<double>();
             /// <summary>What the table says, by the row.</summary>
             public Dictionary<string, string> Idle { get; } = new Dictionary<string, string>();
+            /// <summary>Both processes at rest, % of one core, one number a round.</summary>
+            public List<double> Processor { get; } = new List<double>();
         }
 
         private static int Main(string[] arguments)
@@ -90,7 +94,9 @@ namespace Measure
                 var working = versions.ToList();
                 for (var round = 1; round <= starts; round++)
                     working.RemoveAll(version => !Works(version, () => Start(version, round)));
-                foreach (var version in versions) Works(version, () => Idle(version, idle, cyclesPerMillisecond));
+                // In turn, and several times: the numbers are so small that one of them says little.
+                for (var round = 1; round <= IdleRounds; round++)
+                    foreach (var version in versions) Works(version, () => Idle(version, round, idle, cyclesPerMillisecond));
             }
             catch (Exception failure)
             {
@@ -128,7 +134,7 @@ namespace Measure
         }
 
         /// <summary>The two processes as they run after a login: "--watchdog", which starts "--run" itself.</summary>
-        private static void Idle(Version version, TimeSpan time, double cyclesPerMillisecond)
+        private static void Idle(Version version, int round, TimeSpan time, double cyclesPerMillisecond)
         {
             NothingRuns();
             using var watchdog = Launch(version.File, "--watchdog");
@@ -138,6 +144,7 @@ namespace Measure
             if (tysha.Id == watchdog.Id) throw new InvalidOperationException("the watchdog has the icon itself");
             Thread.Sleep(Settling);
             var before = (Watchdog: Native.CostOf(watchdog.Handle), Tysha: Native.CostOf(tysha.Handle));
+            var threads = Native.Threads(tysha);
             var clock = Stopwatch.StartNew();
             Thread.Sleep(time);
             var after = (Watchdog: Native.CostOf(watchdog.Handle), Tysha: Native.CostOf(tysha.Handle));
@@ -145,10 +152,22 @@ namespace Measure
             double Share(Cost from, Cost to) => (to.Cycles - from.Cycles) / cyclesPerMillisecond / elapsed * 100;
             var tyshaShare = Share(before.Tysha, after.Tysha);
             var watchdogShare = Share(before.Watchdog, after.Watchdog);
+            version.Processor.Add(tyshaShare + watchdogShare);
+            Write(string.Format(CultureInfo.InvariantCulture, "{0}, round {1}: processor while idle {2:0.000} % ({3:0.000} + {4:0.000})",
+                version.Name, round, tyshaShare + watchdogShare, tyshaShare, watchdogShare));
+            var busiest = Native.Threads(tysha)
+                .Select(each => (each.Value.Name, Cycles: each.Value.Cycles - (threads.TryGetValue(each.Key, out var was) ? was.Cycles : 0)))
+                .OrderByDescending(each => each.Cycles).Take(4)
+                .Select(each => string.Format(CultureInfo.InvariantCulture, "{0} {1:0.000} %", each.Name, each.Cycles / cyclesPerMillisecond / elapsed * 100));
+            Write($"  the busiest threads: {string.Join(", ", busiest)}");
 
-            OpenMenu(tysha, tray);
-            CloseMenu(tysha, tray);
-            Thread.Sleep(Settling);
+            // The memory is one and the same every time, so the last round is enough for the menu.
+            if (round == IdleRounds)
+            {
+                OpenMenu(tysha, tray);
+                CloseMenu(tysha, tray);
+                Thread.Sleep(Settling);
+            }
             var later = (Watchdog: Native.CostOf(watchdog.Handle), Tysha: Native.CostOf(tysha.Handle));
 
             void Memory(string when, (Cost Watchdog, Cost Tysha) cost)
@@ -161,9 +180,7 @@ namespace Measure
             }
             Memory("menu never opened", after);
             Memory("after the menu", later);
-            version.Idle["Processor while idle, % of one core"] =
-                string.Format(CultureInfo.InvariantCulture, "{0:0.000} ({1:0.000} + {2:0.000})", tyshaShare + watchdogShare, tyshaShare, watchdogShare);
-            foreach (var row in version.Idle) Write($"{version.Name}: {row.Key}: {row.Value}");
+            foreach (var row in version.Idle.Where(_ => round == IdleRounds)) Write($"{version.Name}: {row.Key}: {row.Value}");
             Stop(tysha);
             if (!watchdog.WaitForExit(15000)) throw new InvalidOperationException("the watchdog did not stop within 15 s");
         }
@@ -303,12 +320,12 @@ namespace Measure
 
         private static string Mega(long bytes) => (bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture);
 
-        private static string Spread(List<double> values)
+        private static string Spread(List<double> values, string format = "0")
         {
             if (values.Count == 0) return "not measured";
             var sorted = values.OrderBy(each => each).ToList();
             var middle = sorted.Count % 2 == 1 ? sorted[sorted.Count / 2] : (sorted[sorted.Count / 2 - 1] + sorted[sorted.Count / 2]) / 2;
-            return string.Format(CultureInfo.InvariantCulture, "{0:0} ({1:0}–{2:0})", middle, sorted[0], sorted[sorted.Count - 1]);
+            return string.Format(CultureInfo.InvariantCulture, $"{{0:{format}}} ({{1:{format}}}–{{2:{format}}})", middle, sorted[0], sorted[sorted.Count - 1]);
         }
 
         private static string Table(List<Version> versions, int starts, TimeSpan idle)
@@ -323,8 +340,9 @@ namespace Measure
             Row("The menu again, ms", each => Spread(each.SecondMenu));
             foreach (var row in versions.SelectMany(each => each.Idle.Keys).Distinct())
                 Row(row, each => each.Idle.TryGetValue(row, out var value) ? value : "not measured");
-            table.AppendLine().AppendLine($"Times: the middle of {starts} starts (the least–the most). Memory and processor: both processes (--run + --watchdog), "
-                + $"over {idle.TotalSeconds:0} s with no dictation, no Claude and no Discord.");
+            Row("Processor while idle, % of one core", each => Spread(each.Processor, "0.000"));
+            table.AppendLine().AppendLine($"Times: the middle of {starts} starts (the least–the most). Memory and processor: both processes (--run + --watchdog) "
+                + $"with no dictation, no Claude and no Discord; memory as in the last of {IdleRounds} rounds, the processor as the middle of them, {idle.TotalSeconds:0} s each.");
             return table.ToString();
         }
 
