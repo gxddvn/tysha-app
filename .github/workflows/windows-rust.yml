@@ -195,11 +195,11 @@ jobs:
           $steps = Get-Content (Join-Path $results 'fake-discord.log') |
             Select-String -Pattern 'runner: |achieved as: |: Tysha said |the fake Discord started|watch, \d+ s: |discord watch 24 while' |
             ForEach-Object { $_.Line }
-          Notices "Fake Discord steps" (($steps | Out-String).TrimEnd()) 3
+          if ($code -ne 0) { Notices "Fake Discord steps" (($steps | Out-String).TrimEnd()) 3 }
           $first = Get-Content (Join-Path $results 'fake-discord.log') |
             Select-String -Pattern ' (windows of discord|discord process|panel: |  switch \d|look: |UI Automation: |tysha: |screen: )' |
             Select-Object -First 40 | ForEach-Object { $_.Line }
-          Notices "Fake Discord as Tysha sees it" (($first | Out-String).TrimEnd()) 2
+          if ($code -ne 0) { Notices "Fake Discord as Tysha sees it" (($first | Out-String).TrimEnd()) 2 }
           exit $code
 
       # The same check as for the C# version (DM-CORE-007): a dictation, its end, a pause, a stop, the end of the session, a
@@ -218,13 +218,14 @@ jobs:
           $table = Get-Content (Join-Path $results 'whole-run.md') -Raw
           Add-Content $env:GITHUB_STEP_SUMMARY "### The whole run with a fake Discord`n`n$table`n"
           Notices "Whole run table" $table 5
-          Notices "Whole run log of Tysha" ((Get-Content (Join-Path $results 'Tysha.log') | Out-String).TrimEnd()) 3
+          if ($code -ne 0) { Notices "Whole run log of Tysha" ((Get-Content (Join-Path $results 'Tysha.log') | Out-String).TrimEnd()) 3 }
           Notices "Whole run log summary" ((python ../scripts/log-summary.py (Join-Path $results 'Tysha.log') --all 2>&1 | Out-String).TrimEnd()) 2
           exit $code
 
       # The same check as for the C# version (DM-APP-006): the window of the installation, the autostart, a crash, the end of
       # the session, an update, also in the middle of a dictation, and the removal through Settings → Apps.
       - name: Install, start, update and remove
+        id: install
         if: ${{ !cancelled() }}
         run: |
           . ./rust/report.ps1
@@ -239,7 +240,7 @@ jobs:
           $table = Get-Content (Join-Path $results 'install.md') -Raw
           Add-Content $env:GITHUB_STEP_SUMMARY "### Install, start, update and remove`n`n$table`n"
           Notices "Install table" $table 6
-          Notices "Install steps" ((Get-Content (Join-Path $results 'install.log') | Out-String).TrimEnd()) 4
+          if ($code -ne 0) { Notices "Install steps" ((Get-Content (Join-Path $results 'install.log') | Out-String).TrimEnd()) 4 }
           exit $code
 
       - name: The log of the installation
@@ -248,25 +249,18 @@ jobs:
           . ./rust/report.ps1
           $log = Join-Path $env:RUNNER_TEMP 'results/install/Tysha.log'
           if (-not (Test-Path $log)) { "no log"; exit 0 }
-          Notices "Install log of Tysha" ((Get-Content $log | Out-String).TrimEnd()) 4
+          if ('${{ steps.install.outcome }}' -ne 'success') { Notices "Install log of Tysha" ((Get-Content $log | Out-String).TrimEnd()) 4 }
           Notices "Install log summary" ((python ../scripts/log-summary.py $log --all 2>&1 | Out-String).TrimEnd()) 2
           exit 0
 
-      # Two steps, because one may write only ten notices. The whole window with its shadow, at 100 %.
+      # Without the shadow, which lets the screen behind shine through.
       - name: How the window of the installation looks
         if: ${{ !cancelled() }}
         run: |
           . ./rust/report.ps1
-          $screens = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/install/screens') -Filter '*.png' -ErrorAction SilentlyContinue | Sort-Object Name
+          $screens = @(Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/install/screens') -Filter '*.png' -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -ExpandProperty FullName)
           "$($screens.Count) screens"
-          Picture "Setup picture A" @($screens | Select-Object -First 2 -ExpandProperty FullName) 0 0 744 448
-
-      - name: How the window of the installation looks, the last pages
-        if: ${{ !cancelled() }}
-        run: |
-          . ./rust/report.ps1
-          $screens = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/install/screens') -Filter '*.png' -ErrorAction SilentlyContinue | Sort-Object Name
-          Picture "Setup picture B" @($screens | Select-Object -Last 2 -ExpandProperty FullName) 0 0 744 448
+          Picture "Setup picture" @($screens[1], $screens[2], $screens[-2]) 32 32 680 384 0.75 8
 
       # The same check as for the C# version (DM-APP-005): every button of the menu next to a stand-in for Claude, which must
       # never lose the keyboard.
@@ -282,7 +276,7 @@ jobs:
           $table = Get-Content (Join-Path $results 'menu.md') -Raw
           Add-Content $env:GITHUB_STEP_SUMMARY "### The menu next to the clock`n`n$table`n"
           Notices "Menu table" $table 5
-          Notices "Menu steps" ((Get-Content (Join-Path $results 'menu.log') | Out-String).TrimEnd()) 5
+          if ($code -ne 0) { Notices "Menu steps" ((Get-Content (Join-Path $results 'menu.log') | Out-String).TrimEnd()) 5 }
           exit $code
 
       - name: How the menu looks

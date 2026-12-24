@@ -1,5 +1,6 @@
 # For the workflow of the Rust version: what a step has found, for anyone. The log of a step is shown only to a signed-in
-# user, the summary and the notices to everyone. A step may write 10 notices, each at most 4 KB.
+# user, the summary and the notices to everyone. A step may write 10 notices, each at most 4 KB, and a whole job 50: what comes
+# after those is lost without a word, so the long logs are shown only when something has failed.
 
 # Exit codes are checked by hand: a program that fails must still get its output shown.
 $PSNativeCommandUseErrorActionPreference = $false
@@ -38,16 +39,19 @@ function Must([string] $title, [scriptblock] $command) {
 }
 
 # The same part of several screens next to each other as one JPEG in the notices, small enough for them.
-function Picture([string] $title, [string[]] $files, [int] $left, [int] $top, [int] $width, [int] $height) {
+function Picture([string] $title, [string[]] $files, [int] $left, [int] $top, [int] $width, [int] $height, [double] $scale = 1, [int] $most = 6) {
   Add-Type -AssemblyName System.Drawing
   $files = @($files | Where-Object { $_ -and (Test-Path $_) })
   if ($files.Count -eq 0) { "no screens for $title"; return }
-  $sheet = [Drawing.Bitmap]::new($width * $files.Count, $height)
+  $wide = [int] ($width * $scale)
+  $high = [int] ($height * $scale)
+  $sheet = [Drawing.Bitmap]::new($wide * $files.Count, $high)
   $graphics = [Drawing.Graphics]::FromImage($sheet)
+  if ($scale -ne 1) { $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic }
   for ($index = 0; $index -lt $files.Count; $index++) {
     $screen = [Drawing.Bitmap]::new($files[$index])
     $from = [Drawing.Rectangle]::new($left, $top, $width, $height)
-    $graphics.DrawImage($screen, [Drawing.Rectangle]::new($width * $index, 0, $width, $height), $from, [Drawing.GraphicsUnit]::Pixel)
+    $graphics.DrawImage($screen, [Drawing.Rectangle]::new($wide * $index, 0, $wide, $high), $from, [Drawing.GraphicsUnit]::Pixel)
     $screen.Dispose()
   }
   $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
@@ -56,11 +60,11 @@ function Picture([string] $title, [string[]] $files, [int] $left, [int] $top, [i
     $settings.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality, [long] $quality)
     $memory = [IO.MemoryStream]::new()
     $sheet.Save($memory, $codec, $settings)
-    if ($memory.Length -le 26000) { break }
+    if ($memory.Length -le $most * 2900) { break }
   }
   $text = [Convert]::ToBase64String($memory.ToArray())
   "${title}: $($files.Count) screens, $($memory.Length) bytes at quality $quality"
-  for ($part = 1; ($part - 1) * 3900 -lt $text.Length -and $part -le 10; $part++) {
+  for ($part = 1; ($part - 1) * 3900 -lt $text.Length -and $part -le $most; $part++) {
     $start = ($part - 1) * 3900
     Write-Output "::notice title=${title} ${part}::$($text.Substring($start, [Math]::Min(3900, $text.Length - $start)))"
   }
