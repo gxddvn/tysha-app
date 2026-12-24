@@ -1,0 +1,409 @@
+DM-TECH-004: the try in Rust and the C# version 1.0.2 on windows-latest, 2026-12-24, commit 16f805c.
+https://github.com/gxddvn/tysha-app/actions/runs/51648709642, every step ended with success. What follows are its notices as
+GitHub gives them; a long text is cut there after a few parts.
+
+
+===== The file
+927744 bytes, Tysha 1.0.2, file 1.0.2.0: D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe
+406016 bytes, Tysha 1.0.2, file 1.0.2.0: D:\a\tysha-app\tysha-app\windows\Tysha\bin\Release\net48\Tysha.exe
+--version: Tysha 1.0.2, exit 0
+an unknown argument: Tysha: unknown arguments: --no-such-argument, exit 64
+the icon of the file: 32x32
+functions that could raise a window or press a key: none
+names of libraries in the program: advapi32.dll, api-ms-win-core-synch-l1-2-0.dll, bcryptprimitives.dll, combase.dll, dbghelp.dll, dwmapi.dll, dwrite.dll, gdi32.dll, kernel32.dll, ntdll.dll, ole32.dll, oleaut32.dll, shell32.dll, uiautomationcore.dll, user32.dll, version.dll, wtsapi32.dll
+
+===== The background run
+SUCCESS: Sent termination signal to the process with PID 6200.
+stopped by taskkill with exit 0
+2026-12-24 19:02:40.622 Tysha 1.0.2 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+2026-12-24 19:02:40.622 this is the try in Rust (DM-TECH-004): it only watches and turns nothing off
+2026-12-24 19:02:45.778 Tysha stopped
+
+===== microphone state
+2026-12-24 19:02:46.454 Tysha 1.0.2 microphone state: only looks and writes, presses nothing
+2026-12-24 19:02:46.456 windows: Windows Server 2025 Datacenter ServerDatacenter 24H2, build 26100.34034
+2026-12-24 19:02:46.458 processor AMD64, 64-bit process on 64-bit Windows, .NET Framework release 533509
+2026-12-24 19:02:46.488 tysha: process 6656, not claude, path D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe, package none, started 2026-12-24 19:02:46.442, parent 1312, kind main, elevated
+2026-12-24 19:02:46.488 claude is known by its package Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, by the folder of such a package, or by %LOCALAPPDATA%\AnthropicClaude
+2026-12-24 19:02:46.505 claude.exe now: none
+2026-12-24 19:02:46.505 registry: no HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+2026-12-24 19:02:46.510 no default capture device for Console, HRESULT 0x80070490
+2026-12-24 19:02:46.510 no default capture device for Communications, HRESULT 0x80070490
+2026-12-24 19:02:46.510 no capture devices at all, in any state
+2026-12-24 19:02:46.510 active capture devices: none; no sessions
+2026-12-24 19:02:46.510 Claude is listening: no
+exit 0
+
+===== microphone watch 5 after starting Audiosrv
+2026-12-24 19:02:47.596 Tysha 1.0.2 microphone watch: only looks and writes, presses nothing
+2026-12-24 19:02:47.596 a copy of these lines: C:\Users\runneradmin\AppData\Local\Tysha\microphone-2026-12-24-190247.log
+2026-12-24 19:02:47.596 watching for 5 s
+2026-12-24 19:02:47.599 windows: Windows Server 2025 Datacenter ServerDatacenter 24H2, build 26100.34034
+2026-12-24 19:02:47.599 processor AMD64, 64-bit process on 64-bit Windows, .NET Framework release 533509
+2026-12-24 19:02:47.631 tysha: process 5752, not claude, path D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe, package none, started 2026-12-24 19:02:47.583, parent 1312, kind main, elevated
+2026-12-24 19:02:47.635 claude is known by its package Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, by the folder of such a package, or by %LOCALAPPDATA%\AnthropicClaude
+2026-12-24 19:02:47.653 claude.exe now: none
+2026-12-24 19:02:47.653 registry: no HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+2026-12-24 19:02:47.657 no default capture device for Console, HRESULT 0x80070490
+2026-12-24 19:02:47.657 no default capture device for Communications, HRESULT 0x80070490
+2026-12-24 19:02:47.657 no capture devices at all, in any state
+2026-12-24 19:02:47.657 active capture devices: none; no sessions
+2026-12-24 19:02:52.653 summary: watched 5.0 s; looks 5: launch 1, event 0, poll 4
+2026-12-24 19:02:52.653 summary: events from Windows 0
+2026-12-24 19:02:52.653 summary: changes 0: after an event 0, at launch 0, found only by the poll 0
+2026-12-24 19:02:52.653 summary: devices with sessions 0; sessions seen 0, Claude's 0, shared 0
+2026-12-24 19:02:52.653 summary: Claude's processes that held a microphone: none
+2026-12-24 19:02:52.653 summary: problems 0
+2026-12-24 19:02:52.653 summary: the registry was not watched
+exit 0
+
+===== Fake Discord table
+Runner: windows Windows Server 2025 Datacenter build 26100.34034; session 2, screen 1024x768; explorer runs; UAC EnableLUA 1; foreground at the start: 0x50138 CASCADIA_HOSTING_WINDOW_CLASS.
+
+Tysha.exe saw: tysha: integrity high; screen: session flags 1.
+
+| Window of Discord | Achieved as | Found | Read | Pressed off, on | Repeat pressed nothing | Window not raised |
+|---|---|---|---|---|---|---|
+| in front | foreground the fake Discord; fake visible, 12,10 1000x700 | yes | yes | yes in 49 ms, yes in 49 ms | yes | yes |
+| behind another window | foreground the cover; fake visible, 12,10 1000x700, under the cover | yes | yes | yes in 49 ms, yes in 49 ms | yes | yes |
+| minimized | foreground 0x50138 CASCADIA_HOSTING_WINDOW_CLASS; fake visible, minimized, -32000,-32000 160x28 | yes | yes | yes in 39 ms, yes in 38 ms | yes | yes |
+| closed to the tray | closed to the tray: foreground the fake Discord; fake hidden, 12,10 1000x700 | yes | yes | yes in 50 ms, yes in 49 ms | yes | yes |
+| on another desktop | another desktop: foreground 0x100B2 Progman; fake visible, cloaked 2, 12,10 1000x700 | yes | yes | yes in 49 ms, yes in 49 ms | yes | yes |
+
+| Case | Expected | Tysha said | The page | Result |
+|---|---|---|---|---|
+| Discord is not running | unknown, not running | headphones unknown: Discord is not running | - | yes |
+| started to the tray, never shown | unknown, the buttons are not visible, nothing pressed | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | read anyway |
+| the same, then opened | headphones on | headphones on, microphone on, in voice | headphones on, microphone on, in voice, presses 0 | yes |
+| not in a voice channel: state | headphones on, not in voice | headphones on, microphone on, not in voice | headphones on, microphone on, not in voice, presses 10 | yes |
+| not in a voice channel: off, on | nothing pressed: not in voice; already so | nothing pressed, not in voice; nothing pressed, already so | headphones on, microphone on, not in voice, presses 10 | yes |
+| microphone muted by hand: state, off, on | headphones on; done; done, the microphone stays muted | headphones on, microphone off, in voice; done, Discord switched in 49 ms; done, Discord switched in 39 ms | headphones on, microphone muted by hand, in voice, presses 12 | yes |
+| no red look: off, on | done; done | done, Discord switched in 1074 ms; done, Discord switched in 14 ms | headphones on, microphone on, in voice, no red look, presses 14 | yes |
+| Tysha with less rights than Discord: off | nothing pressed: Discord runs as administrator | done, Discord switched in 50 ms | headphones off, microphone on, in voice, presses 15 | pressed (integrity high) |
+
+`discord watch 24`: 3 s: closed to the tray, 7 s: opened again, 10 s: crashed, 14 s: started again. Tysha saw it not running: yes; found the buttons by itself 2 times: the buttons were seen 0.00 s after this Discord was first seen; the buttons were seen 0.00 s after this Discord was first seen.
+
+```text
+2026-12-24 19:03:22.660 Tysha 1.0.2 discord watch: only looks and writes, presses nothing
+2026-12-24 19:03:22.795 watch: headphones on, microphone on, in voice
+2026-12-24 19:03:22.795 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-24 19:03:33.532 watch: headphones unknown: Discord is not running
+2026-12-24 19:03:37.656 watch: headphones on, microphone on, in voice
+2026-12-24 19:03:37.656 the buttons were seen 0.00 s after this Discord was first seen
+2026-12-24 19:03:46.797 summary: watched 24.1 s; looks 24; changes of the state 2
+2026-12-24 19:03:46.797 summary: time by state: headphones on 19.9 s; headphones unknown: Discord is not running 4.1 s
+```
+
+**No rule broken.**
+
+
+===== Fake Discord steps
+19:02:56.505 runner: windows Windows Server 2025 Datacenter build 26100.34034
+19:02:56.507 runner: session 2, screen 1024x768
+19:02:56.507 runner: explorer runs
+19:02:56.507 runner: UAC EnableLUA 1
+19:02:56.507 runner: foreground at the start: 0x50138 CASCADIA_HOSTING_WINDOW_CLASS
+19:02:58.597 the fake Discord started hidden, process 6728, window 0x30044
+19:02:59.972 achieved as: foreground the fake Discord; fake visible, 12,10 1000x700
+19:03:00.901 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 0, the window stayed where it was
+19:03:01.250 off: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones off, microphone on, in voice, presses 1, the window stayed where it was
+19:03:01.555 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 1, the window stayed where it was
+19:03:01.907 on: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+19:03:02.211 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+19:03:03.277 achieved as: foreground the cover; fake visible, 12,10 1000x700, under the cover
+19:03:04.210 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 2, the window stayed where it was
+19:03:04.566 off: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones off, microphone on, in voice, presses 3, the window stayed where it was
+19:03:04.868 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 3, the window stayed where it was
+19:03:05.219 on: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+19:03:05.525 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+19:03:06.365 achieved as: foreground 0x50138 CASCADIA_HOSTING_WINDOW_CLASS; fake visible, minimized, -32000,-32000 160x28
+19:03:07.305 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 4, the window stayed where it was
+19:03:07.646 off: Tysha said "done, Discord switched in 39 ms", presses 1, page headphones off, microphone on, in voice, presses 5, the window stayed where it was
+19:03:07.946 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 5, the window stayed where it was
+19:03:08.286 on: Tysha said "done, Discord switched in 38 ms", presses 1, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+19:03:08.594 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+19:03:09.620 achieved as: closed to the tray: foreground the fake Discord; fake hidden, 12,10 1000x700
+19:03:10.539 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 6, the window stayed where it was
+19:03:10.890 off: Tysha said "done, Discord switched in 50 ms", presses 1, page headphones off, microphone on, in voice, presses 7, the window stayed where it was
+19:03:11.196 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 7, the window stayed where it was
+19:03:11.540 on: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+19:03:11.837 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+19:03:13.961 achieved as: another desktop: foreground 0x100B2 Progman; fake visible, cloaked 2, 12,10 1000x700
+19:03:14.883 state: Tysha said "headphones on, microphone on, in voice", presses 0, page headphones on, microphone on, in voice, presses 8, the window stayed where it was
+19:03:15.235 off: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones off, microphone on, in voice, presses 9, the window stayed where it was
+19:03:15.540 off: Tysha said "nothing pressed, already so", presses 0, page headphones off, microphone on, in voice, presses 9, the window stayed where it was
+19:03:15.888 on: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones on, microphone on, in voice, presses 10, the window stayed where it was
+19:03:16.204 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, in voice, presses 10, the window stayed where it was
+19:03:18.226 state: Tysha said "headphones on, microphone on, not in voice", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+19:03:18.524 off: Tysha said "nothing pressed, not in voice", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+19:03:18.821 on: Tysha said "nothing pressed, already so", presses 0, page headphones on, microphone on, not in voice, presses 10, the window stayed where it was
+19:03:19.368 state: Tysha said "headphones on, microphone off, in voice", presses 0, page headphones on, microphone muted by hand, in voice, presses 10, the window stayed where it was
+19:03:19.720 off: Tysha said "done, Discord switched in 49 ms", presses 1, page headphones off, microphone muted by hand, in voice, presses 11, the window stayed where it was
+19:03:20.063 on: Tysha said "done, Discord switched in 39 ms", presses 1, page headphones on, microphone muted by hand, in voice, presses 12, the window stayed where it was
+19:03:21.743 off: Tysha said "done, Discord switched in 1074 ms", presses 1, page headphones off, microphone on, in voice, no red look, presses 13, the window stayed where it was
+19:03:22.063 on: Tysha said "done, Discord switched in 14 ms", presses 1, page headphones on, microphone on, in voice, no red look, presses 14, the window stayed where it was
+19:03:22.638 --- discord watch 24 while Discord goes to the tray, comes back, crashes and starts again
+19:03:25.650 watch, 3 s: closed to the tray
+19:03:29.655 watch, 7 s: opened again
+19:03:32.767 watch, 10 s: crashed
+19:03:36.920 watch, 14 s: started again
+
+===== Fake Discord as Tysha sees it
+19:02:56.546   2026-12-24 19:02:56.523 tysha: integrity high
+19:02:56.546   2026-12-24 19:02:56.525 screen: session flags 1
+19:02:56.546   2026-12-24 19:02:56.527 discord processes: none
+19:02:56.546   2026-12-24 19:02:56.527 windows of discord: 0
+19:02:56.546   2026-12-24 19:02:56.540 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+19:02:56.546   2026-12-24 19:02:56.540 look: headphones unknown: Discord is not running, 0 questions, 0 elements, 2 ms
+19:02:59.008   2026-12-24 19:02:58.609 tysha: integrity high
+19:02:59.008   2026-12-24 19:02:58.611 screen: session flags 1
+19:02:59.008   2026-12-24 19:02:58.615 discord process 3548: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+19:02:59.008   2026-12-24 19:02:58.615 discord process 6728: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:02:59.008   2026-12-24 19:02:58.615 discord process 7052: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+19:02:59.008   2026-12-24 19:02:58.615 discord process 8140: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:02:59.008   2026-12-24 19:02:58.617 windows of discord: 16
+19:02:59.008   2026-12-24 19:02:58.670 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+19:02:59.008   2026-12-24 19:02:58.670 look: headphones unknown: the buttons are not visible, processes 3548 6728 7052 8140, session flags 1, Tysha high, Discord 6728 high, pages: 0x3007C: no panel in 2 elements, 3 questions, 2 elements, 52 ms
+19:02:59.008   2026-12-24 19:02:59.002 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+19:02:59.008   2026-12-24 19:02:59.002   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0
+19:02:59.008   2026-12-24 19:02:59.002   switch 2: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Deafen", toggle state 0
+19:02:59.008   2026-12-24 19:02:59.002 look: headphones on, microphone on, in voice, processes 3548 6728 7052 8140, session flags 1, Tysha high, Discord 6728 high, pages: 0x3007C: the panel, 22 elements, 35 questions, 22 elements, 82 ms
+19:02:59.448   2026-12-24 19:02:59.349 tysha: integrity high
+19:02:59.448   2026-12-24 19:02:59.352 screen: session flags 1
+19:02:59.448   2026-12-24 19:02:59.356 discord process 3548: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+19:02:59.448   2026-12-24 19:02:59.356 discord process 6728: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:02:59.448   2026-12-24 19:02:59.356 discord process 7052: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+19:02:59.448   2026-12-24 19:02:59.356 discord process 8140: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:02:59.448   2026-12-24 19:02:59.356 windows of discord: 18
+19:02:59.448   2026-12-24 19:02:59.442 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+19:02:59.448   2026-12-24 19:02:59.442   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0
+19:02:59.448   2026-12-24 19:02:59.442   switch 2: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Deafen", toggle state 0
+19:02:59.448   2026-12-24 19:02:59.444 UI Automation: automatic focus off, connection 1000 ms, transaction 1000 ms
+19:02:59.448   2026-12-24 19:02:59.444 look: headphones on, microphone on, in voice, processes 3548 6728 7052 8140, session flags 1, Tysha high, Discord 6728 high, pages: 0x3007C: the panel, 22 elements, 35 questions, 22 elements, 85 ms
+19:03:00.790   2026-12-24 19:03:00.691 tysha: integrity high
+19:03:00.790   2026-12-24 19:03:00.693 screen: session flags 1
+19:03:00.790   2026-12-24 19:03:00.697 discord process 3548: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity low, Tysha can reach it
+19:03:00.790   2026-12-24 19:03:00.697 discord process 6728: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:03:00.790   2026-12-24 19:03:00.697 discord process 7052: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity untrusted, Tysha can reach it
+19:03:00.790   2026-12-24 19:03:00.697 discord process 8140: path D:\a\_temp\fake-discord\Discord.exe, version 44.13.2, integrity high, Tysha can reach it
+19:03:00.790   2026-12-24 19:03:00.698 windows of discord: 18
+19:03:00.790   2026-12-24 19:03:00.785 panel: classes "panels_a7f3e1", role region, control type 50026, toggle state 2, 2 switches, in voice
+19:03:00.790   2026-12-24 19:03:00.785   switch 1: classes "button_p9z4 enabled_l0r6", role switch, control type 50000, label "Mute", toggle state 0
+
+===== Menu table
+| What | Seen | Kept |
+|---|---|---|
+| Windows | Windows Server 2025 Datacenter build 26100.34034 | a fact of Windows |
+| screen | 1024x768, 96 dpi | a fact of Windows |
+| taskbar | 0,720 1024x48 | a fact of Windows |
+| theme | AppsUseLightTheme 1, SystemUsesLightTheme 1 | a fact of Windows |
+| languages | en-US; UI en-US | a fact of Windows |
+| the stand-in for Claude is active with the keyboard in its field | yes | a fact of Windows |
+| Tysha.exe starts with its icon next to the clock | window 0x50044 after 203 ms | yes |
+| Tysha starts and leaves Claude active with the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the icon, as Windows put it | 790,720 32x48, the place of the arrow ^: the icon is under it | a fact of Windows |
+| the window of hidden icons | TopLevelWindowForOverflowXamlIsland: «Active. Waiting for you to start dictating» 746,663 40x40; «Service Fabric Local Cluster Manager» 786,663 40x40; «Safely Remove Hardware and Eject Media» 826,663 40x40 | a fact of Windows |
+| the icon in it | arrow «Show Hidden Icons Hide» 790,720 32x48; Windows says 746,663 40x40, not on the taskbar; the window shows 746,663 40x40 | a fact of Windows |
+| the active window after the click under the arrow | 0x200A4 TopLevelWindowForOverflowXamlIsland of explorer | a fact of Windows |
+| a click on the icon under the arrow opens the menu, and it stays open | menu 592,373 348x309 | yes |
+| a click in Claude closes the menu | closed | yes |
+| the icon is promoted to the taskbar in the registry | 9800143833592468415: D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe, IsPromoted none → 1 | a fact of Windows |
+| the icon after that | 790,720 40x40, on the taskbar | a fact of Windows |
+| the active window after the click | 0x40012 Shell_TrayWnd of explorer | a fact of Windows |
+| the active window after the click is not Tysha's | 0x40012 Shell_TrayWnd of explorer | yes |
+| a real click on the icon opens the menu, and it stays open | menu 632,430 348x309 | yes |
+| the menu is where it belongs: 5 points above the taskbar, in the middle above the icon | menu 656,454 300x261, expected 656,454 300x261, 5 pixels above the taskbar | yes |
+| a second click on the icon closes the menu | closed | yes |
+| a third click opens it again | open | yes |
+| a click in Claude closes the menu | closed | yes |
+| the active window after that | 0x60014 the stand-in for Claude | a fact of Windows |
+| the menu opens in front of Claude | menu 632,430 348x309 | yes |
+| the window of the menu cannot be activated (WS_EX_NOACTIVATE) | 0x08080088 | yes |
+| the window of the menu | Tysha.Menu, tool window True, topmost True, layered True | a fact of Windows |
+| Claude keeps the keyboard when the menu opens | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| buttons | Dark theme 918,454 38x38; Language 676,602 74x78; Pause 750,602 112x78; Quit 862,602 74x78 | a fact of Windows |
+| words | Active \| Waiting for you to start dictating \| Pause: until you choose Resume | a fact of Windows |
+| no button of the menu can take the keyboard | none of 4 | yes |
+| typing after the menu opened goes to Claude | «ty» | yes |
+| pause: under the pointer at 806,641 | window 0x601D6 Tysha.Menu of Tysha (the menu); element «Pause» Button 750,602 112x78 | a fact of Windows |
+| pause: the menu after it | 632,430 348x309; Dark theme; Language; Resume; Quit | a fact of Windows |
+| click pause (Pause): the menu stays open | open | yes |
+| click pause (Pause): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-24 19:03:58.244 paused by the owner, will turn nothing off | yes |
+| resume: under the pointer at 806,641 | window 0x601D6 Tysha.Menu of Tysha (the menu); element «Resume» Button 750,602 112x78 | a fact of Windows |
+| resume: the menu after it | 632,430 348x309; Dark theme; Language; Pause; Quit | a fact of Windows |
+| click resume (Resume): the menu stays open | open | yes |
+| click resume (Resume): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the log says so | 2026-12-24 19:03:59.243 resumed by the owner | yes |
+| details | this status has none | a fact of Windows |
+| theme: under the pointer at 937,473 | window 0x601D6 Tysha.Menu of Tysha (the menu); element «Dark theme» Button 918,454 38x38 | a fact of Windows |
+| theme: the menu after it | 632,430 348x309; Light theme, like Windows; Language; Pause; Quit | a fact of Windows |
+| click theme (Dark theme): the menu stays open | open | yes |
+| click theme (Dark theme): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu changes its theme | «Dark theme» → «Light theme, like Windows» | yes |
+| the theme is saved | theme=dark | yes |
+| language: under the pointer at 713,641 | window 0x601D6 Tysha.Menu of Tysha (the menu); element «Language» Button 676,602 74x78 | a fact of Windows |
+| language: the menu after it | 632,430 348x309; Light theme, like Windows; Language; Pause; Quit; Українська; English | a fact of Windows |
+| click language (Language): the menu stays open | open | yes |
+| click language (Language): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the list of languages is open |  | yes |
+| choose uk: under the pointer at 770,664 | window 0x601D6 Tysha.Menu of Tysha (the menu); element «Українська» Button 697,652 146x24 | a fact of Windows |
+| choose uk: the menu after it | 632,430 348x309; Світла тема, як у Windows; Мова; Пауза; Вийти | a fact of Windows |
+| click choose uk (Українська): the menu stays open | open | yes |
+| click choose uk (Українська): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| the menu speaks the chosen language | Пауза | yes |
+| the language is saved | language=uk theme=dark | yes |
+| typing after the clicks in the menu goes to Claude | «ty» | yes |
+| a click in Claude closes the menu | closed | yes |
+| Claude has the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| quit: under the pointer at 899,641 | window 0x701D6 Tysha.Menu of Tysha (the menu); element «Вийти» Button 862,602 74x78 | a fact of Windows |
+| click quit (Вийти): Claude keeps the keyboard | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+| Quit ends Tysha with 0 | exit 0 | yes |
+| the log says the owner quit | 2026-12-24 19:04:03.704 Tysha stopped | yes |
+| the icon is gone | gone | yes |
+| Claude keeps the keyboard after Quit | active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0 | yes |
+
+Every rule kept.
+
+
+===== Menu steps
+   0.00 fact: Windows: Windows Server 2025 Datacenter build 26100.34034
+   0.00 fact: screen: 1024x768, 96 dpi
+   0.00 fact: taskbar: 0,720 1024x48
+   0.00 fact: theme: AppsUseLightTheme 1, SystemUsesLightTheme 1
+   0.00 fact: languages: en-US; UI en-US
+   0.19 fact: the stand-in for Claude is active with the keyboard in its field: yes
+   0.21 Tysha.exe: 2026-12-24 19:03:47.936 Tysha 1.0.2 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude
+   0.21 Tysha.exe: 2026-12-24 19:03:47.936 this is the try in Rust (DM-TECH-004): it only watches and turns nothing off
+   0.40 ok: Tysha.exe starts with its icon next to the clock: window 0x50044 after 203 ms
+   2.42 ok: Tysha starts and leaves Claude active with the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+   3.08 fact: the icon, as Windows put it: 790,720 32x48, the place of the arrow ^: the icon is under it
+   4.42 fact: the window of hidden icons: TopLevelWindowForOverflowXamlIsland: «Active. Waiting for you to start dictating» 746,663 40x40; «Service Fabric Local Cluster Manager» 786,663 40x40; «Safely Remove Hardware and Eject Media» 826,663 40x40
+   4.45 fact: the icon in it: arrow «Show Hidden Icons Hide» 790,720 32x48; Windows says 746,663 40x40, not on the taskbar; the window shows 746,663 40x40
+   4.55 picture: 01-hidden-icons.png
+   5.97 fact: the active window after the click under the arrow: 0x200A4 TopLevelWindowForOverflowXamlIsland of explorer
+   5.97 ok: a click on the icon under the arrow opens the menu, and it stays open: menu 592,373 348x309
+   6.02 picture: 02-click-under-the-arrow.png
+   6.04 ok: a click in Claude closes the menu: closed
+   6.04 fact: the icon is promoted to the taskbar in the registry: 9800143833592468415: D:\a\tysha-app\tysha-app\windows\rust\target\x86_64-pc-windows-msvc\release\Tysha.exe, IsPromoted none → 1
+   6.12 fact: the icon after that: 790,720 40x40, on the taskbar
+   6.15 picture: 03-taskbar.png
+   6.51 fact: the active window after the click: 0x40012 Shell_TrayWnd of explorer
+   6.51 ok: the active window after the click is not Tysha's: 0x40012 Shell_TrayWnd of explorer
+   7.51 ok: a real click on the icon opens the menu, and it stays open: menu 632,430 348x309
+   7.51 ok: the menu is where it belongs: 5 points above the taskbar, in the middle above the icon: menu 656,454 300x261, expected 656,454 300x261, 5 pixels above the taskbar
+   7.57 picture: 04-click-on-the-icon.png
+   8.41 ok: a second click on the icon closes the menu: closed
+   9.63 ok: a third click opens it again: open
+   9.66 ok: a click in Claude closes the menu: closed
+   9.67 fact: the active window after that: 0x60014 the stand-in for Claude
+   9.79 ok: the menu opens in front of Claude: menu 632,430 348x309
+   9.79 ok: the window of the menu cannot be activated (WS_EX_NOACTIVATE): 0x08080088
+   9.79 fact: the window of the menu: Tysha.Menu, tool window True, topmost True, layered True
+   9.79 ok: Claude keeps the keyboard when the menu opens: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+   9.79 fact: buttons: Dark theme 918,454 38x38; Language 676,602 74x78; Pause 750,602 112x78; Quit 862,602 74x78
+   9.80 fact: words: Active | Waiting for you to start dictating | Pause: until you choose Resume
+   9.80 ok: no button of the menu can take the keyboard: none of 4
+   9.85 picture: 05-open-in-front-of-claude.png
+  10.27 ok: typing after the menu opened goes to Claude: «ty»
+  10.49 fact: pause: under the pointer at 806,641: window 0x601D6 Tysha.Menu of Tysha (the menu); element «Pause» Button 750,602 112x78
+  10.52 Tysha.exe: 2026-12-24 19:03:58.244 paused by the owner, will turn nothing off
+  11.21 fact: pause: the menu after it: 632,430 348x309; Dark theme; Language; Resume; Quit
+  11.21 ok: click pause (Pause): the menu stays open: open
+  11.21 ok: click pause (Pause): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  11.26 picture: 06-pause.png
+  11.26 ok: the log says so: 2026-12-24 19:03:58.244 paused by the owner, will turn nothing off
+  11.47 fact: resume: under the pointer at 806,641: window 0x601D6 Tysha.Menu of Tysha (the menu); element «Resume» Button 750,602 112x78
+  11.52 Tysha.exe: 2026-12-24 19:03:59.243 resumed by the owner
+  12.21 fact: resume: the menu after it: 632,430 348x309; Dark theme; Language; Pause; Quit
+  12.21 ok: click resume (Resume): the menu stays open: open
+  12.21 ok: click resume (Resume): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  12.26 picture: 07-resume.png
+  12.26 ok: the log says so: 2026-12-24 19:03:59.243 resumed by the owner
+  12.27 fact: details: this status has none
+  12.47 fact: theme: under the pointer at 937,473: window 0x601D6 Tysha.Menu of Tysha (the menu); element «Dark theme» Button 918,454 38x38
+  13.18 fact: theme: the menu after it: 632,430 348x309; Light theme, like Windows; Language; Pause; Quit
+  13.18 ok: click theme (Dark theme): the menu stays open: open
+  13.18 ok: click theme (Dark theme): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  13.23 picture: 08-theme.png
+  13.23 ok: the menu changes its theme: «Dark theme» → «Light theme, like Windows»
+  13.23 ok: the theme is saved: theme=dark
+  13.44 fact: language: under the pointer at 713,641: window 0x601D6 Tysha.Menu of Tysha (the menu); element «Language» Button 676,602 74x78
+  14.16 fact: language: the menu after it: 632,430 348x309; Light theme, like Windows; Language; Pause; Quit; Українська; English
+  14.16 ok: click language (Language): the menu stays open: open
+  14.16 ok: click language (Language): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  14.20 picture: 09-language.png
+  14.21 ok: the list of languages is open:
+  14.42 fact: choose uk: under the pointer at 770,664: window 0x601D6 Tysha.Menu of Tysha (the menu); element «Українська» Button 697,652 146x24
+  15.14 fact: choose uk: the menu after it: 632,430 348x309; Світла тема, як у Windows; Мова; Пауза; Вийти
+  15.14 ok: click choose uk (Українська): the menu stays open: open
+  15.14 ok: click choose uk (Українська): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  15.18 picture: 10-choose-uk.png
+  15.19 ok: the menu speaks the chosen language: Пауза
+  15.19 ok: the language is saved: language=uk theme=dark
+  15.59 ok: typing after the clicks in the menu goes to Claude: «ty»
+  15.61 ok: a click in Claude closes the menu: closed
+  15.62 ok: Claude has the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  15.93 fact: quit: under the pointer at 899,641: window 0x701D6 Tysha.Menu of Tysha (the menu); element «Вийти» Button 862,602 74x78
+  15.97 Tysha.exe: 2026-12-24 19:04:03.702 the owner quits Tysha from the menu
+  15.98 Tysha.exe: 2026-12-24 19:04:03.704 Tysha stopped
+  16.67 ok: click quit (Вийти): Claude keeps the keyboard: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  16.67 ok: Quit ends Tysha with 0: exit 0
+  16.67 ok: the log says the owner quit: 2026-12-24 19:04:03.704 Tysha stopped
+  16.67 ok: the icon is gone: gone
+  16.68 ok: Claude keeps the keyboard after Quit: active: 0x60014 the stand-in for Claude; keyboard in Claude's field: yes; lost since: 0
+  16.69 picture: 11-after-quit.png
+
+===== Measured in lines
+4 processors, 2475669 cycles in 1 ms
+C# 1.0.2, start 1: window of the icon 739 ms, icon 1356 ms, menu first 967 ms, again 104 ms
+Rust, start 1: window of the icon 19 ms, icon 27 ms, menu first 40 ms, again 56 ms
+C# 1.0.2, start 2: window of the icon 106 ms, icon 163 ms, menu first 184 ms, again 88 ms
+Rust, start 2: window of the icon 18 ms, icon 25 ms, menu first 56 ms, again 40 ms
+C# 1.0.2, start 3: window of the icon 102 ms, icon 156 ms, menu first 168 ms, again 88 ms
+Rust, start 3: window of the icon 18 ms, icon 26 ms, menu first 57 ms, again 40 ms
+C# 1.0.2, start 4: window of the icon 106 ms, icon 162 ms, menu first 184 ms, again 88 ms
+Rust, start 4: window of the icon 18 ms, icon 25 ms, menu first 57 ms, again 40 ms
+C# 1.0.2, start 5: window of the icon 104 ms, icon 158 ms, menu first 168 ms, again 88 ms
+Rust, start 5: window of the icon 20 ms, icon 26 ms, menu first 55 ms, again 40 ms
+C# 1.0.2, start 6: window of the icon 108 ms, icon 164 ms, menu first 169 ms, again 88 ms
+Rust, start 6: window of the icon 18 ms, icon 26 ms, menu first 40 ms, again 56 ms
+C# 1.0.2, start 7: window of the icon 108 ms, icon 165 ms, menu first 168 ms, again 89 ms
+Rust, start 7: window of the icon 19 ms, icon 25 ms, menu first 56 ms, again 40 ms
+C# 1.0.2, start 8: window of the icon 107 ms, icon 165 ms, menu first 184 ms, again 88 ms
+Rust, start 8: window of the icon 18 ms, icon 25 ms, menu first 56 ms, again 40 ms
+C# 1.0.2, start 9: window of the icon 109 ms, icon 166 ms, menu first 168 ms, again 88 ms
+Rust, start 9: window of the icon 18 ms, icon 26 ms, menu first 56 ms, again 40 ms
+C# 1.0.2, start 10: window of the icon 106 ms, icon 165 ms, menu first 169 ms, again 88 ms
+Rust, start 10: window of the icon 19 ms, icon 25 ms, menu first 56 ms, again 40 ms
+C# 1.0.2: Private working set, MB, menu never opened: 13.1 (11.2 + 1.9)
+C# 1.0.2: Private bytes, MB, menu never opened: 48.8 (36.5 + 12.3)
+C# 1.0.2: Working set with what is shared, MB, menu never opened: 55.2 (38.9 + 16.3)
+C# 1.0.2: Private working set, MB, after the menu: 26.9 (25.0 + 1.9)
+C# 1.0.2: Private bytes, MB, after the menu: 64.4 (52.2 + 12.3)
+C# 1.0.2: Working set with what is shared, MB, after the menu: 76.5 (60.2 + 16.3)
+C# 1.0.2: Processor while idle, % of one core: 0.113 (0.113 + 0.000)
+Rust: Private working set, MB, menu never opened: 2.8 (1.7 + 1.2)
+Rust: Private bytes, MB, menu never opened: 4.0 (2.4 + 1.6)
+Rust: Working set with what is shared, MB, menu never opened: 21.4 (13.1 + 8.2)
+Rust: Private working set, MB, after the menu: 3.5 (2.4 + 1.2)
+Rust: Private bytes, MB, after the menu: 5.1 (3.5 + 1.6)
+Rust: Working set with what is shared, MB, after the menu: 24.9 (16.7 + 8.2)
+Rust: Processor while idle, % of one core: 0.175 (0.175 + 0.000)
+
+===== Measured
+| What | C# 1.0.2 | Rust |
+| --- | --- | --- |
+| Size of the file, bytes | 406016 | 927744 |
+| From the start to the icon, ms | 165 (156–1356) | 25 (25–27) |
+| The menu for the first time, ms | 169 (168–967) | 56 (40–57) |
+| The menu again, ms | 88 (88–104) | 40 (40–56) |
+| Private working set, MB, menu never opened | 13.1 (11.2 + 1.9) | 2.8 (1.7 + 1.2) |
+| Private bytes, MB, menu never opened | 48.8 (36.5 + 12.3) | 4.0 (2.4 + 1.6) |
+| Working set with what is shared, MB, menu never opened | 55.2 (38.9 + 16.3) | 21.4 (13.1 + 8.2) |
+| Private working set, MB, after the menu | 26.9 (25.0 + 1.9) | 3.5 (2.4 + 1.2) |
+| Private bytes, MB, after the menu | 64.4 (52.2 + 12.3) | 5.1 (3.5 + 1.6) |
+| Working set with what is shared, MB, after the menu | 76.5 (60.2 + 16.3) | 24.9 (16.7 + 8.2) |
+| Processor while idle, % of one core | 0.113 (0.113 + 0.000) | 0.175 (0.175 + 0.000) |
+
+Times: the middle of 10 starts (the least–the most). Memory and processor: both processes (--run + --watchdog), over 120 s with no dictation, no Claude and no Discord.
