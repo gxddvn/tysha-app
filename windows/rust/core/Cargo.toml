@@ -1,0 +1,10 @@
+[package]
+name = "tysha-core"
+description = "The logic of Tysha. It asks nothing of Windows, so its tests run on the Mac too."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
