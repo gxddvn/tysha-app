@@ -5,4 +5,5 @@
   <Project Path="FakeDiscord/FakeDiscord.csproj" />
   <Project Path="FakeMicrophone/FakeMicrophone.csproj" />
   <Project Path="MenuCheck/MenuCheck.csproj" />
+  <Project Path="Measure/Measure.csproj" />
 </Solution>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The measuring of DM-TECH-004 on GitHub: how much memory and processor Tysha takes while nothing happens, how soon its
+    icon is there and how soon the menu opens. It knows a Tysha.exe only from outside, so the C# and the Rust version go
+    through the very same measuring on the same machine. Never part of Tysha.exe.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Measure</RootNamespace>
+    <AssemblyName>Measure</AssemblyName>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- The same scale awareness as Tysha.exe, so that both count in the same pixels. -->
+    <ApplicationManifest>../Tysha/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../MenuCheck/Win.cs" LinkBase="MenuCheck" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
