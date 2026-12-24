@@ -793,3 +793,53 @@ Rust: Working set with what is shared, MB, menu never opened: 23.8 (13.3 + 10.5)
 Rust: Private working set, MB, after the menu: 3.7 (2.4 + 1.3)
 Rust: Private bytes, MB, after the menu: 5.3 (3.4 + 1.9)
 Rust: Working set with what is shared, MB, after the menu: 27.3 (16.8 + 10.5)
+
+
+==========================================================================================================================
+DM-TECH-004: the installed C# version 1.0.2 updated to the Rust one, on windows-latest, 2026-12-24, commit 7f519c8.
+https://github.com/gxddvn/tysha-app/actions/runs/51661786071, every step ended with success. In this table 1.0.2 is the C#
+version and 1.0.2.1 the Rust one. The other checks were repeated in the same run with the same results: whole run 20 of 20,
+installation 18 of 18, menu 34 of 34, fake Discord without a broken rule.
+
+
+===== From C# table
+| Case | Expected | Seen | Result |
+|---|---|---|---|
+| 1. the downloaded Tysha-Setup.exe, opened | Install? → the other language, nothing saved yet → Install → All set in that language, with the arrow ^ | the download is marked: yes; page «Install Tysha?» [Cancel / Install] after 2238 ms; pressed «Українська»; page «Встановити Tysha?» [Скасувати / Встановити] after 95 ms; nothing saved before the installation: yes; pressed «Встановити»; page «Готово!» [Гаразд] after 1238 ms; pressed «Гаразд»; pid 3440 ended with 0; saved language: uk | yes |
+| 2. in its place | the program without the mark, Run, Settings → Apps, the shortcut, each with the cat, the watchdog, Tysha and its icon; its menu speaks the chosen language | the program: yes; without the mark of a download: yes; version 1.0.2 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 6548, Tysha pid 9412, icon of pid 9412, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; the menu: [Темна тема / Мова / Пауза / Вийти] | yes |
+| 3. the same file opened again | Tysha is running → the first language again → Enter presses OK and changes nothing else; the running menu speaks it | page «Tysha 1.0.2 працює» [Прибрати Tysha… / Гаразд] after 276 ms; pressed «English»; page «Tysha 1.0.2 is running» [Remove Tysha… / OK] after 48 ms; pressed the key Enter; pid 4348 ended with 0; saved language: en; the menu: [Dark theme / Language / Pause / Quit]; Tysha pid 9412 → 9412 | yes |
+| 4. the autostart | taskkill of the watchdog stops both with 0; the command of Run starts both again | taskkill of the watchdog: SUCCESS: Sent termination signal to the process with PID 6548.; pid 9412 ended with 0; pid 6548 ended with 0; «Tysha stopped»; the command of Run started the watchdog 2740 and Tysha 8720 | yes |
+| 5. a second watchdog | ends at once with 0, the first goes on | pid 3660 ended with 0; «another Tysha is already running, this watchdog stops»; the first watchdog runs: yes | yes |
+| 6. a crash: taskkill /F of Tysha | the watchdog starts it again | taskkill /F: SUCCESS: The process with PID 8720 has been terminated.; pid 8720 ended with 1; started again after 9918 ms, pid 8408; «problem: Tysha ended with 1, the watchdog starts it again in 10 s»; «Tysha 1.0.2 started, watching Claude_pzs8sxrjxfjjc, AnthropicPBC.Claude_fnn82j28hfe8t, ClaudeNestBeta_pzs8sxrjxfjjc, %LOCALAPPDATA%\AnthropicClaude» | yes |
+| 7. the end of the session, cancelled | Tysha ends with 2; WM_ENDSESSION(FALSE) to the watchdog starts it again | pid 8408 ended with 2; waits for the session: yes; started again 102 ms after the cancel; «the session goes on, the watchdog starts Tysha again» | yes |
+| 8. the end of the session told only to Tysha | Tysha ends with 2; the watchdog starts it again after 30 s | pid 8468 ended with 2; started again 30.2 s after the message | yes |
+| 9. the end of the session, real | Tysha ends with 2; WM_ENDSESSION(TRUE) ends the watchdog with 0 | pid 8508 ended with 2; pid 2740 ended with 0; nothing started again: yes; the command of Run started the watchdog 7252 and Tysha 8464 | yes |
+| 10. taskkill of Tysha, as Quit in the menu | Tysha ends with 0, the watchdog ends with 0 and starts nothing | taskkill: SUCCESS: Sent termination signal to the process with PID 8464.; pid 8464 ended with 0; pid 7252 ended with 0; nothing started again: yes; the command of Run started the watchdog 2092 and Tysha 8740 | yes |
+| 11. an update | Update? 1.0.2 → 1.0.2.1 → Updated, also when something tries to close the window meanwhile; the newer one runs in its place | page «Update Tysha?» [Cancel / Update] after 109 ms; pressed «Update»; asked the window to close while it works; page «Updated» [OK] after 988 ms; pressed «OK»; pid 3576 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.2.1 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; watchdog pid 7680, Tysha pid 5112, icon of pid 5112, both from C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe; «Tysha 1.0.2.1 started, watching the fake microphone of the check in D:\a\_temp\results\from-csharp\control» | yes |
+| 12. an update in the middle of a dictation | the old one puts them back and stops, the new one turns them off again, back after the dictation | pid 9620 ended with 0; installed 1.0.2; «turn off: done, Discord switched in 38 ms»; in the dictation: headphones off, microphone on, in voice, presses 1, mark there; opened from Notepad, in front: yes; page «Update Tysha?» [Cancel / Update] after 120 ms; pressed «Update»; page «Updated» [OK] after 1357 ms; pressed «OK»; pid 8368 ended with 0; in front after the windows: Notepad; in the log in order: ^turn on: done, ^Tysha stopped$, ^Tysha 1\.0\.2\.1 started, , ^turn off: done; after the update: headphones off, microphone on, in voice, presses 3, mark there; «turn on: done, Discord switched in 46 ms»; after the dictation: headphones on, microphone on, in voice, presses 4, mark gone; Tysha pressed 3 more times; the window of the fake Discord: no event | yes |
+| 13. the older one opened over the newer | Tysha 1.0.2.1 is running → OK changes nothing | page «Tysha 1.0.2.1 is running» [Remove Tysha… / OK] after 289 ms; pressed «OK»; pid 7064 ended with 0; installed 1.0.2.1, Tysha pid 2748 → 2748 | yes |
+| 14. Settings → Apps → Uninstall, then Cancel | Remove? → Cancel changes nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 113 ms; pressed «Cancel»; pid 2036 ended with 0; still installed: yes | yes |
+| 15. Settings → Apps → Uninstall, then a key | Remove? → Enter, Escape and Alt+F4 all change nothing | UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 109 ms; pressed the key Enter; pid 5444 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 119 ms; pressed the key Escape; pid 5260 ended with 0; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 109 ms; pressed the key Alt+F4; pid 7864 ended with 0; still installed and running: yes | yes |
+| 16. Settings → Apps → Uninstall | Remove? → Remove → removed, and another language there saves nothing; nothing of Tysha left, also not its program | Windows remembers the icon in 0 keys; UninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --remove; page «Remove Tysha from this computer?» [Cancel / Remove] after 108 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 816 ms; pressed «Українська»; page «Tysha прибрано» [Гаразд] after 60 ms; pressed «Гаразд»; pid 5868 ended with 0; the program gone after 1043 ms; nothing left; page: headphones on, microphone on, in voice, presses 4 | yes |
+| 17. the removal with the headphones off and Discord closed | asks to turn them on by hand; nothing left | pid 5876 ended with 0; «turn off: done, Discord switched in 49 ms»; Discord closed, mark there; page «Remove Tysha from this computer?» [Cancel / Remove] after 324 ms; pressed «Remove»; page «Tysha has been removed» [OK] after 827 ms; pressed «OK»; pid 6376 ended with 0; the program gone after 1028 ms; nothing left | yes |
+| 18. --install and the quiet uninstall of Settings | installed; QuietUninstallString removes everything | pid 1464 ended with 0; the program: yes; without the mark of a download: yes; version 1.0.2 in its properties: yes; Run: yes; Settings → Apps, 11 values: yes; the shortcut to the program: yes; the shortcut with the cat: yes; the program with the cat: yes; Settings → Apps with the cat: yes; QuietUninstallString: "C:\Users\runneradmin\AppData\Local\Programs\Tysha\Tysha.exe" --uninstall; pid 9616 ended with 0; the program gone after 1051 ms; nothing left | yes |
+
+**Everything as expected.**
+
+
+===== Measured
+| What | C# 1.0.2 | Rust |
+| --- | --- | --- |
+| Size of the file, bytes | 406016 | 1003008 |
+| From the start to the icon, ms | 121 (118–127) | 21 (20–23) |
+| The menu for the first time, ms | 138 (137–171) | 42 (41–58) |
+| The menu again, ms | 81 (74–90) | 42 (42–58) |
+| Private working set, MB, menu never opened | 16.0 (13.5 + 2.6) | 3.0 (1.7 + 1.3) |
+| Private bytes, MB, menu never opened | 48.5 (36.3 + 12.2) | 4.3 (2.4 + 1.9) |
+| Working set with what is shared, MB, menu never opened | 62.6 (44.6 + 18.0) | 23.8 (13.3 + 10.5) |
+| Private working set, MB, after the menu | 28.0 (25.6 + 2.4) | 3.8 (2.4 + 1.3) |
+| Private bytes, MB, after the menu | 63.2 (51.0 + 12.3) | 5.6 (3.7 + 1.9) |
+| Working set with what is shared, MB, after the menu | 83.3 (65.9 + 17.4) | 27.4 (16.8 + 10.5) |
+| Processor while idle, % of one core | 0.117 (0.114–0.122) | 0.150 (0.150–0.153) |
+
+Times: the middle of 10 starts (the least–the most). Memory and processor: both processes (--run + --watchdog) with no dictation, no Claude and no Discord; memory as in the last of 3 rounds, the processor as the middle of them, 45 s each.
