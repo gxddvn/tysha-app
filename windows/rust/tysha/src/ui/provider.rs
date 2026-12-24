@@ -18,11 +18,12 @@ use windows::Win32::UI::Accessibility::{
     IRawElementProviderFragmentRoot, IRawElementProviderFragmentRoot_Impl, IRawElementProviderSimple,
     IRawElementProviderSimple_Impl, NavigateDirection, NavigateDirection_FirstChild, NavigateDirection_LastChild,
     NavigateDirection_NextSibling, NavigateDirection_Parent, NavigateDirection_PreviousSibling, ProviderOptions,
-    ProviderOptions_ServerSideProvider, UIA_AutomationFocusChangedEventId, UIA_ButtonControlTypeId, UIA_CONTROLTYPE_ID,
-    UIA_ControlTypePropertyId, UIA_E_ELEMENTNOTAVAILABLE, UIA_E_ELEMENTNOTENABLED, UIA_HasKeyboardFocusPropertyId,
-    UIA_HelpTextPropertyId, UIA_InvokePatternId, UIA_IsContentElementPropertyId, UIA_IsControlElementPropertyId,
-    UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_ItemStatusPropertyId, UIA_NamePropertyId, UIA_PATTERN_ID,
-    UIA_PROPERTY_ID, UIA_TextControlTypeId, UiaAppendRuntimeId, UiaHostProviderFromHwnd, UiaRaiseAutomationEvent, UiaRect,
+    ProviderOptions_ServerSideProvider, StructureChangeType_ChildrenInvalidated, UIA_AutomationFocusChangedEventId,
+    UIA_ButtonControlTypeId, UIA_CONTROLTYPE_ID, UIA_ControlTypePropertyId, UIA_E_ELEMENTNOTAVAILABLE, UIA_E_ELEMENTNOTENABLED,
+    UIA_HasKeyboardFocusPropertyId, UIA_HelpTextPropertyId, UIA_InvokePatternId, UIA_IsContentElementPropertyId,
+    UIA_IsControlElementPropertyId, UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_ItemStatusPropertyId,
+    UIA_NamePropertyId, UIA_PATTERN_ID, UIA_PROPERTY_ID, UIA_TextControlTypeId, UiaAppendRuntimeId, UiaHostProviderFromHwnd,
+    UiaRaiseAutomationEvent, UiaRaiseStructureChangedEvent, UiaRect,
 };
 use windows::core::{Error, IUnknown, IUnknownImpl, Result, implement_decl};
 
@@ -96,6 +97,14 @@ impl Seen {
         let button: IRawElementProviderSimple = Child { seen: self.clone(), id }.into();
         // SAFETY: the provider counts its own references.
         let _ = unsafe { UiaRaiseAutomationEvent(&button, UIA_AutomationFocusChangedEventId) };
+    }
+
+    /// Tells Narrator that the window shows another page. WPF does it by itself.
+    pub fn tell_new_page(self: &Arc<Self>) {
+        let window: IRawElementProviderSimple = self.root().into();
+        // SAFETY: the provider counts its own references. Only a removed child has to be named.
+        let _ =
+            unsafe { UiaRaiseStructureChangedEvent(&window, StructureChangeType_ChildrenInvalidated, std::ptr::null_mut(), 0) };
     }
 
     /// The window has closed: whoever still holds an element of it is told that it is gone.

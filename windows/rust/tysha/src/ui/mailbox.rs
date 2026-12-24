@@ -7,7 +7,8 @@ use std::collections::VecDeque;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use windows::Win32::System::Threading::INFINITE;
 use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, MSG, MWMO_INPUTAVAILABLE, MsgWaitForMultipleObjectsEx, PM_REMOVE, PeekMessageW, QS_ALLINPUT, WM_CLOSE,
+    DispatchMessageW, MSG, MWMO_INPUTAVAILABLE, MsgWaitForMultipleObjectsEx, PM_REMOVE, PeekMessageW, QS_ALLINPUT,
+    TranslateMessage, WM_CLOSE,
 };
 
 pub struct Mailbox<N> {
@@ -51,8 +52,12 @@ impl<N> Mailbox<N> {
             if message.message == WM_CLOSE {
                 self.leave(close());
             } else {
-                // SAFETY: the message is as Windows has given it.
-                unsafe { DispatchMessageW(&message) };
+                // SAFETY: the message is as Windows has given it. Translated first: without that Alt+Space would not open the
+                // menu of the window of the installation. No other window of Tysha ever has the keyboard.
+                unsafe {
+                    let _ = TranslateMessage(&message);
+                    DispatchMessageW(&message);
+                }
             }
         }
     }

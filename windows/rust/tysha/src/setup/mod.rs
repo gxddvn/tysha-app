@@ -152,6 +152,8 @@ impl SetupWindow {
         if !self.is_shown {
             window::show(self.window);
             self.is_shown = true;
+        } else {
+            self.seen.tell_new_page();
         }
         Ok(())
     }
