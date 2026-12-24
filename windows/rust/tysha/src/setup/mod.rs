@@ -205,6 +205,9 @@ impl SetupWindow {
                 if language != self.texts.language {
                     self.texts = Texts::new(language);
                     (self.on_language)(language);
+                    // It is as good as a new page, as in WPF: Enter goes on instead of choosing the same language again.
+                    // UI Automation brings the keyboard to a button before it presses it.
+                    self.focus = None;
                     self.draw_again();
                 }
                 None
