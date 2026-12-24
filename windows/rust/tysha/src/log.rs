@@ -36,7 +36,10 @@ pub fn use_file(log: LogFile) {
 /// Now, as the log writes it. scripts/log-summary.py reads the time as the Mac writes it.
 pub fn now() -> String {
     let time = unsafe { GetLocalTime() };
-    format!("{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{:03}", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond, time.wMilliseconds)
+    format!(
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{:03}",
+        time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond, time.wMilliseconds
+    )
 }
 
 pub fn write(text: impl AsRef<str>) {

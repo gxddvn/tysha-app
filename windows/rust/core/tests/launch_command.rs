@@ -34,8 +34,16 @@ fn discord_takes_one_known_word() {
 #[test]
 fn anything_else_is_unknown_and_never_starts_the_run() {
     all_unknown(&[
-        &["--verison"], &["--version", "extra"], &[""], &["discord"], &["discord", "toggle"], &["discord", "off", "now"], &["off"],
-        &["--uninstall", "now"], &["--run", "now"], &["--remove", "--uninstall"],
+        &["--verison"],
+        &["--version", "extra"],
+        &[""],
+        &["discord"],
+        &["discord", "toggle"],
+        &["discord", "off", "now"],
+        &["off"],
+        &["--uninstall", "now"],
+        &["--run", "now"],
+        &["--remove", "--uninstall"],
     ]);
 }
 
@@ -71,10 +79,18 @@ fn watching_the_microphone_may_end_after_some_seconds() {
 #[test]
 fn anything_else_about_the_microphone_is_unknown() {
     all_unknown(&[
-        &["microphone"], &["microphone", "off"], &["microphone", "state", "5"], &["microphone", "watch", "0"],
-        &["microphone", "watch", "-1"], &["microphone", "watch", "+5"], &["microphone", "watch", "5s"],
-        &["microphone", "watch", "86401"], &["microphone", "watch", ""], &["microphone", "watch", "5", "now"],
-        &["Microphone", "watch"], &["watch"],
+        &["microphone"],
+        &["microphone", "off"],
+        &["microphone", "state", "5"],
+        &["microphone", "watch", "0"],
+        &["microphone", "watch", "-1"],
+        &["microphone", "watch", "+5"],
+        &["microphone", "watch", "5s"],
+        &["microphone", "watch", "86401"],
+        &["microphone", "watch", ""],
+        &["microphone", "watch", "5", "now"],
+        &["Microphone", "watch"],
+        &["watch"],
     ]);
 }
 
@@ -88,8 +104,15 @@ fn watching_discord_may_end_after_some_seconds() {
 #[test]
 fn anything_else_about_discord_is_unknown() {
     all_unknown(&[
-        &["discord", "allow"], &["discord", "Off"], &["discord", "state", "5"], &["discord", "off", "5"], &["discord", "watch", "0"],
-        &["discord", "watch", "5s"], &["discord", "watch", "86401"], &["discord", "watch", "5", "now"], &["Discord", "state"],
+        &["discord", "allow"],
+        &["discord", "Off"],
+        &["discord", "state", "5"],
+        &["discord", "off", "5"],
+        &["discord", "watch", "0"],
+        &["discord", "watch", "5s"],
+        &["discord", "watch", "86401"],
+        &["discord", "watch", "5", "now"],
+        &["Discord", "state"],
         &["state"],
     ]);
 }

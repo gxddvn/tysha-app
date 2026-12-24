@@ -39,7 +39,10 @@ impl LogFile {
         let mut attempt = 1;
         loop {
             // Rust lets others read, write and delete the file meanwhile, as the C# version asks for.
-            let written = fs::OpenOptions::new().append(true).create(true).open(&self.path)
+            let written = fs::OpenOptions::new()
+                .append(true)
+                .create(true)
+                .open(&self.path)
                 .and_then(|mut file| file.write_all(bytes.as_bytes()));
             match written {
                 Err(_) if attempt < 5 && self.path.parent().is_some_and(Path::is_dir) => {

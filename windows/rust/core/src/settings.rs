@@ -64,7 +64,12 @@ impl Settings {
     /// nothing, because Claude Code is also called claude.exe.
     ///
     /// `package_family_name` and `image_path` are None when they could not be read.
-    pub fn is_claude(&self, package_family_name: Option<&str>, image_path: Option<&str>, local_app_data: Option<&str>) -> ClaudeMatch {
+    pub fn is_claude(
+        &self,
+        package_family_name: Option<&str>,
+        image_path: Option<&str>,
+        local_app_data: Option<&str>,
+    ) -> ClaudeMatch {
         if let Some(package) = package_family_name
             && !package.is_empty()
             && self.claude_package_families.iter().any(|family| same(family, package))

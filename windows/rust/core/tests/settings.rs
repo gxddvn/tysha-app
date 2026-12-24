@@ -12,12 +12,20 @@ fn every_claude_process_counts() {
         (Some("Claude_pzs8sxrjxfjjc"), Some(INSTALLED), ClaudeMatch::ByPackage),
         // Windows writes the package as it likes.
         (Some("claude_PZS8SXRJXFJJC"), None, ClaudeMatch::ByPackage),
-        (Some("AnthropicPBC.Claude_fnn82j28hfe8t"), Some(r"C:\Program Files\WindowsApps\AnthropicPBC.Claude_1.0.0.0_x64__fnn82j28hfe8t\app\claude.exe"), ClaudeMatch::ByPackage),
+        (
+            Some("AnthropicPBC.Claude_fnn82j28hfe8t"),
+            Some(r"C:\Program Files\WindowsApps\AnthropicPBC.Claude_1.0.0.0_x64__fnn82j28hfe8t\app\claude.exe"),
+            ClaudeMatch::ByPackage,
+        ),
         (Some("ClaudeNestBeta_pzs8sxrjxfjjc"), None, ClaudeMatch::ByPackage),
         // The package could not be read, or a child lost it.
         (None, Some(INSTALLED), ClaudeMatch::ByPackageFolder),
         (None, Some(r"D:\WindowsApps\Claude_1.0.3218.0_arm64__pzs8sxrjxfjjc\app\claude.exe"), ClaudeMatch::ByPackageFolder),
-        (Some(""), Some(r"c:\program files\windowsapps\claude_1.0.3218.0_x64__PZS8SXRJXFJJC\app\resources\helper.exe"), ClaudeMatch::ByPackageFolder),
+        (
+            Some(""),
+            Some(r"c:\program files\windowsapps\claude_1.0.3218.0_x64__PZS8SXRJXFJJC\app\resources\helper.exe"),
+            ClaudeMatch::ByPackageFolder,
+        ),
         // The old installation without a package.
         (None, Some(r"C:\Users\vlad\AppData\Local\AnthropicClaude\app-0.14.10\claude.exe"), ClaudeMatch::ByFolder),
         (None, Some(r"c:\users\VLAD\appdata\local\anthropicclaude\claude.exe"), ClaudeMatch::ByFolder),
@@ -38,7 +46,10 @@ fn other_apps_do_not_count() {
         (Some("Claude_8wekyb3d8bbwe"), Some(r"C:\Program Files\WindowsApps\Claude_1.0.0.0_x64__8wekyb3d8bbwe\claude.exe")),
         (Some("AnthropicPBC.Other_fnn82j28hfe8t"), None),
         // The data folder of the package, not its program: Claude Code may lie there.
-        (None, Some(r"C:\Users\vlad\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude-code\claude.exe")),
+        (
+            None,
+            Some(r"C:\Users\vlad\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude-code\claude.exe"),
+        ),
         // A folder that only looks like the old installation, or lies elsewhere.
         (None, Some(r"C:\Users\vlad\AppData\Local\AnthropicClaudeOld\claude.exe")),
         (None, Some(r"C:\Users\other\AppData\Local\AnthropicClaude\claude.exe")),
