@@ -2,6 +2,7 @@
 //! The same as MenuView.cs and MenuView.swift; the sizes are in points and come from docs/specs/DM-APP-004.md. Only the size
 //! of a text comes from Windows, so the whole menu is laid out in the tests too.
 
+use crate::drawing::{self, Clip, Drawing, Item, Measure, Weight, Words, moved, sized};
 use crate::language::Language;
 use crate::menu_colors as colors;
 use crate::menu_colors::MenuColors;
@@ -61,115 +62,11 @@ pub enum Action {
     Choose(Language),
 }
 
-/// Where the pointer is.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Pointer {
-    pub over: Option<Action>,
-    /// The left button went down on this one and has not come up yet.
-    pub held: Option<Action>,
-}
-
-impl Pointer {
-    /// A little lighter under the pointer, darker while pressed.
-    fn brightness(&self, action: Action) -> f64 {
-        if self.held == Some(action) {
-            -0.1
-        } else if self.over == Some(action) {
-            0.06
-        } else {
-            0.0
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Weight {
-    Regular,
-    Medium,
-    SemiBold,
-    Bold,
-    Black,
-}
-
-/// A text as Windows measures and draws it.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Words {
-    pub text: String,
-    pub size: f64,
-    pub weight: Weight,
-    /// How wide the lines may be; one line when None.
-    pub width: Option<f64>,
-    /// How high each line is; as the font has it when None.
-    pub line_height: Option<f64>,
-}
-
-impl Words {
-    fn new(text: impl Into<String>, size: f64, weight: Weight) -> Self {
-        Self { text: text.into(), size, weight, width: None, line_height: None }
-    }
-}
-
-/// One thing to draw. The later ones are above the earlier.
-#[derive(Clone, Debug)]
-pub enum Item {
-    Rounded {
-        area: Area,
-        corners: f64,
-        argb: u32,
-    },
-    Gradient {
-        area: Area,
-        top: u32,
-        bottom: u32,
-    },
-    Edge {
-        area: Area,
-        corners: f64,
-        thickness: f64,
-        argb: u32,
-    },
-    Shadow {
-        area: Area,
-        corners: f64,
-        blur: f64,
-        opacity: f64,
-    },
-    Picture {
-        name: &'static str,
-        area: Area,
-        current: u32,
-    },
-    Words {
-        words: Words,
-        x: f64,
-        y: f64,
-        argb: u32,
-    },
-    /// Everything up to the next one is seen only inside the panel, or only inside the coloured part of it.
-    Clip(Clip),
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Clip {
-    None,
-    Panel,
-    Scene,
-}
-
-#[derive(Clone, Debug)]
-pub struct Button {
-    pub action: Action,
-    /// What Narrator, and the check on GitHub, call it.
-    pub name: String,
-    pub help: String,
-    pub is_chosen: bool,
-    pub area: Area,
-}
+pub type Pointer = drawing::Pointer<Action>;
+pub type Button = drawing::Button<Action>;
 
 pub struct Layout {
-    pub width: f64,
-    pub height: f64,
-    pub items: Vec<Item>,
+    pub drawing: Drawing,
     pub buttons: Vec<Button>,
     /// The open list of languages: what is under it cannot be clicked.
     pub cover: Option<Area>,
@@ -185,9 +82,6 @@ impl Layout {
             .find(|button| button.area.contains(x, y))
     }
 }
-
-/// The size of a text in points.
-pub type Measure<'a> = &'a dyn Fn(&Words) -> (f64, f64);
 
 pub fn build(state: &MenuState, pointer: &Pointer, measure: Measure) -> Layout {
     let mut builder = Builder {
@@ -215,15 +109,8 @@ pub fn build(state: &MenuState, pointer: &Pointer, measure: Measure) -> Layout {
     items.append(&mut builder.items);
     items.push(Item::Clip(Clip::None));
     items.push(Item::Edge { area: panel, corners: CORNERS, thickness: EDGE, argb: builder.look.edge });
-    Layout { width: WIDTH, height, items, buttons: builder.buttons, cover }
-}
-
-fn sized(x: f64, y: f64, width: f64, height: f64) -> Area {
-    Area::new(x, y, x + width, y + height)
-}
-
-fn moved(area: Area, x: f64, y: f64) -> Area {
-    Area::new(area.left + x, area.top + y, area.right + x, area.bottom + y)
+    let drawing = Drawing { width: WIDTH, height, corners: CORNERS, room: SHADOW_ROOM, items };
+    Layout { drawing, buttons: builder.buttons, cover }
 }
 
 struct Builder<'a> {
@@ -257,7 +144,7 @@ impl Builder<'_> {
     }
 
     fn button(&mut self, action: Action, name: impl Into<String>, help: impl Into<String>, area: Area) -> f64 {
-        self.buttons.push(Button { action, name: name.into(), help: help.into(), is_chosen: false, area });
+        self.buttons.push(Button { action, name: name.into(), help: help.into(), is_chosen: false, is_enabled: true, area });
         self.pointer.brightness(action)
     }
 
@@ -265,7 +152,7 @@ impl Builder<'_> {
     fn scene(&mut self) {
         let mood = self.state.status.mood();
         let (top, bottom) = colors::scene(mood);
-        self.items.push(Item::Clip(Clip::Scene));
+        self.items.push(Item::Clip(Clip::Part(sized(0.0, 0.0, WIDTH, SCENE_HEIGHT))));
         self.items.push(Item::Gradient { area: sized(0.0, 0.0, WIDTH, SCENE_HEIGHT), top, bottom });
         self.circle(152.0 + 85.0, 20.0, 170.0, colors::with_opacity(colors::WHITE, 0.25));
         self.picture(colors::cat(mood), 160.0, 24.0, 134.0, 134.0 * 700.0 / 760.0, colors::BLACK);

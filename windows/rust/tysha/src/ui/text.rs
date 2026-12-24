@@ -1,9 +1,9 @@
-//! The words of the menu, measured and drawn by DirectWrite of Windows in the font of Windows. Only DirectWrite: Direct2D would
+//! The words of the windows, measured and drawn by DirectWrite of Windows in the font of Windows. Only DirectWrite: Direct2D would
 //! bring a graphics device along. DirectWrite draws white letters on a black bitmap, and how white a pixel is says how much
 //! of it the letters cover; the colours come later (raster.rs).
 
 use std::ffi::c_void;
-use tysha_core::menu_layout::{Weight, Words};
+use tysha_core::drawing::{Weight, Words};
 use tysha_core::raster::Mask;
 use windows::Win32::Foundation::COLORREF;
 use windows::Win32::Graphics::DirectWrite::{
@@ -21,7 +21,7 @@ use windows::core::{BOOL, IUnknown, Interface, Ref, Result, implement_decl, w};
 
 use super::bitmap::Bitmap;
 
-/// Wider than any line of the menu.
+/// Wider than any line of a window.
 const ONE_LINE: f32 = 10_000.0;
 /// Where the letters stand in a line of a given height: as WPF puts them.
 const BASELINE: f32 = 0.811;

@@ -1,9 +1,10 @@
 //! The icon next to the clock, through Shell_NotifyIcon of Windows. Its messages come to a hidden window of its own on the
 //! thread of the menu. A click only says where the icon is: what opens is the business of the menu. The same as TrayIcon.cs.
 
-use super::mailbox::Note;
-use super::{leave, window};
+use super::leave;
+use super::note::Note;
 use crate::log;
+use crate::ui::window;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};

@@ -1,5 +1,5 @@
 # The try of DM-TECH-004: Tysha for Windows in Rust, next to the C# version it is compared with. Builds both, puts the Rust
-# one through the checks of the C# one that it can answer already, and measures both on the same machine. Runs only for
+# one through the checks of the C# one, and measures both on the same machine. Runs only for
 # dev-windows-rust; windows.yml, for dev-windows, stays as it is. The repository is public, so these minutes cost nothing.
 name: Windows in Rust
 
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   try:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: pwsh
@@ -30,6 +30,7 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_NOLOGO: "1"
       RUST: rust/target/x86_64-pc-windows-msvc/release/Tysha.exe
+      FAKE: x86_64-pc-windows-msvc/release/TyshaWithFakeMicrophone.exe
       CSHARP: Tysha/bin/Release/net48/Tysha.exe
     steps:
       - uses: actions/checkout@v7
@@ -42,6 +43,11 @@ jobs:
           Set-Location rust
           Must "Rust on the runner" { rustc --version; cargo --version }
           Must "The build in Rust" { cargo build --locked --release -p tysha --target x86_64-pc-windows-msvc }
+          # For the checks only, each with folders of its own: Tysha with a microphone that is a file, and the same with a
+          # newer version to update with.
+          $fake = 'build', '--locked', '--release', '-p', 'tysha-with-fake-microphone', '--target', 'x86_64-pc-windows-msvc'
+          Must "The build with a fake microphone" { cargo @fake --target-dir target/fake }
+          Must "The newer build with a fake microphone" { cargo @fake --target-dir target/newer --features newer-for-check }
 
       # After the build, so that a broken test does not hide what the program does.
       - name: The tests of the logic in Rust
@@ -84,11 +90,12 @@ jobs:
 
           # The same names as in rust/core/tests/program_boundary.rs, now in the finished program.
           $bytes = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($exe))
-          $forbidden = 'SetForegroundWindow|AllowSetForegroundWindow|LockSetForegroundWindow|SetActiveWindow|SetFocus|BringWindowToTop|SwitchToThisWindow|ShowWindow|ShowWindowAsync|ShowOwnedPopups|OpenIcon|MoveWindow|SetWindowPlacement|BeginDeferWindowPos|DeferWindowPos|EndDeferWindowPos|FlashWindow|FlashWindowEx|AttachThreadInput|SendInput|keybd_event|mouse_event|SetCursorPos|SendMessage|SendMessageTimeout|SendNotifyMessage|PostMessage|PostThreadMessage|SetWindowLong|SetWindowLongPtr|EnableWindow|SetParent|DwmSetWindowAttribute|MessageBox|DialogBoxParam'
+          $forbidden = 'SetForegroundWindow|AllowSetForegroundWindow|LockSetForegroundWindow|SetActiveWindow|SetFocus|BringWindowToTop|SwitchToThisWindow|ShowWindowAsync|ShowOwnedPopups|OpenIcon|MoveWindow|SetWindowPlacement|BeginDeferWindowPos|DeferWindowPos|EndDeferWindowPos|FlashWindow|FlashWindowEx|AttachThreadInput|SendInput|keybd_event|mouse_event|SetCursorPos|SendMessage|SendMessageTimeout|SendNotifyMessage|PostMessage|PostThreadMessage|SetWindowLong|SetWindowLongPtr|EnableWindow|SetParent|DwmSetWindowAttribute|MessageBox|DialogBoxParam'
           $found = [regex]::Matches($bytes, "(?<![A-Za-z_])(?:$forbidden)[WA]?\0") | ForEach-Object { $_.Value.TrimEnd([char]0) } | Sort-Object -Unique
           $lines += "functions that could raise a window or press a key: $(if ($found) { $found -join ', ' } else { 'none' })"
           if ($found) { $problems += "the program has functions it must not have" }
-          if (-not $bytes.Contains("SetWindowPos`0")) { $problems += "SetWindowPos is not found, so the search proves nothing" }
+          # Both are allowed in one place each, see that test.
+          foreach ($name in 'SetWindowPos', 'ShowWindow') { if (-not $bytes.Contains("$name`0")) { $problems += "$name is not found, so the search proves nothing" } }
           $libraries = [regex]::Matches($bytes, '(?i)(?<![\w.-])[\w-]+\.(?:dll|drv)\0') | ForEach-Object { $_.Value.TrimEnd([char]0).ToLowerInvariant() } | Sort-Object -Unique
           $lines += "names of libraries in the program: $($libraries -join ', ')"
           $lines += $problems | ForEach-Object { "PROBLEM: $_" }
@@ -194,6 +201,72 @@ jobs:
             Select-Object -First 40 | ForEach-Object { $_.Line }
           Notices "Fake Discord as Tysha sees it" (($first | Out-String).TrimEnd()) 2
           exit $code
+
+      # The same check as for the C# version (DM-CORE-007): a dictation, its end, a pause, a stop, the end of the session, a
+      # crash and the next run. What needs a dictation runs the program with a fake microphone (rust/fake-microphone).
+      - name: The whole run with a fake Discord
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $PSNativeCommandUseErrorActionPreference = $false
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $withFake = (Resolve-Path "./rust/target/fake/$env:FAKE").Path
+          $results = Join-Path $env:RUNNER_TEMP 'results/whole-run'
+          New-Item -ItemType Directory -Force $results | Out-Null
+          & $check whole-run (Resolve-Path $env:RUST).Path $withFake (Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe') $results
+          $code = $LASTEXITCODE
+          $table = Get-Content (Join-Path $results 'whole-run.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The whole run with a fake Discord`n`n$table`n"
+          Notices "Whole run table" $table 5
+          Notices "Whole run log of Tysha" ((Get-Content (Join-Path $results 'Tysha.log') | Out-String).TrimEnd()) 3
+          Notices "Whole run log summary" ((python ../scripts/log-summary.py (Join-Path $results 'Tysha.log') --all 2>&1 | Out-String).TrimEnd()) 2
+          exit $code
+
+      # The same check as for the C# version (DM-APP-006): the window of the installation, the autostart, a crash, the end of
+      # the session, an update, also in the middle of a dictation, and the removal through Settings → Apps.
+      - name: Install, start, update and remove
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $PSNativeCommandUseErrorActionPreference = $false
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $older = (Resolve-Path "./rust/target/fake/$env:FAKE").Path
+          $newer = (Resolve-Path "./rust/target/newer/$env:FAKE").Path
+          $results = Join-Path $env:RUNNER_TEMP 'results/install'
+          New-Item -ItemType Directory -Force $results | Out-Null
+          & $check install (Resolve-Path $env:RUST).Path $older $newer (Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe') $results
+          $code = $LASTEXITCODE
+          $table = Get-Content (Join-Path $results 'install.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Install, start, update and remove`n`n$table`n"
+          Notices "Install table" $table 6
+          Notices "Install steps" ((Get-Content (Join-Path $results 'install.log') | Out-String).TrimEnd()) 4
+          exit $code
+
+      - name: The log of the installation
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $log = Join-Path $env:RUNNER_TEMP 'results/install/Tysha.log'
+          if (-not (Test-Path $log)) { "no log"; exit 0 }
+          Notices "Install log of Tysha" ((Get-Content $log | Out-String).TrimEnd()) 4
+          Notices "Install log summary" ((python ../scripts/log-summary.py $log --all 2>&1 | Out-String).TrimEnd()) 2
+          exit 0
+
+      # Two steps, because one may write only ten notices. The whole window with its shadow, at 100 %.
+      - name: How the window of the installation looks
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $screens = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/install/screens') -Filter '*.png' -ErrorAction SilentlyContinue | Sort-Object Name
+          "$($screens.Count) screens"
+          Picture "Setup picture A" @($screens | Select-Object -First 2 -ExpandProperty FullName) 0 0 744 448
+
+      - name: How the window of the installation looks, the last pages
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $screens = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'results/install/screens') -Filter '*.png' -ErrorAction SilentlyContinue | Sort-Object Name
+          Picture "Setup picture B" @($screens | Select-Object -Last 2 -ExpandProperty FullName) 0 0 744 448
 
       # The same check as for the C# version (DM-APP-005): every button of the menu next to a stand-in for Claude, which must
       # never lose the keyboard.

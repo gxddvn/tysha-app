@@ -46,11 +46,14 @@ const FORBIDDEN: [&str; 36] = [
 ];
 
 /// Where a name may stand all the same, and why.
-const ALLOWED: [(&str, &str); 2] = [
+const ALLOWED: [(&str, &str); 3] = [
     // Shows the window of the menu, once and with SWP_NOACTIVATE. In C# WPF does it.
     ("menu/panel.rs", "SetWindowPos"),
-    // What UI Automation may ask the menu for: the method is there and does nothing.
-    ("menu/provider.rs", "SetFocus"),
+    // What UI Automation may ask a window for: the method is there. In the menu it does nothing, in the window of the
+    // installation it chooses a button of Tysha's own.
+    ("ui/provider.rs", "SetFocus"),
+    // Shows the window of the installation, only in a copy that a person has opened.
+    ("setup/window.rs", "ShowWindow"),
 ];
 
 fn sources() -> Vec<(String, String)> {
@@ -102,10 +105,30 @@ fn the_menu_is_shown_without_becoming_active() {
     assert_eq!(panel.matches("SetWindowPos(").count(), 1);
     assert!(panel.contains("SWP_NOACTIVATE | SWP_SHOWWINDOW"));
     assert!(panel.contains("WM_MOUSEACTIVATE => return LRESULT(MA_NOACTIVATE as isize)"));
-    // Every window of Tysha is made here, so that none of them can become the active one.
-    assert!(code("menu/window.rs").contains("WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW"));
-    let makers: Vec<_> = sources.iter().filter(|(_, code)| code.contains("CreateWindowEx")).map(|(file, _)| file).collect();
-    assert_eq!(makers, ["menu/window.rs"]);
+    // Every window of the Tysha that turns off the headphones is made here, so that none of them can become the active one.
+    assert!(code("ui/window.rs").contains("WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW"));
+    let mut makers: Vec<_> = sources.iter().filter(|(_, code)| code.contains("CreateWindowEx")).map(|(file, _)| file).collect();
+    makers.sort();
+    assert_eq!(makers, ["setup/window.rs", "ui/window.rs"]);
+}
+
+/// The one window that takes the keyboard belongs to a copy that a person has opened. The Tysha that turns off the headphones
+/// must never show it: Claude would lose the keyboard.
+#[test]
+fn only_an_opened_copy_has_the_window_of_the_installation() {
+    let sources = sources();
+    let users = |name: &str| {
+        let is_user = |file: &str, code: &str| !file.starts_with("setup/") && file != "lib.rs" && code.contains(name);
+        let users: Vec<_> = sources.iter().filter(|(file, code)| is_user(file, code)).map(|(file, _)| file.as_str()).collect();
+        users
+    };
+    assert_eq!(users("setup::{"), ["opened_by_hand.rs"]);
+    assert_eq!(users("SetupWindow"), ["opened_by_hand.rs"]);
+    assert_eq!(users("opened_by_hand::"), ["launch.rs"]);
+    let launch = sources.iter().find(|(file, _)| file == "launch.rs").map(|(_, code)| code.as_str()).unwrap();
+    assert!(launch.contains("LaunchCommand::OpenedByHand => opened_by_hand::handle(&settings)"));
+    assert!(launch.contains("LaunchCommand::Remove => opened_by_hand::remove(&settings)"));
+    assert_eq!(launch.matches("opened_by_hand::").count(), 2);
 }
 
 /// Tysha.exe has no way to be given a fake microphone: its only one is the audio sessions of Windows.
@@ -116,4 +139,11 @@ fn the_program_sees_the_microphone_only_through_windows() {
     assert_eq!(ways.len(), 1);
     assert!(ways[0].0 == "audio_sessions.rs" && ways[0].1.contains("impl IMicrophoneSource for AudioSessions"));
     assert!(sources.iter().all(|(_, code)| !code.contains("TYSHA_CHECK_CONTROL")));
+    // Another microphone can only be passed by another program, and the newer version for the check is there too.
+    let main = sources.iter().find(|(file, _)| file == "main.rs").map(|(_, code)| code.as_str()).unwrap();
+    assert!(main.contains("tysha_program::launch::run()") && !main.contains("run_with"));
+    let callers: Vec<_> = sources.iter().filter(|(_, code)| code.contains("run_with(")).map(|(file, _)| file).collect();
+    assert_eq!(callers, ["launch.rs"]);
+    let package = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../tysha/Cargo.toml")).unwrap();
+    assert!(!package.contains("newer-for-check") && !package.contains("[features]"));
 }

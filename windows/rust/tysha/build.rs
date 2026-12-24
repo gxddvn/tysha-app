@@ -1,6 +1,6 @@
 //! Puts into Tysha.exe what Explorer, the taskbar and Settings read from a file: the icon, the version and the manifest. In
 //! C# the compiler does it; here it is written as a file of resources (.res), which the linker of Microsoft takes as it is.
-//! Nobody else's program is needed for that.
+//! Nobody else's program is needed for that. The program with a fake microphone (../fake-microphone) uses this file too.
 
 use std::env;
 use std::fs;
@@ -17,7 +17,7 @@ const LANGUAGE: u16 = 0x0409;
 fn main() {
     let windows = Path::new(&env::var_os("CARGO_MANIFEST_DIR").expect("cargo tells the folder")).join("../../Tysha");
     let (icon, manifest) = (windows.join("Tysha.ico"), windows.join("app.manifest"));
-    println!("cargo::rerun-if-changed=build.rs");
+    println!("cargo::rerun-if-changed=../tysha/build.rs");
     println!("cargo::rerun-if-changed={}", icon.display());
     println!("cargo::rerun-if-changed={}", manifest.display());
     let is_windows = env::var("CARGO_CFG_TARGET_OS").is_ok_and(|system| system == "windows");
@@ -32,7 +32,12 @@ fn main() {
         file.extend(resource(RT_ICON, index as u16 + 1, LANGUAGE, image));
     }
     file.extend(resource(RT_GROUP_ICON, ICON, LANGUAGE, &group));
-    file.extend(resource(RT_VERSION, 1, LANGUAGE, &version(&env::var("CARGO_PKG_VERSION").expect("cargo tells the version"))));
+    let mut number = env::var("CARGO_PKG_VERSION").expect("cargo tells the version");
+    // Only the program with a fake microphone has this feature (fake-microphone/Cargo.toml). The same as VERSION in the logic.
+    if env::var_os("CARGO_FEATURE_NEWER_FOR_CHECK").is_some() {
+        number += ".1";
+    }
+    file.extend(resource(RT_VERSION, 1, LANGUAGE, &version(&number)));
     file.extend(resource(RT_MANIFEST, 1, LANGUAGE, &fs::read(&manifest).expect("the manifest is in the repository")));
 
     let place = PathBuf::from(env::var_os("OUT_DIR").expect("cargo tells the folder")).join("tysha.res");
@@ -83,16 +88,16 @@ fn icon_parts(file: &[u8]) -> (Vec<u8>, Vec<Vec<u8>>) {
 
 /// VS_VERSIONINFO, the same words as in the C# version.
 fn version(version: &str) -> Vec<u8> {
-    let parts: Vec<u32> = version.split('.').map(|part| part.parse().expect("three numbers")).collect();
-    let [major, minor, patch] = parts[..] else { panic!("three numbers") };
-    let numbers = [major << 16 | minor, patch << 16];
+    let mut parts: Vec<u32> = version.split('.').map(|part| part.parse().expect("only numbers")).collect();
+    parts.resize(4, 0);
+    let numbers = [parts[0] << 16 | parts[1], parts[2] << 16 | parts[3]];
     let mut fixed = Vec::new();
     // The signature, the version of the structure, the file, the product, no flags, for Windows (VOS_NT_WINDOWS32), a
     // program (VFT_APP), and no date.
     for number in [0xFEEF_04BD, 0x0001_0000, numbers[0], numbers[1], numbers[0], numbers[1], 0x3F, 0, 0x0004_0004, 1, 0, 0, 0] {
         fixed.extend(u32::to_le_bytes(number));
     }
-    let file_version = format!("{version}.0");
+    let file_version = format!("{}.{}.{}.{}", parts[0], parts[1], parts[2], parts[3]);
     let words = [
         ("FileDescription", "Tysha"),
         ("FileVersion", &file_version),

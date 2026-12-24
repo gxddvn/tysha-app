@@ -1,7 +1,8 @@
 //! An event of Windows: one thread waits for it, another one sets it.
 
-use windows::Win32::Foundation::{CloseHandle, HANDLE};
-use windows::Win32::System::Threading::{CreateEventW, SetEvent};
+use std::time::Duration;
+use windows::Win32::Foundation::{CloseHandle, HANDLE, WAIT_OBJECT_0};
+use windows::Win32::System::Threading::{CreateEventW, INFINITE, ResetEvent, SetEvent, WaitForSingleObject};
 use windows::core::HSTRING;
 
 /// Closed when dropped.
@@ -30,6 +31,18 @@ impl Event {
     pub fn set(&self) {
         // SAFETY: the handle is open as long as this event lives.
         let _ = unsafe { SetEvent(self.0) };
+    }
+
+    /// For one that stays set.
+    pub fn reset(&self) {
+        // SAFETY: as above.
+        let _ = unsafe { ResetEvent(self.0) };
+    }
+
+    /// Whether it was set in this time; None waits for ever.
+    pub fn wait(&self, longest: Option<Duration>) -> bool {
+        // SAFETY: as above.
+        unsafe { WaitForSingleObject(self.0, longest.map_or(INFINITE, |time| time.as_millis() as u32)) == WAIT_OBJECT_0 }
     }
 }
 

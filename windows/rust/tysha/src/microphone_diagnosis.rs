@@ -6,7 +6,6 @@ use crate::audio_sessions::{AudioSessions, Com, SessionView, describe};
 use crate::claude_processes::ClaudeProcesses;
 use crate::consent_store::ConsentStore;
 use crate::event::Event;
-use crate::launch::{FAILED, STOPPED};
 use crate::log;
 use crate::microphone_thread::{Callbacks, MicrophoneThread, OnProblem, audio_sessions};
 use crate::own_folder;
@@ -19,6 +18,7 @@ use tysha_core::listening_tracker::ListeningChange;
 use tysha_core::microphone_listener::{LookSource, MicrophoneUnreadable};
 use tysha_core::microphone_use::SessionState;
 use tysha_core::settings::Settings;
+use tysha_core::watchdog::exit_codes::{FAILED, STOPPED};
 use windows::Win32::Foundation::WAIT_OBJECT_0;
 use windows::Win32::Security::{CheckTokenMembership, CreateWellKnownSid, PSID, WinBuiltinAdministratorsSid};
 use windows::Win32::System::Com::{
@@ -62,7 +62,7 @@ fn lock(seen: &Shared) -> MutexGuard<'_, Seen> {
 }
 
 /// `watch` is "microphone watch", for `seconds` or until Ctrl+C; else "microphone state". Returns the exit code.
-pub fn run(watch: bool, seconds: Option<u32>) -> u8 {
+pub fn run(watch: bool, seconds: Option<u32>) -> i32 {
     let settings = Settings::default();
     let version = tysha_core::VERSION;
     if watch {

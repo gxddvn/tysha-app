@@ -5,7 +5,6 @@
 
 use crate::discord_headphones::{Configure, DiscordHeadphones, OnProblem};
 use crate::discord_system;
-use crate::launch::{FAILED, STOPPED};
 use crate::uia_discord::{LookReport, UiaDiscord, UiaElement};
 use crate::{log, own_folder};
 use std::collections::HashSet;
@@ -21,6 +20,7 @@ use tysha_core::discord_windows::{WindowInfo, can_reach, integrity_levels};
 use tysha_core::headphones_switch::DiscordWay;
 use tysha_core::launch_command::LaunchCommand;
 use tysha_core::settings::Settings;
+use tysha_core::watchdog::exit_codes::{FAILED, STOPPED};
 use windows::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
 use windows::Win32::System::Console::{
     ATTACH_PARENT_PROCESS, AttachConsole, CTRL_BREAK_EVENT, CTRL_C_EVENT, SetConsoleCtrlHandler,
@@ -42,7 +42,7 @@ enum Check {
 static STOP: (Mutex<bool>, Condvar) = (Mutex::new(false), Condvar::new());
 
 /// Runs one of the four words; any other command is taken for "state".
-pub fn run(command: &LaunchCommand) -> u8 {
+pub fn run(command: &LaunchCommand) -> i32 {
     let check = match command {
         LaunchCommand::DiscordOff => Check::Off,
         LaunchCommand::DiscordOn => Check::On,

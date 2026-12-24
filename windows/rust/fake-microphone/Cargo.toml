@@ -1,0 +1,25 @@
+[package]
+name = "tysha-with-fake-microphone"
+description = "Tysha with a microphone that is a file: only for the checks on GitHub, whose Windows has no microphone."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# The same icon, version and manifest as Tysha.exe.
+build = "../tysha/build.rs"
+
+[[bin]]
+name = "TyshaWithFakeMicrophone"
+path = "src/main.rs"
+
+[features]
+# A newer version to update with, for the check of the installation (DM-APP-006): ".1" at the end. The package of Tysha.exe
+# has no such feature, and core/tests/program_boundary.rs checks that.
+newer-for-check = ["tysha-core/newer-for-check"]
+
+[dependencies]
+tysha = { path = "../tysha" }
+tysha-core = { path = "../core" }
+
+[lints]
+workspace = true

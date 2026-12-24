@@ -91,6 +91,15 @@ pub fn with_opacity(rgb: u32, opacity: f64) -> u32 {
     ((opacity * 255.0).round_ties_even() as u32) << 24 | (rgb & 0xFFFFFF)
 }
 
+/// The second colour at some opacity over the first one. Both cover what is under them.
+pub fn mixed(under: u32, over: u32, opacity: f64) -> u32 {
+    let part = |shift: u32| {
+        let of = |argb: u32| f64::from(argb >> shift & 0xFF);
+        ((of(under) * (1.0 - opacity) + of(over) * opacity).round_ties_even() as u32) << shift
+    };
+    0xFF000000 | part(16) | part(8) | part(0)
+}
+
 /// `brightness` is added to each of red, green and blue, as brightness() in SwiftUI: a little lighter under the pointer,
 /// darker while pressed.
 pub fn brighter(argb: u32, brightness: f64) -> u32 {

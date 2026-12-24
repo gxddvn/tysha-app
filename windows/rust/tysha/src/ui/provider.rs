@@ -1,13 +1,13 @@
-//! What Narrator, and the check on GitHub, see of the menu: its words and buttons, through UI Automation. Windows asks on
-//! threads of its own, so the thread of the menu leaves here a picture of what it has drawn last. Nothing here can take the
-//! keyboard: UI Automation is told so, and SetFocus does nothing.
+//! What Narrator, and the check on GitHub, see of the menu and of the window of the installation: their words and buttons,
+//! through UI Automation. Windows asks on threads of its own, so the thread of the window leaves here a picture of what it has
+//! drawn last. Only the buttons of the installation can have the keyboard: UI Automation is told that those of the menu
+//! cannot, and SetFocus does nothing there.
 
 // The names of Windows in the patterns below.
 #![allow(non_upper_case_globals)]
 
-use super::mailbox::{Mailbox, Note};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use tysha_core::menu_layout::Action;
+use tysha_core::drawing;
 use tysha_core::menu_placement::Area;
 use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Com::SAFEARRAY;
@@ -18,55 +18,87 @@ use windows::Win32::UI::Accessibility::{
     IRawElementProviderFragmentRoot, IRawElementProviderFragmentRoot_Impl, IRawElementProviderSimple,
     IRawElementProviderSimple_Impl, NavigateDirection, NavigateDirection_FirstChild, NavigateDirection_LastChild,
     NavigateDirection_NextSibling, NavigateDirection_Parent, NavigateDirection_PreviousSibling, ProviderOptions,
-    ProviderOptions_ServerSideProvider, UIA_ButtonControlTypeId, UIA_ControlTypePropertyId, UIA_E_ELEMENTNOTAVAILABLE,
-    UIA_HasKeyboardFocusPropertyId, UIA_HelpTextPropertyId, UIA_InvokePatternId, UIA_IsContentElementPropertyId,
-    UIA_IsControlElementPropertyId, UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_ItemStatusPropertyId,
-    UIA_NamePropertyId, UIA_PATTERN_ID, UIA_PROPERTY_ID, UIA_PaneControlTypeId, UIA_TextControlTypeId, UiaAppendRuntimeId,
-    UiaHostProviderFromHwnd, UiaRect,
+    ProviderOptions_ServerSideProvider, UIA_AutomationFocusChangedEventId, UIA_ButtonControlTypeId, UIA_CONTROLTYPE_ID,
+    UIA_ControlTypePropertyId, UIA_E_ELEMENTNOTAVAILABLE, UIA_E_ELEMENTNOTENABLED, UIA_HasKeyboardFocusPropertyId,
+    UIA_HelpTextPropertyId, UIA_InvokePatternId, UIA_IsContentElementPropertyId, UIA_IsControlElementPropertyId,
+    UIA_IsEnabledPropertyId, UIA_IsKeyboardFocusablePropertyId, UIA_ItemStatusPropertyId, UIA_NamePropertyId, UIA_PATTERN_ID,
+    UIA_PROPERTY_ID, UIA_TextControlTypeId, UiaAppendRuntimeId, UiaHostProviderFromHwnd, UiaRaiseAutomationEvent, UiaRect,
 };
 use windows::core::{Error, IUnknown, IUnknownImpl, Result, implement_decl};
 
-/// A word or a button of the menu.
-#[derive(Clone, Debug)]
+/// Called on a thread of Windows, so it only leaves a note for the thread of the window.
+pub type Ask = Arc<dyn Fn() + Send + Sync>;
+
+/// A word or a button of a window.
+#[derive(Clone)]
 pub struct Element {
-    /// The same for the same button as long as the menu is open.
+    /// The same for the same button as long as it is there.
     pub id: i32,
     pub name: String,
     pub help: String,
     pub is_chosen: bool,
+    pub is_enabled: bool,
     /// In pixels of the screen.
     pub area: Area,
-    /// None for words.
-    pub action: Option<Action>,
+    /// Presses the button. None for words.
+    pub press: Option<Ask>,
+    /// None for what can never have the keyboard.
+    pub keyboard: Option<Keyboard>,
+}
+
+#[derive(Clone)]
+pub struct Keyboard {
+    pub is_here: bool,
+    /// Brings it to the button.
+    pub take: Ask,
 }
 
 #[derive(Default)]
 struct Drawn {
+    name: String,
     area: Option<Area>,
     elements: Vec<Element>,
 }
 
-/// The menu as it was drawn last.
+/// A window as it was drawn last.
 pub struct Seen {
     window: isize,
+    kind: UIA_CONTROLTYPE_ID,
     drawn: Mutex<Drawn>,
-    mailbox: Arc<Mailbox>,
 }
 
 impl Seen {
-    pub fn new(window: HWND, mailbox: Arc<Mailbox>) -> Arc<Self> {
-        Arc::new(Self { window: window.0 as isize, drawn: Mutex::default(), mailbox })
+    /// `kind` is what the window itself is for UI Automation.
+    pub fn new(window: HWND, kind: UIA_CONTROLTYPE_ID) -> Arc<Self> {
+        Arc::new(Self { window: window.0 as isize, kind, drawn: Mutex::default() })
     }
 
     fn drawn(&self) -> MutexGuard<'_, Drawn> {
         self.drawn.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    pub fn update(&self, area: Area, elements: Vec<Element>) {
-        *self.drawn() = Drawn { area: Some(area), elements };
+    pub fn update(&self, name: &str, area: Area, elements: Vec<Element>) {
+        *self.drawn() = Drawn { name: name.to_owned(), area: Some(area), elements };
     }
 
-    /// The menu has closed: whoever still holds an element of it is told that it is gone.
+    /// The window has moved, with everything in it.
+    pub fn moved(&self, area: Area) {
+        let mut drawn = self.drawn();
+        let Some(before) = drawn.area.replace(area) else { return };
+        let (x, y) = (area.left - before.left, area.top - before.top);
+        for element in &mut drawn.elements {
+            element.area = drawing::moved(element.area, x, y);
+        }
+    }
+
+    /// Tells Narrator that the keyboard has come to this button.
+    pub fn tell_focus(self: &Arc<Self>, id: i32) {
+        let button: IRawElementProviderSimple = Child { seen: self.clone(), id }.into();
+        // SAFETY: the provider counts its own references.
+        let _ = unsafe { UiaRaiseAutomationEvent(&button, UIA_AutomationFocusChangedEventId) };
+    }
+
+    /// The window has closed: whoever still holds an element of it is told that it is gone.
     pub fn clear(&self) {
         *self.drawn() = Drawn::default();
     }
@@ -101,7 +133,7 @@ fn rectangle(area: Area) -> UiaRect {
     UiaRect { left: area.left, top: area.top, width: area.width(), height: area.height() }
 }
 
-/// The window of the menu.
+/// The window itself.
 struct Root {
     seen: Arc<Seen>,
 }
@@ -121,8 +153,8 @@ impl IRawElementProviderSimple_Impl for Root_Impl {
 
     fn GetPropertyValue(&self, property: UIA_PROPERTY_ID) -> Result<VARIANT> {
         Ok(match property {
-            UIA_ControlTypePropertyId => UIA_PaneControlTypeId.0.into(),
-            UIA_NamePropertyId => "Tysha".into(),
+            UIA_ControlTypePropertyId => self.seen.kind.0.into(),
+            UIA_NamePropertyId => self.seen.drawn().name.as_str().into(),
             UIA_IsKeyboardFocusablePropertyId | UIA_HasKeyboardFocusPropertyId => false.into(),
             _ => VARIANT::default(),
         })
@@ -178,7 +210,9 @@ impl IRawElementProviderFragmentRoot_Impl for Root_Impl {
     }
 
     fn GetFocus(&self) -> Result<IRawElementProviderFragment> {
-        nothing()
+        let has_it = |element: &&Element| element.keyboard.as_ref().is_some_and(|keyboard| keyboard.is_here);
+        let id = self.seen.drawn().elements.iter().find(has_it).map(|element| element.id);
+        id.map_or_else(nothing, |id| Ok(self.seen.fragment(id)))
     }
 }
 
@@ -198,7 +232,7 @@ impl IRawElementProviderSimple_Impl for Child_Impl {
     }
 
     fn GetPatternProvider(&self, pattern: UIA_PATTERN_ID) -> Result<IUnknown> {
-        if pattern == UIA_InvokePatternId && self.seen.element(self.id)?.action.is_some() {
+        if pattern == UIA_InvokePatternId && self.seen.element(self.id)?.press.is_some() {
             return Ok(self.to_interface::<IInvokeProvider>().into());
         }
         nothing()
@@ -207,13 +241,15 @@ impl IRawElementProviderSimple_Impl for Child_Impl {
     fn GetPropertyValue(&self, property: UIA_PROPERTY_ID) -> Result<VARIANT> {
         let element = self.seen.element(self.id)?;
         Ok(match property {
-            UIA_ControlTypePropertyId if element.action.is_some() => UIA_ButtonControlTypeId.0.into(),
+            UIA_ControlTypePropertyId if element.press.is_some() => UIA_ButtonControlTypeId.0.into(),
             UIA_ControlTypePropertyId => UIA_TextControlTypeId.0.into(),
             UIA_NamePropertyId => element.name.as_str().into(),
             UIA_HelpTextPropertyId if !element.help.is_empty() => element.help.as_str().into(),
             UIA_ItemStatusPropertyId if element.is_chosen => "chosen".into(),
-            UIA_IsEnabledPropertyId | UIA_IsControlElementPropertyId | UIA_IsContentElementPropertyId => true.into(),
-            UIA_IsKeyboardFocusablePropertyId | UIA_HasKeyboardFocusPropertyId => false.into(),
+            UIA_IsEnabledPropertyId => element.is_enabled.into(),
+            UIA_IsControlElementPropertyId | UIA_IsContentElementPropertyId => true.into(),
+            UIA_IsKeyboardFocusablePropertyId => (element.keyboard.is_some() && element.is_enabled).into(),
+            UIA_HasKeyboardFocusPropertyId => element.keyboard.is_some_and(|keyboard| keyboard.is_here).into(),
             _ => VARIANT::default(),
         })
     }
@@ -264,6 +300,9 @@ impl IRawElementProviderFragment_Impl for Child_Impl {
     }
 
     fn SetFocus(&self) -> Result<()> {
+        if let Some(keyboard) = self.seen.element(self.id)?.keyboard {
+            (keyboard.take)();
+        }
         Ok(())
     }
 
@@ -274,9 +313,12 @@ impl IRawElementProviderFragment_Impl for Child_Impl {
 
 impl IInvokeProvider_Impl for Child_Impl {
     fn Invoke(&self) -> Result<()> {
-        // Answers at once, as UI Automation wants, and the thread of the menu does the work.
-        let action = self.seen.element(self.id)?.action.ok_or_else(not_available)?;
-        self.seen.mailbox.leave(Note::Invoked(action));
+        // Answers at once, as UI Automation wants, and the thread of the window does the work.
+        let element = self.seen.element(self.id)?;
+        if !element.is_enabled {
+            return Err(Error::from_hresult(windows::core::HRESULT(UIA_E_ELEMENTNOTENABLED as i32)));
+        }
+        element.press.ok_or_else(not_available)?();
         Ok(())
     }
 }

@@ -32,7 +32,7 @@ namespace FakeDiscordCheck
         private const string Yes = "yes";
         private const string ControlVariable = "TYSHA_CHECK_CONTROL";
         /// <summary>The windows of WPF: the one of the installation, and the menu next to the clock.</summary>
-        private const string PageClass = "HwndWrapper";
+        private static readonly string[] PageClasses = { "HwndWrapper", "Tysha.Setup", "Tysha.Menu" };
         private const string WatchdogClass = "Tysha.Watchdog";
         private const string TyshaClass = "Tysha.StopRequests";
         private const string TrayClass = "Tysha.Tray";
@@ -828,7 +828,7 @@ namespace FakeDiscordCheck
             Native.EnumWindows((each, _) =>
             {
                 Native.GetWindowThreadProcessId(each, out var owner);
-                if (owner != process || !Native.IsWindowVisible(each) || !Native.ClassOf(each).StartsWith(PageClass, StringComparison.Ordinal)) return true;
+                if (owner != process || !Native.IsWindowVisible(each) || !PageClasses.Any(page => Native.ClassOf(each).StartsWith(page, StringComparison.Ordinal))) return true;
                 found = each;
                 return false;
             }, IntPtr.Zero);

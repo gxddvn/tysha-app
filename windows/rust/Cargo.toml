@@ -1,7 +1,7 @@
 # The try of DM-TECH-004: the Windows version of Tysha in Rust, next to the C# one in windows/.
 [workspace]
 resolver = "3"
-members = ["core", "tysha"]
+members = ["core", "tysha", "fake-microphone"]
 default-members = ["core"]
 
 [workspace.package]
@@ -12,6 +12,10 @@ publish = false
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+
+[profile.test]
+# The tests draw whole windows pixel by pixel.
+opt-level = 1
 
 [profile.release]
 # One small file for the friend. A panic ends the program at once: the watchdog starts it again, the mark on the disk

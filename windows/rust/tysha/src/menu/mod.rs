@@ -4,17 +4,13 @@
 //!
 //! It only shows what it is told and passes on what the owner chooses.
 
-mod bitmap;
-mod mailbox;
+mod note;
 mod panel;
-mod provider;
-mod system_look;
-mod text;
 mod tray_icon;
-pub mod window;
 
 use crate::log;
-use mailbox::{Mailbox, Note};
+use crate::ui::system_look;
+use note::{Mailbox, Note};
 use panel::Panel;
 use std::cell::OnceCell;
 use std::path::Path;
@@ -30,10 +26,6 @@ use tysha_core::preferences::{LANGUAGE_KEY, Preferences, THEME_KEY};
 use tysha_core::status::Status;
 use tysha_core::theme::ThemeChoice;
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
-use windows::Win32::System::Threading::INFINITE;
-use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, MSG, MWMO_INPUTAVAILABLE, MsgWaitForMultipleObjectsEx, PM_REMOVE, PeekMessageW, QS_ALLINPUT, WM_CLOSE,
-};
 
 pub use tray_icon::remove;
 
@@ -147,20 +139,8 @@ impl TrayMenu {
     /// Until the program ends.
     fn run(&mut self, mailbox: &Mailbox) {
         loop {
-            // SAFETY: the event lives as long as the mailbox.
-            unsafe { MsgWaitForMultipleObjectsEx(Some(&[mailbox.wake.handle()]), INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE) };
-            let mut message = MSG::default();
-            // SAFETY: Windows only writes the message.
-            while unsafe { PeekMessageW(&mut message, None, 0, 0, PM_REMOVE) }.as_bool() {
-                if message.message == WM_CLOSE {
-                    // Also for a window that Windows itself has made on this thread, for example that of the input method.
-                    // The menu never closes that way itself.
-                    leave(Note::CloseRequested);
-                } else {
-                    // SAFETY: the message is as Windows has given it.
-                    unsafe { DispatchMessageW(&message) };
-                }
-            }
+            // The menu never closes a window that way itself.
+            mailbox.wait(|| Note::CloseRequested);
             while let Some(note) = mailbox.next() {
                 self.handle(note);
             }

@@ -4,12 +4,15 @@
 //! With the variable TYSHA_PICTURES the menu of every state is written into that folder as BMP, with bars for the words, so
 //! that a person can look at it on the Mac.
 
+#[path = "common/drawings.rs"]
+mod drawings;
+
+use drawings::{bars, measure, save};
 use std::path::Path;
 
+use tysha_core::drawing::{Item, paint};
 use tysha_core::language::Language;
-use tysha_core::menu_layout::{Action, Layout, MenuState, Pointer, SHADOW_ROOM, Words, build};
-use tysha_core::menu_paint::paint;
-use tysha_core::raster::{Mask, Pixels};
+use tysha_core::menu_layout::{Action, Layout, MenuState, Pointer, SHADOW_ROOM, build};
 use tysha_core::status::{Message, Mood, Status};
 use tysha_core::theme::{Theme, ThemeChoice};
 use tysha_core::trouble::Trouble;
@@ -28,25 +31,6 @@ fn state(message: Message) -> MenuState {
         shows_details: false,
         shows_languages: false,
     }
-}
-
-/// About as wide and high as Segoe UI.
-fn measure(words: &Words) -> (f64, f64) {
-    let letter = words.size * 0.54;
-    let line = words.line_height.unwrap_or(words.size * 1.33);
-    let mut lines = 1.0;
-    let mut width: f64 = 0.0;
-    let mut widest: f64 = 0.0;
-    for word in words.text.split_inclusive(' ') {
-        let more = word.chars().count() as f64 * letter;
-        if words.width.is_some_and(|limit| width > 0.0 && width + more > limit) {
-            lines += 1.0;
-            width = 0.0;
-        }
-        width += more;
-        widest = widest.max(width);
-    }
-    (widest, lines * line)
 }
 
 fn laid_out(state: &MenuState) -> Layout {
@@ -72,14 +56,14 @@ fn messages() -> [Message; 6] {
 #[test]
 fn the_menu_has_the_sizes_of_the_mac() {
     let layout = laid_out(&state(Message::Waiting));
-    assert_eq!(layout.width, 300.0);
+    assert_eq!(layout.drawing.width, 300.0);
     // The coloured part, the row of buttons with the big one, the hint and the room around them.
     let expected = 136.0 + 12.0 + (58.0 + 5.0 + 12.0 * 1.33) + 8.0 + 10.5 * 1.33 + 12.0;
-    assert!((layout.height - expected).abs() < 0.01, "{} instead of {expected}", layout.height);
+    assert!((layout.drawing.height - expected).abs() < 0.01, "{} instead of {expected}", layout.drawing.height);
     let details = Message::Failed(Trouble::ButtonsStrange);
     let mut open = state(details);
     open.shows_details = true;
-    assert!(laid_out(&open).height > laid_out(&state(details)).height + 60.0);
+    assert!(laid_out(&open).drawing.height > laid_out(&state(details)).drawing.height + 60.0);
 }
 
 #[test]
@@ -97,7 +81,10 @@ fn every_state_has_its_buttons() {
         for (index, one) in layout.buttons.iter().enumerate() {
             assert!(!one.name.is_empty());
             assert!(
-                one.area.left >= 0.0 && one.area.right <= layout.width && one.area.top >= 0.0 && one.area.bottom <= layout.height
+                one.area.left >= 0.0
+                    && one.area.right <= layout.drawing.width
+                    && one.area.top >= 0.0
+                    && one.area.bottom <= layout.drawing.height
             );
             for other in &layout.buttons[index + 1..] {
                 let apart = one.area.right <= other.area.left
@@ -120,7 +107,7 @@ fn the_open_list_of_languages_covers_what_is_under_it() {
 
     state.shows_languages = true;
     let open = laid_out(&state);
-    assert_eq!(open.height, closed.height, "the list lies over the menu and does not make it higher");
+    assert_eq!(open.drawing.height, closed.drawing.height, "the list lies over the menu and does not make it higher");
     for language in Language::ALL {
         let (x, y) = button(&open, Action::Choose(language));
         assert_eq!(open.button_at(x, y).map(|button| button.action), Some(Action::Choose(language)));
@@ -136,8 +123,8 @@ fn the_hint_follows_the_pointer() {
     let state = state(Message::Waiting);
     let last_words = |over: Option<Action>| {
         let layout = build(&state, &Pointer { over, held: None }, &measure);
-        layout.items.iter().rev().find_map(|item| match item {
-            tysha_core::menu_layout::Item::Words { words, .. } => Some(words.text.clone()),
+        layout.drawing.items.iter().rev().find_map(|item| match item {
+            Item::Words { words, .. } => Some(words.text.clone()),
             _ => None,
         })
     };
@@ -158,14 +145,14 @@ fn every_state_can_be_drawn() {
             state.shows_details = theme == Theme::Dark;
             state.shows_languages = message == Message::Waiting && theme == Theme::Dark;
             let layout = laid_out(&state);
-            let pixels = paint(&layout, scale, &|words, (x, y)| bars(words, scale, x, y));
+            let pixels = paint(&layout.drawing, scale, &|words, (x, y)| bars(words, scale, x, y));
             let at = |x: f64, y: f64| {
                 let (x, y) = (((x + SHADOW_ROOM) * scale) as usize, ((y + SHADOW_ROOM) * scale) as usize);
                 pixels.argb[y * pixels.width + x]
             };
             assert_eq!(pixels.width, ((300.0 + 2.0 * SHADOW_ROOM) * scale) as usize);
             assert_eq!(at(150.0, 80.0) >> 24, 255, "the coloured part hides what is behind it");
-            assert_eq!(at(2.0, layout.height / 1.5) >> 24, 255);
+            assert_eq!(at(2.0, layout.drawing.height / 1.5) >> 24, 255);
             assert!(at(0.5, 0.5) >> 24 < 128, "the corner is round");
             assert_eq!(pixels.argb[0], 0, "nothing at the edge of the window");
             if let Some(folder) = &folder {
@@ -173,35 +160,4 @@ fn every_state_can_be_drawn() {
             }
         }
     }
-}
-
-/// A bar in place of every word: the tests have no font.
-fn bars(words: &Words, scale: f64, x: f64, y: f64) -> Mask {
-    let (width, height) = measure(words);
-    let (wide, high) = ((width * scale) as usize, (height * scale) as usize);
-    let line = words.line_height.unwrap_or(words.size * 1.33) * scale;
-    let covered =
-        (0..wide * high).map(|at| if (0.35..0.75).contains(&((at / wide) as f64 % line / line)) { 0.6 } else { 0.0 }).collect();
-    Mask { left: x as i32, top: y as i32, width: wide, height: high, covered }
-}
-
-/// 32 bits for a pixel, from the bottom row up, over a middling grey.
-fn save(pixels: &Pixels, path: &Path) {
-    let size = (pixels.argb.len() * 4) as u32;
-    let mut bytes = b"BM".to_vec();
-    for number in [54 + size, 0, 54, 40, pixels.width as u32, pixels.height as u32] {
-        bytes.extend(number.to_le_bytes());
-    }
-    bytes.extend([1, 0, 32, 0]);
-    for number in [0, size, 0, 0, 0, 0u32] {
-        bytes.extend(number.to_le_bytes());
-    }
-    for row in pixels.argb.chunks(pixels.width).rev() {
-        for argb in row {
-            let clear = 255 - (argb >> 24);
-            bytes.extend([0, 8, 16].map(|shift| ((argb >> shift & 0xFF) + 0xB0 * clear / 255) as u8));
-            bytes.push(255);
-        }
-    }
-    std::fs::write(path, bytes).unwrap();
 }

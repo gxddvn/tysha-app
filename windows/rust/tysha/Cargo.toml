@@ -6,6 +6,10 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[lib]
+# Not "tysha": on Windows that is the same file name as the program.
+name = "tysha_program"
+
 [[bin]]
 name = "Tysha"
 path = "src/main.rs"
@@ -45,6 +49,7 @@ features = [
     "Win32_System_ProcessStatus",
     "Win32_System_Registry",
     "Win32_System_RemoteDesktop",
+    "Win32_System_Shutdown",
     "Win32_System_SystemInformation",
     "Win32_System_Threading",
     "Win32_System_Time",

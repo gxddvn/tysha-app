@@ -4,37 +4,31 @@
 //! of a dictation, the dictation could break off. The window has WS_EX_NOACTIVATE, answers a click with MA_NOACTIVATE and is
 //! shown without activation; it has no children and does not listen to the keyboard at all, like the menu of the Mac.
 
-use super::bitmap::Bitmap;
-use super::mailbox::{Mailbox, Note};
-use super::provider::{self, Element, Seen};
-use super::text::TextEngine;
-use super::{leave, system_look, window};
+use super::leave;
+use super::note::{Mailbox, Note};
 use crate::log;
+use crate::ui::provider::{self, Element, Seen};
+use crate::ui::system_look;
+use crate::ui::text::TextEngine;
+use crate::ui::window::{self, MENU_CLASS, WM_MOUSELEAVE, point};
 use std::cell::{Cell, RefCell};
 use std::sync::Arc;
-use tysha_core::menu_layout::{Action, Item, Layout, MenuState, Pointer, SHADOW_ROOM, Words, build};
-use tysha_core::menu_paint;
+use tysha_core::drawing::{self, Item, Words};
+use tysha_core::menu_layout::{Action, Layout, MenuState, Pointer, SHADOW_ROOM, build};
 use tysha_core::menu_placement::{self, Area};
 use tysha_core::raster::{Mask, Pixels};
-use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, SIZE, WPARAM};
-use windows::Win32::Graphics::Gdi::{AC_SRC_ALPHA, AC_SRC_OVER, BLENDFUNCTION};
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::UI::Accessibility::{
-    HWINEVENTHOOK, SetWinEventHook, UiaReturnRawElementProvider, UiaRootObjectId, UnhookWinEvent,
+    HWINEVENTHOOK, SetWinEventHook, UIA_PaneControlTypeId, UiaReturnRawElementProvider, UiaRootObjectId, UnhookWinEvent,
 };
-use windows::Win32::UI::Input::KeyboardAndMouse::{
-    GetCapture, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent,
-};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, SetCapture};
 use windows::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, DefWindowProcW, DestroyWindow, EVENT_SYSTEM_FOREGROUND, HHOOK, HWND_TOPMOST, MA_NOACTIVATE, MSLLHOOKSTRUCT,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SetWindowPos, SetWindowsHookExW, ULW_ALPHA, UnhookWindowsHookEx,
-    UpdateLayeredWindow, WH_MOUSE_LL, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_CLOSE, WM_DESTROY, WM_GETOBJECT,
-    WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_RBUTTONDOWN, WM_XBUTTONDOWN, WS_EX_LAYERED,
-    WS_EX_TOPMOST,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SetWindowPos, SetWindowsHookExW, UnhookWindowsHookEx, WH_MOUSE_LL,
+    WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_CLOSE, WM_DESTROY, WM_GETOBJECT, WM_LBUTTONDOWN, WM_LBUTTONUP,
+    WM_MBUTTONDOWN, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_RBUTTONDOWN, WM_XBUTTONDOWN, WS_EX_LAYERED, WS_EX_TOPMOST,
 };
 use windows::core::{Error, Result};
-
-/// The pointer has left the window. The `windows` crate keeps it with the controls of Windows, which Tysha does not use.
-const WM_MOUSELEAVE: u32 = 0x02A3;
 
 thread_local! {
     /// What UI Automation may see of the open menu: the procedure of its window answers with it.
@@ -42,7 +36,7 @@ thread_local! {
 }
 
 pub fn register() -> Result<()> {
-    window::register(window::MENU_CLASS, procedure)
+    window::register(MENU_CLASS, procedure)
 }
 
 /// The menu while it is open. Dropped, it is closed.
@@ -50,7 +44,9 @@ pub struct Panel {
     window: HWND,
     text: TextEngine,
     seen: Arc<Seen>,
-    layout: Layout,
+    /// As it was drawn last.
+    layout: Option<Layout>,
+    mailbox: Arc<Mailbox>,
     /// Pixels for one point, as the menu was drawn last.
     scale: f64,
     /// Where the menu is on the screen, without its shadow, in pixels.
@@ -67,14 +63,15 @@ impl Panel {
     /// `icon` is where the icon is, in pixels of the screen.
     pub fn open(state: &MenuState, icon: Area, mailbox: &Arc<Mailbox>) -> Result<Self> {
         let text = TextEngine::new()?;
-        let window = window::create(window::MENU_CLASS, "Tysha", WS_EX_LAYERED | WS_EX_TOPMOST)?;
-        let seen = Seen::new(window, mailbox.clone());
+        let window = window::create(MENU_CLASS, "Tysha", WS_EX_LAYERED | WS_EX_TOPMOST)?;
+        let seen = Seen::new(window, UIA_PaneControlTypeId);
         SEEN.set(Some(seen.clone()));
         let mut panel = Self {
             window,
             text,
             seen,
-            layout: Layout { width: 0.0, height: 0.0, items: Vec::new(), buttons: Vec::new(), cover: None },
+            layout: None,
+            mailbox: mailbox.clone(),
             scale: 1.0,
             place: Area::new(0.0, 0.0, 0.0, 0.0),
             pointer: Pointer::default(),
@@ -112,52 +109,29 @@ impl Panel {
                 Mask::empty()
             })
         };
-        let pixels = menu_paint::paint(&layout, scale, &write);
+        let pixels = drawing::paint(&layout.drawing, scale, &write);
         let (screen, work_area) = system_look::screen_of(icon);
-        let size = (layout.width * scale, layout.height * scale);
+        let size = (layout.drawing.width * scale, layout.drawing.height * scale);
         let place = menu_placement::place(icon, screen, work_area, size, scale, SHADOW_ROOM);
-        let elements = elements(&layout, &measure, place, scale);
+        let elements = elements(&layout, &measure, place, scale, &self.mailbox);
         if let Some(failure) = failed.take() {
             return Err(failure);
         }
         self.put(&pixels, (place.left - SHADOW_ROOM * scale, place.top - SHADOW_ROOM * scale))?;
-        self.seen.update(place, elements);
-        (self.layout, self.scale, self.place) = (layout, scale, place);
+        self.seen.update("Tysha", place, elements);
+        (self.layout, self.scale, self.place) = (Some(layout), scale, place);
         Ok(())
     }
 
-    /// The pixels, the size and the place of the window at once, so that nothing is seen in between.
     fn put(&mut self, pixels: &Pixels, at: (f64, f64)) -> Result<()> {
-        let (width, height) = (pixels.width as i32, pixels.height as i32);
-        let mut bitmap = Bitmap::new(width, height)?;
-        bitmap.pixels().copy_from_slice(&pixels.argb);
-        let place = POINT { x: at.0.round() as i32, y: at.1.round() as i32 };
-        let size = SIZE { cx: width, cy: height };
-        let blend = BLENDFUNCTION {
-            BlendOp: AC_SRC_OVER as u8,
-            BlendFlags: 0,
-            SourceConstantAlpha: 255,
-            AlphaFormat: AC_SRC_ALPHA as u8,
-        };
-        // SAFETY: the window is ours, and everything the pointers name lives longer than the calls.
-        unsafe {
-            UpdateLayeredWindow(
-                self.window,
-                None,
-                Some(&place),
-                Some(&size),
-                Some(bitmap.context()),
-                Some(&POINT::default()),
-                COLORREF(0),
-                Some(&blend),
-                ULW_ALPHA,
-            )?;
-            if !self.is_shown {
-                // Above the taskbar, and without becoming the active window. The only place of Tysha.exe that shows a window.
-                let how = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW;
-                SetWindowPos(self.window, Some(HWND_TOPMOST), 0, 0, 0, 0, how)?;
-                self.is_shown = true;
-            }
+        window::put(self.window, pixels, Some((at.0.round() as i32, at.1.round() as i32)))?;
+        if !self.is_shown {
+            // Above the taskbar, and without becoming the active window. The only place that shows a window of the Tysha that
+            // turns off the headphones.
+            let how = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW;
+            // SAFETY: the window is ours.
+            unsafe { SetWindowPos(self.window, Some(HWND_TOPMOST), 0, 0, 0, 0, how) }?;
+            self.is_shown = true;
         }
         Ok(())
     }
@@ -193,7 +167,8 @@ impl Panel {
     }
 
     fn button_at(&self, at: Option<(f64, f64)>) -> Option<Action> {
-        at.and_then(|(x, y)| self.layout.button_at(x, y)).map(|button| button.action)
+        let (x, y) = at?;
+        self.layout.as_ref()?.button_at(x, y).map(|button| button.action)
     }
 
     fn in_points(&self, at: (i32, i32)) -> (f64, f64) {
@@ -242,7 +217,13 @@ impl Drop for Panel {
 }
 
 /// The buttons, and the words that are not on a button: those are its name already.
-fn elements(layout: &Layout, measure: &dyn Fn(&Words) -> (f64, f64), place: Area, scale: f64) -> Vec<Element> {
+fn elements(
+    layout: &Layout,
+    measure: &dyn Fn(&Words) -> (f64, f64),
+    place: Area,
+    scale: f64,
+    mailbox: &Arc<Mailbox>,
+) -> Vec<Element> {
     let on_screen = |area: Area| {
         Area::new(
             place.left + area.left * scale,
@@ -251,7 +232,7 @@ fn elements(layout: &Layout, measure: &dyn Fn(&Words) -> (f64, f64), place: Area
             place.top + area.bottom * scale,
         )
     };
-    let words = layout.items.iter().filter_map(|item| match item {
+    let words = layout.drawing.items.iter().filter_map(|item| match item {
         Item::Words { words, x, y, .. } if !layout.buttons.iter().any(|button| button.area.contains(*x + 1.0, *y + 1.0)) => {
             let (width, height) = measure(words);
             Some((words.text.clone(), Area::new(*x, *y, x + width, y + height)))
@@ -263,18 +244,27 @@ fn elements(layout: &Layout, measure: &dyn Fn(&Words) -> (f64, f64), place: Area
         name,
         help: String::new(),
         is_chosen: false,
+        is_enabled: true,
         area: on_screen(area),
-        action: None,
+        press: None,
+        keyboard: None,
     });
     let buttons = layout.buttons.iter().map(|button| Element {
         id: id(button.action),
         name: button.name.clone(),
         help: button.help.clone(),
         is_chosen: button.is_chosen,
+        is_enabled: true,
         area: on_screen(button.area),
-        action: Some(button.action),
+        press: Some(press(mailbox, button.action)),
+        keyboard: None,
     });
     words.chain(buttons).collect()
+}
+
+fn press(mailbox: &Arc<Mailbox>, action: Action) -> provider::Ask {
+    let mailbox = mailbox.clone();
+    Arc::new(move || mailbox.leave(Note::Invoked(action)))
 }
 
 fn id(action: Action) -> i32 {
@@ -304,30 +294,18 @@ unsafe extern "system" fn foreground_changed(_: HWINEVENTHOOK, _: u32, _: HWND, 
     leave(Note::ForegroundChanged);
 }
 
-/// The two signed numbers of 16 bits in which Windows gives a point.
-fn point(lparam: LPARAM) -> (i32, i32) {
-    (i32::from(lparam.0 as u16 as i16), i32::from((lparam.0 >> 16) as u16 as i16))
-}
-
-unsafe extern "system" fn procedure(window: HWND, message: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+unsafe extern "system" fn procedure(window_of_menu: HWND, message: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match message {
         WM_MOUSEACTIVATE => return LRESULT(MA_NOACTIVATE as isize),
         WM_MOUSEMOVE => {
-            let mut leaving = TRACKMOUSEEVENT {
-                cbSize: size_of::<TRACKMOUSEEVENT>() as u32,
-                dwFlags: TME_LEAVE,
-                hwndTrack: window,
-                dwHoverTime: 0,
-            };
-            // SAFETY: the structure knows its size. Asked again with every move: Windows forgets it once it has told.
-            let _ = unsafe { TrackMouseEvent(&mut leaving) };
+            window::tell_when_it_leaves(window_of_menu);
             let (x, y) = point(lparam);
             leave(Note::Moved(x, y));
         }
         WM_MOUSELEAVE => leave(Note::Left),
         WM_LBUTTONDOWN => {
             // SAFETY: the window is of this thread. Holds the pointer, not the keyboard, until the button comes up.
-            unsafe { SetCapture(window) };
+            unsafe { SetCapture(window_of_menu) };
             let (x, y) = point(lparam);
             leave(Note::Pressed(x, y));
         }
@@ -341,17 +319,17 @@ unsafe extern "system" fn procedure(window: HWND, message: u32, wparam: WPARAM, 
         WM_GETOBJECT if lparam.0 as i32 == UiaRootObjectId => {
             if let Some(seen) = SEEN.with_borrow(Clone::clone) {
                 // SAFETY: Windows has asked this window, and the answer counts its own references.
-                return unsafe { UiaReturnRawElementProvider(window, wparam, lparam, &provider::root(&seen)) };
+                return unsafe { UiaReturnRawElementProvider(window_of_menu, wparam, lparam, &provider::root(&seen)) };
             }
             // SAFETY: passes on what Windows has given.
-            return unsafe { DefWindowProcW(window, message, wparam, lparam) };
+            return unsafe { DefWindowProcW(window_of_menu, message, wparam, lparam) };
         }
         WM_DESTROY => {
             // SAFETY: how UI Automation is told that the window is going, so that it lets go of the provider.
-            unsafe { UiaReturnRawElementProvider(window, WPARAM(0), LPARAM(0), None) };
+            unsafe { UiaReturnRawElementProvider(window_of_menu, WPARAM(0), LPARAM(0), None) };
         }
         // SAFETY: passes on what Windows has given.
-        _ => return unsafe { DefWindowProcW(window, message, wparam, lparam) },
+        _ => return unsafe { DefWindowProcW(window_of_menu, message, wparam, lparam) },
     }
     LRESULT(0)
 }

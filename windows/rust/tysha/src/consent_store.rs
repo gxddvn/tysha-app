@@ -7,60 +7,14 @@ use crate::claude_processes::local_time;
 use crate::event::Event;
 use crate::log;
 use crate::own_folder;
+use crate::registry::Key;
 use tysha_core::settings::{ClaudeMatch, Settings};
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HANDLE};
-use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, KEY_READ, REG_NOTIFY_CHANGE_LAST_SET, REG_NOTIFY_CHANGE_NAME, REG_QWORD, REG_VALUE_TYPE,
-    RegCloseKey, RegEnumKeyExW, RegNotifyChangeKeyValue, RegOpenKeyExW, RegQueryValueExW,
-};
-use windows::core::{HSTRING, PWSTR, w};
+use windows::Win32::System::Registry::{REG_NOTIFY_CHANGE_LAST_SET, REG_NOTIFY_CHANGE_NAME, RegNotifyChangeKeyValue};
+use windows::core::w;
 
 const KEY_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone";
 const NON_PACKAGED: &str = "NonPackaged";
-
-/// A key of the registry, closed when dropped.
-struct Key(HKEY);
-
-impl Key {
-    /// The error is the number of Windows.
-    fn open(parent: HKEY, path: &str) -> Result<Self, u32> {
-        let mut key = HKEY::default();
-        let result = unsafe { RegOpenKeyExW(parent, &HSTRING::from(path), None, KEY_READ, &mut key) };
-        if result == ERROR_SUCCESS { Ok(Self(key)) } else { Err(result.0) }
-    }
-
-    fn subkey_names(&self) -> Vec<String> {
-        let mut names = Vec::new();
-        // The name of a key has at most 255 characters.
-        let mut name = [0_u16; 256];
-        for index in 0.. {
-            let mut length = name.len() as u32;
-            let result =
-                unsafe { RegEnumKeyExW(self.0, index, Some(PWSTR(name.as_mut_ptr())), &mut length, None, None, None, None) };
-            if result != ERROR_SUCCESS {
-                break;
-            }
-            names.extend(name.get(..length as usize).map(String::from_utf16_lossy));
-        }
-        names
-    }
-
-    /// None when there is no such value or it is not a 64-bit number.
-    fn number(&self, name: windows::core::PCWSTR) -> Option<i64> {
-        let mut kind = REG_VALUE_TYPE::default();
-        let mut value = 0_i64;
-        let mut size = size_of::<i64>() as u32;
-        let result =
-            unsafe { RegQueryValueExW(self.0, name, None, Some(&mut kind), Some((&raw mut value).cast()), Some(&mut size)) };
-        (result == ERROR_SUCCESS && kind == REG_QWORD && size as usize == size_of::<i64>()).then_some(value)
-    }
-}
-
-impl Drop for Key {
-    fn drop(&mut self) {
-        let _ = unsafe { RegCloseKey(self.0) };
-    }
-}
 
 /// When an app last started and last stopped using the microphone.
 type Times = (Option<i64>, Option<i64>);
@@ -87,7 +41,7 @@ impl ConsentStore {
     }
 
     pub fn start(&mut self, watch: bool) {
-        match Key::open(HKEY_CURRENT_USER, KEY_PATH) {
+        match Key::open(KEY_PATH) {
             Ok(key) => self.key = Some(key),
             Err(error) if error == ERROR_FILE_NOT_FOUND.0 => {
                 return log::write(format!("registry: no HKCU\\{KEY_PATH}"));
@@ -149,7 +103,7 @@ impl ConsentStore {
     fn arm(&self) {
         let (Some(key), Some(changed)) = (&self.key, &self.changed) else { return };
         let filter = REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_CHANGE_LAST_SET;
-        let result = unsafe { RegNotifyChangeKeyValue(key.0, true, filter, Some(changed.handle()), true) };
+        let result = unsafe { RegNotifyChangeKeyValue(key.handle(), true, filter, Some(changed.handle()), true) };
         if result != ERROR_SUCCESS {
             log::write(format!("problem: registry changes cannot be watched, Windows error {}", result.0));
         }
@@ -173,7 +127,7 @@ impl ConsentStore {
         let Some(key) = &self.key else { return all };
         for name in key.subkey_names() {
             if name.to_lowercase() == NON_PACKAGED.to_lowercase() {
-                let Ok(other) = Key::open(key.0, &name) else { continue };
+                let Ok(other) = key.subkey(&name) else { continue };
                 for path in other.subkey_names() {
                     put(path.replace('#', "\\"), times(&other, &path));
                 }
@@ -187,7 +141,7 @@ impl ConsentStore {
 }
 
 fn times(parent: &Key, name: &str) -> Times {
-    match Key::open(parent.0, name) {
+    match parent.subkey(name) {
         Ok(app) => (app.number(w!("LastUsedTimeStart")), app.number(w!("LastUsedTimeStop"))),
         Err(_) => (None, None),
     }

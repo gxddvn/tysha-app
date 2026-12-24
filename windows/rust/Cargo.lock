@@ -15,6 +15,14 @@ name = "tysha-core"
 version = "1.0.2"
 
 [[package]]
+name = "tysha-with-fake-microphone"
+version = "1.0.2"
+dependencies = [
+ "tysha",
+ "tysha-core",
+]
+
+[[package]]
 name = "windows"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
