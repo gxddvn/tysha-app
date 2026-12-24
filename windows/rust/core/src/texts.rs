@@ -1,7 +1,8 @@
-//! The words of the menu, in both languages. They are the words of Texts.cs, and tests/texts.rs fails when the two drift
-//! apart. The words of the window of the installation come with that window.
+//! The words of the menu and of the window of the installation, in both languages. They are the words of Texts.cs, and
+//! tests/texts.rs fails when the two drift apart.
 
 use crate::language::Language;
+use crate::opening::InstallationProblem;
 use crate::status::{Message, Mood};
 use crate::theme::Theme;
 use crate::trouble::Trouble;
@@ -222,5 +223,197 @@ impl Texts {
 
     pub fn hide_details(&self) -> &'static str {
         self.say("Згорнути", "Hide details")
+    }
+
+    // The windows of an opened copy. Windows asks for no permission, so the window "One step left" of the Mac is not here,
+    // and the windows tell about the arrow ^ next to the clock, the owner's choice in DM-APP-005.
+
+    /// The name of the window on the taskbar while Tysha is not in its place yet: the downloaded file is called
+    /// Tysha-Setup.exe. Otherwise it is just Tysha.
+    pub fn setup_window(&self) -> &'static str {
+        self.say("Встановлення Tysha", "Tysha Setup")
+    }
+
+    /// Under the name of Tysha, above the cat.
+    pub fn setup(&self) -> &'static str {
+        self.say("Встановлення", "Setup")
+    }
+
+    pub fn updates(&self) -> &'static str {
+        self.say("Оновлення", "Update")
+    }
+
+    pub fn removal(&self) -> &'static str {
+        self.say("Видалення", "Removal")
+    }
+
+    pub fn install_title(&self) -> &'static str {
+        self.say("Встановити Tysha?", "Install Tysha?")
+    }
+
+    pub fn install_points(&self) -> Vec<String> {
+        vec![
+            self.say("Вимикаю навушники в Discord, поки ти диктуєш", "I turn off the headphones while you dictate").to_owned(),
+            self.say("Повертаю їх одразу після диктовки", "I put them back right after it").to_owned(),
+            self.say("Запускаюся з Windows, дозволів не треба", "I start with Windows, no permission needed").to_owned(),
+        ]
+    }
+
+    pub fn install(&self) -> &'static str {
+        self.say("Встановити", "Install")
+    }
+
+    pub fn installing(&self) -> &'static str {
+        self.say("Встановлюю…", "Installing…")
+    }
+
+    pub fn update_title(&self) -> &'static str {
+        self.say("Оновити Tysha?", "Update Tysha?")
+    }
+
+    pub fn update_points(&self, old: &str, next: &str) -> Vec<String> {
+        vec![
+            self.fill(
+                "Замість версії {old} буде {next}",
+                "Version {next} takes the place of {old}",
+                &[("old", old), ("next", next)],
+            ),
+            self.say("Мова, тема й пауза залишаться, як були", "The language, the theme and the pause will stay").to_owned(),
+        ]
+    }
+
+    pub fn update(&self) -> &'static str {
+        self.say("Оновити", "Update")
+    }
+
+    pub fn updating(&self) -> &'static str {
+        self.say("Оновлюю…", "Updating…")
+    }
+
+    pub fn cancel(&self) -> &'static str {
+        self.say("Скасувати", "Cancel")
+    }
+
+    pub fn close(&self) -> &'static str {
+        self.say("Закрити", "Close")
+    }
+
+    /// While Tysha is being installed or removed. Usually a second or two, but Discord may be slow to answer.
+    pub fn not_long(&self) -> &'static str {
+        self.say("Це недовго.", "It won’t take long.")
+    }
+
+    pub fn one_moment(&self) -> &'static str {
+        self.say("Хвилинку", "One moment")
+    }
+
+    pub fn installed_title(&self) -> &'static str {
+        self.say("Готово!", "All set!")
+    }
+
+    pub fn installed_steps(&self) -> Vec<String> {
+        vec![
+            self.say("Шукай кицю біля годинника", "Look for the cat near the clock").to_owned(),
+            self.say("Не видно? Натисни там стрілку ^", "Not there? Click the ^ arrow next to it").to_owned(),
+            self.say("Зайди в голосовий канал і диктуй Claude", "Join a voice channel and dictate to Claude").to_owned(),
+        ]
+    }
+
+    pub fn updated_title(&self) -> &'static str {
+        self.say("Оновлено", "Updated")
+    }
+
+    pub fn updated_text(&self, version: &str) -> String {
+        self.fill(
+            "Тепер працює версія {version}. Завантажений файл уже не потрібен.",
+            "Version {version} is running now. You don’t need the downloaded file any more.",
+            &[("version", version)],
+        )
+    }
+
+    pub fn fine(&self) -> &'static str {
+        self.say("Гаразд", "OK")
+    }
+
+    pub fn running_title(&self, version: &str) -> String {
+        self.fill("Tysha {version} працює", "Tysha {version} is running", &[("version", version)])
+    }
+
+    pub fn running_text(&self) -> &'static str {
+        self.say(
+            "Я на панелі задач біля годинника. Натисни там на мій значок, щоб відкрити меню. Якщо його не видно, він під \
+             стрілкою ^.",
+            "I’m on the taskbar near the clock. Click my icon there to open the menu. If you can’t see it, it’s under the ^ \
+             arrow.",
+        )
+    }
+
+    pub fn remove(&self) -> &'static str {
+        self.say("Прибрати Tysha…", "Remove Tysha…")
+    }
+
+    pub fn remove_title(&self) -> &'static str {
+        self.say("Прибрати Tysha з цього комп’ютера?", "Remove Tysha from this computer?")
+    }
+
+    pub fn remove_steps(&self) -> Vec<String> {
+        vec![
+            self.say("Спершу поверну навушники, якщо треба", "First I’ll put the headphones back, if needed").to_owned(),
+            self.say("Приберу програму й запуск разом із Windows", "I’ll remove the app and its start with Windows").to_owned(),
+            self.say("Зітру налаштування й журнал", "I’ll erase the settings and the log").to_owned(),
+        ]
+    }
+
+    pub fn remove_now(&self) -> &'static str {
+        self.say("Прибрати", "Remove")
+    }
+
+    pub fn removing(&self) -> &'static str {
+        self.say("Прибираю…", "Removing…")
+    }
+
+    pub fn removed_title(&self) -> &'static str {
+        self.say("Tysha прибрано", "Tysha has been removed")
+    }
+
+    /// `leaves_headphones_off`: Tysha has turned them off and could not put them back.
+    pub fn removed_text(&self, leaves_headphones_off: bool) -> &'static str {
+        if leaves_headphones_off {
+            self.say(
+                "Повернути навушники в Discord мені не вдалося. Увімкни їх, будь ласка, вручну.",
+                "I couldn’t put the headphones in Discord back. Please turn them on by hand.",
+            )
+        } else {
+            self.say("Бувай! Щоб повернути мене, завантаж Tysha знову.", "Bye! To get me back, download Tysha again.")
+        }
+    }
+
+    pub fn problem_title(&self) -> &'static str {
+        self.say("Не вийшло", "That didn’t work")
+    }
+
+    pub fn problem(&self, problem: &InstallationProblem) -> String {
+        match problem {
+            InstallationProblem::DoesNotStop => self
+                .say(
+                    "Tysha, яка зараз працює, не зупиняється. Вийди з неї в її меню й спробуй ще раз.",
+                    "The Tysha that is running now doesn’t stop. Quit it in its menu and try again.",
+                )
+                .to_owned(),
+            InstallationProblem::DoesNotStart => self
+                .say(
+                    "Я на місці, але не запускаюся. Причина може бути в журналі: %LOCALAPPDATA%\\Tysha\\Tysha.log.",
+                    "I’m in my place, but I don’t start. The reason may be in the log: %LOCALAPPDATA%\\Tysha\\Tysha.log.",
+                )
+                .to_owned(),
+            InstallationProblem::Other(reason) => self.say("Windows каже: ", "Windows says: ").to_owned() + reason,
+        }
+    }
+
+    /// A text with something put in place of each {name}.
+    fn fill(&self, ukrainian: &'static str, english: &'static str, values: &[(&str, &str)]) -> String {
+        values
+            .iter()
+            .fold(self.say(ukrainian, english).to_owned(), |text, (name, value)| text.replace(&format!("{{{name}}}"), value))
     }
 }

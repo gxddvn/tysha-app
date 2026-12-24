@@ -22,8 +22,34 @@ pub struct Settings {
     pub watchdog_mutex_name: &'static str,
     /// An event that the installation sets to ask the running Tysha and its watchdog to stop the ordinary way.
     pub stop_event_name: &'static str,
+    /// The watchdog starts Tysha again no more often than this, as launchd does on the Mac: one that fails at once does not
+    /// run again and again.
+    pub restart_interval_seconds: f64,
+    /// How long the watchdog waits to hear how the end of the session ended when it has heard nothing itself. If Windows is
+    /// still there after this, the session has gone on, and Tysha starts again.
+    pub session_wait_seconds: f64,
+    /// How long the installation waits for the running Tysha to stop. Usually 0.3 s is enough, but Discord may be slow to
+    /// give the headphones back. The same 15 s as on the Mac.
+    pub stop_wait_seconds: f64,
+    /// The page of the project, for Settings → Apps.
+    pub project_page: &'static str,
+    /// How long Claude must be silent before the dictation counts as over. At the start of a dictation the microphone may go
+    /// away for 75 ms, and the shortest pause between two dictations in a row was 0.68 s (on the Mac, DM-CORE-001).
+    pub pause_seconds: f64,
+    /// How often to look at Discord while the headphones are off because of Tysha, and to try again while its state is
+    /// unknown.
+    pub look_interval_seconds: f64,
+    /// How often to look whether the trouble is over, between dictations and only while there is trouble.
+    pub check_interval_seconds: f64,
+    /// How long to wait after a press that Discord did not confirm: a slow Discord may still carry it out.
+    pub press_again_seconds: f64,
+    /// If Tysha has not been running for longer than this, it no longer knows who has turned the headphones off.
+    pub oldest_mark_seconds: f64,
     /// When the log gets larger, it becomes the old one and a new one begins, so there are at most two of this size.
     pub largest_log_bytes: u64,
+    /// How long the end of the session waits for the headphones to come back. Windows gives a program 5 s before it lets the
+    /// owner close it, and Tysha asks Discord only once then, as on the Mac.
+    pub quit_seconds: f64,
     /// The package family names of Claude: the usual installation, the Microsoft Store and the beta (DM-RES-003).
     pub claude_package_families: Vec<&'static str>,
     /// The old installation of Claude, without a package: these folders in %LOCALAPPDATA%.
@@ -44,7 +70,17 @@ impl Default for Settings {
             mutex_name: r"Local\Tysha",
             watchdog_mutex_name: r"Local\Tysha.Watchdog",
             stop_event_name: r"Local\Tysha.Stop",
+            restart_interval_seconds: 10.0,
+            session_wait_seconds: 30.0,
+            stop_wait_seconds: 15.0,
+            project_page: "https://github.com/gxddvn/tysha-app",
+            pause_seconds: 1.5,
+            look_interval_seconds: 1.0,
+            check_interval_seconds: 5.0,
+            press_again_seconds: 10.0,
+            oldest_mark_seconds: 600.0,
             largest_log_bytes: 1_000_000,
+            quit_seconds: 4.5,
             claude_package_families: vec![
                 "Claude_pzs8sxrjxfjjc",
                 "AnthropicPBC.Claude_fnn82j28hfe8t",
