@@ -61,7 +61,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           . ./rust/report.ps1
-          foreach ($project in 'Tysha/Tysha.csproj', 'Measure/Measure.csproj', 'FakeDiscord/FakeDiscord.csproj', 'MenuCheck/MenuCheck.csproj') {
+          foreach ($project in 'Tysha/Tysha.csproj', 'FakeMicrophone/FakeMicrophone.csproj', 'Measure/Measure.csproj', 'FakeDiscord/FakeDiscord.csproj', 'MenuCheck/MenuCheck.csproj') {
             Must "The build of $project" { dotnet build $project -c Release }
           }
 
@@ -252,6 +252,27 @@ jobs:
           if ('${{ steps.install.outcome }}' -ne 'success') { Notices "Install log of Tysha" ((Get-Content $log | Out-String).TrimEnd()) 4 }
           Notices "Install log summary" ((python ../scripts/log-summary.py $log --all 2>&1 | Out-String).TrimEnd()) 2
           exit 0
+
+      # What everyone who has the C# version will do once: the same check, but the version that is installed is the C# one and
+      # the newer one is the Rust one. Cases 11 and 12 are the update, 12 in the middle of a dictation; 13 opens the C# one
+      # over the Rust one; the removal after them removes what both have left.
+      - name: The C# version updated to the Rust one
+        if: ${{ !cancelled() }}
+        run: |
+          . ./rust/report.ps1
+          $PSNativeCommandUseErrorActionPreference = $false
+          $check = (Resolve-Path ./FakeDiscord/bin/Release/net48/FakeDiscordCheck.exe).Path
+          $older = (Resolve-Path ./FakeMicrophone/bin/Release/net48/TyshaWithFakeMicrophone.exe).Path
+          $newer = (Resolve-Path "./rust/target/newer/$env:FAKE").Path
+          $results = Join-Path $env:RUNNER_TEMP 'results/from-csharp'
+          New-Item -ItemType Directory -Force $results | Out-Null
+          & $check install (Resolve-Path $env:CSHARP).Path $older $newer (Join-Path $env:RUNNER_TEMP 'fake-discord/Discord.exe') $results
+          $code = $LASTEXITCODE
+          $table = Get-Content (Join-Path $results 'install.md') -Raw
+          Add-Content $env:GITHUB_STEP_SUMMARY "### The C# version updated to the Rust one`n`n$table`n"
+          Notices "From C# table" $table 6
+          if ($code -ne 0) { Notices "From C# steps" ((Get-Content (Join-Path $results 'install.log') | Out-String).TrimEnd()) 4 }
+          exit $code
 
       # Without the shadow, which lets the screen behind shine through.
       - name: How the window of the installation looks
