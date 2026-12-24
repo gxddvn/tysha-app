@@ -20,7 +20,7 @@ The source of truth is the owner's Obsidian vault, project codename `dictation-m
 
 - `plan/_plan.md` — order of tasks; `plan/DM-<AREA>-NNN.md` — task notes; `plan/f*/board.md` — status. The board can lag behind the work: check `git log dev`, `git log dev-windows` and `docs/specs/`.
 - `design.md` — behaviour table and architecture.
-- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005, the Windows version in C# on .NET Framework 4.8 ADR-006.
+- `decisions/adr-NNN-*.md` — trigger ADR-001, headphones rather than microphone ADR-002, Swift without dependencies ADR-003, the Discord button ADR-005, the Windows version in C# on .NET Framework 4.8 ADR-006, replaced by ADR-007: Rust with only the packages of Microsoft. The C# one stays the version in use until the Rust one has passed the check on the owner's laptop.
 
 From this repo the vault is read-only, unless the owner allows a specific edit. Do not settle in code anything that contradicts an ADR: stop and ask.
 
@@ -89,7 +89,7 @@ For Windows this Mac has the .NET SDK 10.0.403 in `~/.dotnet`, installed by anot
 - `windows/tests-on-one-system.md` and `scripts/compare-tests.py` — a test of the Mac and its twin on Windows have the same suite and name, only with a capital first letter in C#. What exists on one system only, or under another name, that table explains. A change of behaviour on one system needs the same change and test on the other.
 - `.github/workflows/windows.yml` — build and tests on `windows-latest`, only for pushes to `dev-windows` that change `windows/` or the workflow: a change of the Mac version needs no Windows. The repository is public, so the runs cost nothing, but each push still needs the owner's consent. For the fake Discord of DM-CORE-006 it downloads Electron 44.13.2 on the runner, by its pinned SHA-256: the owner allowed exactly that, another version or download needs consent again. The pictures of the menu and the screens of its check are the artifact `menu-pictures` of each run.
 
-No third-party code in the program: on the Mac only what macOS and Swift have (ADR-003), on Windows only what Windows and .NET Framework 4.8 have (ADR-006). The build and tests of the Windows version use packages of Microsoft and xUnit, which never get into `Tysha.exe`.
+No third-party code in the program: on the Mac only what macOS and Swift have (ADR-003), on Windows only what Windows and .NET Framework 4.8 have (ADR-006), in the Rust version the packages of Microsoft and the standard library of Rust (ADR-007). The build and tests of the Windows version use packages of Microsoft and xUnit, which never get into `Tysha.exe`.
 
 ## How a task goes
 
